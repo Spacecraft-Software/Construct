@@ -39,13 +39,15 @@ backend is in use:
 | OpenCode Go (`oc-*` subagents) | [`references/backend-opencode-go.md`](references/backend-opencode-go.md) | Volume coding across many cheap models; the GLM review pair |
 | OpenAI Codex (ChatGPT plan) | [`references/backend-codex.md`](references/backend-codex.md) | Main coder for real multi-file work; local and GitHub PR review |
 | Poe API | [`references/backend-poe.md`](references/backend-poe.md) | One-shot calls to a named model (Mistral, Grok, …) for small, self-contained tasks or a second opinion |
-| Google Antigravity (`agy`, IDE, Desktop) | [`references/backend-antigravity.md`](references/backend-antigravity.md) | Gemini models as a headless coder; the IDE or Desktop for work the user drives |
+| Google Antigravity (`agy`, IDE, Desktop) | [`references/backend-antigravity.md`](references/backend-antigravity.md) | Gemini models as a headless coder or read-only reviewer (Carbon for review and security, Hydrogen for a cheap first pass); the IDE or Desktop for work the user drives |
 | xAI Grok Build (`grok`, SuperGrok plan) | [`references/backend-grok.md`](references/backend-grok.md) | Grok models as a headless coder on the subscription; a second-family reviewer |
 | Qwen Code (Token Plan, Coding Plan) | [`references/backend-qwen.md`](references/backend-qwen.md) | Qwen models in a session the user drives (the plans forbid headless use); headless only on a pay-as-you-go key |
 | Qwen Coder (cloud agent, Qwen Go plan) | [`references/backend-qwen-coder.md`](references/backend-qwen-coder.md) | A cloud task the user starts in the web app; it publishes a branch and PR that the orchestrator checks and re-applies |
 
 This skill holds **no model list and no routing table**. Models change
-monthly; read what each backend offers on the machine, every run.
+monthly; read what each backend offers on the machine, every run. A backend
+reference may say which of its models suits a role (the Antigravity reviewers),
+dated, as a map checked against that live list, never instead of it.
 
 ```
 plan ──> brief ──> delegate writes ──> orchestrator checks the diff + gates
@@ -344,7 +346,12 @@ different model family than the writer.
 - **Codex as reviewer:** `codex review --base <base>` locally, before the PR,
   and, when asked, an `@codex review` comment on the PR once it is open. See
   the Codex reference.
-- **Another named model** (a Poe, Antigravity, Grok or Qwen model): the same
+- **Antigravity as reviewer:** a read-only `agy -p --mode plan` run with a
+  findings schema, checked afterwards for an untouched tree. Unless the user
+  named a model: Gemini 4 Hydrogen for an optional cheap first pass, Gemini 4
+  Carbon for the review, at high effort when the diff is security-relevant
+  (the list above). See the Antigravity reference.
+- **Another named model** (a Poe, Grok or Qwen model): the same
   read-only review prompt the reference gives, on `git diff <base>`.
 
 For every reviewer:
@@ -352,7 +359,9 @@ For every reviewer:
 1. Triage each finding: fix it (the orchestrator, or a re-brief), or note why it does
    not apply. A review model is a second opinion, not the gate.
 2. A model that wrote a task does not review it alone; add a reviewer from
-   another model family when one is available.
+   another model family when one is available. The family is the model's,
+   not the harness's or provider's: a Claude model through `agy` or Poe is
+   still Claude, and a Gemini model through any harness is still Gemini.
 3. Re-run the repository's gates after the last fix.
 
 Rate-limited or unavailable review services (CodeRabbit's free allowance, a
