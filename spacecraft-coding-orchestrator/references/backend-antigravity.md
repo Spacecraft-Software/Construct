@@ -41,9 +41,9 @@ in today's `agy models` is not used, whatever this table says.
 
 | Family (slugs) | Positioned for | Use here |
 |----------------|----------------|----------|
-| Gemini 4 Carbon (`gemini-4-carbon-low` / `-medium` / `-high`) | Google's strongest model for long software-engineering work and cybersecurity; "cybersecurity auditing, and adversarial verification" | **Reviewer**: routine review, security review; hard coding tasks |
+| Gemini 4 Carbon (`gemini-4-carbon-low` / `-medium` / `-high`) | Google's strongest model for long software-engineering work and cybersecurity; "cybersecurity auditing, and adversarial verification" | **Detailed reviewer**: security-relevant diffs and any review the user asks to be thorough; hard coding tasks. Spends quota fast, so not the default |
 | Gemini 4 Neon (`gemini-4-neon-low` / `-medium` / `-high` / `-xhigh`) | Antigravity's default model; maximum reasoning on a single model | Coder for hard multi-file work; second reviewer when Carbon is out of quota |
-| Gemini 4 Hydrogen (`gemini-4-hydrogen-low` / `-medium` / `-high` / `-xhigh`) | Fast, cheap everyday execution (dependency upgrades, boilerplate, tests, docs); on every plan | Coder for routine tasks; **cheap first-pass reviewer** |
+| Gemini 4 Hydrogen (`gemini-4-hydrogen-low` / `-medium` / `-high` / `-xhigh`) | Fast, cheap everyday execution (dependency upgrades, boilerplate, tests, docs); on every plan | Coder for routine tasks; **the default reviewer** (`gemini-4-hydrogen-medium`) |
 | Orchestrator (`gemini-pro-orchestrator` = Carbon planner, `gemini-pro-orchestrator-neon`) | A Gemini 4 planner driving Hydrogen executors; Google's recommended default for feature work and multi-file debugging. Fixed reasoning budget: `--effort` does not apply | Coder for a whole feature-sized task only. Never a reviewer: a read-only review gains nothing from a planner and spends both models' quota |
 | Claude Opus 5.5, Claude Sonnet 5.5 (`claude-opus-5-5-*`, `claude-sonnet-5-5-*`, `-low` / `-medium` / `-high`) | Anthropic's models on Antigravity's separate "Claude and GPT models" quota; paid Pro (not trials) and Ultra | Claude family (§7): a reviewer only for work no Claude model wrote, and never while a Claude model orchestrates and wants a second family |
 
@@ -88,9 +88,11 @@ interactive session.
 ## Permissions
 
 A headless run that needs a tool it was not approved for is **soft-denied**:
-the run continues and still exits `0`, with a notice on stderr. A run that
-changed nothing and printed that notice failed on permissions, not on the
-task; say so instead of counting it as an attempt.
+the run continues, still exits `0` and still reports `"status": "SUCCESS"`,
+with a notice on stderr and the denied tools in a `denied_actions` array in
+the JSON output. A run with a non-empty `denied_actions`, or one that changed
+nothing and printed that notice, failed on permissions, not on the task; say
+so instead of counting it as an attempt.
 
 **Always pass `--mode`.** Without it, and without an `agentMode` in the
 user's settings, a headless run starts in `auto`, which lets commands run in
@@ -153,13 +155,19 @@ jq -r '.status, .response' <scratch>/agy-<task>.json
 
 A review is a read-only run in plan mode on the finished change, with the
 review instruction from the Poe reference and the diff in the prompt. Run it
-from the clean checkout, so it can also read the surrounding code, and give it
-a schema so the findings come back as data:
+from the clean checkout and give it a schema so the findings come back as
+data. The prompt opens by forbidding tools: even with the whole diff in the
+prompt, a model in plan mode may reach for a shell command, which a headless
+run cannot approve, and it then stops with no answer (seen on 2026-11-29 with
+`gemini-4-hydrogen-medium`; the same run with the line below returned a real
+review):
 
 ```sh
 cd <checkout>
 git diff <base> > <scratch>/review-<task>.diff
-agy -p "$(cat <scratch>/review-instruction.txt)
+agy -p "Do not call any tools (no shell, no file reads); answer from the diff below alone.
+
+$(cat <scratch>/review-instruction.txt)
 
 Repository rules that apply: <quoted rules>
 
@@ -167,7 +175,7 @@ $(cat <scratch>/review-<task>.diff)" \
   --model <slug> --mode plan --sandbox \
   --output-format json --json-schema <scratch>/review-schema.json \
   --print-timeout 15m > <scratch>/agy-review-<task>.json
-jq '.status, .structured_output' <scratch>/agy-review-<task>.json
+jq '.status, .denied_actions, .response, .structured_output' <scratch>/agy-review-<task>.json
 git status --porcelain   # must print nothing
 ```
 
@@ -197,11 +205,13 @@ with `review-schema.json`:
 ```
 
 - **Which model.** The one the user named. Otherwise, from today's
-  `agy models`: `gemini-4-hydrogen-low` for a cheap first pass on a large or
-  early diff; `gemini-4-carbon-medium` for the routine review; and
-  `gemini-4-carbon-high` when the diff is security-relevant (the list in §7).
-  A security-relevant diff gets the Carbon pass even after a Hydrogen one: the
-  first pass is a filter, not the review.
+  `agy models`: **`gemini-4-hydrogen-medium` is the default** for every
+  review, because it goes far on a Pro plan's quota. Carbon is the ideal model
+  for detailed reviews but uses quota quickly, so it runs only when it is
+  needed: `gemini-4-carbon-high` when the diff is security-relevant (the list
+  in §7), and `gemini-4-carbon-medium` when the user asks for a detailed or
+  thorough review. A security-relevant diff gets the Carbon pass even after a
+  Hydrogen one has come back clean.
 - **Which family.** A Gemini model never reviews work a Gemini model wrote, and
   agy's Claude models never review work a Claude model wrote (§7). The family
   is the model's, not the harness's: Claude Opus 5.5 through `agy` is still
@@ -214,8 +224,12 @@ with `review-schema.json`:
   report the review as failed.
 - **Size.** Linux caps one argument at 128 KiB. Keep each prompt under about
   100 KB; split a larger diff by file and run one review per part.
-- A `"status"` other than `"SUCCESS"`, or a missing `structured_output`, is
-  a failed review: report it, do not re-run it in a loop. Triage the findings
+- **A failed review can still say `SUCCESS`.** A `"status"` other than
+  `"SUCCESS"`, a non-empty `denied_actions`, an empty `response`, or a missing
+  `structured_output` is a failed review, whatever the exit code: report it,
+  and do not re-run it in a loop. An empty `findings` array from a run that
+  passed these checks is a clean review, and one pass from the default model
+  is a second opinion, not proof. Triage the findings
   as §7 says.
 
 ## IDE and Desktop
