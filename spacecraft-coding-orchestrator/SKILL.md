@@ -39,7 +39,7 @@ backend is in use:
 | OpenCode Go (`oc-*` subagents) | [`references/backend-opencode-go.md`](references/backend-opencode-go.md) | Volume coding across many cheap models; the GLM review pair |
 | OpenAI Codex (ChatGPT plan) | [`references/backend-codex.md`](references/backend-codex.md) | Main coder for real multi-file work; local and GitHub PR review |
 | Poe API | [`references/backend-poe.md`](references/backend-poe.md) | One-shot calls to a named model (Mistral, Grok, …) for small, self-contained tasks or a second opinion |
-| Google Antigravity (`agy`, IDE, Desktop) | [`references/backend-antigravity.md`](references/backend-antigravity.md) | Gemini models as a headless coder or read-only reviewer (Carbon for review and security, Hydrogen for a cheap first pass); the IDE or Desktop for work the user drives |
+| Google Antigravity (`agy`, IDE, Desktop) | [`references/backend-antigravity.md`](references/backend-antigravity.md) | Gemini models as a headless coder or read-only reviewer (Hydrogen by default, Carbon for detailed and security reviews); the IDE or Desktop for work the user drives |
 | xAI Grok Build (`grok`, SuperGrok plan) | [`references/backend-grok.md`](references/backend-grok.md) | Grok models as a headless coder on the subscription; a second-family reviewer |
 | Qwen Code (Token Plan, Coding Plan) | [`references/backend-qwen.md`](references/backend-qwen.md) | Qwen models in a session the user drives (the plans forbid headless use); headless only on a pay-as-you-go key |
 | Qwen Coder (cloud agent, Qwen Go plan) | [`references/backend-qwen-coder.md`](references/backend-qwen-coder.md) | A cloud task the user starts in the web app; it publishes a branch and PR that the orchestrator checks and re-applies |
@@ -347,10 +347,11 @@ different model family than the writer.
   and, when asked, an `@codex review` comment on the PR once it is open. See
   the Codex reference.
 - **Antigravity as reviewer:** a read-only `agy -p --mode plan` run with a
-  findings schema, checked afterwards for an untouched tree. Unless the user
-  named a model: Gemini 4 Hydrogen for an optional cheap first pass, Gemini 4
-  Carbon for the review, at high effort when the diff is security-relevant
-  (the list above). See the Antigravity reference.
+  findings schema and a prompt that forbids tool calls, checked afterwards
+  for an untouched tree and for denied tools. Unless the user named a model:
+  `gemini-4-hydrogen-medium` by default, and Gemini 4 Carbon (high effort)
+  when the diff is security-relevant (the list above) or the user asks for a
+  detailed review. See the Antigravity reference.
 - **Another named model** (a Poe, Grok or Qwen model): the same
   read-only review prompt the reference gives, on `git diff <base>`.
 
