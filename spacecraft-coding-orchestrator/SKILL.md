@@ -349,9 +349,9 @@ different model family than the writer.
 - **Antigravity as reviewer:** a read-only `agy -p --mode plan` run with a
   findings schema and a prompt that forbids tool calls, checked afterwards
   for an untouched tree and for denied tools. Unless the user named a model:
-  `gemini-4-hydrogen-medium` by default, and Gemini 4 Carbon (high effort)
-  when the diff is security-relevant (the list above) or the user asks for a
-  detailed review. See the Antigravity reference.
+  `gemini-4-hydrogen-medium` by default, `gemini-4-carbon-high` when the
+  diff is security-relevant (the list above), and `gemini-4-carbon-medium`
+  when the user asks for a detailed review of any other diff. See the Antigravity reference.
 - **Another named model** (a Poe, Grok or Qwen model): the same
   read-only review prompt the reference gives, on `git diff <base>`.
 

@@ -175,7 +175,7 @@ $(cat <scratch>/review-<task>.diff)" \
   --model <slug> --mode plan --sandbox \
   --output-format json --json-schema <scratch>/review-schema.json \
   --print-timeout 15m > <scratch>/agy-review-<task>.json
-jq '.status, .denied_actions, .structured_output' <scratch>/agy-review-<task>.json
+jq '.status, .denied_actions, .response, .structured_output' <scratch>/agy-review-<task>.json
 git status --porcelain   # must print nothing
 ```
 
