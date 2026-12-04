@@ -303,6 +303,10 @@ vendored sources.
 | **C — Standard** | Unit tests over the public surface, integration coverage of the primary CLI paths, and a CI run that gates merge |
 | **D — Incidental** | A smoke test proving the artifact loads, parses, or renders |
 
+**Evidence is only as strong as the build that produced it.** A test or fuzz run counts
+toward this table only if it ran with the runtime checks §3.2.2 requires; a suite that
+passes in a build with overflow checks off has not tested the arithmetic it covers.
+
 **Coverage is not evidence of verification.** It shows which lines ran, not which
 requirements were discharged — the traceability matrix shows that. Mutation
 score is the honest companion figure for A and B, since it measures whether the
