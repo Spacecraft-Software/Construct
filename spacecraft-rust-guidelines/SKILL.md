@@ -89,6 +89,14 @@ characteristics, and a clear understanding of the trade‑offs involved.
   is an optional addition where the false-positive rate is tolerable.
   `references/idioms.md` §4 carries the per-lint detail and defers to this command.
 - `cargo test` + `cargo miri test` for unsafe code.
+- Tests run with overflow checks and debug assertions **on** (Steelbore Standard §3.2.2).
+  Never put `-C opt-level` in a host-wide `RUSTFLAGS`: Cargo omits the check flags for
+  `dev`/`test`, so rustc derives them from that opt-level and turns both off — and pinning
+  `overflow-checks = true` in `[profile.test]` does not undo it. Optimize through
+  `[profile.release]`. Keep the `overflow_checks_are_on` canary test, add
+  `CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true cargo test --release` in CI for crates that
+  parse untrusted input, and use `checked_*` / `saturating_*` / `wrapping_*` for untrusted
+  arithmetic — overflow checks are a detector, not a defence.
 - `cargo bench` (criterion) for performance‑sensitive components.
 - `cargo llvm-cov` or `cargo tarpaulin` for coverage, though not a substitute for
   thoughtful tests.
