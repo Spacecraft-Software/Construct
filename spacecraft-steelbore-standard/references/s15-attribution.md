@@ -61,6 +61,7 @@ what is *on disk* — and none is published by us or has anything to serve at a 
 | Packages                   | https://Packages.SpacecraftSoftware.org/ |
 | Projects                   | https://Projects.SpacecraftSoftware.org/ |
 | Reel                       | https://Reel.SpacecraftSoftware.org/ |
+| Rendezvous                 | https://Rendezvous.SpacecraftSoftware.org/ |
 | Specs                      | https://Specs.SpacecraftSoftware.org/ |
 | Theme                      | https://Theme.SpacecraftSoftware.org/ |
 
