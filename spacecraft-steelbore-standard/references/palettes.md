@@ -465,13 +465,13 @@ two palettes. Two hard rules:
 |---|---|---|
 | Prefer dark | `steelbore` | The declared dark member |
 | Prefer light | `steelbore-navywhite` | The declared light counterpart |
-| No preference | Source 4 does not fire | Source 4 does not fire |
+| No preference | Source 5 does not fire | Source 5 does not fire |
 
 - **A dark-only project declares it.** `light = none` plus a stated reason in
   `README.md` — a documented exception on the §14.2.1 footing, reported under
   `--verbose`. It does **not** get to ignore §18.
 - **Solarized is not the pair it looks like.** §11.5 bars both from adoption, so
-  neither is ever a source-4 target. Selected by a user at source 1 it stands as
+  neither is ever a source-5 target. Selected by a user at source 1 it stands as
   a preference, not conformance.
 - Polarity and counterpart are recorded in `steelbore.toml` — read, never
   retyped (§11.4).
