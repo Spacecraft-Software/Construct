@@ -211,15 +211,18 @@ palette, and can never silently change the brand.
 | Stage 1 — base palette | Stage 2 — variant overlay |
 |---|---|
 | 1. `--theme=<slug>` / `[theme] name` in config | 1. A pinned `-high-contrast`/`-mono` slug |
-| 2. `SPACECRAFT_THEME=<slug>` (a slug, never a boolean) | 2. `NO_COLOR` ⇒ `steelbore-mono` |
-| 3. the §11.6.4 declaration file's `active` key | 3. §18.1 accessible mode ⇒ `<base>-high-contrast` |
-| 4. platform light/dark preference (GUI only) | 4. platform high contrast ⇒ `<base>-high-contrast` |
-| 5. the project's §11.4 palette — `steelbore` if none | 5. the stage-1 palette itself |
+| 2. per-user `$XDG_CONFIG_HOME/steelbore/theme.toml` `active` | 2. `NO_COLOR` ⇒ `steelbore-mono` |
+| 3. `SPACECRAFT_THEME=<slug>` (a slug, never a boolean) | 3. §18.1 accessible mode ⇒ `<base>-high-contrast` |
+| 4. system `/etc/steelbore/theme.toml` `active` | 4. platform high contrast ⇒ `<base>-high-contrast` |
+| 5. platform light/dark preference (GUI only) | 5. the stage-1 palette itself |
+| 6. the project's §11.4 palette — `steelbore` if none | |
 
 An unusable slug is **skipped, never fatal** — resolution falls one source lower,
 so a typo in `/etc` never leaves a machine without a working interface. Fidelity
 slugs resolve at stage-1 source 1 only. Resolved theme, deciding source and
-overlay are reported under `--verbose`.
+overlay are reported under `--verbose`. The per-user file outranks the variable
+because it is the user's own choice, while the variable is usually the OS
+re-exporting its system selection.
 
 **Light and dark.** `steelbore-navywhite` is the family's only light canvas, so a
 light preference is answered by rendering a *different palette*. That is legal
@@ -230,10 +233,11 @@ at startup and holds. Read polarity and counterparts from
 `[resolution.polarity]` / `[resolution.pair]`; never hardcode the mapping.
 
 **The declaration is a file**, so a CLI in a text console can read it —
-`$XDG_CONFIG_HOME/steelbore/theme.toml` over `/etc/steelbore/theme.toml`, keys
-merged from the highest-precedence file that supplies them. It carries **slugs,
+the per-user `$XDG_CONFIG_HOME/steelbore/theme.toml` (source 2) and the system
+`/etc/steelbore/theme.toml` (source 4); every key but `active` is merged from the
+highest-precedence file that supplies it. It carries **slugs,
 never colors**: the OS declares *which* theme, values come from this skill.
-Absence of both files is *no declaration*; `active = "steelbore"` is a
+An absent file is *no declaration* at its source; `active = "steelbore"` is a
 declaration *of Modern*. Paths and the variable name are in `[resolution]` —
 `SPACECRAFT_THEME`, never `STEELBORE_THEME` (already a boolean shell flag).
 

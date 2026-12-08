@@ -442,7 +442,7 @@ Three of the twenty-one were already required (§11.4, §11.1.1), so this adds e
 all already written out in `steelbore.toml`.
 
 **Registering is not defaulting.** The default stays the project's §11.4 palette
-(§11.6.3 source 5).
+(§11.6.3 source 6).
 
 #### §11.6.2 — Light and dark
 
@@ -465,13 +465,13 @@ two palettes. Two hard rules:
 |---|---|---|
 | Prefer dark | `steelbore` | The declared dark member |
 | Prefer light | `steelbore-navywhite` | The declared light counterpart |
-| No preference | Source 4 does not fire | Source 4 does not fire |
+| No preference | Source 5 does not fire | Source 5 does not fire |
 
 - **A dark-only project declares it.** `light = none` plus a stated reason in
   `README.md` — a documented exception on the §14.2.1 footing, reported under
   `--verbose`. It does **not** get to ignore §18.
 - **Solarized is not the pair it looks like.** §11.5 bars both from adoption, so
-  neither is ever a source-4 target. Selected by a user at source 1 it stands as
+  neither is ever a source-5 target. Selected by a user at source 1 it stands as
   a preference, not conformance.
 - Polarity and counterpart are recorded in `steelbore.toml` — read, never
   retyped (§11.4).
@@ -487,19 +487,27 @@ palette, so an accessibility signal can never silently change the brand.
 | Source | Form |
 |---|---|
 | **1. In-app selection** | `--theme=<slug>`, or `[theme] name = "<slug>"` in the project config |
-| **2. Environment** | `SPACECRAFT_THEME=<slug>` — a slug, never a boolean |
-| **3. System declaration** | the `active` key of the highest-precedence §11.6.4 file |
-| **4. Platform color scheme** | the platform light/dark preference, mapped through §11.6.2 |
-| **5. Project default** | the project's declared §11.4 palette — `steelbore` where it declares none |
+| **2. Per-user declaration** | the `active` key of `$XDG_CONFIG_HOME/steelbore/theme.toml` (§11.6.4) |
+| **3. Environment** | `SPACECRAFT_THEME=<slug>` — a slug, never a boolean |
+| **4. System declaration** | the `active` key of `/etc/steelbore/theme.toml` (§11.6.4) |
+| **5. Platform color scheme** | the platform light/dark preference, mapped through §11.6.2 |
+| **6. Project default** | the project's declared §11.4 palette — `steelbore` where it declares none |
 
+- **The per-user file outranks the variable.** The per-user declaration is a
+  choice the user made and wrote down; the variable is usually exported by the OS
+  from its own selection (§11.6.5), so it mostly repeats the system file. Ranking
+  the variable higher would let a system-wide default override the user's choice,
+  and would undo a theme-switching command that writes the per-user file in every
+  session whose environment was exported before the switch. A one-off override
+  belongs at source 1 (`--theme=<slug>`).
 - **An unusable slug is skipped, never fatal.** A non-conforming or unregistered
   slug is discarded and resolution continues one source lower. A typo in `/etc`
   never leaves a machine without a working interface (§3.1, graceful degradation).
-- **Fidelity slugs resolve only at source 1** — a system declaration is adoption,
-  and §11.5 bars it.
-- **Source 4 is graphical only.** A terminal exposes no portable color-scheme
+- **Fidelity slugs resolve only at source 1** (ignored at sources 2 through 5) —
+  a declaration is adoption, and §11.5 bars it.
+- **Source 5 is graphical only.** A terminal exposes no portable color-scheme
   query; probing for one is neither required nor relied upon. That is precisely
-  why source 3 exists.
+  why sources 2 and 4 exist.
 - Resolved theme, deciding stage-1 source, and stage-2 overlay MUST be reported
   under `--verbose`.
 
@@ -508,7 +516,7 @@ renders; never changes the palette.
 
 | Signal | Renders | Note |
 |---|---|---|
-| **1. Pinned variant** | as named | The user named a `-high-contrast`/`-mono` slug at stage-1 source 1 or 2. An explicit pin outranks every inferred signal |
+| **1. Pinned variant** | as named | The stage-1 source that decided (1, 2, or 3) named a `-high-contrast`/`-mono` slug; a source that lost stage 1 supplies no pin. An explicit pin outranks every inferred signal |
 | **2. `NO_COLOR`** | `steelbore-mono` | Mono is the only variant that surrenders color outright, so it outranks high contrast |
 | **3. §18.1 accessible mode** | `<base>-high-contrast` | Resolved by §18.1, whose precedence this section neither restates nor modifies |
 | **4. Platform high contrast** | `<base>-high-contrast` | Read from the platform independently of the §18.1 toggle (§18.3) |
@@ -534,9 +542,12 @@ console — no session bus, no portal, no daemon.
 | `$XDG_CONFIG_HOME/steelbore/theme.toml` | Per-user declaration (`$XDG_CONFIG_HOME` defaults to `~/.config`) |
 | `/etc/steelbore/theme.toml` | System declaration, written by the OS configuration |
 
-Keys are read from the highest-precedence file that supplies them — a per-user
-file setting only `active` does not erase the system file's `light`/`dark`.
-**Absence of both files is no declaration** (resolution moves to source 4); a
+The two files enter stage 1 at different sources — the per-user `active` at
+source 2, the system `active` at source 4, with `SPACECRAFT_THEME` between them.
+Every other key is read from the highest-precedence file that supplies it — a
+per-user file setting only `active` does not erase the system file's
+`light`/`dark`. **Absence of a file is no declaration** at that file's source
+(resolution moves to the next one); a
 file saying `active = "steelbore"` **is** a declaration *of Modern*, and the
 distinction matters because a system may need to pin Modern rather than inherit
 whatever the default later becomes.
@@ -562,7 +573,7 @@ source   = "bravais"                         # optional: what wrote it
 - An OS MAY install a resolved registry at `/etc/steelbore/themes.json`. It is
   **advisory** — an app MUST NOT require it, and the app's own `steelbore.toml`
   governs on disagreement.
-- `follow-color-scheme = false` disables source 4 for that scope.
+- `follow-color-scheme = false` disables source 5 for that scope.
 - An unparseable file, or one with unknown keys, is **ignored with a warning**
   and the next source decides. Never fatal. `[meta] standard` lets a reader
   recognize a later revision and fall back conservatively.
@@ -585,7 +596,8 @@ successor — MUST:
   that themes the machine is the word applications read. Generated, never
   hand-maintained alongside the selection.
 - **Export `SPACECRAFT_THEME`** into the session environment, reaching graphical
-  sessions and system services — not login shells alone.
+  sessions and system services — not login shells alone. It resolves at
+  source 3, for a process that never reads a file.
 - **Keep the platform color-scheme preference in agreement** with the declared
   palette's polarity. Declaring a light canvas while telling toolkits to prefer
   dark is internally inconsistent, and third-party apps read only the platform
@@ -594,4 +606,6 @@ successor — MUST:
   fails the build rather than the boot.
 
 An OS with a theme-switching command SHOULD also write the per-user declaration,
-so a switch takes effect without a rebuild.
+so a switch takes effect without a rebuild. Because the per-user file is source 2
+and the exported variable source 3, the switch also wins in sessions whose
+environment predates it.
