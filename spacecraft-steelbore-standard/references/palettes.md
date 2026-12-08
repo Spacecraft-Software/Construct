@@ -516,7 +516,7 @@ renders; never changes the palette.
 
 | Signal | Renders | Note |
 |---|---|---|
-| **1. Pinned variant** | as named | The user named a `-high-contrast`/`-mono` slug at stage-1 source 1, 2, or 3. An explicit pin outranks every inferred signal |
+| **1. Pinned variant** | as named | The stage-1 source that decided (1, 2, or 3) named a `-high-contrast`/`-mono` slug; a source that lost stage 1 supplies no pin. An explicit pin outranks every inferred signal |
 | **2. `NO_COLOR`** | `steelbore-mono` | Mono is the only variant that surrenders color outright, so it outranks high contrast |
 | **3. §18.1 accessible mode** | `<base>-high-contrast` | Resolved by §18.1, whose precedence this section neither restates nor modifies |
 | **4. Platform high contrast** | `<base>-high-contrast` | Read from the platform independently of the §18.1 toggle (§18.3) |
