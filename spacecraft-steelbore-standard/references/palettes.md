@@ -31,15 +31,19 @@ uses Modern unless its project explicitly declares an alternate under §11.4.
 | `steelbore-blue` | Steelbore Blue | Orbit Navy | Dark | Alternate (§11.3) |
 | `steelbore-magnetar` | Steelbore Magnetar | Core Black | Dark | Alternate (§11.3) |
 | `steelbore-biolume` | Steelbore Biolume | Circuit Navy | Dark | Alternate (§11.3) |
-| `steelbore-navywhite` | Steelbore NavyWhite | Pearl Silver | **Light** | Alternate (§11.3) — the family's only light canvas |
+| `steelbore-navywhite` | Steelbore NavyWhite | Pearl Silver | **Light** | Alternate (§11.3) — the family's light default |
 | `tokyonight` | Tokyo Night | Night | Dark | Alternate (§11.3) |
 | `steelbore-hanzosteel` | Steelbore Hanzo Steel | Sumi Black | Dark | Alternate (§11.3) |
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | Runway Black | Dark | Alternate (§11.3) — slug reused at v2.08 |
 | `steelbore-green` | Steelbore Green | Vampire Black | Dark | Alternate (§11.3) |
 | `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Dark | Alternate (§11.3) |
+| `steelbore-umbra` | Steelbore Umbra | Umbra Navy | Dark | Alternate (§11.3.10) — **CVD-optimized** |
+| `steelbore-albedo` | Steelbore Albedo | Regolith Silver | **Light** | Alternate (§11.3.11) — **CVD-optimized**, Umbra's counterpart |
 
 **Polarity** is normative content: §11.6.2 pairs a dark palette with a light one
-so an application can follow the platform's color-scheme preference.
+so an application can follow the platform's color-scheme preference. NavyWhite
+remains the family's light *default*; Albedo is the second light canvas, and the
+designed counterpart of Umbra specifically.
 
 ### §11.0 — Steelbore Modern (canonical palette)
 
@@ -210,7 +214,7 @@ Radium Green on Liquid Coolant 1.01:1.
 
 ### §11.3 — Alternate Palettes
 
-Nine alternates, each anchored on two colors that never change, each verified
+Eleven alternates, each anchored on two colors that never change, each verified
 against its own canvas and surfaces. Full role tables and three-background
 matrices live in the `steelbore-color-palette` skill's
 `assets/steelbore.toml`; every token clears 4.5:1 on all three of its
@@ -223,6 +227,12 @@ backgrounds unless marked †.
 | Steelbore Biolume | `steelbore-biolume` | Circuit Navy | Solar Lime | `surface-alt` (Ambient Black) is darker than the canvas — permitted. Renamed from MatrixGreen at v2.08 |
 | Steelbore NavyWhite | `steelbore-navywhite` | Pearl Silver | Lunar Navy (foreground) | **Light canvas**; high contrast *darkens*. Lighter source tints are non-text fills only |
 | Tokyo Night | `tokyonight` | Night | Tokyo Blue | Verbatim from the upstream editor theme; no restricted pairings. `surface` is the Storm background Storm, `surface-alt` the Night `bg_dark` Night Deep (darker than the canvas — permitted) |
+| Steelbore Hanzo Steel | `steelbore-hanzosteel` | Sumi Black | Hanzo Gold | Pure-black canvas; no restricted pairings; high contrast lifts `error` alone |
+| Steelbore BlackPinkPanther | `steelbore-blackpinkpanther` | Runway Black | Hot Pink | No restricted pairings; Glowing Pink is the pressed state. Slug reused at v2.08 |
+| Steelbore Green | `steelbore-green` | Vampire Black | Erin (foreground) | Erin carries `foreground`; Rain Head carries `accent`/`focus`; three source greens are non-role fills |
+| Steelbore Green Alt | `steelbore-greenalt` | Vampire Black | Erin | Green with the two brightest roles swapped — neutral Rain Wash foreground, Erin as accent |
+| Steelbore Umbra | `steelbore-umbra` | Umbra Navy | Airglow Cyan | **CVD-optimized (§11.3.10)** — dark canvas, no restricted pairings |
+| Steelbore Albedo | `steelbore-albedo` | Regolith Silver | Neptune Azure | **CVD-optimized (§11.3.11)** — light canvas, high contrast *darkens*, Umbra's counterpart |
 
 #### §11.3.5 — Tokyo Night
 
@@ -334,6 +344,83 @@ Canvas, surfaces, status tones, non-role fills and both high-contrast lifts are
 identical to Steelbore Green. `foreground` Rain Wash 17.51:1, `accent` Erin
 14.94:1. A project declares one or the other, never both (§11.4).
 
+#### §11.3.10 — Steelbore Umbra
+
+Anchored on **Umbra Navy** and **Airglow Cyan**. The dark member of the
+family's CVD-optimized pair, added at v2.18: the palette whose role tokens stay
+mutually distinguishable under simulated protanopia, deuteranopia and
+tritanopia — the simulation of Machado, Oliveira & Fernandes (IEEE TVCG
+15(6), 2009), severity 1.0, applied in linear light.
+
+Role tokens vs canvas: `foreground` Corona White 18.39:1, `accent` Airglow
+Cyan 14.09:1, `structure`/`border` Zenith Blue 6.23:1, `success`/`focus` Green
+Flash 9.72:1, `error` Chromosphere Red 8.77:1, `warning` Solar Amber 13.08:1
+(the family's shared warning tone, carried at its existing value). Surfaces
+are Penumbra Slate and Totality Black — the latter darker than the canvas,
+permitted as in §11.3.3. **No restricted pairings**: every foreground clears
+4.5:1 on all three backgrounds, weakest `structure` on `surface` at 5.35:1.
+
+**The design is a lightness ladder, and the section says so.** Red-green
+dichromacy collapses every warm hue onto a single axis and leaves lightness
+plus the yellow↔blue opponent axis as the surviving channels, so the palette
+carries **at most two warm tokens** — warning and error, separated by
+lightness (L\* 83.6 vs 70.0) — and spreads the cool tokens over four bands
+(Corona White 96.4, Airglow Cyan 86.3, Green Flash 73.4, Zenith Blue 59.4).
+A third warm token could not be added and then lifted for high contrast
+without colliding with one of the other two: the warm band has room for two
+ladder rungs at AA, not three.
+
+**The measured property, enforced.** Under all three simulated dichromacies,
+the worst pair of distinct role tokens is 10.56 CIEDE2000 (Green Flash vs
+Chromosphere Red, protanopia). No other theme in the family clears 9 — the
+default `steelbore` falls to 1.08 (Pulse Violet vs Plasma Magenta,
+protanopia). The floors are recorded per-theme as `cvd-floor` in
+`steelbore.toml` and enforced by `.github/check-palette-cvd.py`, which also
+re-derives every declared contrast ratio in the file from its own hexes.
+
+`steelbore-umbra-high-contrast` lifts `structure`/`border` alone, to Zenith
+Lift (7.39:1); every other token already clears 7:1 on the canvas. The
+sibling's worst simulated pair is 10.56 — the variant is strictly safer in
+contrast *and* keeps the palette's CVD property.
+
+A colour-blind user selects Umbra at §11.6 stage 1 (`--theme=steelbore-umbra`,
+the per-user declaration, or `SPACECRAFT_THEME`); §18.1 accessible mode then
+selects *Umbra's* high-contrast sibling, never a different palette. The
+always-on §18.2.1 rule — status is never colour-only, every status carries
+its tag — remains the primary mitigation for every palette, Umbra included.
+
+#### §11.3.11 — Steelbore Albedo
+
+Anchored on **Regolith Silver** and **Neptune Azure**. The light member of
+the CVD-optimized pair, and **Umbra's designed counterpart in the other
+polarity** (§11.6.2): the two are the same scheme read against opposite
+canvases, so a light/dark switch between them changes the canvas and the
+values but never the palette's accessibility properties.
+
+Role tokens vs canvas: `foreground` Basalt Navy 16.18:1, `accent`/`focus`
+Neptune Azure 8.83:1, `structure`/`border` Kuiper Blue 13.66:1, `success`
+Europa Teal 5.86:1, `error` Cinder Red 11.53:1, `warning` Dune Amber
+5.59:1. Surfaces are Zero-Phase White (lighter than the canvas, as in
+§11.3.4) and Dust Horizon. **No restricted pairings**: weakest is `warning`
+on `surface-alt` at 4.77:1.
+
+**A light canvas compresses the ladder, and the section says so.** Every AA
+text token on Regolith Silver must sit below roughly L\* 40, so the cool
+tokens spread over four bands within that ceiling (Basalt Navy 3.9, Kuiper
+Blue 12.2, Neptune Azure 26.6, Europa Teal 37.9) and the warm pair — warning
+and error, again exactly two — sits far apart (Dune Amber 39.1, Cinder Red
+18.5). The base palette's worst simulated pair is 10.85 CIEDE2000 (Basalt
+Navy vs Kuiper Blue, protanopia).
+
+**High contrast darkens, as in every light member (§11.3.4).**
+`steelbore-albedo-high-contrast` lifts the two tokens below 7:1 on the
+canvas — `success` to Europa Lift (7.02:1), `warning` to Dune Lift
+(7.13:1) — and the lifted set still holds an 8.33 CIEDE2000 worst pair under
+all three dichromacies. The light canvas's AA ceiling compresses the range a
+lift may land in, which is why §11.3.11 records `cvd-floor = 10.0` for the
+base and `cvd-floor = 8.0` for the sibling — both floors enforced, both
+measured, and both far above every other theme in the family.
+
 ### §11.4 — Palette Selection
 
 - **Modern is the default.** An artifact that declares nothing uses
@@ -347,8 +434,9 @@ identical to Steelbore Green. `foreground` Rain Wash 17.51:1, `accent` Erin
 - **Every palette ships its `<slug>-high-contrast` sibling** as the §18.1
   accessible-mode target. `steelbore-mono` is palette-independent.
 - **A project may declare a light/dark pair.** `steelbore` is the family's dark
-  default and `steelbore-navywhite` its light one (§11.3.4 is the only
-  light-canvas member), or declare `light = none` with a stated reason to ship
+  default and `steelbore-navywhite` its light one (§11.3.4 is the family's
+  light default; §11.3.11's Albedo is the second light canvas, and Umbra's
+  recorded counterpart), or declare `light = none` with a stated reason to ship
   dark-only. §11.6.2 defines how the pair is used.
 - **The canvas is mandatory within its palette.** Substituting a different
   background for a declared palette is non-compliant. The rule binds whichever
@@ -380,6 +468,8 @@ ship in the canonical file, the reference name as each palette's `reference` key
 | `steelbore-blackpinkpanther` | `blackpinkpanther-color-palette` |
 | `steelbore-green` | `green-color-palette` |
 | `steelbore-greenalt` | `greenalt-color-palette` |
+| `steelbore-umbra` | `umbra-color-palette` |
+| `steelbore-albedo` | `albedo-color-palette` |
 | `solarized-dark` | `solarizeddark-color-palette` |
 | `solarized-light` | `solarizedlight-color-palette` |
 
@@ -434,11 +524,11 @@ one-palette rule governs only the first.
 
 | Obligation | Themes | Why |
 |---|---|---|
-| **MUST register** | The ten conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-one themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
+| **MUST register** | The twelve conforming eleven-role palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt`, `steelbore-umbra`, `steelbore-albedo` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-five themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
 | **MAY register** | `steelbore-classic`, `steelbore-classic-high-contrast` | Classic keeps the legacy six-role contract (§11.2), defines no surface class, and carries an `info` token that is not one of §11.1's eleven roles — registrable only by an app that implements that contract too |
 | **MUST NOT register** | A §11.5 fidelity palette, except as an explicitly user-selectable extra | §11.5 bars adoption; this section is not a route around it |
 
-Three of the twenty-one were already required (§11.4, §11.1.1), so this adds eighteen —
+Three of the twenty-five were already required (§11.4, §11.1.1), so this adds twenty-two —
 all already written out in `steelbore.toml`.
 
 **Registering is not defaulting.** The default stays the project's §11.4 palette
@@ -446,9 +536,9 @@ all already written out in `steelbore.toml`.
 
 #### §11.6.2 — Light and dark
 
-`steelbore-navywhite` (§11.3.4) is the family's only light-canvas member, so a
-platform light preference can only be answered by rendering a **different
-palette**.
+`steelbore-navywhite` (§11.3.4) is the family's light **default**; since v2.18
+`steelbore-albedo` (§11.3.11) is a second light-canvas member, so a platform
+light preference can be answered by rendering a **different palette**.
 
 **Switching is not mixing.** §11.4 forbids *combining* tokens from two palettes;
 a color-scheme switch combines nothing — the whole token set is replaced at once,
@@ -470,6 +560,11 @@ two palettes. Two hard rules:
 - **A dark-only project declares it.** `light = none` plus a stated reason in
   `README.md` — a documented exception on the §14.2.1 footing, reported under
   `--verbose`. It does **not** get to ignore §18.
+- **Umbra and Albedo are a declared pair by design.** Every dark member pairs
+  to NavyWhite by default **except** `steelbore-umbra`, whose recorded
+  counterpart is `steelbore-albedo` — the same CVD-safe scheme in two
+  polarities (§11.3.10/§11.3.11). The mapping is read from
+  `[resolution.pair]`, never hardcoded.
 - **Solarized is not the pair it looks like.** §11.5 bars both from adoption, so
   neither is ever a source-5 target. Selected by a user at source 1 it stands as
   a preference, not conformance.

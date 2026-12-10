@@ -169,6 +169,20 @@ jobs:
       - name: steelbore.scm matches steelbore.toml
         run: python3 .github/generate-steelbore-scm.py --check
 
+      # §11 states its contrast ratios as measured facts, and §11.3.10/§11.3.11
+      # (Steelbore Umbra and Albedo) state CVD-safety the same way: no two role
+      # tokens below a recorded CIEDE2000 distance under simulated protanopia,
+      # deuteranopia or tritanopia. Nothing recomputed either claim — the v2.08
+      # "all 362 ratios re-derived: zero mismatches" note was a one-time human
+      # act — so a hex edited with a stale ratio beside it, or a palette nudged
+      # off its lightness ladder, shipped with no error anywhere. This step
+      # re-derives every declared ratio with the WCAG 2.2 relative-luminance
+      # formula and runs the Machado, Oliveira & Fernandes (2009) dichromacy
+      # simulation over every theme marked cvd-optimized, enforcing the floors
+      # those sections record.
+      - name: Palette ratios + CVD floors (§11.3.10/§11.3.11)
+        run: python3 .github/check-palette-cvd.py .
+
       # Token names look per-palette but are one flat namespace to every
       # consumer that resolves a name to a value — check-palette-css.py walks
       # all [palettes.*] first-writer-wins, so a name bound to two hexes checks

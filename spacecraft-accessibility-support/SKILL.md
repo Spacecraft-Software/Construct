@@ -119,6 +119,51 @@ surfaces, Mars Red (4.12:1) and Pulse Violet (3.93:1) are large-text/UI only —
 normal-size error prose on a surface is Platinum Mist carrying the `[ERROR]`
 tag, with Mars Red as border or icon accent.
 
+## Color vision deficiency (CVD)
+
+Roughly **8% of men and 0.5% of women** carry a red-green colour vision
+deficiency — deuteranomaly alone is about 5% of men, the single most common
+form — and congenital tritan (blue-yellow) defects, though rare, are
+shadowed by the acquired blue-yellow losses that come with age, lens
+yellowing, diabetes and some medications. About 200 million people worldwide
+are affected. What survives in all of these is **lightness** and the
+**yellow↔blue opponent axis**; fine hue distinctions within the warm family
+do not exist for a red-green deficient viewer.
+
+The accessibility answer has two layers, and the first is not optional:
+
+1. **Tags, always.** The §18.2.1 rule — color is never the sole carrier of
+   meaning; every status carries `[OK]`/`[WARN]`/`[ERROR]`/`[INFO]` or a
+   symbol — is the primary CVD mitigation, it applies in **every** mode, and
+   it is what makes *every* palette usable by a colour-blind user. A red line
+   reading only `failed to connect` is a CVD failure exactly as it is a
+   screen-reader failure.
+2. **The CVD-optimized palettes, for those who want them.** §11.3.10/§11.3.11
+   register **Steelbore Umbra** (dark) and **Steelbore Albedo** (light), a
+   designed pair whose role tokens sit on a lightness ladder measured under
+   simulated protanopia, deuteranopia and tritanopia (Machado, Oliveira &
+   Fernandes 2009): no two role tokens fall below the palette's recorded
+   `cvd-floor` CIEDE2000 distance in any of the three simulations. The
+   floors are enforced in CI, not just stated.
+
+**How a colour-blind user selects one.** A palette is chosen at §11.6 **stage
+1**, like any palette: `--theme=steelbore-umbra`, the per-user
+`$XDG_CONFIG_HOME/steelbore/theme.toml`, or `SPACECRAFT_THEME`. It is not an
+accessibility signal and does not enable accessible mode — the §18.1 toggle
+still governs behavior, and when it fires it selects *Umbra's or Albedo's
+own* high-contrast sibling, never a different palette. `steelbore-umbra` and
+`steelbore-albedo` are each other's light/dark counterpart
+(`[resolution.pair]`), so a light-preference user of the pair gets the same
+scheme against a light canvas. A user who wants no color at all has
+`steelbore-mono` (`NO_COLOR`).
+
+**When building color-coded UI beyond the theme**, the same two rules apply
+plus one: never encode meaning in hue alone (WCAG 2.2 §1.4.1 Use of Color;
+EN 301 549 clause 11 inherits it), prefer **lightness** differences over hue
+differences between adjacent categories, and measure any custom pair under
+the three simulations before shipping it — `.github/check-palette-cvd.py` in
+the Construct repo is the reference implementation.
+
 ## Theme variants (§11.1.1)
 
 `steelbore` (Steelbore Modern) is and remains the **sole default**. The
@@ -128,7 +173,8 @@ variants are additive siblings, never replacements.
 (`steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
 `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`,
-`steelbore-greenalt`), accessible mode selects
+`steelbore-greenalt`, `steelbore-umbra`, `steelbore-albedo`), accessible mode
+selects
 *that palette's* `<slug>-high-contrast` sibling — take its lifts from
 `steelbore-color-palette`'s `assets/steelbore.toml`, not from the Modern
 table below. `steelbore-mono` is palette-independent and serves all of them.
@@ -139,9 +185,10 @@ include), read it only when the sibling `steelbore-color-palette` skill is
 absent. If neither is
 reachable, say so and ask the user for the `steelbore-color-palette` skill —
 never recall, approximate, or invent a hex value.
-Note `steelbore-navywhite` has a **light canvas**, so its high-contrast
-variant darkens foregrounds instead of lightening them; the principle holds —
-contrast comes from moving the foreground, never from abandoning the canvas.
+Note `steelbore-navywhite` — and the CVD-optimized `steelbore-albedo` — have
+**light canvases**, so their high-contrast variants darken foregrounds instead
+of lightening them; the principle holds — contrast comes from moving the
+foreground, never from abandoning the canvas.
 
 | Variant | Selected by | Behavior |
 |---------|-------------|----------|

@@ -14,7 +14,7 @@
 ; read, never retyped. Editing this file instead of the TOML defeats the
 ; entire point: there would be two sources, and they would drift.
 ;
-; Palette contract version 3.5.0 — The Steelbore Standard §11 (v2.08).
+; Palette contract version 3.6.0 — The Steelbore Standard §11 (v2.18).
 
 (define-module (steelbore)
   #:export (steelbore-meta
@@ -26,17 +26,17 @@
 
 ;;; Metadata (§11 [meta]).
 (define steelbore-meta
-  `((version . "3.5.0")
-    (date . "2026-09-15T00:00:00Z")
-    (standard . "The Steelbore Standard §11 (v2.08)")
+  `((version . "3.6.0")
+    (date . "2026-12-10T00:00:00Z")
+    (standard . "The Steelbore Standard §11 (v2.18)")
     (default-theme . "steelbore")
     (default-dark-theme . "steelbore")
     (default-light-theme . "steelbore-navywhite")
     (mono-theme . "steelbore-mono")
-    (palette-family . ("steelbore" "steelbore-classic" "steelbore-blue" "steelbore-magnetar" "steelbore-biolume" "steelbore-navywhite" "tokyonight" "steelbore-hanzosteel" "steelbore-blackpinkpanther" "steelbore-green" "steelbore-greenalt"))
+    (palette-family . ("steelbore" "steelbore-classic" "steelbore-blue" "steelbore-magnetar" "steelbore-biolume" "steelbore-navywhite" "tokyonight" "steelbore-hanzosteel" "steelbore-blackpinkpanther" "steelbore-green" "steelbore-greenalt" "steelbore-umbra" "steelbore-albedo"))
     (fidelity-palettes . ("solarized-dark" "solarized-light"))
     ;; §11.6.1 — the themes every application MUST register.
-    (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-mono"))))
+    (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-umbra" "steelbore-umbra-high-contrast" "steelbore-albedo" "steelbore-albedo-high-contrast" "steelbore-mono"))))
 
 ;;; Every theme, as slug -> role alist. Role names are the §11.1 tokens
 ;;; verbatim; steelbore-mono binds 4-bit ANSI names rather than hex, and
@@ -87,6 +87,36 @@
       ("warning" . "#E445FF")
       ("focus" . "#B4FF00")
       ("border" . "#8A6CFF")
+      ))
+    ("steelbore-albedo"
+     .
+     (
+      ("background" . "#ECEBE6")
+      ("surface" . "#F5F5F0")
+      ("surface-alt" . "#DBDAD4")
+      ("foreground" . "#0B0E14")
+      ("accent" . "#19406C")
+      ("structure" . "#112038")
+      ("success" . "#0D6644")
+      ("error" . "#551813")
+      ("warning" . "#6F5A0F")
+      ("focus" . "#19406C")
+      ("border" . "#112038")
+      ))
+    ("steelbore-albedo-high-contrast"
+     .
+     (
+      ("background" . "#ECEBE6")
+      ("surface" . "#F5F5F0")
+      ("surface-alt" . "#DBDAD4")
+      ("foreground" . "#0B0E14")
+      ("accent" . "#19406C")
+      ("structure" . "#112038")
+      ("success" . "#08593C")
+      ("error" . "#551813")
+      ("warning" . "#5C4B0E")
+      ("focus" . "#19406C")
+      ("border" . "#112038")
       ))
     ("steelbore-biolume"
      .
@@ -376,6 +406,36 @@
       ("focus" . "#1F4A73")
       ("border" . "#1C2433")
       ))
+    ("steelbore-umbra"
+     .
+     (
+      ("background" . "#05070F")
+      ("surface" . "#121A30")
+      ("surface-alt" . "#03040A")
+      ("foreground" . "#F1F5FB")
+      ("accent" . "#A5E0FF")
+      ("structure" . "#5B8DEF")
+      ("success" . "#1BCBA7")
+      ("error" . "#FF8A78")
+      ("warning" . "#FFC857")
+      ("focus" . "#1BCBA7")
+      ("border" . "#5B8DEF")
+      ))
+    ("steelbore-umbra-high-contrast"
+     .
+     (
+      ("background" . "#05070F")
+      ("surface" . "#121A30")
+      ("surface-alt" . "#03040A")
+      ("foreground" . "#F1F5FB")
+      ("accent" . "#A5E0FF")
+      ("structure" . "#6F9CF2")
+      ("success" . "#1BCBA7")
+      ("error" . "#FF8A78")
+      ("warning" . "#FFC857")
+      ("focus" . "#1BCBA7")
+      ("border" . "#6F9CF2")
+      ))
     ("tokyonight"
      .
      (
@@ -420,6 +480,7 @@
       ("solarized-dark" . "dark")
       ("solarized-light" . "light")
       ("steelbore" . "dark")
+      ("steelbore-albedo" . "light")
       ("steelbore-biolume" . "dark")
       ("steelbore-blackpinkpanther" . "dark")
       ("steelbore-blue" . "dark")
@@ -429,6 +490,7 @@
       ("steelbore-hanzosteel" . "dark")
       ("steelbore-magnetar" . "dark")
       ("steelbore-navywhite" . "light")
+      ("steelbore-umbra" . "dark")
       ("tokyonight" . "dark")
       ))
     (pair
@@ -437,6 +499,7 @@
       ("solarized-dark" . "solarized-light")
       ("solarized-light" . "solarized-dark")
       ("steelbore" . "steelbore-navywhite")
+      ("steelbore-albedo" . "steelbore-umbra")
       ("steelbore-biolume" . "steelbore-navywhite")
       ("steelbore-blackpinkpanther" . "steelbore-navywhite")
       ("steelbore-blue" . "steelbore-navywhite")
@@ -446,6 +509,7 @@
       ("steelbore-hanzosteel" . "steelbore-navywhite")
       ("steelbore-magnetar" . "steelbore-navywhite")
       ("steelbore-navywhite" . "steelbore")
+      ("steelbore-umbra" . "steelbore-albedo")
       ("tokyonight" . "steelbore-navywhite")
       ))))
 

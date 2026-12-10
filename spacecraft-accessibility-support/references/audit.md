@@ -113,8 +113,9 @@ record the ratios.
 default; a project may declare `steelbore-classic`, `steelbore-blue`,
 `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`,
 `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`,
-`steelbore-green`, or `steelbore-greenalt` in its `README.md`. **Audit against
-that palette's own canvas and surfaces** — reference values for all eleven, plus every
+`steelbore-green`, `steelbore-greenalt`, `steelbore-umbra`, or
+`steelbore-albedo` in its `README.md`. **Audit against
+that palette's own canvas and surfaces** — reference values for all thirteen, plus every
 `<slug>-high-contrast` sibling, are in `steelbore-color-palette`'s
 `assets/steelbore.toml` — read the sibling skill's copy
 (`../steelbore-color-palette/assets/steelbore.toml`) first. If this skill
@@ -132,6 +133,14 @@ file. Two things to carry into the audit:
 - **NavyWhite is a light canvas**, so its high-contrast variant *darkens*
   foregrounds, and its lighter source tints (Cerulean Edge (tint), Success Green (tint),
   Crimson Pulse (tint), Amber Signal (tint)) are non-text fills only — flag any use as text.
+- **Umbra and Albedo are the CVD-optimized pair** (§11.3.10/§11.3.11). If the
+  project declares either, the audit additionally checks color-coded output
+  the *application* draws beyond plain status tags — charts, diff gutters,
+  category swatches: no meaning may ride on hue alone (WCAG 2.2 §1.4.1), and
+  any custom color pair must be measured under the three dichromacy
+  simulations. The palettes' own tokens are already verified — their
+  `cvd-floor` is enforced by `.github/check-palette-cvd.py` in the Construct
+  repo — so the audit targets custom pairings, not the theme.
 
 Reference values for **Steelbore Modern** (the default, §11.0.2 matrix) —
 each foreground against all three legal backgrounds, plus its high-contrast

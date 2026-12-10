@@ -21,15 +21,18 @@ website: https://Construct.SpacecraftSoftware.org/
 > lifts are Classic's, not Modern's (§11.2) — Void Navy carries forward.
 >
 > **§11 is a palette family (v2.08).** Steelbore Modern is the default and is
-> what you emit unless the requester names another. Ten more are registered:
-> `steelbore-classic`, `steelbore-blue`, `steelbore-blackpinkpanther`,
+> what you emit unless the requester names another. Twelve more are registered:
+> `steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 > `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
-> `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green` and
-> `steelbore-greenalt`; two
+> `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`,
+> `steelbore-greenalt`, `steelbore-umbra` and `steelbore-albedo` — the last
+> two the **CVD-optimized** dark and light pair (§11.3.10/§11.3.11), built so
+> no two role tokens collapse under simulated protanopia, deuteranopia or
+> tritanopia. Two
 > **fidelity palettes** (`solarized-dark`, `solarized-light`) are registered but
 > **non-conforming** and not adoptable (§11.5). **Read every value from the
 > `steelbore-color-palette` skill's `assets/steelbore.toml`** — it carries all
-> thirteen palettes, all 25 themes, and every measured matrix. Never mix tokens
+> fifteen palettes, all 29 themes, and every measured matrix. Never mix tokens
 > across palettes (§11.4).
 
 ## Color Palette — Steelbore 2 (WCAG 2.2 AA Compliant)
@@ -92,13 +95,13 @@ Never use proprietary fonts. Outfit, Inter, Roboto, and similar non-OFL fonts ar
    wherever the platform supports font selection.
 6. **Emit the §11.6.1 registered set** whenever the target platform supports
    more than one theme — not just the declared palette and its variants. The
-   must-emit list is `[meta] registered-set` in `steelbore.toml`: the ten
-   conforming palettes, each with its `-high-contrast` sibling, plus
-   `steelbore-mono` (4-bit ANSI, palette-independent, deferring to the user's
-   terminal palette). Twenty-one themes; read them in a loop rather than writing
-   them out. Classic is **not** in the set — it binds the legacy six-role
-   contract (§11.2) and carries an `info` token that is not one of §11.1's
-   eleven roles, so emit it only for a platform whose schema fits that
+   must-emit list is `[meta] registered-set` in `steelbore.toml`: the twelve
+   conforming eleven-role palettes, each with its `-high-contrast` sibling,
+   plus `steelbore-mono` (4-bit ANSI, palette-independent, deferring to the
+   user's terminal palette). Twenty-five themes; read them in a loop rather
+   than writing them out. Classic is **not** in the set — it binds the legacy
+   six-role contract (§11.2) and carries an `info` token that is not one of
+   §11.1's eleven roles, so emit it only for a platform whose schema fits that
    contract. Emitting is not defaulting: `steelbore` stays the default, and the
    platform's theme-selection key must name it. Where the emitted config or its
    launcher reads a theme from the environment, the variable is
@@ -107,14 +110,16 @@ Never use proprietary fonts. Outfit, Inter, Roboto, and similar non-OFL fonts ar
    nonexistent theme and fall through in silence (§11.6). Where the platform can follow
    the system color scheme, pair the themes per `[resolution.pair]` so a light
    preference resolves to `steelbore-navywhite` (§11.6.2) — read the pairing,
-   never hardcode it. For
+   never hardcode it. `steelbore-umbra` is the one exception: its recorded
+   counterpart is `steelbore-albedo`, its own light reading, so the pair
+   switches polarity without losing the CVD property (§11.3.10/§11.3.11). For
    Modern the lifts are `accent` → Plasma Orange Lift, `structure`/`border` →
    Pulse Violet Lift, `error` → Mars Red Lift, `warning` → Plasma Magenta Lift, with `foreground`
    and `success` verbatim; for every other palette take the lifts from
    `steelbore.toml`. `steelbore` remains the sole default; variants are
    additive siblings and never replace it. **The palette's own canvas stays
-   the background in all its variants** — note NavyWhite's canvas is light and
-   its high-contrast variant *darkens* foregrounds.
+   the background in all its variants** — note NavyWhite's and Albedo's
+   canvases are light and their high-contrast variants *darken* foregrounds.
 7. **Verify WCAG 2.2 AA contrast** against the palette's canvas — and against
    its two surface tokens for anything the theme places on a surface — for
    every color pair before shipping.
