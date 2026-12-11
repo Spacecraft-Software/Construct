@@ -207,8 +207,8 @@ a **color** axis, separate from the low-vision axis §18.1 serves; the two compo
 - **Non-color cues beyond tags.** Diffs keep `+`/`-` sigils, never line fills alone;
   chart series carry markers, line styles or direct labels; inline links carry an
   underline or sigil, not the `structure` hue alone.
-- **Activation.** `cvd = true` in the per-user theme declaration (§11.6.4), or a
-  pinned `-cvd` slug. No new environment variable, no per-role variable. Declaring
+- **Activation.** `cvd = true` in the per-user theme declaration (§11.6.4), a
+  pinned `-cvd` slug, or adopting a CVD-native palette (§11.3.10) outright. No new environment variable, no per-role variable. Declaring
   CVD never enables accessible mode; `--accessible`/`SPACECRAFT_A11Y` never select a
   CVD sibling.
 - **Composition.** CVD + accessible mode ⇒ `<base>-cvd-high-contrast` for color, every

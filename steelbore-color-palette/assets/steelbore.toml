@@ -2,13 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Steelbore palette family — canonical color contract (Standard §11, last
-# amended v2.18). Thirteen palettes and 29 themes: steelbore (Modern, DEFAULT),
-# steelbore-classic, nine alternates (blue, magnetar, biolume, navywhite,
-# tokyonight, hanzosteel, blackpinkpanther, green, greenalt), and the two §11.5
-# fidelity palettes (solarized-dark, solarized-light) which are registered but
-# non-conforming. v2.18 adds four colour-vision-deficiency (CVD) siblings —
+# amended v2.19). Fourteen palettes and 31 themes: steelbore (Modern, DEFAULT),
+# steelbore-classic, ten alternates (blue, magnetar, biolume, navywhite,
+# tokyonight, hanzosteel, blackpinkpanther, green, greenalt, umbra), and the two
+# §11.5 fidelity palettes (solarized-dark, solarized-light) which are registered
+# but non-conforming. v2.18 added four colour-vision-deficiency (CVD) siblings —
 # steelbore-cvd, steelbore-navywhite-cvd and their -high-contrast readings —
-# siblings of existing palettes, not new palettes (§11.1.1).
+# siblings of existing palettes, not new palettes (§11.1.1). v2.19 adds
+# steelbore-umbra, the first CVD-native palette: its own tokens pass the CVD
+# method, so it has no sibling and [resolution.cvd] maps it to itself.
 #
 # v2.08 renamed two palettes and REUSED one slug. `steelbore-blackpinkpanther`
 # now names a hot-pink palette; the violet palette it used to name is
@@ -18,7 +20,7 @@
 # keeps its legacy six-role contract (§11.2).
 # All contrast ratios computed with the WCAG 2.2 relative-luminance formula.
 # Normative targets: WCAG 2.2 Level AA; EN 301 549 V4.1.1 clause 11 (non-web software).
-# A project AUTHORS against one palette (§11.4) and REGISTERS twenty-one (§11.6.1);
+# A project AUTHORS against one palette (§11.4) and REGISTERS twenty-three (§11.6.1);
 # tokens are never combined across palettes in one interface, but a whole-surface
 # light/dark switch is not combining (§11.6.2).
 
@@ -28,22 +30,26 @@ default-theme = "steelbore"
 default-dark-theme = "steelbore"             # §11.6.2 — family dark default
 default-light-theme = "steelbore-navywhite"  # §11.6.2 — family light default
 mono-theme = "steelbore-mono"                # §11.1.1 — palette-independent
-palette-family = ["steelbore", "steelbore-classic", "steelbore-blue", "steelbore-magnetar", "steelbore-biolume", "steelbore-navywhite", "tokyonight", "steelbore-hanzosteel", "steelbore-blackpinkpanther", "steelbore-green", "steelbore-greenalt"]
+palette-family = ["steelbore", "steelbore-classic", "steelbore-blue", "steelbore-magnetar", "steelbore-biolume", "steelbore-navywhite", "tokyonight", "steelbore-hanzosteel", "steelbore-blackpinkpanther", "steelbore-green", "steelbore-greenalt", "steelbore-umbra"]
 fidelity-palettes = ["solarized-dark", "solarized-light"]  # §11.5 — registered, non-conforming
-# §11.6.1 — the twenty-one themes every application MUST register. Classic is
+# §11.6.1 — the twenty-three themes every application MUST register. Classic is
 # excluded: it binds the legacy six-role contract (§11.2), defines no surface
 # class, and carries an `info` token that is not one of §11.1's eleven roles.
 # §11.1.1 / §11.6.1 (v2.18) — the colour-vision-deficiency siblings. SHOULD be
 # registered; an application that registers none still resolves, because a
 # CVD request with no registered sibling falls through (§11.6.3 stage 2).
 cvd-set = ["steelbore-cvd", "steelbore-cvd-high-contrast", "steelbore-navywhite-cvd", "steelbore-navywhite-cvd-high-contrast"]
-registered-set = ["steelbore", "steelbore-high-contrast", "steelbore-blue", "steelbore-blue-high-contrast", "steelbore-magnetar", "steelbore-magnetar-high-contrast", "steelbore-biolume", "steelbore-biolume-high-contrast", "steelbore-navywhite", "steelbore-navywhite-high-contrast", "tokyonight", "tokyonight-high-contrast", "steelbore-hanzosteel", "steelbore-hanzosteel-high-contrast", "steelbore-blackpinkpanther", "steelbore-blackpinkpanther-high-contrast", "steelbore-green", "steelbore-green-high-contrast", "steelbore-greenalt", "steelbore-greenalt-high-contrast", "steelbore-mono"]
-version = "3.6.0"
+# §11.1.1 (v2.19) — CVD-native themes: their own tokens pass the CVD method,
+# so they carry no sibling. Gated exactly like the cvd-set, and registered
+# under §11.6.1 like any alternate.
+cvd-native = ["steelbore-umbra", "steelbore-umbra-high-contrast"]
+registered-set = ["steelbore", "steelbore-high-contrast", "steelbore-blue", "steelbore-blue-high-contrast", "steelbore-magnetar", "steelbore-magnetar-high-contrast", "steelbore-biolume", "steelbore-biolume-high-contrast", "steelbore-navywhite", "steelbore-navywhite-high-contrast", "tokyonight", "tokyonight-high-contrast", "steelbore-hanzosteel", "steelbore-hanzosteel-high-contrast", "steelbore-blackpinkpanther", "steelbore-blackpinkpanther-high-contrast", "steelbore-green", "steelbore-green-high-contrast", "steelbore-greenalt", "steelbore-greenalt-high-contrast", "steelbore-umbra", "steelbore-umbra-high-contrast", "steelbore-mono"]
+version = "3.7.0"
 date = "2026-12-11T00:00:00Z"
 maintainer = "Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
 website = "https://Construct.SpacecraftSoftware.org/"
 license = "GPL-3.0-or-later"
-standard = "The Steelbore Standard §11 (v2.18)"
+standard = "The Steelbore Standard §11 (v2.19)"
 
 # -------------------------------------------------------------------------
 # §11.6 — System theme resolution. Slugs only; this table never carries a
@@ -71,16 +77,19 @@ steelbore-hanzosteel = "dark"
 steelbore-blackpinkpanther = "dark"
 steelbore-green = "dark"
 steelbore-greenalt = "dark"
+steelbore-umbra = "dark"
 solarized-dark = "dark"         # §11.5 — recorded, not adoptable
 solarized-light = "light"       # §11.5 — recorded, not adoptable
 
 # §11.6.3 stage 2 (v2.18) — the CVD sibling of each base palette that has one.
 # A sibling inherits its base's polarity and counterpart, so a light/dark
 # switch under `cvd = true` lands on the counterpart's own CVD sibling. A base
-# absent from this table has no sibling: the CVD signal falls through.
+# absent from this table has no sibling: the CVD signal falls through. A
+# CVD-native palette (v2.19) maps to itself: it is already its own CVD reading.
 [resolution.cvd]
 steelbore = "steelbore-cvd"
 steelbore-navywhite = "steelbore-navywhite-cvd"
+steelbore-umbra = "steelbore-umbra"
 
 # The counterpart in the other polarity. Every dark member pairs to the
 # family's only light member (§11.3.4) unless a project declares its own pair
@@ -97,6 +106,7 @@ steelbore-hanzosteel = "steelbore-navywhite"
 steelbore-blackpinkpanther = "steelbore-navywhite"
 steelbore-green = "steelbore-navywhite"
 steelbore-greenalt = "steelbore-navywhite"
+steelbore-umbra = "steelbore-navywhite"
 solarized-dark = "solarized-light"   # §11.5 — never a §11.6.2 target
 solarized-light = "solarized-dark"   # §11.5 — never a §11.6.2 target
 
@@ -1429,6 +1439,173 @@ error        = "7.35:1"
 warning      = "13.26:1"
 focus        = "14.94:1"
 border       = "7.87:1"
+
+# -------------------------------------------------------------------------
+# Steelbore Umbra (§11.3.10, v2.19) — the family's first CVD-native palette:
+# its own role tokens pass the §11.1.1 CVD method, so it needs no -cvd sibling
+# and [resolution.cvd] maps it to itself. Retuned from the GLM Umbra proposal.
+# Anchors: Umbral Black #05070F / Corona Sky #A5E0FF
+# -------------------------------------------------------------------------
+[palettes.steelbore-umbra]
+reference = "umbra-color-palette"
+"Umbral Black" = "#05070F"
+"Penumbra Slate" = "#121A30"
+"Eclipse Black" = "#03040A"
+"Coronal White" = "#F1F5FB"
+"Corona Sky" = "#A5E0FF"
+"Penumbra Blue" = "#5B8DEF"
+"Aurora Jade" = "#09C086"
+"Sunspot Red" = "#F66B4F"
+"Solar Amber" = "#FFC857"  # family-shared tone
+"Penumbra Blue Lift" = "#7C95F2"  # high-contrast only
+"Sunspot Red Lift" = "#F6754F"  # high-contrast only
+
+[themes.steelbore-umbra]  # §11.3.10 — CVD-native: passes the §11.1.1 CVD method on its own tokens (v2.19)
+background   = "#05070F"
+surface      = "#121A30"
+surface-alt  = "#03040A"
+foreground   = "#F1F5FB"
+accent       = "#A5E0FF"
+structure    = "#5B8DEF"
+success      = "#09C086"
+error        = "#F66B4F"
+warning      = "#FFC857"
+focus        = "#09C086"
+border       = "#5B8DEF"
+
+[themes.steelbore-umbra.contrast.vs-background]  # vs #05070F
+foreground   = "18.39:1"
+accent       = "14.09:1"
+structure    = "6.23:1"
+success      = "8.52:1"
+error        = "6.84:1"
+warning      = "13.08:1"
+focus        = "8.52:1"
+border       = "6.23:1"
+
+[themes.steelbore-umbra.contrast.vs-surface]  # vs #121A30
+foreground   = "15.78:1"
+accent       = "12.09:1"
+structure    = "5.35:1"
+success      = "7.31:1"
+error        = "5.87:1"
+warning      = "11.22:1"
+focus        = "7.31:1"
+border       = "5.35:1"
+
+[themes.steelbore-umbra.contrast.vs-surface-alt]  # vs #03040A
+foreground   = "18.71:1"
+accent       = "14.34:1"
+structure    = "6.34:1"
+success      = "8.67:1"
+error        = "6.96:1"
+warning      = "13.31:1"
+focus        = "8.67:1"
+border       = "6.34:1"
+
+[themes.steelbore-umbra.extended]  # roles beyond §11.1's eleven, gated by the §11.1.1 CVD method
+info         = "#5B8DEF"  # = structure
+diff-add     = "#09C086"  # = success
+diff-remove  = "#F66B4F"  # = error
+diff-change  = "#FFC857"  # = warning
+
+[themes.steelbore-umbra.ansi]  # 16-colour terminal set; red/green/yellow/blue alias error/success/warning/accent
+color0   = "#121A30"  # = surface
+color1   = "#F66B4F"  # = error
+color2   = "#09C086"  # = success
+color3   = "#FFC857"  # = warning
+color4   = "#A5E0FF"  # = accent
+color5   = "#CB85E0"
+color6   = "#0F8A86"
+color7   = "#F1F5FB"  # = foreground
+color8   = "#7A88A6"
+color9   = "#FF7A61"
+color10  = "#5CD6A3"
+color11  = "#FFF133"
+color12  = "#6F9BFF"
+color13  = "#DB75F0"
+color14  = "#9FF4F9"
+color15  = "#FFFFFF"
+
+[themes.steelbore-umbra.rules]
+cvd-native              = true
+display-name            = "Steelbore Umbra"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+
+[themes.steelbore-umbra-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-umbra; CVD-native like its base (v2.19)
+background   = "#05070F"
+surface      = "#121A30"
+surface-alt  = "#03040A"
+foreground   = "#F1F5FB"
+accent       = "#A5E0FF"
+structure    = "#7C95F2"  # lifted
+success      = "#09C086"
+error        = "#F6754F"  # lifted
+warning      = "#FFC857"
+focus        = "#09C086"
+border       = "#7C95F2"  # lifted
+
+[themes.steelbore-umbra-high-contrast.contrast.vs-background]  # vs #05070F
+foreground   = "18.39:1"
+accent       = "14.09:1"
+structure    = "7.13:1"
+success      = "8.52:1"
+error        = "7.26:1"
+warning      = "13.08:1"
+focus        = "8.52:1"
+border       = "7.13:1"
+
+[themes.steelbore-umbra-high-contrast.contrast.vs-surface]  # vs #121A30
+foreground   = "15.78:1"
+accent       = "12.09:1"
+structure    = "6.12:1"
+success      = "7.31:1"
+error        = "6.23:1"
+warning      = "11.22:1"
+focus        = "7.31:1"
+border       = "6.12:1"
+
+[themes.steelbore-umbra-high-contrast.contrast.vs-surface-alt]  # vs #03040A
+foreground   = "18.71:1"
+accent       = "14.34:1"
+structure    = "7.25:1"
+success      = "8.67:1"
+error        = "7.39:1"
+warning      = "13.31:1"
+focus        = "8.67:1"
+border       = "7.25:1"
+
+[themes.steelbore-umbra-high-contrast.extended]  # roles beyond §11.1's eleven, gated by the §11.1.1 CVD method
+info         = "#7C95F2"  # = structure
+diff-add     = "#09C086"  # = success
+diff-remove  = "#F6754F"  # = error
+diff-change  = "#FFC857"  # = warning
+
+[themes.steelbore-umbra-high-contrast.ansi]  # 16-colour terminal set; red/green/yellow/blue alias error/success/warning/accent
+color0   = "#121A30"  # = surface
+color1   = "#F6754F"  # = error
+color2   = "#09C086"  # = success
+color3   = "#FFC857"  # = warning
+color4   = "#A5E0FF"  # = accent
+color5   = "#CB85E0"
+color6   = "#0F8A86"
+color7   = "#F1F5FB"  # = foreground
+color8   = "#7A88A6"
+color9   = "#FF7A61"
+color10  = "#5CD6A3"
+color11  = "#FFF133"
+color12  = "#6F9BFF"
+color13  = "#DB75F0"
+color14  = "#9FF4F9"
+color15  = "#FFFFFF"
+
+[themes.steelbore-umbra-high-contrast.rules]
+cvd-native              = true
+display-name            = "Steelbore Umbra High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+
 
 # -------------------------------------------------------------------------
 # Solarized Dark / Light (§11.5) — FIDELITY PALETTES, registered verbatim from

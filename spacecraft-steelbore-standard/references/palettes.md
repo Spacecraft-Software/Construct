@@ -37,6 +37,7 @@ uses Modern unless its project explicitly declares an alternate under §11.4.
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | Runway Black | Dark | Alternate (§11.3) — slug reused at v2.08 |
 | `steelbore-green` | Steelbore Green | Vampire Black | Dark | Alternate (§11.3) |
 | `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Dark | Alternate (§11.3) |
+| `steelbore-umbra` | Steelbore Umbra | Umbral Black | Dark | Alternate (§11.3) — CVD-native (v2.19) |
 
 **Polarity** is normative content: §11.6.2 pairs a dark palette with a light one
 so an application can follow the platform's color-scheme preference.
@@ -207,18 +208,24 @@ the user selects, never a new default, brand, or §11.4 palette.
 - **Not brand colors.** Every hex a sibling introduces is accessibility-derived, like
   a lift, and may not be used outside it. Values live in `steelbore.toml`;
   `[meta] cvd-set` lists the siblings and `[resolution.cvd]` maps base → sibling.
+- **CVD-native palettes (v2.19).** A palette whose *own* role tokens pass the
+  method below needs no sibling: it is listed in `[meta] cvd-native` with its
+  `-high-contrast` sibling, gated exactly like `cvd-set`, and mapped to itself in
+  `[resolution.cvd]`, so `cvd = true` keeps it. Otherwise an ordinary §11.3
+  alternate — declarable under §11.4, registered under §11.6.1. Steelbore Umbra
+  (§11.3.10) is the first.
 - **Roles beyond the eleven.** A sibling also binds `info`, the diff trio
   (`diff-add`, `diff-remove`, `diff-change`) and the sixteen ANSI slots; ANSI red,
   green and blue alias `error`, `success` and `accent`.
 
-**Method (normative; CI-gated on every theme in `cvd-set`):**
+**Method (normative; CI-gated on every theme in `cvd-set` and `cvd-native`):**
 
 | Concern | Rule |
 |---|---|
 | **Simulation** | Machado, Oliveira & Fernandes (2009) in **linear** sRGB (decode, matrix, clamp, re-encode to 8 bits). Protan/deutan/tritan at severity 1.0 and 0.6, plus normal vision. Achromatopsia **reported, never gated** |
 | **Separability** | CIEDE2000 (CIE/ISO 11664-6) ≥12 between every gated pair, under normal vision and every gated simulation. 12 is the **maintainer's chosen design threshold**, not a WCAG number — WCAG defines no color-difference criterion |
 | **Gated pairs** | Every pair of `success`/`warning`/`error`/`info`; `accent` vs `error`/`warning`/`success`; `structure` vs `success`/`warning`/`error`; the three diff pairs; ANSI (1,2), (2,3), (1,3), (1,5), (4,6) and their brights |
-| **Contrast** | WCAG 2.2: text roles ≥4.5:1 on canvas and both surfaces, ≥7:1 on the canvas for `-cvd-high-contrast`; `focus`/`border` ≥3:1; ANSI 1–15 ≥4.5:1 on canvas (slot 0 exempt; on a light canvas also fill slots 7, 15) |
+| **Contrast** | WCAG 2.2: text roles ≥4.5:1 on canvas and both surfaces, ≥7:1 on the canvas for `-cvd-high-contrast` or a CVD-native `-high-contrast`; `focus`/`border` ≥3:1; ANSI 1–15 ≥4.5:1 on canvas (slot 0 exempt; on a light canvas also fill slots 7, 15) |
 | **Perceived contrast** | The WCAG ratio of the *simulated* pair, every gated simulation: ≥4.5:1 on canvas, ≥3:1 on surfaces |
 
 **The four siblings** (token names; ratios vs each sibling's canvas — values in `steelbore.toml`):
@@ -268,7 +275,7 @@ Radium Green on Liquid Coolant 1.01:1.
 
 ### §11.3 — Alternate Palettes
 
-Nine alternates, each anchored on two colors that never change, each verified
+Ten alternates, each anchored on two colors that never change, each verified
 against its own canvas and surfaces. Full role tables and three-background
 matrices live in the `steelbore-color-palette` skill's
 `assets/steelbore.toml`; every token clears 4.5:1 on all three of its
@@ -392,6 +399,38 @@ Canvas, surfaces, status tones, non-role fills and both high-contrast lifts are
 identical to Steelbore Green. `foreground` Rain Wash 17.51:1, `accent` Erin
 14.94:1. A project declares one or the other, never both (§11.4).
 
+#### §11.3.10 — Steelbore Umbra
+
+**Added at v2.19 as the family's first CVD-native palette.** Its own role tokens
+pass the §11.1.1 CVD method, so it has no `-cvd` sibling and `cvd = true` resolves
+to Umbra itself (§11.6.3 stage 2). Retuned from the GLM Umbra proposal, which fell
+short of the bar twice — `success`/`error` at ΔE00 10.5 under protanopia and
+`success`/`accent` at 10.8 under tritanopia; the retune keeps the canvas, accent
+and `structure` and moves the two statuses apart in lightness as well as hue.
+
+Anchored on **Umbral Black** and **Corona Sky**.
+
+| Role token | Token | vs canvas |
+|---|---|---|
+| `background` | Umbral Black | (canvas) |
+| `surface` | Penumbra Slate | 1.17:1 |
+| `surface-alt` | Eclipse Black | 1.02:1 |
+| `foreground` | Coronal White | 18.39:1 |
+| `accent` | Corona Sky | 14.09:1 |
+| `structure` | Penumbra Blue | 6.23:1 |
+| `success` | Aurora Jade | 8.52:1 |
+| `error` | Sunspot Red | 6.84:1 |
+| `warning` | Solar Amber | 13.08:1 |
+| `focus` | Aurora Jade | 8.52:1 |
+| `border` | Penumbra Blue | 6.23:1 |
+
+No restricted pairings; worst gated pair ΔE00 13.8 (`success`/`info`, tritanopia).
+Like a CVD sibling it binds `info` (= `structure`), the diff trio and the sixteen
+ANSI slots (red/green/yellow/blue alias `error`/`success`/`warning`/`accent`).
+`steelbore-umbra-high-contrast` lifts `structure`/`border` to Penumbra Blue Lift
+(7.13:1) and `error` to Sunspot Red Lift (7.26:1); it is itself CVD-native
+(worst case 13.0).
+
 ### §11.4 — Palette Selection
 
 - **Modern is the default.** An artifact that declares nothing uses
@@ -438,6 +477,7 @@ ship in the canonical file, the reference name as each palette's `reference` key
 | `steelbore-blackpinkpanther` | `blackpinkpanther-color-palette` |
 | `steelbore-green` | `green-color-palette` |
 | `steelbore-greenalt` | `greenalt-color-palette` |
+| `steelbore-umbra` | `umbra-color-palette` |
 | `solarized-dark` | `solarizeddark-color-palette` |
 | `solarized-light` | `solarizedlight-color-palette` |
 
@@ -492,12 +532,12 @@ one-palette rule governs only the first.
 
 | Obligation | Themes | Why |
 |---|---|---|
-| **MUST register** | The ten conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-one themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
+| **MUST register** | The eleven conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt`, `steelbore-umbra` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-three themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
 | **SHOULD register** | The CVD siblings in `[meta] cvd-set` (§11.1.1) — at v2.18 `steelbore-cvd`, `steelbore-cvd-high-contrast`, `steelbore-navywhite-cvd`, `steelbore-navywhite-cvd-high-contrast` | They make `cvd = true` answerable; an app that registers none still resolves — the CVD signal falls through (§11.6.3) and the §18.2.1 tags carry status |
 | **MAY register** | `steelbore-classic`, `steelbore-classic-high-contrast` | Classic keeps the legacy six-role contract (§11.2), defines no surface class, and carries an `info` token that is not one of §11.1's eleven roles — registrable only by an app that implements that contract too |
 | **MUST NOT register** | A §11.5 fidelity palette, except as an explicitly user-selectable extra | §11.5 bars adoption; this section is not a route around it |
 
-Three of the twenty-one were already required (§11.4, §11.1.1), so this adds eighteen —
+Three of the twenty-three were already required (§11.4, §11.1.1), so this adds twenty —
 all already written out in `steelbore.toml`.
 
 **Registering is not defaulting.** The default stays the project's §11.4 palette
@@ -579,7 +619,7 @@ contrast) — never merged into one switch.
 |---|---|---|
 | **1. Pinned variant** | as named | The stage-1 source that decided (1, 2, or 3) named a `-high-contrast`/`-cvd`/`-cvd-high-contrast`/`-mono` slug; a source that lost stage 1 supplies no pin. An explicit pin outranks every inferred signal |
 | **2. `NO_COLOR`** | `steelbore-mono` | Mono is the only variant that surrenders color outright, so it outranks high contrast |
-| **3. CVD declared** | `<base>-cvd`, or `<base>-cvd-high-contrast` when signal 4 or 5 is also present | `cvd = true` (v2.18). CVD wins for color — never the non-CVD high-contrast sheet. A base with no registered CVD sibling falls through to signals 4–6 |
+| **3. CVD declared** | `<base>-cvd`, or `<base>-cvd-high-contrast` when signal 4 or 5 is also present | `cvd = true` (v2.18). CVD wins for color — never the non-CVD high-contrast sheet. A CVD-native base (v2.19) resolves to itself, or its `-high-contrast` with signal 4 or 5. A base with no registered CVD sibling falls through to signals 4–6 |
 | **4. §18.1 accessible mode** | `<base>-high-contrast` | Resolved by §18.1, whose precedence this section neither restates nor modifies |
 | **5. Platform high contrast** | `<base>-high-contrast` | Read from the platform independently of the §18.1 toggle (§18.3) |
 | **6. None** | the stage-1 palette | The §11.1.1 default, unchanged |
