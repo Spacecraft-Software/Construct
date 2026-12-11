@@ -41,8 +41,8 @@ namespaced) and ships `homeManagerModules.default` that wires up the canonical
 `~/.agents/skills/` location plus per-agent directories. **`flake.lock` is
 tracked and must be committed.** Skill auto-detection is by `SKILL.md`
 presence — adding a new skill directory is enough; no flake edit needed.
-`grok-skills`, `android-skills`, `Excluded`, `.claude`, `.git`,
-`construct-cli`, and `tools` are explicitly excluded from top-level skill auto-detection
+`grok-skills`, `android-skills`, `Excluded`, `.claude`, `.git`, and
+`construct-cli` are explicitly excluded from top-level skill auto-detection
 (see `excludedDirs` in `flake.nix`).
 
 The authoritative governance document for everything produced in this repo is
