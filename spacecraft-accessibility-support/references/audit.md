@@ -184,6 +184,30 @@ def contrast(a: str, b: str) -> float:
     return (hi + 0.05) / (lo + 0.05)
 ```
 
+## Gate 8b — Color-vision deficiency (§11.1.1, §18.6)
+
+- [ ] **Grayscale check:** render the interface with hue stripped; no
+      unlabelled state disappears. Status keeps its §18.2.1 tag, diffs keep
+      `+`/`-`, chart series keep markers or line styles, links keep an
+      underline or sigil.
+- [ ] If the application honors `cvd = true`, it resolves `<base>-cvd`, or
+      `<base>-cvd-high-contrast` together with accessible mode or platform
+      high contrast; a base without a sibling falls through and `--verbose`
+      says so; `NO_COLOR` still wins.
+- [ ] `cvd = true` is never inferred from an OS color filter or from
+      accessible mode, and accessible mode is never inferred from it.
+- [ ] Every CVD sibling the application ships or customizes passes
+      `python3 .github/check-palette-cvd.py` in the Construct repo (or
+      `tools/steelbore-cvd check` on its `--export` output): CIEDE2000 ≥12
+      between gated pairs under Machado (2009) protan/deutan/tritan at
+      severity 1.0 and 0.6, WCAG contrast on all three backgrounds, and
+      perceived contrast after simulation ≥4.5:1 on the canvas and ≥3:1 on
+      the surfaces. A custom pair the gate does not cover is measured the
+      same way and recorded.
+- [ ] For a new color-heavy surface (charts, maps, dense status views),
+      record whether it was tested with people who have CVD, and whether tritan
+      results were cross-checked with Brettel, Viénot & Mollon (1997).
+
 ## Gate 9 — Remediation record (§18.4)
 
 Registered games (Gate 0) are excluded — they owe no remediation entry,

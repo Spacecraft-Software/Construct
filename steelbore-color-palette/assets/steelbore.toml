@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Steelbore palette family — canonical color contract (Standard §11, last
-# amended v2.08). Thirteen palettes and 25 themes: steelbore (Modern, DEFAULT),
+# amended v2.18). Thirteen palettes and 29 themes: steelbore (Modern, DEFAULT),
 # steelbore-classic, nine alternates (blue, magnetar, biolume, navywhite,
 # tokyonight, hanzosteel, blackpinkpanther, green, greenalt), and the two §11.5
 # fidelity palettes (solarized-dark, solarized-light) which are registered but
-# non-conforming.
+# non-conforming. v2.18 adds four colour-vision-deficiency (CVD) siblings —
+# steelbore-cvd, steelbore-navywhite-cvd and their -high-contrast readings —
+# siblings of existing palettes, not new palettes (§11.1.1).
 #
 # v2.08 renamed two palettes and REUSED one slug. `steelbore-blackpinkpanther`
 # now names a hot-pink palette; the violet palette it used to name is
@@ -31,13 +33,17 @@ fidelity-palettes = ["solarized-dark", "solarized-light"]  # §11.5 — register
 # §11.6.1 — the twenty-one themes every application MUST register. Classic is
 # excluded: it binds the legacy six-role contract (§11.2), defines no surface
 # class, and carries an `info` token that is not one of §11.1's eleven roles.
+# §11.1.1 / §11.6.1 (v2.18) — the colour-vision-deficiency siblings. SHOULD be
+# registered; an application that registers none still resolves, because a
+# CVD request with no registered sibling falls through (§11.6.3 stage 2).
+cvd-set = ["steelbore-cvd", "steelbore-cvd-high-contrast", "steelbore-navywhite-cvd", "steelbore-navywhite-cvd-high-contrast"]
 registered-set = ["steelbore", "steelbore-high-contrast", "steelbore-blue", "steelbore-blue-high-contrast", "steelbore-magnetar", "steelbore-magnetar-high-contrast", "steelbore-biolume", "steelbore-biolume-high-contrast", "steelbore-navywhite", "steelbore-navywhite-high-contrast", "tokyonight", "tokyonight-high-contrast", "steelbore-hanzosteel", "steelbore-hanzosteel-high-contrast", "steelbore-blackpinkpanther", "steelbore-blackpinkpanther-high-contrast", "steelbore-green", "steelbore-green-high-contrast", "steelbore-greenalt", "steelbore-greenalt-high-contrast", "steelbore-mono"]
-version = "3.5.0"
-date = "2026-09-15T00:00:00Z"
+version = "3.6.0"
+date = "2026-12-11T00:00:00Z"
 maintainer = "Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
 website = "https://Construct.SpacecraftSoftware.org/"
 license = "GPL-3.0-or-later"
-standard = "The Steelbore Standard §11 (v2.08)"
+standard = "The Steelbore Standard §11 (v2.18)"
 
 # -------------------------------------------------------------------------
 # §11.6 — System theme resolution. Slugs only; this table never carries a
@@ -67,6 +73,14 @@ steelbore-green = "dark"
 steelbore-greenalt = "dark"
 solarized-dark = "dark"         # §11.5 — recorded, not adoptable
 solarized-light = "light"       # §11.5 — recorded, not adoptable
+
+# §11.6.3 stage 2 (v2.18) — the CVD sibling of each base palette that has one.
+# A sibling inherits its base's polarity and counterpart, so a light/dark
+# switch under `cvd = true` lands on the counterpart's own CVD sibling. A base
+# absent from this table has no sibling: the CVD signal falls through.
+[resolution.cvd]
+steelbore = "steelbore-cvd"
+steelbore-navywhite = "steelbore-navywhite-cvd"
 
 # The counterpart in the other polarity. Every dark member pairs to the
 # family's only light member (§11.3.4) unless a project declares its own pair
@@ -104,6 +118,13 @@ reference = "steelbore-color-palette"
 "Pulse Violet Lift" = "#B3A1FF"  # high-contrast only
 "Mars Red Lift" = "#FF7A7A"  # high-contrast only
 "Plasma Magenta Lift" = "#EE7BFF"  # high-contrast only
+"Spectra Sky" = "#4DAEFF"  # cvd siblings only (accent)
+"Aurora Teal" = "#1AFDC6"  # cvd siblings only (success)
+"Signal Coral" = "#F47B7A"  # steelbore-cvd only (error)
+"Solar Amber" = "#FFC857"  # steelbore-cvd only (warning) — family-shared tone
+"Periwinkle Vector" = "#7E91F9"  # steelbore-cvd-high-contrast only (structure)
+"Corona Yellow" = "#FAE471"  # steelbore-cvd-high-contrast only (warning)
+"Signal Coral Lift" = "#F08089"  # steelbore-cvd-high-contrast only (error)
 
 [themes.steelbore]
 background   = "#000027"
@@ -177,6 +198,164 @@ error        = "8.08:1"
 warning      = "8.66:1"
 focus        = "16.75:1"
 border       = "9.19:1"
+
+# -------------------------------------------------------------------------
+# Steelbore CVD siblings (§11.1.1, v2.18) — colour-vision-deficiency variants
+# of steelbore (Modern). Selected by `cvd = true` in the §11.6.4 declaration or by a
+# pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
+# the base; only the tokens that collapse under simulated CVD change. Gated by
+# .github/check-palette-cvd.py: Machado (2009) protan/deutan/tritan at
+# severity 1.0 and 0.6 plus normal vision, CIEDE2000 >= [cvd] min-delta-e00
+# between every gated pair, WCAG 2.2 contrast before AND after simulation.
+# The `extended` and `ansi` tables carry roles §11.1 does not define (info,
+# diff-*, the 16 terminal slots); only the CVD siblings bind them.
+# -------------------------------------------------------------------------
+
+[themes.steelbore-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore (v2.18)
+background   = "#000027"
+surface      = "#0E2A47"
+surface-alt  = "#0B1A12"
+foreground   = "#D9DEE5"
+accent       = "#4DAEFF"  # cvd
+structure    = "#B3A1FF"  # cvd
+success      = "#1AFDC6"  # cvd
+error        = "#F47B7A"  # cvd
+warning      = "#FFC857"  # cvd
+focus        = "#B4FF00"
+border       = "#B3A1FF"  # cvd
+
+[themes.steelbore-cvd.contrast.vs-background]  # vs #000027
+foreground   = "15.09:1"
+accent       = "8.56:1"
+structure    = "9.19:1"
+success      = "15.46:1"
+error        = "7.73:1"
+warning      = "13.26:1"
+focus        = "16.75:1"
+border       = "9.19:1"
+
+[themes.steelbore-cvd.contrast.vs-surface]  # vs #0E2A47
+foreground   = "10.78:1"
+accent       = "6.12:1"
+structure    = "6.56:1"
+success      = "11.04:1"
+error        = "5.53:1"
+warning      = "9.47:1"
+focus        = "11.97:1"
+border       = "6.56:1"
+
+[themes.steelbore-cvd.contrast.vs-surface-alt]  # vs #0B1A12
+foreground   = "13.27:1"
+accent       = "7.53:1"
+structure    = "8.08:1"
+success      = "13.59:1"
+error        = "6.80:1"
+warning      = "11.66:1"
+focus        = "14.73:1"
+border       = "8.08:1"
+
+[themes.steelbore-cvd.extended]  # roles beyond §11.1's eleven, gated by the §11.1.1 CVD method
+info         = "#B3A1FF"  # = structure
+diff-add     = "#1AFDC6"  # = success
+diff-remove  = "#F47B7A"  # = error
+diff-change  = "#FFC857"  # = warning
+
+[themes.steelbore-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+color0   = "#0E2A47"
+color1   = "#F47B7A"  # = error
+color2   = "#1AFDC6"  # = success
+color3   = "#FFC857"
+color4   = "#4DAEFF"  # = accent
+color5   = "#CE4AE4"
+color6   = "#81F3F6"
+color7   = "#D9DEE5"  # = foreground
+color8   = "#7A88A6"
+color9   = "#FF8F8F"
+color10  = "#3AE8C4"
+color11  = "#ECE055"
+color12  = "#99A6FF"
+color13  = "#D653FC"
+color14  = "#9FF4F9"
+color15  = "#FFFFFF"
+
+[themes.steelbore-cvd.rules]
+cvd-sibling-of          = "steelbore"
+display-name            = "Steelbore CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+
+[themes.steelbore-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore (v2.18)
+background   = "#000027"
+surface      = "#0E2A47"
+surface-alt  = "#0B1A12"
+foreground   = "#D9DEE5"
+accent       = "#4DAEFF"  # cvd
+structure    = "#7E91F9"  # cvd
+success      = "#1AFDC6"  # cvd
+error        = "#F08089"  # cvd
+warning      = "#FAE471"  # cvd
+focus        = "#B4FF00"
+border       = "#7E91F9"  # cvd
+
+[themes.steelbore-cvd-high-contrast.contrast.vs-background]  # vs #000027
+foreground   = "15.09:1"
+accent       = "8.56:1"
+structure    = "7.10:1"
+success      = "15.46:1"
+error        = "7.92:1"
+warning      = "15.93:1"
+focus        = "16.75:1"
+border       = "7.10:1"
+
+[themes.steelbore-cvd-high-contrast.contrast.vs-surface]  # vs #0E2A47
+foreground   = "10.78:1"
+accent       = "6.12:1"
+structure    = "5.07:1"
+success      = "11.04:1"
+error        = "5.66:1"
+warning      = "11.38:1"
+focus        = "11.97:1"
+border       = "5.07:1"
+
+[themes.steelbore-cvd-high-contrast.contrast.vs-surface-alt]  # vs #0B1A12
+foreground   = "13.27:1"
+accent       = "7.53:1"
+structure    = "6.24:1"
+success      = "13.59:1"
+error        = "6.96:1"
+warning      = "14.01:1"
+focus        = "14.73:1"
+border       = "6.24:1"
+
+[themes.steelbore-cvd-high-contrast.extended]  # roles beyond §11.1's eleven, gated by the §11.1.1 CVD method
+info         = "#7E91F9"  # = structure
+diff-add     = "#1AFDC6"  # = success
+diff-remove  = "#F08089"  # = error
+diff-change  = "#FAE471"  # = warning
+
+[themes.steelbore-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+color0   = "#0E2A47"
+color1   = "#F08089"  # = error
+color2   = "#1AFDC6"  # = success
+color3   = "#FAE471"  # = warning
+color4   = "#4DAEFF"  # = accent
+color5   = "#CE4AE4"
+color6   = "#81F3F6"
+color7   = "#D9DEE5"  # = foreground
+color8   = "#7A88A6"
+color9   = "#FF8F8F"
+color10  = "#3AE8C4"
+color11  = "#ECE055"
+color12  = "#99A6FF"
+color13  = "#D653FC"
+color14  = "#9FF4F9"
+color15  = "#FFFFFF"
+
+[themes.steelbore-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore"
+display-name            = "Steelbore CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
 
 # -------------------------------------------------------------------------
 # Steelbore Blue (§11.3.1) — anchors: Orbit Navy #0A1024 / Electric Blue #0066FF
@@ -468,6 +647,15 @@ reference = "navywhite-color-palette"
 "Verdant Lift" = "#16452F"  # high-contrast only
 "Crimson Lift" = "#7E1C1A"  # high-contrast only
 "Amber Lift" = "#5A3F09"  # high-contrast only
+"Lunar Indigo" = "#1F2A6B"  # steelbore-navywhite-cvd only (accent, focus)
+"Lagoon Deep" = "#075F63"  # steelbore-navywhite-cvd only (success)
+"Umber Deep" = "#4F3A00"  # steelbore-navywhite-cvd only (warning)
+"Garnet Deep" = "#B11A3A"  # steelbore-navywhite-cvd only (error)
+"Lunar Indigo Lift" = "#392EB5"  # steelbore-navywhite-cvd-high-contrast only (accent, focus)
+"Abyssal Violet" = "#1E003E"  # steelbore-navywhite-cvd-high-contrast only (structure)
+"Lagoon Lift" = "#013630"  # steelbore-navywhite-cvd-high-contrast only (success)
+"Umber Lift" = "#4B3D1B"  # steelbore-navywhite-cvd-high-contrast only (warning)
+"Garnet Lift" = "#940051"  # steelbore-navywhite-cvd-high-contrast only (error)
 # Source tints from the original design. They do NOT reach 4.5:1 on Pearl
 # Silver and are permitted as NON-TEXT FILLS ONLY (§11.3.4) — never as text
 # and never as a meaningful boundary. Not bindable to any role token.
@@ -547,6 +735,166 @@ error        = "8.07:1"
 warning      = "7.76:1"
 focus        = "7.30:1"
 border       = "12.36:1"
+
+# -------------------------------------------------------------------------
+# Steelbore CVD siblings (§11.1.1, v2.18) — colour-vision-deficiency variants
+# of steelbore-navywhite (light canvas). Selected by `cvd = true` in the §11.6.4 declaration or by a
+# pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
+# the base; only the tokens that collapse under simulated CVD change. Gated by
+# .github/check-palette-cvd.py: Machado (2009) protan/deutan/tritan at
+# severity 1.0 and 0.6 plus normal vision, CIEDE2000 >= [cvd] min-delta-e00
+# between every gated pair, WCAG 2.2 contrast before AND after simulation.
+# The `extended` and `ansi` tables carry roles §11.1 does not define (info,
+# diff-*, the 16 terminal slots); only the CVD siblings bind them.
+# -------------------------------------------------------------------------
+
+[themes.steelbore-navywhite-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-navywhite (v2.18)
+background   = "#E7E5E0"
+surface      = "#F4F3F1"
+surface-alt  = "#D4D2CD"
+foreground   = "#111827"
+accent       = "#1F2A6B"  # cvd
+structure    = "#1C2433"
+success      = "#075F63"  # cvd
+error        = "#B11A3A"  # cvd
+warning      = "#4F3A00"  # cvd
+focus        = "#1F2A6B"  # cvd
+border       = "#1C2433"
+
+[themes.steelbore-navywhite-cvd.contrast.vs-background]  # vs #E7E5E0
+foreground   = "14.09:1"
+accent       = "10.41:1"
+structure    = "12.36:1"
+success      = "5.90:1"
+error        = "5.42:1"
+warning      = "8.61:1"
+focus        = "10.41:1"
+border       = "12.36:1"
+
+[themes.steelbore-navywhite-cvd.contrast.vs-surface]  # vs #F4F3F1
+foreground   = "16.00:1"
+accent       = "11.82:1"
+structure    = "14.03:1"
+success      = "6.70:1"
+error        = "6.15:1"
+warning      = "9.77:1"
+focus        = "11.82:1"
+border       = "14.03:1"
+
+[themes.steelbore-navywhite-cvd.contrast.vs-surface-alt]  # vs #D4D2CD
+foreground   = "11.74:1"
+accent       = "8.68:1"
+structure    = "10.30:1"
+success      = "4.92:1"
+error        = "4.52:1"
+warning      = "7.17:1"
+focus        = "8.68:1"
+border       = "10.30:1"
+
+[themes.steelbore-navywhite-cvd.extended]  # roles beyond §11.1's eleven, gated by the §11.1.1 CVD method
+info         = "#1F2A6B"  # = accent
+diff-add     = "#075F63"  # = success
+diff-remove  = "#B11A3A"  # = error
+diff-change  = "#4F3A00"  # = warning
+
+[themes.steelbore-navywhite-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+color0   = "#111827"
+color1   = "#B11A3A"  # = error
+color2   = "#075F63"  # = success
+color3   = "#4F3A00"  # = warning
+color4   = "#1F2A6B"  # = accent
+color5   = "#903185"
+color6   = "#186D9A"
+color7   = "#D4D2CD"
+color8   = "#4B5563"
+color9   = "#600530"
+color10  = "#215D5A"
+color11  = "#6F5A00"
+color12  = "#5B5B9A"
+color13  = "#5D357D"
+color14  = "#03334E"
+color15  = "#F4F3F1"
+
+[themes.steelbore-navywhite-cvd.rules]
+cvd-sibling-of          = "steelbore-navywhite"
+display-name            = "Steelbore NavyWhite CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-navywhite-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-navywhite (v2.18)
+background   = "#E7E5E0"
+surface      = "#F4F3F1"
+surface-alt  = "#D4D2CD"
+foreground   = "#111827"
+accent       = "#392EB5"  # cvd
+structure    = "#1E003E"  # cvd
+success      = "#013630"  # cvd
+error        = "#940051"  # cvd
+warning      = "#4B3D1B"  # cvd
+focus        = "#392EB5"  # cvd
+border       = "#1E003E"  # cvd
+
+[themes.steelbore-navywhite-cvd-high-contrast.contrast.vs-background]  # vs #E7E5E0
+foreground   = "14.09:1"
+accent       = "7.47:1"
+structure    = "14.83:1"
+success      = "10.61:1"
+error        = "7.02:1"
+warning      = "8.41:1"
+focus        = "7.47:1"
+border       = "14.83:1"
+
+[themes.steelbore-navywhite-cvd-high-contrast.contrast.vs-surface]  # vs #F4F3F1
+foreground   = "16.00:1"
+accent       = "8.48:1"
+structure    = "16.84:1"
+success      = "12.05:1"
+error        = "7.96:1"
+warning      = "9.55:1"
+focus        = "8.48:1"
+border       = "16.84:1"
+
+[themes.steelbore-navywhite-cvd-high-contrast.contrast.vs-surface-alt]  # vs #D4D2CD
+foreground   = "11.74:1"
+accent       = "6.23:1"
+structure    = "12.36:1"
+success      = "8.84:1"
+error        = "5.85:1"
+warning      = "7.01:1"
+focus        = "6.23:1"
+border       = "12.36:1"
+
+[themes.steelbore-navywhite-cvd-high-contrast.extended]  # roles beyond §11.1's eleven, gated by the §11.1.1 CVD method
+info         = "#392EB5"  # = accent
+diff-add     = "#013630"  # = success
+diff-remove  = "#940051"  # = error
+diff-change  = "#4B3D1B"  # = warning
+
+[themes.steelbore-navywhite-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+color0   = "#111827"
+color1   = "#940051"  # = error
+color2   = "#013630"  # = success
+color3   = "#4B3D1B"  # = warning
+color4   = "#392EB5"  # = accent
+color5   = "#8C329B"
+color6   = "#366370"
+color7   = "#D4D2CD"
+color8   = "#4B5563"
+color9   = "#600530"
+color10  = "#215D5A"
+color11  = "#6F5A00"
+color12  = "#4C35A6"
+color13  = "#6B5D9D"
+color14  = "#001A41"
+color15  = "#F4F3F1"
+
+[themes.steelbore-navywhite-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-navywhite"
+display-name            = "Steelbore NavyWhite CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
 # -------------------------------------------------------------------------
 # Steelbore Classic (§11.2) — the pre-v1.34 six-token palette, PRESERVED as a
@@ -1228,6 +1576,32 @@ error       = "red"
 warning     = "yellow"
 focus       = "reverse-video"
 border      = "default"
+
+# -------------------------------------------------------------------------
+# CVD method (§11.1.1, v2.18) — the parameters .github/check-palette-cvd.py
+# enforces on every theme in [meta] cvd-set. The 12 CIEDE2000 floor is the
+# maintainer's chosen design threshold, not a WCAG requirement.
+# -------------------------------------------------------------------------
+[cvd]
+simulation = "Machado, Oliveira & Fernandes (2009), linear sRGB, 8-bit re-encode"
+gated-simulations = ["normal", "protanopia", "deuteranopia", "tritanopia", "protanomaly", "deuteranomaly", "tritanomaly"]
+severity = { dichromacy = 1.0, anomalous = 0.6 }
+reported-only = ["achromatopsia"]
+metric = "CIEDE2000 (CIE/ISO 11664-6)"
+min-delta-e00 = 12.0
+text-contrast = 4.5                 # WCAG 2.2 AA, canvas and both surfaces
+high-contrast-canvas-contrast = 7.0 # WCAG 2.2 AAA, -cvd-high-contrast canvas
+non-text-contrast = 3.0             # focus and border
+perceived-canvas-contrast = 4.5     # after simulation
+perceived-surface-contrast = 3.0    # after simulation
+gated-pairs = [
+  "success/warning", "success/error", "success/info", "warning/error", "warning/info", "error/info",
+  "accent/error", "accent/warning", "accent/success",
+  "structure/success", "structure/warning", "structure/error",
+  "diff-add/diff-remove", "diff-add/diff-change", "diff-remove/diff-change",
+  "color1/color2", "color2/color3", "color1/color3", "color1/color5", "color4/color6",
+  "color9/color10", "color10/color11", "color9/color11", "color9/color13", "color12/color14",
+]
 
 # -------------------------------------------------------------------------
 # Typography (§12) — FOSS-licensed fonts only. Palette-independent.

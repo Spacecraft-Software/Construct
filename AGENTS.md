@@ -41,8 +41,8 @@ namespaced) and ships `homeManagerModules.default` that wires up the canonical
 `~/.agents/skills/` location plus per-agent directories. **`flake.lock` is
 tracked and must be committed.** Skill auto-detection is by `SKILL.md`
 presence — adding a new skill directory is enough; no flake edit needed.
-`grok-skills`, `android-skills`, `Excluded`, `.claude`, `.git`, and
-`construct-cli` are explicitly excluded from top-level skill auto-detection
+`grok-skills`, `android-skills`, `Excluded`, `.claude`, `.git`,
+`construct-cli`, and `tools` are explicitly excluded from top-level skill auto-detection
 (see `excludedDirs` in `flake.nix`).
 
 The authoritative governance document for everything produced in this repo is
@@ -383,6 +383,31 @@ a GitHub release. Nobody runs it by hand in the normal flow:
 - **No new commits.** The tag is created by Actions through the Releases API
   on the squash commit already on `main`, which is signed and Verified under
   Standard §6.3.
+
+## Palette CVD tooling (`tools/steelbore-cvd/`, `check-palette-cvd.py`)
+
+Standard §11.1.1 (v2.18) defines color-vision-deficiency (CVD) siblings —
+`<base>-cvd` and `<base>-cvd-high-contrast` — whose values live in
+`steelbore-color-palette/assets/steelbore.toml` (`[meta] cvd-set`,
+`[resolution.cvd]`, the `[cvd]` gate parameters, and per-theme `extended` /
+`ansi` tables). Two implementations of the same arithmetic check them:
+
+- **`.github/check-palette-cvd.py`** is the CI gate. It re-derives every
+  declared contrast ratio in the family, runs the Machado (2009) simulation
+  over every `cvd-set` theme (CIEDE2000 floor, contrast before and after
+  simulation), and fails if `steelbore-color-palette/assets/wezterm/` drifts
+  from the TOML. `--write-wezterm` regenerates those schemes; `--export`
+  prints the flat input the Rust tool reads. Never hand-edit the WezTerm
+  files.
+- **`tools/steelbore-cvd/`** is a dependency-free Rust binary (GPL-3.0-or-later)
+  for designing and searching values: `check`, `search`, `sim`, `matrix`,
+  `wezterm`. It is not a skill and ships in no bundle. Feed it the export so no
+  hex is retyped:
+  ```sh
+  python3 .github/check-palette-cvd.py . --export > /tmp/cvd.toml
+  cargo run --release --manifest-path tools/steelbore-cvd/Cargo.toml -- check /tmp/cvd.toml
+  ```
+  Both must agree; after any palette change run both.
 
 ## Vendored Android skills (`android-skills/`)
 

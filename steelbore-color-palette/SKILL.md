@@ -1,19 +1,20 @@
 ---
 name: steelbore-color-palette
 description: >
-  Single source of truth for the Steelbore palette family (§11, last amended v2.08)
+  The single source for the Steelbore palette family (§11, last amended v2.18)
   — thirteen palettes, their hex tokens, WCAG contrast matrices, the §11.1
-  role-token contract, every §11.1.1 accessibility variant, and the §11.6
-  system-theme contract. Steelbore Modern is the default; ten alternates are
-  opt-in (§11.4), including Hanzo Steel, BlackPinkPanther, Magnetar, Biolume,
-  Tokyo Night and the two Steelbore Green readings; Solarized Dark and Light are
-  §11.5 fidelity palettes — non-conforming, never adoptable. ALWAYS consult
-  whenever a color, hex, palette token, theme, contrast ratio, or brand hue is
-  needed for ANY Spacecraft Software or Steelbore OS artifact — UI code, TUI
-  styling, editor/terminal themes, documents, diagrams, SVGs, or CSS — even if the
-  user never says "palette". Triggers: "Void Navy", "Plasma Orange", "Erin",
-  "Solarized", "brand colors", "high contrast", "system theme", "light mode",
-  "SPACECRAFT_THEME", and any WCAG / EN 301 549 question. Never restate a hex.
+  role-token contract, every §11.1.1 variant (high contrast, mono, the -cvd
+  color-vision-deficiency siblings), and the §11.6 system-theme contract.
+  Steelbore Modern is the default; ten alternates are opt-in (§11.4), including
+  Hanzo Steel, BlackPinkPanther, Magnetar, Biolume, Tokyo Night, Steelbore
+  Green; Solarized Dark and Light are §11.5 fidelity palettes, not adoptable.
+  ALWAYS consult whenever a color, hex, palette token, theme, contrast ratio, or
+  brand hue is needed for ANY Spacecraft Software or Steelbore OS artifact (UI,
+  TUI, editor/terminal themes, documents, SVGs, CSS), even if the user never
+  says "palette". Triggers: "Void Navy", "Plasma Orange",
+  "Erin", "Solarized", "brand colors", "high contrast", "color blind", "CVD",
+  "system theme", "light mode", "SPACECRAFT_THEME", and any WCAG or EN 301 549
+  question. Never restate a hex.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
@@ -25,7 +26,7 @@ website: https://Construct.SpacecraftSoftware.org/
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
-> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.08 —
+> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.18 —
 > is the normative text; this skill is its canonical machine-readable mirror and
 > the **only** place palette hexes should be read from. The version cited is the
 > one in which §11 last *changed*, not the current document version: a release
@@ -191,6 +192,39 @@ Maps roles to conventional ANSI slots (success→green, error→red,
 warning→yellow, structure→blue, focus→reverse-video), deferring hue entirely
 to the user's terminal palette.
 
+### Color-vision-deficiency siblings (v2.18)
+
+**`<base>-cvd`** and **`<base>-cvd-high-contrast`** are siblings for users with
+color-vision deficiency (CVD) — selected by `cvd = true` in the theme
+declaration or a pinned slug, never by default and never by `--accessible`.
+Four ship, listed in `[meta] cvd-set`: `steelbore-cvd`,
+`steelbore-cvd-high-contrast`, `steelbore-navywhite-cvd`,
+`steelbore-navywhite-cvd-high-contrast`. `[resolution.cvd]` maps each base to
+its sibling; a base with no sibling falls through to its own themes.
+
+- **Same canvas and surfaces as the base**; only tokens that collapse under
+  simulated CVD change. Dark: `accent` → Spectra Sky (Plasma Orange drops to
+  3.34:1 on Quantum Blue under protanopia), `success` → Aurora Teal, `error` →
+  Signal Coral, `warning` → Solar Amber, `structure` → Pulse Violet Lift.
+  Light: `accent`/`focus`/`info` → Lunar Indigo, `success` → Lagoon Deep,
+  `error` → Garnet Deep, `warning` → Umber Deep. The `-high-contrast` readings
+  take their own lifts from the TOML — never the non-CVD lifts, which
+  re-collapse the pairs the sibling separates.
+- **Extra roles.** Each sibling also binds `[themes.<slug>.extended]` (`info`,
+  `diff-add`, `diff-remove`, `diff-change`) and `[themes.<slug>.ansi]`
+  (`color0`–`color15`; red/green/blue alias error/success/accent).
+- **Gate (§11.1.1; parameters in the TOML's `[cvd]` table):** Machado (2009)
+  simulation in linear sRGB — protan/deutan/tritan at severity 1.0 and 0.6,
+  plus normal vision; CIEDE2000 ≥12 between every gated pair (the maintainer's
+  threshold, **not** a WCAG number); WCAG 2.2 text ≥4.5:1 on all three
+  backgrounds (≥7:1 on the canvas for `-cvd-high-contrast`), non-text ≥3:1; and
+  **perceived** contrast after simulation ≥4.5:1 on the canvas, ≥3:1 on the
+  surfaces. Achromatopsia is reported, never gated. CI:
+  `.github/check-palette-cvd.py`; the design/search tool is `tools/steelbore-cvd`
+  (Rust), fed by `check-palette-cvd.py --export`.
+- Hexes are accessibility-derived, not brand colors, and are never used outside
+  their sibling. The §18.2.1 status tags stay mandatory in every theme.
+
 ## System theme resolution & declaration (§11.6)
 
 Added in v1.45. §11 says *which colors*; §11.6 says **which member of the family
@@ -201,7 +235,8 @@ already honors `NO_COLOR`, so it already has a theme.
 `steelbore.toml` is the authoritative list: the ten conforming palettes, each
 with its `-high-contrast` sibling, plus `steelbore-mono`. Classic is **not** in
 it — it binds the legacy six-role contract and carries an `info` token that is
-not one of §11.1's eleven roles. Registering is not defaulting: the default stays
+not one of §11.1's eleven roles. The CVD siblings in `[meta] cvd-set` are
+**SHOULD-register** (v2.18). Registering is not defaulting: the default stays
 the project's §11.4 palette.
 
 **Two-stage resolution.** Stage 1 picks a base palette; stage 2 picks a variant
@@ -210,17 +245,18 @@ palette, and can never silently change the brand.
 
 | Stage 1 — base palette | Stage 2 — variant overlay |
 |---|---|
-| 1. `--theme=<slug>` / `[theme] name` in config | 1. A pinned `-high-contrast`/`-mono` slug |
+| 1. `--theme=<slug>` / `[theme] name` in config | 1. A pinned `-high-contrast`/`-cvd`/`-cvd-high-contrast`/`-mono` slug |
 | 2. per-user `$XDG_CONFIG_HOME/steelbore/theme.toml` `active` | 2. `NO_COLOR` ⇒ `steelbore-mono` |
-| 3. `SPACECRAFT_THEME=<slug>` (a slug, never a boolean) | 3. §18.1 accessible mode ⇒ `<base>-high-contrast` |
-| 4. system `/etc/steelbore/theme.toml` `active` | 4. platform high contrast ⇒ `<base>-high-contrast` |
-| 5. platform light/dark preference (GUI only) | 5. the stage-1 palette itself |
-| 6. the project's §11.4 palette — `steelbore` if none | |
+| 3. `SPACECRAFT_THEME=<slug>` (a slug, never a boolean) | 3. `cvd = true` ⇒ `<base>-cvd`, or `<base>-cvd-high-contrast` with 4 or 5 (falls through if no sibling) |
+| 4. system `/etc/steelbore/theme.toml` `active` | 4. §18.1 accessible mode ⇒ `<base>-high-contrast` |
+| 5. platform light/dark preference (GUI only) | 5. platform high contrast ⇒ `<base>-high-contrast` |
+| 6. the project's §11.4 palette — `steelbore` if none | 6. the stage-1 palette itself |
 
 An unusable slug is **skipped, never fatal** — resolution falls one source lower,
 so a typo in `/etc` never leaves a machine without a working interface. Fidelity
 slugs resolve at stage-1 source 1 only. Resolved theme, deciding source and
-overlay are reported under `--verbose`. The per-user file outranks the variable
+overlay are reported under `--verbose`, including a CVD request that fell
+through. CVD wins for color; accessible mode still drives behavior. The per-user file outranks the variable
 because it is the user's own choice, while the variable is usually the OS
 re-exporting its system selection.
 
@@ -291,8 +327,9 @@ Colors ship with type: **Share Tech Mono** (headings) and **Inconsolata**
 
 | File | What it is |
 |------|------------|
-| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all thirteen, `[themes.*]` (25 themes: eleven conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, and `steelbore-mono`) with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
+| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all thirteen, `[themes.*]` (29 themes: eleven conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the four CVD siblings with their `extended`/`ansi` tables), `[cvd]` (the §11.1.1 gate parameters), `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
 | [`assets/steelbore.scm`](assets/steelbore.scm) | **Generated** Guile mirror of `steelbore.toml` — module `(steelbore)`, exporting `steelbore-meta`, `steelbore-themes`, `steelbore-resolution`, and the `steelbore-theme-ref` / `steelbore-polarity` / `steelbore-counterpart` accessors (each raising on an unknown slug, per §11.6.5's evaluate-time validation). Exists because Guix evaluates system configuration in plain Guile and Guile has no TOML reader; Nix reads the TOML directly and needs no mirror. **Never edit it** — regenerate with `python3 .github/generate-steelbore-scm.py`; CI fails on drift. |
+| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for the four CVD siblings (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
 | [`assets/spacecraft.css`](assets/spacecraft.css) | The canonical Spacecraft HTML theme for `texi2any --css-include`. The copies in `standard/` and `spacecraft-texinfo-document/assets/` are synced derivatives — edit this one first, keep all three byte-identical. |
 
 ## Where application rules live

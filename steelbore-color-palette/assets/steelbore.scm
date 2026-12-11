@@ -14,7 +14,7 @@
 ; read, never retyped. Editing this file instead of the TOML defeats the
 ; entire point: there would be two sources, and they would drift.
 ;
-; Palette contract version 3.5.0 — The Steelbore Standard §11 (v2.08).
+; Palette contract version 3.6.0 — The Steelbore Standard §11 (v2.18).
 
 (define-module (steelbore)
   #:export (steelbore-meta
@@ -26,9 +26,9 @@
 
 ;;; Metadata (§11 [meta]).
 (define steelbore-meta
-  `((version . "3.5.0")
-    (date . "2026-09-15T00:00:00Z")
-    (standard . "The Steelbore Standard §11 (v2.08)")
+  `((version . "3.6.0")
+    (date . "2026-12-11T00:00:00Z")
+    (standard . "The Steelbore Standard §11 (v2.18)")
     (default-theme . "steelbore")
     (default-dark-theme . "steelbore")
     (default-light-theme . "steelbore-navywhite")
@@ -36,7 +36,9 @@
     (palette-family . ("steelbore" "steelbore-classic" "steelbore-blue" "steelbore-magnetar" "steelbore-biolume" "steelbore-navywhite" "tokyonight" "steelbore-hanzosteel" "steelbore-blackpinkpanther" "steelbore-green" "steelbore-greenalt"))
     (fidelity-palettes . ("solarized-dark" "solarized-light"))
     ;; §11.6.1 — the themes every application MUST register.
-    (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-mono"))))
+    (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-mono"))
+    ;; §11.1.1 / §11.6.1 (v2.18) — the CVD siblings (SHOULD register).
+    (cvd-set . ("steelbore-cvd" "steelbore-cvd-high-contrast" "steelbore-navywhite-cvd" "steelbore-navywhite-cvd-high-contrast"))))
 
 ;;; Every theme, as slug -> role alist. Role names are the §11.1 tokens
 ;;; verbatim; steelbore-mono binds 4-bit ANSI names rather than hex, and
@@ -197,6 +199,36 @@
       ("success" . "#50FA7B")
       ("error" . "#FF8080")
       ("info" . "#8BE9FD")
+      ))
+    ("steelbore-cvd"
+     .
+     (
+      ("background" . "#000027")
+      ("surface" . "#0E2A47")
+      ("surface-alt" . "#0B1A12")
+      ("foreground" . "#D9DEE5")
+      ("accent" . "#4DAEFF")
+      ("structure" . "#B3A1FF")
+      ("success" . "#1AFDC6")
+      ("error" . "#F47B7A")
+      ("warning" . "#FFC857")
+      ("focus" . "#B4FF00")
+      ("border" . "#B3A1FF")
+      ))
+    ("steelbore-cvd-high-contrast"
+     .
+     (
+      ("background" . "#000027")
+      ("surface" . "#0E2A47")
+      ("surface-alt" . "#0B1A12")
+      ("foreground" . "#D9DEE5")
+      ("accent" . "#4DAEFF")
+      ("structure" . "#7E91F9")
+      ("success" . "#1AFDC6")
+      ("error" . "#F08089")
+      ("warning" . "#FAE471")
+      ("focus" . "#B4FF00")
+      ("border" . "#7E91F9")
       ))
     ("steelbore-green"
      .
@@ -361,6 +393,36 @@
       ("focus" . "#2A5580")
       ("border" . "#1C2433")
       ))
+    ("steelbore-navywhite-cvd"
+     .
+     (
+      ("background" . "#E7E5E0")
+      ("surface" . "#F4F3F1")
+      ("surface-alt" . "#D4D2CD")
+      ("foreground" . "#111827")
+      ("accent" . "#1F2A6B")
+      ("structure" . "#1C2433")
+      ("success" . "#075F63")
+      ("error" . "#B11A3A")
+      ("warning" . "#4F3A00")
+      ("focus" . "#1F2A6B")
+      ("border" . "#1C2433")
+      ))
+    ("steelbore-navywhite-cvd-high-contrast"
+     .
+     (
+      ("background" . "#E7E5E0")
+      ("surface" . "#F4F3F1")
+      ("surface-alt" . "#D4D2CD")
+      ("foreground" . "#111827")
+      ("accent" . "#392EB5")
+      ("structure" . "#1E003E")
+      ("success" . "#013630")
+      ("error" . "#940051")
+      ("warning" . "#4B3D1B")
+      ("focus" . "#392EB5")
+      ("border" . "#1E003E")
+      ))
     ("steelbore-navywhite-high-contrast"
      .
      (
@@ -447,6 +509,13 @@
       ("steelbore-magnetar" . "steelbore-navywhite")
       ("steelbore-navywhite" . "steelbore")
       ("tokyonight" . "steelbore-navywhite")
+      ))
+    ;; §11.6.3 stage 2 (v2.18) — base palette -> its CVD sibling.
+    (cvd
+     .
+     (
+      ("steelbore" . "steelbore-cvd")
+      ("steelbore-navywhite" . "steelbore-navywhite-cvd")
       ))))
 
 ;;; Accessors. Each raises rather than returning #f for an unknown slug:
