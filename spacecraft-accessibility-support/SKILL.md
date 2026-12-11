@@ -4,17 +4,17 @@ description: >
   Implements and audits Standard §18 accessibility for Spacecraft Software
   applications — CLI, TUI, and GUI. ALWAYS consult when adding, reviewing, or
   auditing accessibility; when wiring the `--accessible` / `SPACECRAFT_A11Y`
-  toggle; when a TUI needs a linear (non-redraw) fallback mode; when selecting
-  a screen-reader bridge (AccessKit, GtkAccessible, Flutter Semantics,
-  QAccessible); when emitting or checking the `steelbore-high-contrast` /
-  `steelbore-mono` theme variants; or when verifying WCAG 2.2 AA / EN 301 549
-  clause 11 conformance. Triggers include "accessibility", "a11y", "screen
-  reader", "NVDA", "Orca", "VoiceOver", "AccessKit", "AT-SPI", "high contrast",
-  "reduced motion", "keyboard navigation", "NO_COLOR", "linear mode", "WCAG",
-  "EN 301 549", and "EAA". Every Spacecraft Software application other than a
-  registered game must ship a working accessible mode (§18). Also consult when
-  working on a game (§18.5 exempts games from §18 and §10 entirely;
-  accessibility there is optional).
+  toggle; when a TUI needs a linear (non-redraw) mode; when choosing a
+  screen-reader bridge (AccessKit, GtkAccessible, Flutter Semantics,
+  QAccessible); when emitting or checking the `steelbore-high-contrast`,
+  `steelbore-mono` or `-cvd` (color-vision deficiency) variants; or when
+  verifying WCAG 2.2 AA / EN 301 549 clause 11 conformance. Triggers include
+  "accessibility", "a11y", "screen reader", "NVDA", "Orca", "VoiceOver",
+  "AccessKit", "AT-SPI", "high contrast", "reduced motion", "keyboard nav",
+  "NO_COLOR", "color blind", "CVD", "linear mode", "WCAG", "EN 301 549", and
+  "EAA". Every Spacecraft Software application except a registered game must
+  ship a working accessible mode (§18). Also consult for a game (§18.5 exempts
+  games from §18 and §10).
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
@@ -154,7 +154,8 @@ two stages, and accessible mode lives entirely in the second. Stage 1 picks the
 **base palette**; stage 2 picks a **variant of that palette** — so an
 accessibility signal chooses a *sibling* and can never change which palette is in
 force. Overlay precedence, highest first: a variant slug the user pinned
-explicitly, then `NO_COLOR` ⇒ `steelbore-mono`, then §18.1 accessible mode ⇒
+explicitly, then `NO_COLOR` ⇒ `steelbore-mono`, then a CVD declaration (`cvd = true`) ⇒
+`<base>-cvd` (see below), then §18.1 accessible mode ⇒
 `<base>-high-contrast`, then the **platform's** high-contrast preference ⇒
 `<base>-high-contrast` (read from the OS independently of the §18.1 toggle, per
 §18.3 — the user already expressed it system-wide).
@@ -167,7 +168,7 @@ Three consequences worth stating:
   not it also enabled accessible mode as a source-4 hint, and
   `SPACECRAFT_A11Y=0` does **not** undo it.
 - **A §11.6.4 declaration file's `high-contrast` key is not an accessible-mode
-  switch.** It enters at overlay signal 4 and selects a theme sibling only. §18.1
+  switch.** It enters at overlay signal 5 and selects a theme sibling only. §18.1
   remains the sole switch for §18's behavioral requirements — announcements,
   linear mode, motion suppression — none of which are a color setting.
 - §18.1's four-source precedence is unchanged by §11.6; §11.6 consumes its
@@ -200,6 +201,39 @@ colors, and may not be used outside the variant.
 ANSI colors hands control to the user's own terminal theme, which is the only
 way to honor a contrast setup the application cannot see. This is the
 mechanism GitHub adopted for `gh a11y`.
+
+### Color-vision deficiency (§11.1.1, §18.6 — v2.18)
+
+CVD is a **color** axis, independent of the low-vision axis accessible mode
+serves. The two compose; they are never merged into one switch.
+
+| Signals present | Renders | Behavior |
+|---|---|---|
+| `cvd = true` only | `<base>-cvd` | Standard rendering |
+| `cvd = true` + accessible mode (or platform high contrast) | `<base>-cvd-high-contrast` | Full §18.2/§18.3 accessible behavior |
+| `cvd = true`, base has no CVD sibling | Falls through: `<base>` or `<base>-high-contrast` | Reported under `--verbose` |
+| `NO_COLOR` (with or without `cvd`) | `steelbore-mono` | `NO_COLOR` outranks CVD |
+
+- **Activation:** `cvd = true` in `$XDG_CONFIG_HOME/steelbore/theme.toml`
+  (§11.6.4), or a pinned `-cvd` / `-cvd-high-contrast` slug. No new environment
+  variable. Declaring CVD **never** enables accessible mode, and
+  `--accessible` / `SPACECRAFT_A11Y` **never** select a CVD sibling.
+- **Siblings at v2.18:** `steelbore-cvd`, `steelbore-navywhite-cvd` and their
+  `-cvd-high-contrast` readings (`[meta] cvd-set`; base → sibling in
+  `[resolution.cvd]`). Read every value from `steelbore.toml`, including the
+  `extended` (`info`, `diff-*`) and `ansi` tables. Never stack the non-CVD
+  high-contrast lifts onto a CVD sibling — lifting toward white re-collapses
+  the pairs the sibling separates.
+- **Never infer CVD from an OS color filter**, and tell users not to combine
+  one with a `-cvd` sibling: the framebuffer would be corrected twice.
+- **The tags stay.** `[OK]` `[WARN]` `[ERROR]` `[INFO]` remain mandatory in
+  every theme. Diffs keep `+`/`-` sigils; chart series carry markers or line
+  styles; links carry an underline or sigil. Achromatopsia is served by these
+  cues and `steelbore-mono`, not by any hue.
+- **Evidence, not proof.** The siblings are CI-gated (Machado 2009 simulation,
+  CIEDE2000 ≥12 — the maintainer's threshold, not a WCAG number — and contrast
+  before and after simulation). Recommend testing with people who have CVD, and
+  cross-checking tritan results with Brettel, Viénot & Mollon (1997).
 
 ## Key bindings (§10)
 

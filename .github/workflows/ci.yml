@@ -169,6 +169,18 @@ jobs:
       - name: steelbore.scm matches steelbore.toml
         run: python3 .github/generate-steelbore-scm.py --check
 
+      # §11 states its contrast ratios as measured facts, and §11.1.1 (v2.18)
+      # states the color-vision-deficiency siblings' separation the same way.
+      # Nothing recomputed either claim, so a hex edited with a stale ratio
+      # beside it, or a -cvd sibling nudged until two statuses collapse for a
+      # protanope, shipped with no error. This step re-derives every declared
+      # ratio with the WCAG 2.2 formula, runs the Machado (2009) simulation
+      # (protan/deutan/tritan at severity 1.0 and 0.6) over every theme in
+      # [meta] cvd-set with the CIEDE2000 floor and contrast gates in [cvd],
+      # and fails if assets/wezterm/ drifts from the TOML.
+      - name: Palette ratios + CVD siblings (§11.1.1)
+        run: python3 .github/check-palette-cvd.py .
+
       # Token names look per-palette but are one flat namespace to every
       # consumer that resolves a name to a value — check-palette-css.py walks
       # all [palettes.*] first-writer-wins, so a name bound to two hexes checks

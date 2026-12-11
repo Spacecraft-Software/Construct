@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "steelbore-cvd"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Validate colour-vision-deficiency-safe Steelbore themes (Machado 2009, CIEDE2000, WCAG 2.2)"
+publish = false
+
+[dependencies]

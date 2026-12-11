@@ -116,6 +116,9 @@ Rust GUI work (§3.1 already makes Rust the preferred language).
   VoiceOver (macOS) — confirming every interactive element announces name and role.
 - **Contrast:** measure the actual pairings used, not just foreground-on-background,
   and record the ratios (§11).
+- **Color-vision deficiency:** confirm every state survives grayscale (no unlabelled
+  state disappears when hue is stripped), and that any CVD sibling shipped passes the
+  §11.1.1 method (§18.6).
 - **Keyboard:** complete every primary task without a pointing device.
 
 **Remediation for existing projects.** §18 applies to every project, and a project
@@ -191,6 +194,39 @@ If a game *chooses* to ship an accessibility toggle, it should use the §18.1
 names (`--accessible`, `SPACECRAFT_A11Y`) and the §11.1.1 theme-variant names
 rather than inventing its own. This constrains only the *naming* of features the
 game already decided to build — it requires no feature to exist.
+
+### §18.6 — Color-Vision Deficiency
+
+CVD is common — roughly one man in twelve of European ancestry has an inherited
+red–green deficiency, mostly anomalous trichromacy; tritan defects are rare
+congenitally but rise with age and some eye disease; achromatopsia is very rare. It is
+a **color** axis, separate from the low-vision axis §18.1 serves; the two compose.
+
+- **The tags stay.** §18.2.1 is unchanged: no theme, CVD siblings included, signals
+  status by color alone.
+- **Non-color cues beyond tags.** Diffs keep `+`/`-` sigils, never line fills alone;
+  chart series carry markers, line styles or direct labels; inline links carry an
+  underline or sigil, not the `structure` hue alone.
+- **Activation.** `cvd = true` in the per-user theme declaration (§11.6.4), or a
+  pinned `-cvd` slug. No new environment variable, no per-role variable. Declaring
+  CVD never enables accessible mode; `--accessible`/`SPACECRAFT_A11Y` never select a
+  CVD sibling.
+- **Composition.** CVD + accessible mode ⇒ `<base>-cvd-high-contrast` for color, every
+  §18.2/§18.3 behavior applied. CVD wins for color; accessible mode drives behavior;
+  `NO_COLOR` outranks both (§11.6.3).
+- **Never stack on an OS color filter.** Platform filters (Windows color filters, a
+  compositor's colorblind correction) already transform the framebuffer; a sibling
+  under one is corrected twice. An app MUST NOT infer `cvd = true` from a filter, and
+  its docs SHOULD tell users to pick one mechanism.
+- **Achromatopsia** is served by no hue: its path is the §18.2.1 tags and
+  `steelbore-mono`.
+- **Verification.** Siblings are measured by the §11.1.1 method and CI-gated —
+  evidence, not proof. Before relying on one for a new surface (charts, maps, dense
+  status views) test with people who have CVD where possible, and cross-check tritan
+  results with Brettel, Viénot & Mollon (1997); Machado's tritan approximation is the
+  weakest of the three.
+- **Games** (§18.5) owe none of this; one that offers a colorblind mode uses the
+  `-cvd` names (§18.5.3).
 
 ---
 

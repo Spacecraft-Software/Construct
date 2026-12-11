@@ -22,15 +22,24 @@ website: https://Construct.SpacecraftSoftware.org/
 >
 > **§11 is a palette family (v2.08).** Steelbore Modern is the default and is
 > what you emit unless the requester names another. Ten more are registered:
-> `steelbore-classic`, `steelbore-blue`, `steelbore-blackpinkpanther`,
+> `steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 > `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
 > `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green` and
 > `steelbore-greenalt`; two
 > **fidelity palettes** (`solarized-dark`, `solarized-light`) are registered but
 > **non-conforming** and not adoptable (§11.5). **Read every value from the
 > `steelbore-color-palette` skill's `assets/steelbore.toml`** — it carries all
-> thirteen palettes, all 25 themes, and every measured matrix. Never mix tokens
+> thirteen palettes, all 29 themes, and every measured matrix. Never mix tokens
 > across palettes (§11.4).
+>
+> **Color-vision-deficiency siblings (v2.18).** `steelbore-cvd`,
+> `steelbore-navywhite-cvd` and their `-cvd-high-contrast` readings
+> (`[meta] cvd-set`) are §11.1.1 siblings, not palettes. Emit them wherever the
+> platform has room for more than one theme (§11.6.1: SHOULD register), with
+> their `extended` roles (`info`, `diff-*`) mapped to the platform's own
+> info/diff colors and their `[themes.<slug>.ansi]` table as the terminal
+> palette. Their WezTerm schemes already ship in `steelbore-color-palette`'s
+> `assets/wezterm/` — copy those rather than re-deriving them.
 
 ## Color Palette — Steelbore 2 (WCAG 2.2 AA Compliant)
 

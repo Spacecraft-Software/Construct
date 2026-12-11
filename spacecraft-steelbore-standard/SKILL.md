@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.17 (§3.2.2 test-build checks; §19-§26 assurance + requirements + V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes + §11.6 system theme; §18 accessibility; §17 progress reporting; §3.3 security-by-design) so
+  The Steelbore Standard v2.18 (§11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, requirements, V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes + §11.6 system theme; §18 accessibility; §17 progress reports; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.17 | **Date:** 2026-12-08 | **Author:** Mohamed Hammad
+**Version:** 2.18 | **Date:** 2026-12-11 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
@@ -80,7 +80,7 @@ maps each section to its file.
 | §14 | Date, Time & Units | [`references/s14-date-time-units.md`](references/s14-date-time-units.md) | Date & Time Format Rules; UTC Z Timezone Policy; Domain Exception: Inherently Local-Time-Bound Projects; Local Time as Optional Companion; Duration Format; Rust Implementation Guidance |
 | §15 | Attribution, Maintainer & Contact | [`references/s15-attribution.md`](references/s15-attribution.md) | Project Pages; Mandatory Attribution in Project Outputs; Third-Party Attribution; Authoring Model Attribution; Agent Work Log (`.agent-log.jsonl`) |
 | §17 | Development Progress Tracking & Reporting | core (below) | When implementing features or writing code based on a Product Requirements Document (PRD) or project plan, coding assistants and developers must continuously track and report progress. |
-| §18 | Accessibility (Opt-In Mode Layer) | [`references/s18-accessibility.md`](references/s18-accessibility.md) | Spacecraft Software applications must be usable by people who navigate by screen reader, by keyboard alone, or with low vision. Activation; CLI & TUI Requirements; GUI Requirements; Verification & Remediation; Games Carve-Out |
+| §18 | Accessibility (Opt-In Mode Layer) | [`references/s18-accessibility.md`](references/s18-accessibility.md) | Spacecraft Software applications must be usable by people who navigate by screen reader, by keyboard alone, or with low vision. Activation; CLI & TUI Requirements; GUI Requirements; Verification & Remediation; Games Carve-Out; Color-Vision Deficiency |
 | §19–§26 | Assurance, Requirements, V&V and Operations | [`references/engineering-process.md`](references/engineering-process.md) (stub: core, below) | **Full text: [`references/engineering-process.md`](references/engineering-process.md).** Load it when doing assurance, requirements, verification, interface-control, baseline, or operations work. |
 | §16 | Compliance Checklist (Audit Gate) | core (below) | Before finalising **any** Spacecraft Software artifact, mentally verify: |
 | — | Skill Cross-References | core (below) | Task → Load this skill |
@@ -309,6 +309,13 @@ The rules that gate everyday work, and hold without loading the reference:
   it named the violet palette now called Magnetar.
 - **Fidelity palettes are not adoptable.** The §11.5 Solarized pair is
   registered for interoperability only and ships no high-contrast sibling.
+- **Color-vision deficiency is a sibling, not a palette (v2.18).**
+  `<base>-cvd` and `<base>-cvd-high-contrast` (§11.1.1) exist for Modern and
+  NavyWhite, selected by `cvd = true` in the theme declaration or a pinned
+  slug — never by default and never by `--accessible`. They are gated by
+  Machado (2009) simulation, CIEDE2000 ≥12 (the maintainer's threshold, not
+  WCAG) and contrast before *and* after simulation; the §18.2.1 status tags
+  stay mandatory in every theme (§18.6).
 
 ---
 
