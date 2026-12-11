@@ -113,8 +113,8 @@ record the ratios.
 default; a project may declare `steelbore-classic`, `steelbore-blue`,
 `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`,
 `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`,
-`steelbore-green`, or `steelbore-greenalt` in its `README.md`. **Audit against
-that palette's own canvas and surfaces** — reference values for all eleven, plus every
+`steelbore-green`, `steelbore-greenalt`, or `steelbore-umbra` in its `README.md`.
+**Audit against that palette's own canvas and surfaces** — reference values for all twelve, plus every
 `<slug>-high-contrast` sibling, are in `steelbore-color-palette`'s
 `assets/steelbore.toml` — read the sibling skill's copy
 (`../steelbore-color-palette/assets/steelbore.toml`) first. If this skill
@@ -192,11 +192,12 @@ def contrast(a: str, b: str) -> float:
       underline or sigil.
 - [ ] If the application honors `cvd = true`, it resolves `<base>-cvd`, or
       `<base>-cvd-high-contrast` together with accessible mode or platform
-      high contrast; a base without a sibling falls through and `--verbose`
-      says so; `NO_COLOR` still wins.
+      high contrast; a CVD-native base (`steelbore-umbra`) resolves to itself
+      or its `-high-contrast` sibling; a base without a sibling falls through
+      and `--verbose` says so; `NO_COLOR` still wins.
 - [ ] `cvd = true` is never inferred from an OS color filter or from
       accessible mode, and accessible mode is never inferred from it.
-- [ ] Every CVD sibling the application ships or customizes passes
+- [ ] Every CVD sibling or CVD-native theme the application ships or customizes passes
       `python3 .github/check-palette-cvd.py` in the Construct repo (or
       `tools/steelbore-cvd check` on its `--export` output): CIEDE2000 ≥12
       between gated pairs under Machado (2009) protan/deutan/tritan at

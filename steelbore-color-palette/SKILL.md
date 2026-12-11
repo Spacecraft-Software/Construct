@@ -1,13 +1,13 @@
 ---
 name: steelbore-color-palette
 description: >
-  The single source for the Steelbore palette family (§11, last amended v2.18)
-  — thirteen palettes, their hex tokens, WCAG contrast matrices, the §11.1
+  The single source for the Steelbore palette family (§11, last amended v2.19)
+  — fourteen palettes, their hex tokens, WCAG contrast matrices, the §11.1
   role-token contract, every §11.1.1 variant (high contrast, mono, the -cvd
   color-vision-deficiency siblings), and the §11.6 system-theme contract.
-  Steelbore Modern is the default; ten alternates are opt-in (§11.4), including
-  Hanzo Steel, BlackPinkPanther, Magnetar, Biolume, Tokyo Night, Steelbore
-  Green; Solarized Dark and Light are §11.5 fidelity palettes, not adoptable.
+  Steelbore Modern is the default; eleven alternates are opt-in (§11.4), among
+  them Hanzo Steel, Magnetar, Biolume, Tokyo Night and the CVD-native Umbra;
+  Solarized Dark and Light are §11.5 fidelity palettes, not adoptable.
   ALWAYS consult whenever a color, hex, palette token, theme, contrast ratio, or
   brand hue is needed for ANY Spacecraft Software or Steelbore OS artifact (UI,
   TUI, editor/terminal themes, documents, SVGs, CSS), even if the user never
@@ -26,7 +26,7 @@ website: https://Construct.SpacecraftSoftware.org/
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
-> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.18 —
+> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.19 —
 > is the normative text; this skill is its canonical machine-readable mirror and
 > the **only** place palette hexes should be read from. The version cited is the
 > one in which §11 last *changed*, not the current document version: a release
@@ -38,7 +38,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 ## The family (§11)
 
-Thirteen palettes — eleven conforming, two §11.5 fidelity. **Steelbore Modern is the default** — use it unless the project
+Fourteen palettes — twelve conforming, two §11.5 fidelity. **Steelbore Modern is the default** — use it unless the project
 has declared an alternate in its `README.md` (§11.4). A project uses **exactly
 one** palette; tokens are never mixed across palettes, because every contrast
 guarantee is computed per-palette.
@@ -56,6 +56,7 @@ guarantee is computed per-palette.
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | Runway Black | Alternate (§11.3.7) — **slug reused at v2.08**; was the violet palette now called Magnetar |
 | `steelbore-green` | Steelbore Green | Vampire Black | Alternate (§11.3.8) — Erin is the *foreground* |
 | `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Alternate (§11.3.9) — same colours, neutral foreground |
+| `steelbore-umbra` | Steelbore Umbra | Umbral Black | Alternate (§11.3.10) — **CVD-native** (v2.19): passes the §11.1.1 CVD gate on its own tokens |
 | `solarized-dark` | Solarized Dark | base03 | **Fidelity (§11.5) — non-conforming**, not adoptable |
 | `solarized-light` | Solarized Light | base3 | **Fidelity (§11.5) — non-conforming**, not adoptable; body text 4.13:1 |
 
@@ -70,7 +71,7 @@ the machine identifier: `steelbore-color-palette`,
 `magnetar-color-palette`, `biolume-color-palette`,
 `navywhite-color-palette`, `tokyonight-color-palette`,
 `hanzosteel-color-palette`, `blackpinkpanther-color-palette`,
-`green-color-palette`, `greenalt-color-palette`,
+`green-color-palette`, `greenalt-color-palette`, `umbra-color-palette`,
 `solarizeddark-color-palette`,
 `solarizedlight-color-palette`. Each is carried
 in the TOML as its palette's `reference` key.
@@ -217,13 +218,21 @@ its sibling; a base with no sibling falls through to its own themes.
   simulation in linear sRGB — protan/deutan/tritan at severity 1.0 and 0.6,
   plus normal vision; CIEDE2000 ≥12 between every gated pair (the maintainer's
   threshold, **not** a WCAG number); WCAG 2.2 text ≥4.5:1 on all three
-  backgrounds (≥7:1 on the canvas for `-cvd-high-contrast`), non-text ≥3:1; and
+  backgrounds (≥7:1 on the canvas for any gated `-high-contrast`), non-text ≥3:1; and
   **perceived** contrast after simulation ≥4.5:1 on the canvas, ≥3:1 on the
   surfaces. Achromatopsia is reported, never gated. CI:
   `.github/check-palette-cvd.py`; the design/search tool is `tools/steelbore-cvd`
   (Rust), fed by `check-palette-cvd.py --export`.
 - Hexes are accessibility-derived, not brand colors, and are never used outside
   their sibling. The §18.2.1 status tags stay mandatory in every theme.
+- **CVD-native palettes (v2.19).** A palette whose *own* tokens pass the gate
+  needs no sibling. It is listed in `[meta] cvd-native` (with its
+  `-high-contrast` sibling), gated exactly like `cvd-set`, and mapped to
+  itself in `[resolution.cvd]`, so `cvd = true` keeps it (with accessible mode,
+  its `-high-contrast` sibling). It binds the same `extended` and `ansi`
+  tables (red/green/yellow/blue alias error/success/warning/accent). It is an
+  ordinary §11.3 alternate otherwise: declarable under §11.4 and in the
+  must-register set. **Steelbore Umbra** is the first.
 
 ## System theme resolution & declaration (§11.6)
 
@@ -231,8 +240,8 @@ Added in v1.45. §11 says *which colors*; §11.6 says **which member of the fami
 renders on this machine, right now**. Binds GUI, TUI and CLI alike — a CLI
 already honors `NO_COLOR`, so it already has a theme.
 
-**Register twenty-one, author against one.** `[meta] registered-set` in
-`steelbore.toml` is the authoritative list: the ten conforming palettes, each
+**Register twenty-three, author against one.** `[meta] registered-set` in
+`steelbore.toml` is the authoritative list: the eleven conforming palettes, each
 with its `-high-contrast` sibling, plus `steelbore-mono`. Classic is **not** in
 it — it binds the legacy six-role contract and carries an `info` token that is
 not one of §11.1's eleven roles. The CVD siblings in `[meta] cvd-set` are
@@ -247,7 +256,7 @@ palette, and can never silently change the brand.
 |---|---|
 | 1. `--theme=<slug>` / `[theme] name` in config | 1. A pinned `-high-contrast`/`-cvd`/`-cvd-high-contrast`/`-mono` slug |
 | 2. per-user `$XDG_CONFIG_HOME/steelbore/theme.toml` `active` | 2. `NO_COLOR` ⇒ `steelbore-mono` |
-| 3. `SPACECRAFT_THEME=<slug>` (a slug, never a boolean) | 3. `cvd = true` ⇒ `<base>-cvd`, or `<base>-cvd-high-contrast` with 4 or 5 (falls through if no sibling) |
+| 3. `SPACECRAFT_THEME=<slug>` (a slug, never a boolean) | 3. `cvd = true` ⇒ `<base>-cvd`, or `<base>-cvd-high-contrast` with 4 or 5; a CVD-native base stays itself (or its `-high-contrast`); otherwise falls through |
 | 4. system `/etc/steelbore/theme.toml` `active` | 4. §18.1 accessible mode ⇒ `<base>-high-contrast` |
 | 5. platform light/dark preference (GUI only) | 5. platform high contrast ⇒ `<base>-high-contrast` |
 | 6. the project's §11.4 palette — `steelbore` if none | 6. the stage-1 palette itself |
@@ -301,7 +310,7 @@ Molten Amber on Red Oxide 1.13:1, Radium Green on Liquid Coolant 1.01:1.
 
 ## Alternate palettes (§11.3)
 
-Nine alternates, each anchored on two fixed colors that never change. Full
+Ten alternates, each anchored on two fixed colors that never change. Full
 role tables and three-background matrices are in
 [`assets/steelbore.toml`](assets/steelbore.toml); anchors and headline
 characteristics:
@@ -317,6 +326,7 @@ characteristics:
 | BlackPinkPanther | Runway Black | Hot Pink | **Slug reused at v2.08** — it named the violet palette now called Magnetar. Black/white/hot pink after the Victoria's Secret main brand. Surfaces are pink-tinted (Backlit Rose), not neutral black: backlit pink is the dominant field and glossy black the frame. Glowing Pink is the pressed state |
 | Green | Vampire Black | Erin | **Erin is the `foreground`**, not the accent — body text is the green, as in the films' terminals (Classic sets the precedent). Rain Head carries `accent`/`focus`. Three source greens are non-role fills; none reaches the text floor |
 | Green Alt | Vampire Black | Erin | Same colours as Green with the two brightest roles swapped: neutral Rain Wash foreground, Erin as accent. A project picks one, never both |
+| Umbra | Umbral Black | Corona Sky | **CVD-native** (v2.19) — its own tokens pass the §11.1.1 CVD gate, so it has no `-cvd` sibling and `cvd = true` keeps it. Retuned from the GLM Umbra proposal. No restricted pairings; high contrast lifts `structure`/`border` and `error` |
 
 ## Typography companion (§12)
 
@@ -327,9 +337,9 @@ Colors ship with type: **Share Tech Mono** (headings) and **Inconsolata**
 
 | File | What it is |
 |------|------------|
-| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all thirteen, `[themes.*]` (29 themes: eleven conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the four CVD siblings with their `extended`/`ansi` tables), `[cvd]` (the §11.1.1 gate parameters), `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
+| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all fourteen, `[themes.*]` (31 themes: twelve conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the four CVD siblings with their `extended`/`ansi` tables — the CVD-native Umbra carries those tables too), `[cvd]` (the §11.1.1 gate parameters), `[meta] cvd-set` / `cvd-native`, `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
 | [`assets/steelbore.scm`](assets/steelbore.scm) | **Generated** Guile mirror of `steelbore.toml` — module `(steelbore)`, exporting `steelbore-meta`, `steelbore-themes`, `steelbore-resolution`, and the `steelbore-theme-ref` / `steelbore-polarity` / `steelbore-counterpart` accessors (each raising on an unknown slug, per §11.6.5's evaluate-time validation). Exists because Guix evaluates system configuration in plain Guile and Guile has no TOML reader; Nix reads the TOML directly and needs no mirror. **Never edit it** — regenerate with `python3 .github/generate-steelbore-scm.py`; CI fails on drift. |
-| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for the four CVD siblings (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
+| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every CVD-gated theme — the four CVD siblings and the two Umbra themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
 | [`assets/spacecraft.css`](assets/spacecraft.css) | The canonical Spacecraft HTML theme for `texi2any --css-include`. The copies in `standard/` and `spacecraft-texinfo-document/assets/` are synced derivatives — edit this one first, keep all three byte-identical. |
 
 ## Where application rules live
