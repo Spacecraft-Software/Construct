@@ -25,23 +25,24 @@ website: https://Construct.SpacecraftSoftware.org/
 > `steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 > `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
 > `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`,
-> `steelbore-greenalt` and `steelbore-umbra`; two
+> `steelbore-greenalt` and `steelbore-umbra-cvd`; two
 > **fidelity palettes** (`solarized-dark`, `solarized-light`) are registered but
 > **non-conforming** and not adoptable (§11.5). **Read every value from the
 > `steelbore-color-palette` skill's `assets/steelbore.toml`** — it carries all
-> fourteen palettes, all 31 themes, and every measured matrix. Never mix tokens
+> fourteen palettes, all 47 themes, and every measured matrix. Never mix tokens
 > across palettes (§11.4).
 >
-> **Color-vision-deficiency siblings (v2.18).** `steelbore-cvd`,
-> `steelbore-navywhite-cvd` and their `-cvd-high-contrast` readings
-> (`[meta] cvd-set`) are §11.1.1 siblings, not palettes. Emit them wherever the
+> **Color-vision-deficiency siblings (v2.18, extended v2.20).** The twenty
+> `<base>-cvd` / `<base>-cvd-high-contrast` themes in `[meta] cvd-set` — one
+> pair for every conforming base except the CVD-native Umbra — are §11.1.1
+> siblings, not palettes. Emit them wherever the
 > platform has room for more than one theme (§11.6.1: SHOULD register), with
 > their `extended` roles (`info`, `diff-*`) mapped to the platform's own
 > info/diff colors and their `[themes.<slug>.ansi]` table as the terminal
 > palette. Their WezTerm schemes already ship in `steelbore-color-palette`'s
 > `assets/wezterm/` — copy those rather than re-deriving them.
 >
-> **CVD-native palettes (v2.19).** `steelbore-umbra` and its `-high-contrast`
+> **CVD-native palettes (v2.19).** `steelbore-umbra-cvd` and its `-high-contrast`
 > sibling (`[meta] cvd-native`) pass the same CVD gate on their own tokens. They
 > are ordinary registered palettes — emit them with the rest of the set — and,
 > like the siblings, carry `extended` and `ansi` tables and ship WezTerm

@@ -386,7 +386,8 @@ a GitHub release. Nobody runs it by hand in the normal flow:
 
 ## Palette CVD tooling (`tools/steelbore-cvd/`, `check-palette-cvd.py`)
 
-Standard §11.1.1 (v2.18) defines color-vision-deficiency (CVD) siblings —
+Standard §11.1.1 (v2.18, extended to every conforming palette at v2.20)
+defines color-vision-deficiency (CVD) siblings —
 `<base>-cvd` and `<base>-cvd-high-contrast` — whose values live in
 `steelbore-color-palette/assets/steelbore.toml` (`[meta] cvd-set`, the
 v2.19 CVD-native palettes in `[meta] cvd-native`,
@@ -408,7 +409,12 @@ v2.19 CVD-native palettes in `[meta] cvd-native`,
   python3 .github/check-palette-cvd.py . --export > /tmp/cvd.toml
   cargo run --release --manifest-path tools/steelbore-cvd/Cargo.toml -- check /tmp/cvd.toml
   ```
-  Both must agree; after any palette change run both.
+  Both must agree; after any palette change run both. `search <theme>
+  <tok,tok..> --target 13` stops rewarding separation past the given ΔE and
+  then minimises the summed CIEDE2000 drift of the free tokens from their
+  starting colours — use it to reach the gate with the least change to a
+  palette's identity. Perceived-contrast failures are hard constraints in
+  `search`, like WCAG contrast failures.
 
 ## Vendored Android skills (`android-skills/`)
 

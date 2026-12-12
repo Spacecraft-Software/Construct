@@ -5,7 +5,7 @@
 //!
 //! Commands:
 //!   check   <themes.toml> [--json] [--min-de N]     gate every theme
-//!   search  <themes.toml> <theme> <tok,tok..> [--iters N] [--seed N] [--min-cr N]
+//!   search  <themes.toml> <theme> <tok,tok..> [--iters N] [--seed N] [--min-cr N] [--target ΔE]
 //!   wezterm <themes.toml> <theme>                   emit a WezTerm colour scheme
 //!   sim     <themes.toml>                           JSON: every token under every simulation
 //!   matrix  <themes.toml>                           WCAG contrast of every role on every background
@@ -308,13 +308,17 @@ fn cmd_check(themes: &[(String, Theme)], json: bool, min_de: f64, min_cr: f64) -
 }
 
 /// Minimum gated ΔE over every pair touching the theme, or -inf if a hard
-/// contrast constraint fails.
+/// constraint fails: WCAG contrast, non-text contrast, a missing token, or
+/// perceived contrast after simulation. A candidate that reads only under
+/// normal vision is never an improvement, however well it separates.
 fn score(t: &Theme, min_cr: f64) -> f64 {
     let r = evaluate(t, 0.0, min_cr);
-    if r.failures
-        .iter()
-        .any(|f| f.starts_with("contrast") || f.starts_with("non-text") || f.starts_with("missing"))
-    {
+    if r.failures.iter().any(|f| {
+        f.starts_with("contrast")
+            || f.starts_with("non-text")
+            || f.starts_with("missing")
+            || f.contains(": perceived contrast ")
+    }) {
         return f64::NEG_INFINITY;
     }
     Sim::GATED
@@ -335,6 +339,12 @@ impl XorShift {
 
 /// Hill-climb the free tokens in OKLCH. Each free token may move at most
 /// `max_dh` degrees of hue from its starting value (faithfulness leash).
+///
+/// With `target > 0` the objective is `min(score, target) * 100` minus the
+/// summed CIEDE2000 drift of the free tokens from their starting colours:
+/// separation past the target earns nothing, so the search settles on the
+/// candidate that reaches the gate with the smallest change to the palette's
+/// identity. `target <= 0` maximises the raw score, as before.
 #[allow(clippy::too_many_arguments)]
 fn cmd_search(
     themes: &mut [(String, Theme)],
@@ -346,6 +356,7 @@ fn cmd_search(
     max_dh: f64,
     leash: f64,
     min_c: f64,
+    target: f64,
 ) -> ExitCode {
     let Some((_, t)) = themes.iter_mut().find(|(n, _)| n == name) else {
         eprintln!("[ERROR] no theme {name}");
@@ -360,8 +371,23 @@ fn cmd_search(
         return ExitCode::from(2);
     }
     let mut rng = XorShift(seed.max(1));
-    let mut best = score(t, min_cr);
-    eprintln!("[INFO] start score {best:.2}");
+    let origins: BTreeMap<String, Rgb> = start
+        .iter()
+        .map(|(k, v)| (k.clone(), oklch(v.0, v.1, v.2).expect("start in gamut")))
+        .collect();
+    let objective = |t: &Theme| -> f64 {
+        let s = score(t, min_cr);
+        if target <= 0.0 || !s.is_finite() {
+            return s;
+        }
+        let drift: f64 = origins
+            .iter()
+            .map(|(k, o)| col(t, k).map_or(f64::INFINITY, |c| de2000(c, *o)))
+            .sum();
+        s.min(target) * 100.0 - drift
+    };
+    let mut best = objective(t);
+    eprintln!("[INFO] start objective {best:.2}");
     for i in 0..iters {
         let k = &free[(rng.next() * free.len() as f64) as usize % free.len()];
         let cur = to_oklch(col(t, k).unwrap());
@@ -381,14 +407,17 @@ fn cmd_search(
             continue;
         }
         let old = t.insert(k.clone(), cand.hex()).unwrap();
-        let s = score(t, min_cr);
+        let s = objective(t);
         if s >= best {
             best = s;
         } else {
             t.insert(k.clone(), old);
         }
     }
-    eprintln!("[INFO] final score {best:.2}");
+    eprintln!(
+        "[INFO] final objective {best:.2}, gate score {:.2}",
+        score(t, min_cr)
+    );
     for k in free {
         println!("{k} = \"{}\"", t[k]);
     }
@@ -542,6 +571,7 @@ fn main() -> ExitCode {
                 flag(&args, "--max-dh", 45.0),
                 flag(&args, "--leash", 20.0),
                 flag(&args, "--min-c", 0.10),
+                flag(&args, "--target", 0.0),
             )
         }
         "wezterm" => match args.get(2) {

@@ -36,7 +36,7 @@ website: https://Construct.SpacecraftSoftware.org/
 > (§11.4). Also registered: `steelbore-classic`, `steelbore-blue`,
 > `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`
 > (light canvas), `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`,
-> `steelbore-green`, `steelbore-greenalt` and `steelbore-umbra` (CVD-native).
+> `steelbore-green`, `steelbore-greenalt` and `steelbore-umbra-cvd` (CVD-native).
 > Two **fidelity
 > palettes** — `solarized-dark`
 > and `solarized-light` — are registered verbatim but are **non-conforming**

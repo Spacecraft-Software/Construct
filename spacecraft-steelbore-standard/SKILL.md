@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.19 (§11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, requirements, V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes + §11.6 system theme; §18 accessibility; §17 progress reports; §3.3 security-by-design) so
+  The Steelbore Standard v2.20 (§11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, requirements, V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes + §11.6 system theme; §18 accessibility; §17 progress reports; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.19 | **Date:** 2026-12-11 | **Author:** Mohamed Hammad
+**Version:** 2.20 | **Date:** 2026-12-12 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
@@ -310,8 +310,9 @@ The rules that gate everyday work, and hold without loading the reference:
 - **Fidelity palettes are not adoptable.** The §11.5 Solarized pair is
   registered for interoperability only and ships no high-contrast sibling.
 - **Color-vision deficiency is a sibling, not a palette (v2.18).**
-  `<base>-cvd` and `<base>-cvd-high-contrast` (§11.1.1) exist for Modern and
-  NavyWhite, selected by `cvd = true` in the theme declaration or a pinned
+  `<base>-cvd` and `<base>-cvd-high-contrast` (§11.1.1) exist for every
+  conforming palette except the CVD-native Umbra — Modern and NavyWhite since
+  v2.18, the other eight since v2.20 — selected by `cvd = true` in the theme declaration or a pinned
   slug — never by default and never by `--accessible`. They are gated by
   Machado (2009) simulation, CIEDE2000 ≥12 (the maintainer's threshold, not
   WCAG) and contrast before *and* after simulation; the §18.2.1 status tags

@@ -113,7 +113,7 @@ record the ratios.
 default; a project may declare `steelbore-classic`, `steelbore-blue`,
 `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`,
 `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`,
-`steelbore-green`, `steelbore-greenalt`, or `steelbore-umbra` in its `README.md`.
+`steelbore-green`, `steelbore-greenalt`, or `steelbore-umbra-cvd` in its `README.md`.
 **Audit against that palette's own canvas and surfaces** — reference values for all twelve, plus every
 `<slug>-high-contrast` sibling, are in `steelbore-color-palette`'s
 `assets/steelbore.toml` — read the sibling skill's copy
@@ -192,7 +192,7 @@ def contrast(a: str, b: str) -> float:
       underline or sigil.
 - [ ] If the application honors `cvd = true`, it resolves `<base>-cvd`, or
       `<base>-cvd-high-contrast` together with accessible mode or platform
-      high contrast; a CVD-native base (`steelbore-umbra`) resolves to itself
+      high contrast; a CVD-native base (`steelbore-umbra-cvd`) resolves to itself
       or its `-high-contrast` sibling; a base without a sibling falls through
       and `--verbose` says so; `NO_COLOR` still wins.
 - [ ] `cvd = true` is never inferred from an OS color filter or from
