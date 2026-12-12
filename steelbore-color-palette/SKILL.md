@@ -1,7 +1,7 @@
 ---
 name: steelbore-color-palette
 description: >
-  The single source for the Steelbore palette family (§11, last amended v2.19)
+  The single source for the Steelbore palette family (§11, last amended v2.20)
   — fourteen palettes, their hex tokens, WCAG contrast matrices, the §11.1
   role-token contract, every §11.1.1 variant (high contrast, mono, the -cvd
   color-vision-deficiency siblings), and the §11.6 system-theme contract.
@@ -26,7 +26,7 @@ website: https://Construct.SpacecraftSoftware.org/
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
-> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.19 —
+> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.20 —
 > is the normative text; this skill is its canonical machine-readable mirror and
 > the **only** place palette hexes should be read from. The version cited is the
 > one in which §11 last *changed*, not the current document version: a release
@@ -193,15 +193,19 @@ Maps roles to conventional ANSI slots (success→green, error→red,
 warning→yellow, structure→blue, focus→reverse-video), deferring hue entirely
 to the user's terminal palette.
 
-### Color-vision-deficiency siblings (v2.18)
+### Color-vision-deficiency siblings (v2.18, extended v2.20)
 
 **`<base>-cvd`** and **`<base>-cvd-high-contrast`** are siblings for users with
 color-vision deficiency (CVD) — selected by `cvd = true` in the theme
 declaration or a pinned slug, never by default and never by `--accessible`.
-Four ship, listed in `[meta] cvd-set`: `steelbore-cvd`,
-`steelbore-cvd-high-contrast`, `steelbore-navywhite-cvd`,
-`steelbore-navywhite-cvd-high-contrast`. `[resolution.cvd]` maps each base to
-its sibling; a base with no sibling falls through to its own themes.
+Twenty ship, listed in `[meta] cvd-set`: a `-cvd` / `-cvd-high-contrast` pair
+for each of the ten conforming bases that need one — Modern and NavyWhite
+(v2.18), then Blue, Magnetar, Biolume, Tokyo Night, Hanzo Steel,
+BlackPinkPanther, Green and Green Alt (v2.20). `[resolution.cvd]` maps each
+base to its sibling; a base with no sibling falls through to its own themes.
+None is defined for `steelbore-mono` (achromatic — hue carries nothing),
+Classic (legacy six-role contract, §11.2), the §11.5 fidelity palettes
+(recorded verbatim), or the CVD-native Umbra (it is its own reading).
 
 - **Same canvas and surfaces as the base**; only tokens that collapse under
   simulated CVD change. Dark: `accent` → Spectra Sky (Plasma Orange drops to
@@ -211,6 +215,14 @@ its sibling; a base with no sibling falls through to its own themes.
   `error` → Garnet Deep, `warning` → Umber Deep. The `-high-contrast` readings
   take their own lifts from the TOML — never the non-CVD lifts, which
   re-collapse the pairs the sibling separates.
+- **v2.20 siblings.** Each keeps its base's canvas, surfaces and as many role
+  tokens as the gate allows; every changed hex is a named swatch in its base's
+  `[palettes.<base>]` table, commented "cvd siblings only" or "`<slug>` only".
+  Notable moves: Blue's †restricted Electric Blue accent becomes Ion Blue,
+  which passes AA as text; **Hanzo Steel's** accent, structure and warning
+  were all golds that merge under CVD, so its `-cvd` accent lifts to Pale
+  Gold, structure moves to Citron Steel and warning to Tsuba Bronze; Green
+  and Green Alt move `structure` off the green axis that `success` occupies.
 - **Extra roles.** Each sibling also binds `[themes.<slug>.extended]` (`info`,
   `diff-add`, `diff-remove`, `diff-change`) and `[themes.<slug>.ansi]`
   (`color0`–`color15`; red/green/blue alias error/success/accent).
@@ -337,9 +349,9 @@ Colors ship with type: **Share Tech Mono** (headings) and **Inconsolata**
 
 | File | What it is |
 |------|------------|
-| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all fourteen, `[themes.*]` (31 themes: twelve conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the four CVD siblings with their `extended`/`ansi` tables — the CVD-native Umbra carries those tables too), `[cvd]` (the §11.1.1 gate parameters), `[meta] cvd-set` / `cvd-native`, `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
+| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all fourteen, `[themes.*]` (47 themes: twelve conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the twenty CVD siblings with their `extended`/`ansi` tables — the CVD-native Umbra carries those tables too), `[cvd]` (the §11.1.1 gate parameters), `[meta] cvd-set` / `cvd-native`, `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
 | [`assets/steelbore.scm`](assets/steelbore.scm) | **Generated** Guile mirror of `steelbore.toml` — module `(steelbore)`, exporting `steelbore-meta`, `steelbore-themes`, `steelbore-resolution`, and the `steelbore-theme-ref` / `steelbore-polarity` / `steelbore-counterpart` accessors (each raising on an unknown slug, per §11.6.5's evaluate-time validation). Exists because Guix evaluates system configuration in plain Guile and Guile has no TOML reader; Nix reads the TOML directly and needs no mirror. **Never edit it** — regenerate with `python3 .github/generate-steelbore-scm.py`; CI fails on drift. |
-| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every CVD-gated theme — the four CVD siblings and the two Umbra themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
+| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every CVD-gated theme — the twenty CVD siblings and the two Umbra themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
 | [`assets/spacecraft.css`](assets/spacecraft.css) | The canonical Spacecraft HTML theme for `texi2any --css-include`. The copies in `standard/` and `spacecraft-texinfo-document/assets/` are synced derivatives — edit this one first, keep all three byte-identical. |
 
 ## Where application rules live

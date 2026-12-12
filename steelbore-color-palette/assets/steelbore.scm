@@ -14,7 +14,7 @@
 ; read, never retyped. Editing this file instead of the TOML defeats the
 ; entire point: there would be two sources, and they would drift.
 ;
-; Palette contract version 3.7.0 — The Steelbore Standard §11 (v2.19).
+; Palette contract version 3.8.0 — The Steelbore Standard §11 (v2.20).
 
 (define-module (steelbore)
   #:export (steelbore-meta
@@ -26,9 +26,9 @@
 
 ;;; Metadata (§11 [meta]).
 (define steelbore-meta
-  `((version . "3.7.0")
-    (date . "2026-12-11T00:00:00Z")
-    (standard . "The Steelbore Standard §11 (v2.19)")
+  `((version . "3.8.0")
+    (date . "2026-12-12T00:00:00Z")
+    (standard . "The Steelbore Standard §11 (v2.20)")
     (default-theme . "steelbore")
     (default-dark-theme . "steelbore")
     (default-light-theme . "steelbore-navywhite")
@@ -38,7 +38,7 @@
     ;; §11.6.1 — the themes every application MUST register.
     (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-umbra" "steelbore-umbra-high-contrast" "steelbore-mono"))
     ;; §11.1.1 / §11.6.1 (v2.18) — the CVD siblings (SHOULD register).
-    (cvd-set . ("steelbore-cvd" "steelbore-cvd-high-contrast" "steelbore-navywhite-cvd" "steelbore-navywhite-cvd-high-contrast"))
+    (cvd-set . ("steelbore-cvd" "steelbore-cvd-high-contrast" "steelbore-navywhite-cvd" "steelbore-navywhite-cvd-high-contrast" "steelbore-blue-cvd" "steelbore-blue-cvd-high-contrast" "steelbore-magnetar-cvd" "steelbore-magnetar-cvd-high-contrast" "steelbore-biolume-cvd" "steelbore-biolume-cvd-high-contrast" "tokyonight-cvd" "tokyonight-cvd-high-contrast" "steelbore-hanzosteel-cvd" "steelbore-hanzosteel-cvd-high-contrast" "steelbore-blackpinkpanther-cvd" "steelbore-blackpinkpanther-cvd-high-contrast" "steelbore-green-cvd" "steelbore-green-cvd-high-contrast" "steelbore-greenalt-cvd" "steelbore-greenalt-cvd-high-contrast"))
     ;; §11.1.1 (v2.19) — CVD-native themes: no sibling, gated like the cvd-set.
     (cvd-native . ("steelbore-umbra" "steelbore-umbra-high-contrast"))))
 
@@ -107,6 +107,36 @@
       ("focus" . "#B6FF3B")
       ("border" . "#00F0FF")
       ))
+    ("steelbore-biolume-cvd"
+     .
+     (
+      ("background" . "#0C1A2B")
+      ("surface" . "#1B2630")
+      ("surface-alt" . "#05070A")
+      ("foreground" . "#C7D2D9")
+      ("accent" . "#B6FF3B")
+      ("structure" . "#00F0FF")
+      ("success" . "#00B39A")
+      ("error" . "#F46867")
+      ("warning" . "#EDC88C")
+      ("focus" . "#B6FF3B")
+      ("border" . "#00F0FF")
+      ))
+    ("steelbore-biolume-cvd-high-contrast"
+     .
+     (
+      ("background" . "#0C1A2B")
+      ("surface" . "#1B2630")
+      ("surface-alt" . "#05070A")
+      ("foreground" . "#C7D2D9")
+      ("accent" . "#B6FF3B")
+      ("structure" . "#00F0FF")
+      ("success" . "#39BEB0")
+      ("error" . "#F8817D")
+      ("warning" . "#F9DAA6")
+      ("focus" . "#B6FF3B")
+      ("border" . "#00F0FF")
+      ))
     ("steelbore-biolume-high-contrast"
      .
      (
@@ -137,6 +167,36 @@
       ("focus" . "#F400A1")
       ("border" . "#FF46AA")
       ))
+    ("steelbore-blackpinkpanther-cvd"
+     .
+     (
+      ("background" . "#000000")
+      ("surface" . "#2E0020")
+      ("surface-alt" . "#18000E")
+      ("foreground" . "#FFFFFF")
+      ("accent" . "#F634AC")
+      ("structure" . "#FF30A2")
+      ("success" . "#6CEFB5")
+      ("error" . "#EE8C75")
+      ("warning" . "#FFC857")
+      ("focus" . "#F400A1")
+      ("border" . "#FF30A2")
+      ))
+    ("steelbore-blackpinkpanther-cvd-high-contrast"
+     .
+     (
+      ("background" . "#000000")
+      ("surface" . "#2E0020")
+      ("surface-alt" . "#18000E")
+      ("foreground" . "#FFFFFF")
+      ("accent" . "#FF73D3")
+      ("structure" . "#FF7AC9")
+      ("success" . "#5BE49B")
+      ("error" . "#FF5F50")
+      ("warning" . "#FFC43C")
+      ("focus" . "#FF5FC0")
+      ("border" . "#FF7AC9")
+      ))
     ("steelbore-blackpinkpanther-high-contrast"
      .
      (
@@ -166,6 +226,36 @@
       ("warning" . "#FFC857")
       ("focus" . "#FF8A4B")
       ("border" . "#3390FF")
+      ))
+    ("steelbore-blue-cvd"
+     .
+     (
+      ("background" . "#0A1024")
+      ("surface" . "#0F1728")
+      ("surface-alt" . "#1B2436")
+      ("foreground" . "#E6F0FF")
+      ("accent" . "#5C82FF")
+      ("structure" . "#3390FF")
+      ("success" . "#28C796")
+      ("error" . "#FF6B6B")
+      ("warning" . "#FFC857")
+      ("focus" . "#FF8A4B")
+      ("border" . "#3390FF")
+      ))
+    ("steelbore-blue-cvd-high-contrast"
+     .
+     (
+      ("background" . "#0A1024")
+      ("surface" . "#0F1728")
+      ("surface-alt" . "#1B2436")
+      ("foreground" . "#E6F0FF")
+      ("accent" . "#79B4FF")
+      ("structure" . "#66A3FF")
+      ("success" . "#70AE59")
+      ("error" . "#FF99A3")
+      ("warning" . "#FFCF5E")
+      ("focus" . "#FF8A4B")
+      ("border" . "#66A3FF")
       ))
     ("steelbore-blue-high-contrast"
      .
@@ -247,6 +337,36 @@
       ("focus" . "#E8FFF0")
       ("border" . "#1CA152")
       ))
+    ("steelbore-green-cvd"
+     .
+     (
+      ("background" . "#0D0208")
+      ("surface" . "#08180C")
+      ("surface-alt" . "#030303")
+      ("foreground" . "#00FF41")
+      ("accent" . "#E8FFF0")
+      ("structure" . "#22975B")
+      ("success" . "#76A519")
+      ("error" . "#FB7081")
+      ("warning" . "#FFC857")
+      ("focus" . "#E8FFF0")
+      ("border" . "#22975B")
+      ))
+    ("steelbore-green-cvd-high-contrast"
+     .
+     (
+      ("background" . "#0D0208")
+      ("surface" . "#08180C")
+      ("surface-alt" . "#030303")
+      ("foreground" . "#00FF41")
+      ("accent" . "#E8FFF0")
+      ("structure" . "#81E1AE")
+      ("success" . "#00B81C")
+      ("error" . "#DB7A95")
+      ("warning" . "#FFD86E")
+      ("focus" . "#E8FFF0")
+      ("border" . "#81E1AE")
+      ))
     ("steelbore-green-high-contrast"
      .
      (
@@ -277,6 +397,36 @@
       ("focus" . "#00FF41")
       ("border" . "#1CA152")
       ))
+    ("steelbore-greenalt-cvd"
+     .
+     (
+      ("background" . "#0D0208")
+      ("surface" . "#08180C")
+      ("surface-alt" . "#030303")
+      ("foreground" . "#D7F5E0")
+      ("accent" . "#02FE14")
+      ("structure" . "#598A4F")
+      ("success" . "#00AD15")
+      ("error" . "#FC7881")
+      ("warning" . "#F9D7A4")
+      ("focus" . "#00FF41")
+      ("border" . "#598A4F")
+      ))
+    ("steelbore-greenalt-cvd-high-contrast"
+     .
+     (
+      ("background" . "#0D0208")
+      ("surface" . "#08180C")
+      ("surface-alt" . "#030303")
+      ("foreground" . "#D7F5E0")
+      ("accent" . "#04FD07")
+      ("structure" . "#8DC9AD")
+      ("success" . "#03B004")
+      ("error" . "#FF7A7F")
+      ("warning" . "#FFE3A8")
+      ("focus" . "#00FF41")
+      ("border" . "#8DC9AD")
+      ))
     ("steelbore-greenalt-high-contrast"
      .
      (
@@ -306,6 +456,36 @@
       ("warning" . "#F7D02A")
       ("focus" . "#FCD612")
       ("border" . "#F4B900")
+      ))
+    ("steelbore-hanzosteel-cvd"
+     .
+     (
+      ("background" . "#000000")
+      ("surface" . "#1C1811")
+      ("surface-alt" . "#0C0A06")
+      ("foreground" . "#F5F0E6")
+      ("accent" . "#FFF68F")
+      ("structure" . "#D7DE4C")
+      ("success" . "#79FBCB")
+      ("error" . "#F0544A")
+      ("warning" . "#D2BA87")
+      ("focus" . "#FCD612")
+      ("border" . "#D7DE4C")
+      ))
+    ("steelbore-hanzosteel-cvd-high-contrast"
+     .
+     (
+      ("background" . "#000000")
+      ("surface" . "#1C1811")
+      ("surface-alt" . "#0C0A06")
+      ("foreground" . "#F5F0E6")
+      ("accent" . "#FFF898")
+      ("structure" . "#B69917")
+      ("success" . "#6AEEC0")
+      ("error" . "#FD8986")
+      ("warning" . "#ECC706")
+      ("focus" . "#FCD612")
+      ("border" . "#B69917")
       ))
     ("steelbore-hanzosteel-high-contrast"
      .
@@ -348,6 +528,36 @@
       ("structure" . "#FC8AFF")
       ("success" . "#5BE49B")
       ("error" . "#FF6B6B")
+      ("warning" . "#FFC857")
+      ("focus" . "#FDBBFF")
+      ("border" . "#FC8AFF")
+      ))
+    ("steelbore-magnetar-cvd"
+     .
+     (
+      ("background" . "#141418")
+      ("surface" . "#1E1E22")
+      ("surface-alt" . "#28282D")
+      ("foreground" . "#FFFFFF")
+      ("accent" . "#E445FF")
+      ("structure" . "#FC8AFF")
+      ("success" . "#65E6A9")
+      ("error" . "#FF6B6B")
+      ("warning" . "#FFC857")
+      ("focus" . "#FDBBFF")
+      ("border" . "#FC8AFF")
+      ))
+    ("steelbore-magnetar-cvd-high-contrast"
+     .
+     (
+      ("background" . "#141418")
+      ("surface" . "#1E1E22")
+      ("surface-alt" . "#28282D")
+      ("foreground" . "#FFFFFF")
+      ("accent" . "#F07BFF")
+      ("structure" . "#FC8AFF")
+      ("success" . "#6CF2B8")
+      ("error" . "#FD7B7C")
       ("warning" . "#FFC857")
       ("focus" . "#FDBBFF")
       ("border" . "#FC8AFF")
@@ -485,6 +695,36 @@
       ("focus" . "#7DCFFF")
       ("border" . "#BB9AF7")
       ))
+    ("tokyonight-cvd"
+     .
+     (
+      ("background" . "#1A1B26")
+      ("surface" . "#24283B")
+      ("surface-alt" . "#16161E")
+      ("foreground" . "#C0CAF5")
+      ("accent" . "#7AA2F7")
+      ("structure" . "#BB9AF7")
+      ("success" . "#B3E364")
+      ("error" . "#E77998")
+      ("warning" . "#C3A270")
+      ("focus" . "#7DCFFF")
+      ("border" . "#BB9AF7")
+      ))
+    ("tokyonight-cvd-high-contrast"
+     .
+     (
+      ("background" . "#1A1B26")
+      ("surface" . "#24283B")
+      ("surface-alt" . "#16161E")
+      ("foreground" . "#C0CAF5")
+      ("accent" . "#97B6F9")
+      ("structure" . "#BB9AF7")
+      ("success" . "#BBEE64")
+      ("error" . "#F998AA")
+      ("warning" . "#C4AE71")
+      ("focus" . "#7DCFFF")
+      ("border" . "#BB9AF7")
+      ))
     ("tokyonight-high-contrast"
      .
      (
@@ -549,8 +789,16 @@
      .
      (
       ("steelbore" . "steelbore-cvd")
+      ("steelbore-biolume" . "steelbore-biolume-cvd")
+      ("steelbore-blackpinkpanther" . "steelbore-blackpinkpanther-cvd")
+      ("steelbore-blue" . "steelbore-blue-cvd")
+      ("steelbore-green" . "steelbore-green-cvd")
+      ("steelbore-greenalt" . "steelbore-greenalt-cvd")
+      ("steelbore-hanzosteel" . "steelbore-hanzosteel-cvd")
+      ("steelbore-magnetar" . "steelbore-magnetar-cvd")
       ("steelbore-navywhite" . "steelbore-navywhite-cvd")
       ("steelbore-umbra" . "steelbore-umbra")
+      ("tokyonight" . "tokyonight-cvd")
       ))))
 
 ;;; Accessors. Each raises rather than returning #f for an unknown slug:

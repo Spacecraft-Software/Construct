@@ -202,9 +202,16 @@ the user selects, never a new default, brand, or §11.4 palette.
 - **Naming.** `<base>-cvd` is the CVD sibling of `<base>`; `<base>-cvd-high-contrast`
   its high-contrast reading, rendered when the user asked for both (§11.6.3 stage 2).
   A sibling keeps its base's canvas and both surfaces verbatim.
-- **Coverage at v2.18:** `steelbore` and `steelbore-navywhite` (the dark and light
-  defaults), so a §11.6.2 switch keeps the property. A palette with no sibling falls
-  through to its base plus the §18.2.1 tags.
+- **Coverage (v2.18, extended v2.20):** v2.18 covered `steelbore` and
+  `steelbore-navywhite` (the dark and light defaults), so a §11.6.2 switch keeps
+  the property; v2.20 adds `steelbore-blue`, `steelbore-magnetar`,
+  `steelbore-biolume`, `tokyonight`, `steelbore-hanzosteel`,
+  `steelbore-blackpinkpanther`, `steelbore-green` and `steelbore-greenalt` —
+  twenty sibling themes. None exists for `steelbore-mono` (achromatic),
+  `steelbore-classic` (legacy six-role contract, §11.2), the §11.5 fidelity
+  palettes (verbatim, never adopted), or a CVD-native palette (its own CVD
+  reading). A palette with no sibling falls through to its base plus the
+  §18.2.1 tags.
 - **Not brand colors.** Every hex a sibling introduces is accessibility-derived, like
   a lift, and may not be used outside it. Values live in `steelbore.toml`;
   `[meta] cvd-set` lists the siblings and `[resolution.cvd]` maps base → sibling.
@@ -228,7 +235,7 @@ the user selects, never a new default, brand, or §11.4 palette.
 | **Contrast** | WCAG 2.2: text roles ≥4.5:1 on canvas and both surfaces, ≥7:1 on the canvas for `-cvd-high-contrast` or a CVD-native `-high-contrast`; `focus`/`border` ≥3:1; ANSI 1–15 ≥4.5:1 on canvas (slot 0 exempt; on a light canvas also fill slots 7, 15) |
 | **Perceived contrast** | The WCAG ratio of the *simulated* pair, every gated simulation: ≥4.5:1 on canvas, ≥3:1 on surfaces |
 
-**The four siblings** (token names; ratios vs each sibling's canvas — values in `steelbore.toml`):
+**The v2.18 siblings** (token names; ratios vs each sibling's canvas — values in `steelbore.toml`):
 
 | Role | `steelbore-cvd` | `-cvd-high-contrast` | `steelbore-navywhite-cvd` | `-cvd-high-contrast` |
 |---|---|---|---|---|
@@ -249,6 +256,30 @@ the user selects, never a new default, brand, or §11.4 palette.
   `success` under tritanopia; the light sibling uses Lunar Indigo and a lightness ladder.
 - **What it does not fix:** achromatopsia (worst pairs ΔE00 ≈1). Simulation is a
   model, not a person — §18.2.1's tags stay mandatory in every theme.
+
+**The v2.20 siblings** (token names; the roles that move against the base theme;
+worst gated ΔE00 `-cvd` / `-cvd-high-contrast` — values in `steelbore.toml`,
+every new hex a named swatch in its base palette):
+
+| Base | `-cvd` changes | `-cvd-high-contrast` changes | Worst ΔE00 |
+|------|----------------|------------------------------|------------|
+| `steelbore-blue` | accent Ion Blue, success Nebula Teal | accent Azure Bright, structure Azure Hue, success Aurora Moss, error Ember Rose, warning Solar Amber Lift | 12.8 / 13.0 |
+| `steelbore-magnetar` | success Mint Pulse | accent Magenta Lift, success Mint Pulse Lift, error Ember Glow | 13.1 / 12.4 |
+| `steelbore-biolume` | error Ember Coral, warning Solar Sand | success Biolume Teal Lift, error Ember Coral Lift, warning Solar Sand Lift | 12.2 / 13.0 |
+| `tokyonight` | success Bamboo Green, error Sakura Rose, warning Lantern Bronze | accent Tokyo Blue Lift, success Bamboo Lift, error Sakura Lift, warning Lantern Bronze Lift | 13.0 / 12.2 |
+| `steelbore-hanzosteel` | accent Pale Gold, structure Citron Steel, success Jade Signal, error Crimson Glint, warning Tsuba Bronze | accent Pale Gold Lift, structure Antique Gold, success Jade Edge, error Crimson Glint Lift, warning Forged Gold | 13.0 / 13.0 |
+| `steelbore-blackpinkpanther` | accent Spotlight Pink, structure Flamingo Flash, success Mint Glow, error Peach Ember | accent Spotlight Lift, structure Flamingo Flash Lift, error Runway Coral, warning Marquee Amber, focus Hot Pink Lift | 13.1 / 13.0 |
+| `steelbore-green` | structure Lucky Jade, success Chartreuse Code, error Signal Rose | structure Lucky Mint, success Cascade Lift, error Signal Mauve, warning Solar Amber Bright | 13.0 / 13.0 |
+| `steelbore-greenalt` | accent Erin Prime, structure Moss Code, error Rain Rose, warning Rain Sand | accent Erin Prime Lift, structure Rain Sage, success Cascade Code, error Rain Rose Lift, warning Rain Sand Lift | 13.0 / 13.0 |
+
+- **Hanzo Steel's accent turns pale.** Its accent, structure and warning are all
+  golds that merge under protanopia and deuteranopia; the `-cvd` accent lifts to
+  Pale Gold, structure moves toward citron, warning drops to a bronze — the
+  largest identity change in the set.
+- **Blue loses its restriction.** The `-cvd` accent, Ion Blue, clears 4.5:1 on all
+  three backgrounds, so the sibling has none of Electric Blue's † pairings.
+- **Green and Green Alt** move `structure` off the green axis `success` holds
+  (the two merge under tritanopia).
 
 
 ### §11.2 — Steelbore Classic Color Palette
@@ -533,7 +564,7 @@ one-palette rule governs only the first.
 | Obligation | Themes | Why |
 |---|---|---|
 | **MUST register** | The eleven conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt`, `steelbore-umbra` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-three themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
-| **SHOULD register** | The CVD siblings in `[meta] cvd-set` (§11.1.1) — at v2.18 `steelbore-cvd`, `steelbore-cvd-high-contrast`, `steelbore-navywhite-cvd`, `steelbore-navywhite-cvd-high-contrast` | They make `cvd = true` answerable; an app that registers none still resolves — the CVD signal falls through (§11.6.3) and the §18.2.1 tags carry status |
+| **SHOULD register** | The CVD siblings in `[meta] cvd-set` (§11.1.1) — twenty since v2.20: a `<base>-cvd` and `<base>-cvd-high-contrast` for each of `steelbore`, `steelbore-navywhite` (v2.18), `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt` (v2.20) | They make `cvd = true` answerable; an app that registers none still resolves — the CVD signal falls through (§11.6.3) and the §18.2.1 tags carry status |
 | **MAY register** | `steelbore-classic`, `steelbore-classic-high-contrast` | Classic keeps the legacy six-role contract (§11.2), defines no surface class, and carries an `info` token that is not one of §11.1's eleven roles — registrable only by an app that implements that contract too |
 | **MUST NOT register** | A §11.5 fidelity palette, except as an explicitly user-selectable extra | §11.5 bars adoption; this section is not a route around it |
 
