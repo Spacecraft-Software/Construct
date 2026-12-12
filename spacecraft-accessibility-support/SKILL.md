@@ -128,7 +128,7 @@ variants are additive siblings, never replacements.
 (`steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
 `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`,
-`steelbore-greenalt`, `steelbore-umbra`), accessible mode selects
+`steelbore-greenalt`, `steelbore-umbra-cvd`), accessible mode selects
 *that palette's* `<slug>-high-contrast` sibling — take its lifts from
 `steelbore-color-palette`'s `assets/steelbore.toml`, not from the Modern
 table below. `steelbore-mono` is palette-independent and serves all of them.
@@ -228,7 +228,7 @@ serves. The two compose; they are never merged into one switch.
   `extended` (`info`, `diff-*`) and `ansi` tables. Never stack the non-CVD
   high-contrast lifts onto a CVD sibling — lifting toward white re-collapses
   the pairs the sibling separates.
-- **CVD-native palettes (v2.19):** `steelbore-umbra` and its `-high-contrast`
+- **CVD-native palettes (v2.19):** `steelbore-umbra-cvd` and its `-high-contrast`
   sibling (`[meta] cvd-native`) pass the same gate on their own tokens and map
   to themselves in `[resolution.cvd]`. A project that wants CVD-safe color by
   default can declare Umbra under §11.4.

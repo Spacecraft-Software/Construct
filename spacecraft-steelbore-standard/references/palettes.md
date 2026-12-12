@@ -37,7 +37,7 @@ uses Modern unless its project explicitly declares an alternate under §11.4.
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | Runway Black | Dark | Alternate (§11.3) — slug reused at v2.08 |
 | `steelbore-green` | Steelbore Green | Vampire Black | Dark | Alternate (§11.3) |
 | `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Dark | Alternate (§11.3) |
-| `steelbore-umbra` | Steelbore Umbra | Umbral Black | Dark | Alternate (§11.3) — CVD-native (v2.19) |
+| `steelbore-umbra-cvd` | Steelbore Umbra | Umbral Black | Dark | Alternate (§11.3) — CVD-native (v2.19) |
 
 **Polarity** is normative content: §11.6.2 pairs a dark palette with a light one
 so an application can follow the platform's color-scheme preference.
@@ -458,7 +458,7 @@ Anchored on **Umbral Black** and **Corona Sky**.
 No restricted pairings; worst gated pair ΔE00 13.8 (`success`/`info`, tritanopia).
 Like a CVD sibling it binds `info` (= `structure`), the diff trio and the sixteen
 ANSI slots (red/green/yellow/blue alias `error`/`success`/`warning`/`accent`).
-`steelbore-umbra-high-contrast` lifts `structure`/`border` to Penumbra Blue Lift
+`steelbore-umbra-cvd-high-contrast` lifts `structure`/`border` to Penumbra Blue Lift
 (7.13:1) and `error` to Sunspot Red Lift (7.26:1); it is itself CVD-native
 (worst case 13.0).
 
@@ -508,7 +508,7 @@ ship in the canonical file, the reference name as each palette's `reference` key
 | `steelbore-blackpinkpanther` | `blackpinkpanther-color-palette` |
 | `steelbore-green` | `green-color-palette` |
 | `steelbore-greenalt` | `greenalt-color-palette` |
-| `steelbore-umbra` | `umbra-color-palette` |
+| `steelbore-umbra-cvd` | `umbra-color-palette` |
 | `solarized-dark` | `solarizeddark-color-palette` |
 | `solarized-light` | `solarizedlight-color-palette` |
 
@@ -563,7 +563,7 @@ one-palette rule governs only the first.
 
 | Obligation | Themes | Why |
 |---|---|---|
-| **MUST register** | The eleven conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt`, `steelbore-umbra` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-three themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
+| **MUST register** | The eleven conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt`, `steelbore-umbra-cvd` — each with its `-high-contrast` sibling, plus `steelbore-mono`. **Twenty-three themes** | All bind the same eleven role tokens, so a layer that reads `steelbore.toml` registers them in a loop, and a declaration can always be answered |
 | **SHOULD register** | The CVD siblings in `[meta] cvd-set` (§11.1.1) — twenty since v2.20: a `<base>-cvd` and `<base>-cvd-high-contrast` for each of `steelbore`, `steelbore-navywhite` (v2.18), `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt` (v2.20) | They make `cvd = true` answerable; an app that registers none still resolves — the CVD signal falls through (§11.6.3) and the §18.2.1 tags carry status |
 | **MAY register** | `steelbore-classic`, `steelbore-classic-high-contrast` | Classic keeps the legacy six-role contract (§11.2), defines no surface class, and carries an `info` token that is not one of §11.1's eleven roles — registrable only by an app that implements that contract too |
 | **MUST NOT register** | A §11.5 fidelity palette, except as an explicitly user-selectable extra | §11.5 bars adoption; this section is not a route around it |

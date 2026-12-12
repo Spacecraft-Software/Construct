@@ -25,7 +25,7 @@ website: https://Construct.SpacecraftSoftware.org/
 > `steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 > `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
 > `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`,
-> `steelbore-greenalt` and `steelbore-umbra`; two
+> `steelbore-greenalt` and `steelbore-umbra-cvd`; two
 > **fidelity palettes** (`solarized-dark`, `solarized-light`) are registered but
 > **non-conforming** and not adoptable (§11.5). **Read every value from the
 > `steelbore-color-palette` skill's `assets/steelbore.toml`** — it carries all
@@ -42,7 +42,7 @@ website: https://Construct.SpacecraftSoftware.org/
 > palette. Their WezTerm schemes already ship in `steelbore-color-palette`'s
 > `assets/wezterm/` — copy those rather than re-deriving them.
 >
-> **CVD-native palettes (v2.19).** `steelbore-umbra` and its `-high-contrast`
+> **CVD-native palettes (v2.19).** `steelbore-umbra-cvd` and its `-high-contrast`
 > sibling (`[meta] cvd-native`) pass the same CVD gate on their own tokens. They
 > are ordinary registered palettes — emit them with the rest of the set — and,
 > like the siblings, carry `extended` and `ansi` tables and ship WezTerm

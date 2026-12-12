@@ -33,14 +33,14 @@
     (default-dark-theme . "steelbore")
     (default-light-theme . "steelbore-navywhite")
     (mono-theme . "steelbore-mono")
-    (palette-family . ("steelbore" "steelbore-classic" "steelbore-blue" "steelbore-magnetar" "steelbore-biolume" "steelbore-navywhite" "tokyonight" "steelbore-hanzosteel" "steelbore-blackpinkpanther" "steelbore-green" "steelbore-greenalt" "steelbore-umbra"))
+    (palette-family . ("steelbore" "steelbore-classic" "steelbore-blue" "steelbore-magnetar" "steelbore-biolume" "steelbore-navywhite" "tokyonight" "steelbore-hanzosteel" "steelbore-blackpinkpanther" "steelbore-green" "steelbore-greenalt" "steelbore-umbra-cvd"))
     (fidelity-palettes . ("solarized-dark" "solarized-light"))
     ;; §11.6.1 — the themes every application MUST register.
-    (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-umbra" "steelbore-umbra-high-contrast" "steelbore-mono"))
+    (registered-set . ("steelbore" "steelbore-high-contrast" "steelbore-blue" "steelbore-blue-high-contrast" "steelbore-magnetar" "steelbore-magnetar-high-contrast" "steelbore-biolume" "steelbore-biolume-high-contrast" "steelbore-navywhite" "steelbore-navywhite-high-contrast" "tokyonight" "tokyonight-high-contrast" "steelbore-hanzosteel" "steelbore-hanzosteel-high-contrast" "steelbore-blackpinkpanther" "steelbore-blackpinkpanther-high-contrast" "steelbore-green" "steelbore-green-high-contrast" "steelbore-greenalt" "steelbore-greenalt-high-contrast" "steelbore-umbra-cvd" "steelbore-umbra-cvd-high-contrast" "steelbore-mono"))
     ;; §11.1.1 / §11.6.1 (v2.18) — the CVD siblings (SHOULD register).
     (cvd-set . ("steelbore-cvd" "steelbore-cvd-high-contrast" "steelbore-navywhite-cvd" "steelbore-navywhite-cvd-high-contrast" "steelbore-blue-cvd" "steelbore-blue-cvd-high-contrast" "steelbore-magnetar-cvd" "steelbore-magnetar-cvd-high-contrast" "steelbore-biolume-cvd" "steelbore-biolume-cvd-high-contrast" "tokyonight-cvd" "tokyonight-cvd-high-contrast" "steelbore-hanzosteel-cvd" "steelbore-hanzosteel-cvd-high-contrast" "steelbore-blackpinkpanther-cvd" "steelbore-blackpinkpanther-cvd-high-contrast" "steelbore-green-cvd" "steelbore-green-cvd-high-contrast" "steelbore-greenalt-cvd" "steelbore-greenalt-cvd-high-contrast"))
     ;; §11.1.1 (v2.19) — CVD-native themes: no sibling, gated like the cvd-set.
-    (cvd-native . ("steelbore-umbra" "steelbore-umbra-high-contrast"))))
+    (cvd-native . ("steelbore-umbra-cvd" "steelbore-umbra-cvd-high-contrast"))))
 
 ;;; Every theme, as slug -> role alist. Role names are the §11.1 tokens
 ;;; verbatim; steelbore-mono binds 4-bit ANSI names rather than hex, and
@@ -650,7 +650,7 @@
       ("focus" . "#1F4A73")
       ("border" . "#1C2433")
       ))
-    ("steelbore-umbra"
+    ("steelbore-umbra-cvd"
      .
      (
       ("background" . "#05070F")
@@ -665,7 +665,7 @@
       ("focus" . "#09C086")
       ("border" . "#5B8DEF")
       ))
-    ("steelbore-umbra-high-contrast"
+    ("steelbore-umbra-cvd-high-contrast"
      .
      (
       ("background" . "#05070F")
@@ -763,7 +763,7 @@
       ("steelbore-hanzosteel" . "dark")
       ("steelbore-magnetar" . "dark")
       ("steelbore-navywhite" . "light")
-      ("steelbore-umbra" . "dark")
+      ("steelbore-umbra-cvd" . "dark")
       ("tokyonight" . "dark")
       ))
     (pair
@@ -781,7 +781,7 @@
       ("steelbore-hanzosteel" . "steelbore-navywhite")
       ("steelbore-magnetar" . "steelbore-navywhite")
       ("steelbore-navywhite" . "steelbore")
-      ("steelbore-umbra" . "steelbore-navywhite")
+      ("steelbore-umbra-cvd" . "steelbore-navywhite")
       ("tokyonight" . "steelbore-navywhite")
       ))
     ;; §11.6.3 stage 2 (v2.18) — base palette -> its CVD sibling.
@@ -797,7 +797,7 @@
       ("steelbore-hanzosteel" . "steelbore-hanzosteel-cvd")
       ("steelbore-magnetar" . "steelbore-magnetar-cvd")
       ("steelbore-navywhite" . "steelbore-navywhite-cvd")
-      ("steelbore-umbra" . "steelbore-umbra")
+      ("steelbore-umbra-cvd" . "steelbore-umbra-cvd")
       ("tokyonight" . "tokyonight-cvd")
       ))))
 

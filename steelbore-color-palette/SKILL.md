@@ -56,7 +56,7 @@ guarantee is computed per-palette.
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | Runway Black | Alternate (§11.3.7) — **slug reused at v2.08**; was the violet palette now called Magnetar |
 | `steelbore-green` | Steelbore Green | Vampire Black | Alternate (§11.3.8) — Erin is the *foreground* |
 | `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Alternate (§11.3.9) — same colours, neutral foreground |
-| `steelbore-umbra` | Steelbore Umbra | Umbral Black | Alternate (§11.3.10) — **CVD-native** (v2.19): passes the §11.1.1 CVD gate on its own tokens |
+| `steelbore-umbra-cvd` | Steelbore Umbra | Umbral Black | Alternate (§11.3.10) — **CVD-native** (v2.19): passes the §11.1.1 CVD gate on its own tokens |
 | `solarized-dark` | Solarized Dark | base03 | **Fidelity (§11.5) — non-conforming**, not adoptable |
 | `solarized-light` | Solarized Light | base3 | **Fidelity (§11.5) — non-conforming**, not adoptable; body text 4.13:1 |
 
@@ -244,7 +244,10 @@ Classic (legacy six-role contract, §11.2), the §11.5 fidelity palettes
   its `-high-contrast` sibling). It binds the same `extended` and `ansi`
   tables (red/green/yellow/blue alias error/success/warning/accent). It is an
   ordinary §11.3 alternate otherwise: declarable under §11.4 and in the
-  must-register set. **Steelbore Umbra** is the first.
+  must-register set. **Steelbore Umbra** is the first; since v2.20 its slugs
+  carry the marker — `steelbore-umbra-cvd` and
+  `steelbore-umbra-cvd-high-contrast` (renamed from v2.19's `steelbore-umbra`,
+  a breaking slug change).
 
 ## System theme resolution & declaration (§11.6)
 
