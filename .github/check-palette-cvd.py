@@ -40,7 +40,8 @@ cvd-native`, with the parameters in the TOML's `[cvd]` table:
     is in `[meta] palette-family`, and `[resolution.cvd]` maps it to itself.
 
 Part 3 keeps the WezTerm schemes in `assets/wezterm/` byte-identical to what
-this file renders from the TOML (`--write-wezterm` regenerates them).
+this file renders from the TOML (`--write-wezterm` regenerates them): one per
+gated theme and, from v2.21, one per other theme that carries an `ansi` table.
 
 The simulation is Machado, Oliveira & Fernandes, "A Physiologically-based
 Model for Simulation of Color Vision Deficiency", IEEE TVCG 15(6) 2009,
@@ -461,7 +462,12 @@ def render_wezterm(slug: str, theme: dict) -> str:
 
 def check_wezterm(root: pathlib.Path, data: dict, write: bool) -> list[str]:
     problems: list[str] = []
-    for slug in gated_slugs(data):
+    # Every gated theme, then (v2.21) every other theme that binds a 16-colour
+    # `ansi` table — the light palettes ship terminal schemes too.
+    slugs = gated_slugs(data)
+    slugs += [s for s, t in data["themes"].items()
+              if s not in slugs and isinstance(t, dict) and "ansi" in t]
+    for slug in slugs:
         theme = data["themes"].get(slug)
         if not isinstance(theme, dict):
             continue

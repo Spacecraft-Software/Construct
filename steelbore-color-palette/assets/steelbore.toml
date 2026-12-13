@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Steelbore palette family — canonical color contract (Standard §11, last
-# amended v2.20). Fourteen palettes and 47 themes: steelbore (Modern, DEFAULT),
+# amended v2.21). Twenty-four palettes and 85 themes: steelbore (Modern, DEFAULT),
 # steelbore-classic, ten alternates (blue, magnetar, biolume, navywhite,
 # tokyonight, hanzosteel, blackpinkpanther, green, greenalt, umbra), and the two
 # §11.5 fidelity palettes (solarized-dark, solarized-light) which are registered
@@ -19,6 +19,18 @@
 # themes to steelbore-umbra-cvd and steelbore-umbra-cvd-high-contrast (from
 # steelbore-umbra / steelbore-umbra-high-contrast) — a BREAKING slug change:
 # a v2.19 pin to the old slug no longer resolves.
+#
+# v2.21 adds ten LIGHT palettes (§11.3.11), one per dark §11.1 palette:
+# steelbore-dawn (light Modern), steelbore-blue-light, steelbore-magnetar-light,
+# steelbore-biolume-light, tokyonight-light, steelbore-hanzosteel-light,
+# steelbore-blackpinkpanther-light, steelbore-green-light,
+# steelbore-greenalt-light and steelbore-umbra-cvd-light (CVD-native), each
+# with a -high-contrast reading, a 16-colour `ansi` table and a WezTerm scheme,
+# plus CVD siblings for the nine that are not CVD-native (eighteen themes).
+# They are RECOMMENDED (`[meta] light-set`, SHOULD-register), not part of the
+# MUST set, and each dark palette now pairs to its own light palette in
+# [resolution.pair]. Three light accents are RESTRICTED to large text, icons
+# and non-text UI (accent-restriction): Dawn, Biolume Light and Green Light.
 #
 # v2.08 renamed two palettes and REUSED one slug. `steelbore-blackpinkpanther`
 # now names a hot-pink palette; the violet palette it used to name is
@@ -38,7 +50,7 @@ default-theme = "steelbore"
 default-dark-theme = "steelbore"             # §11.6.2 — family dark default
 default-light-theme = "steelbore-navywhite"  # §11.6.2 — family light default
 mono-theme = "steelbore-mono"                # §11.1.1 — palette-independent
-palette-family = ["steelbore", "steelbore-classic", "steelbore-blue", "steelbore-magnetar", "steelbore-biolume", "steelbore-navywhite", "tokyonight", "steelbore-hanzosteel", "steelbore-blackpinkpanther", "steelbore-green", "steelbore-greenalt", "steelbore-umbra-cvd"]
+palette-family = ["steelbore", "steelbore-classic", "steelbore-blue", "steelbore-magnetar", "steelbore-biolume", "steelbore-navywhite", "tokyonight", "steelbore-hanzosteel", "steelbore-blackpinkpanther", "steelbore-green", "steelbore-greenalt", "steelbore-umbra-cvd", "steelbore-dawn", "steelbore-blue-light", "steelbore-magnetar-light", "steelbore-biolume-light", "tokyonight-light", "steelbore-blackpinkpanther-light", "steelbore-green-light", "steelbore-greenalt-light", "steelbore-umbra-cvd-light", "steelbore-hanzosteel-light"]
 fidelity-palettes = ["solarized-dark", "solarized-light"]  # §11.5 — registered, non-conforming
 # §11.6.1 — the twenty-three themes every application MUST register. Classic is
 # excluded: it binds the legacy six-role contract (§11.2), defines no surface
@@ -46,18 +58,21 @@ fidelity-palettes = ["solarized-dark", "solarized-light"]  # §11.5 — register
 # §11.1.1 / §11.6.1 (v2.18, extended v2.20) — the colour-vision-deficiency siblings. SHOULD be
 # registered; an application that registers none still resolves, because a
 # CVD request with no registered sibling falls through (§11.6.3 stage 2).
-cvd-set = ["steelbore-cvd", "steelbore-cvd-high-contrast", "steelbore-navywhite-cvd", "steelbore-navywhite-cvd-high-contrast", "steelbore-blue-cvd", "steelbore-blue-cvd-high-contrast", "steelbore-magnetar-cvd", "steelbore-magnetar-cvd-high-contrast", "steelbore-biolume-cvd", "steelbore-biolume-cvd-high-contrast", "tokyonight-cvd", "tokyonight-cvd-high-contrast", "steelbore-hanzosteel-cvd", "steelbore-hanzosteel-cvd-high-contrast", "steelbore-blackpinkpanther-cvd", "steelbore-blackpinkpanther-cvd-high-contrast", "steelbore-green-cvd", "steelbore-green-cvd-high-contrast", "steelbore-greenalt-cvd", "steelbore-greenalt-cvd-high-contrast"]
+cvd-set = ["steelbore-cvd", "steelbore-cvd-high-contrast", "steelbore-navywhite-cvd", "steelbore-navywhite-cvd-high-contrast", "steelbore-blue-cvd", "steelbore-blue-cvd-high-contrast", "steelbore-magnetar-cvd", "steelbore-magnetar-cvd-high-contrast", "steelbore-biolume-cvd", "steelbore-biolume-cvd-high-contrast", "tokyonight-cvd", "tokyonight-cvd-high-contrast", "steelbore-hanzosteel-cvd", "steelbore-hanzosteel-cvd-high-contrast", "steelbore-blackpinkpanther-cvd", "steelbore-blackpinkpanther-cvd-high-contrast", "steelbore-green-cvd", "steelbore-green-cvd-high-contrast", "steelbore-greenalt-cvd", "steelbore-greenalt-cvd-high-contrast", "steelbore-dawn-cvd", "steelbore-dawn-cvd-high-contrast", "steelbore-blue-light-cvd", "steelbore-blue-light-cvd-high-contrast", "steelbore-magnetar-light-cvd", "steelbore-magnetar-light-cvd-high-contrast", "steelbore-biolume-light-cvd", "steelbore-biolume-light-cvd-high-contrast", "tokyonight-light-cvd", "tokyonight-light-cvd-high-contrast", "steelbore-blackpinkpanther-light-cvd", "steelbore-blackpinkpanther-light-cvd-high-contrast", "steelbore-green-light-cvd", "steelbore-green-light-cvd-high-contrast", "steelbore-greenalt-light-cvd", "steelbore-greenalt-light-cvd-high-contrast", "steelbore-hanzosteel-light-cvd", "steelbore-hanzosteel-light-cvd-high-contrast"]
 # §11.1.1 (v2.19) — CVD-native themes: their own tokens pass the CVD method,
 # so they carry no sibling. Gated exactly like the cvd-set, and registered
 # under §11.6.1 like any alternate.
-cvd-native = ["steelbore-umbra-cvd", "steelbore-umbra-cvd-high-contrast"]
+cvd-native = ["steelbore-umbra-cvd", "steelbore-umbra-cvd-high-contrast", "steelbore-umbra-cvd-light", "steelbore-umbra-cvd-light-high-contrast"]
+# §11.6.1 (v2.21) — the light palettes and their high-contrast readings. SHOULD be
+# registered (RECOMMENDED); not part of the MUST set above.
+light-set = ["steelbore-dawn", "steelbore-dawn-high-contrast", "steelbore-blue-light", "steelbore-blue-light-high-contrast", "steelbore-magnetar-light", "steelbore-magnetar-light-high-contrast", "steelbore-biolume-light", "steelbore-biolume-light-high-contrast", "tokyonight-light", "tokyonight-light-high-contrast", "steelbore-blackpinkpanther-light", "steelbore-blackpinkpanther-light-high-contrast", "steelbore-green-light", "steelbore-green-light-high-contrast", "steelbore-greenalt-light", "steelbore-greenalt-light-high-contrast", "steelbore-umbra-cvd-light", "steelbore-umbra-cvd-light-high-contrast", "steelbore-hanzosteel-light", "steelbore-hanzosteel-light-high-contrast"]
 registered-set = ["steelbore", "steelbore-high-contrast", "steelbore-blue", "steelbore-blue-high-contrast", "steelbore-magnetar", "steelbore-magnetar-high-contrast", "steelbore-biolume", "steelbore-biolume-high-contrast", "steelbore-navywhite", "steelbore-navywhite-high-contrast", "tokyonight", "tokyonight-high-contrast", "steelbore-hanzosteel", "steelbore-hanzosteel-high-contrast", "steelbore-blackpinkpanther", "steelbore-blackpinkpanther-high-contrast", "steelbore-green", "steelbore-green-high-contrast", "steelbore-greenalt", "steelbore-greenalt-high-contrast", "steelbore-umbra-cvd", "steelbore-umbra-cvd-high-contrast", "steelbore-mono"]
-version = "3.8.0"
-date = "2026-12-12T00:00:00Z"
+version = "3.9.0"
+date = "2026-12-13T00:00:00Z"
 maintainer = "Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
 website = "https://Construct.SpacecraftSoftware.org/"
 license = "GPL-3.0-or-later"
-standard = "The Steelbore Standard §11 (v2.20)"
+standard = "The Steelbore Standard §11 (v2.21)"
 
 # -------------------------------------------------------------------------
 # §11.6 — System theme resolution. Slugs only; this table never carries a
@@ -79,13 +94,23 @@ steelbore-classic = "dark"
 steelbore-blue = "dark"
 steelbore-magnetar = "dark"
 steelbore-biolume = "dark"
-steelbore-navywhite = "light"   # the family's only light canvas (§11.3.4)
+steelbore-navywhite = "light"   # §11.3.4 — the family light default
 tokyonight = "dark"
 steelbore-hanzosteel = "dark"
 steelbore-blackpinkpanther = "dark"
 steelbore-green = "dark"
 steelbore-greenalt = "dark"
 steelbore-umbra-cvd = "dark"
+steelbore-dawn = "light"   # §11.3.11 (v2.21)
+steelbore-blue-light = "light"   # §11.3.11 (v2.21)
+steelbore-magnetar-light = "light"   # §11.3.11 (v2.21)
+steelbore-biolume-light = "light"   # §11.3.11 (v2.21)
+tokyonight-light = "light"   # §11.3.11 (v2.21)
+steelbore-blackpinkpanther-light = "light"   # §11.3.11 (v2.21)
+steelbore-green-light = "light"   # §11.3.11 (v2.21)
+steelbore-greenalt-light = "light"   # §11.3.11 (v2.21)
+steelbore-umbra-cvd-light = "light"   # §11.3.11 (v2.21)
+steelbore-hanzosteel-light = "light"   # §11.3.11 (v2.21)
 solarized-dark = "dark"         # §11.5 — recorded, not adoptable
 solarized-light = "light"       # §11.5 — recorded, not adoptable
 
@@ -106,23 +131,44 @@ steelbore-blackpinkpanther = "steelbore-blackpinkpanther-cvd"
 steelbore-green = "steelbore-green-cvd"
 steelbore-greenalt = "steelbore-greenalt-cvd"
 steelbore-umbra-cvd = "steelbore-umbra-cvd"
+steelbore-dawn = "steelbore-dawn-cvd"
+steelbore-blue-light = "steelbore-blue-light-cvd"
+steelbore-magnetar-light = "steelbore-magnetar-light-cvd"
+steelbore-biolume-light = "steelbore-biolume-light-cvd"
+tokyonight-light = "tokyonight-light-cvd"
+steelbore-blackpinkpanther-light = "steelbore-blackpinkpanther-light-cvd"
+steelbore-green-light = "steelbore-green-light-cvd"
+steelbore-greenalt-light = "steelbore-greenalt-light-cvd"
+steelbore-hanzosteel-light = "steelbore-hanzosteel-light-cvd"
+steelbore-umbra-cvd-light = "steelbore-umbra-cvd-light"
 
-# The counterpart in the other polarity. Every dark member pairs to the
-# family's only light member (§11.3.4) unless a project declares its own pair
-# in its README.md (§11.6.2).
+# The counterpart in the other polarity. From v2.21 each dark palette pairs to
+# its own light palette (§11.3.11) and back; Classic, which has no light
+# palette, still pairs to NavyWhite, and NavyWhite to Modern. A project may
+# declare its own pair in its README.md (§11.6.2).
 [resolution.pair]
-steelbore = "steelbore-navywhite"
+steelbore = "steelbore-dawn"
 steelbore-classic = "steelbore-navywhite"
-steelbore-blue = "steelbore-navywhite"
-steelbore-magnetar = "steelbore-navywhite"
-steelbore-biolume = "steelbore-navywhite"
+steelbore-blue = "steelbore-blue-light"
+steelbore-magnetar = "steelbore-magnetar-light"
+steelbore-biolume = "steelbore-biolume-light"
 steelbore-navywhite = "steelbore"
-tokyonight = "steelbore-navywhite"
-steelbore-hanzosteel = "steelbore-navywhite"
-steelbore-blackpinkpanther = "steelbore-navywhite"
-steelbore-green = "steelbore-navywhite"
-steelbore-greenalt = "steelbore-navywhite"
-steelbore-umbra-cvd = "steelbore-navywhite"
+tokyonight = "tokyonight-light"
+steelbore-hanzosteel = "steelbore-hanzosteel-light"
+steelbore-blackpinkpanther = "steelbore-blackpinkpanther-light"
+steelbore-green = "steelbore-green-light"
+steelbore-greenalt = "steelbore-greenalt-light"
+steelbore-umbra-cvd = "steelbore-umbra-cvd-light"
+steelbore-dawn = "steelbore"   # v2.21
+steelbore-blue-light = "steelbore-blue"   # v2.21
+steelbore-magnetar-light = "steelbore-magnetar"   # v2.21
+steelbore-biolume-light = "steelbore-biolume"   # v2.21
+tokyonight-light = "tokyonight"   # v2.21
+steelbore-blackpinkpanther-light = "steelbore-blackpinkpanther"   # v2.21
+steelbore-green-light = "steelbore-green"   # v2.21
+steelbore-greenalt-light = "steelbore-greenalt"   # v2.21
+steelbore-umbra-cvd-light = "steelbore-umbra-cvd"   # v2.21
+steelbore-hanzosteel-light = "steelbore-hanzosteel"   # v2.21
 solarized-dark = "solarized-light"   # §11.5 — never a §11.6.2 target
 solarized-light = "solarized-dark"   # §11.5 — never a §11.6.2 target
 
@@ -2907,6 +2953,3153 @@ cvd-native              = true
 display-name            = "Steelbore Umbra CVD High Contrast"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
+
+
+# -------------------------------------------------------------------------
+# Steelbore Dawn (§11.3.11, v2.21) — light counterpart of steelbore. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore here and back.
+# Accent Dawn Plasma #E54903 is RESTRICTED (accent-restriction): it keeps
+# the orange at 3:1+, so it is for large text, icons and non-text UI only; the
+# CVD siblings use AA accents.
+# -------------------------------------------------------------------------
+[palettes.steelbore-dawn]
+reference = "dawn-color-palette"
+"Dawn Haze" = "#ECF0F9"  # all variants (background)
+"Frost White" = "#FBFCFD"  # all variants (surface)
+"Dawn Steel" = "#DBE0EA"  # all variants (surface-alt)
+"Dawn Ink" = "#181F2E"  # all variants (foreground)
+"Dawn Plasma" = "#E54903"  # base (accent)
+"Dawn Violet" = "#6B47D8"  # base (structure)
+"Dawn Lime" = "#4B6D01"  # cvd, base (success)
+"Dawn Mars" = "#C8081B"  # base (error)
+"Dawn Magenta" = "#B21A93"  # base (warning)
+"Dawn Lime Glow" = "#628C07"  # cvd, base (focus)
+"Dawn Violet Edge" = "#8566F9"  # base (border)
+"Dawn Plasma Deep" = "#843B02"  # cvd-high-contrast, high-contrast (accent)
+"Dawn Violet Deep" = "#5A30C1"  # high-contrast (structure)
+"Dawn Lime Deep" = "#3D5805"  # high-contrast (success)
+"Dawn Mars Deep" = "#A40413"  # high-contrast (error)
+"Dawn Magenta Deep" = "#8F007B"  # high-contrast (warning)
+"Dawn Lime Glow Deep" = "#537805"  # cvd-high-contrast, high-contrast (focus)
+"Dawn Violet Edge Deep" = "#7452E3"  # high-contrast (border)
+"Dawn Garnet" = "#8C0936"  # cvd (accent)
+"Dawn Iris" = "#6940E5"  # cvd (structure, border)
+"Dawn Oxblood" = "#4C0200"  # cvd (error)
+"Dawn Orchid" = "#AF088C"  # cvd (warning)
+"Abyssal Violet" = "#1E003E"  # cvd-high-contrast (structure, border)
+"Dawn Abyss Teal" = "#003334"  # cvd-high-contrast (success)
+"Dawn Plum" = "#6A316A"  # cvd-high-contrast (error)
+"Dawn Umber" = "#3F3724"  # cvd-high-contrast (warning)
+
+[themes.steelbore-dawn]  # §11.3.11 — light counterpart of steelbore (v2.21)
+background   = "#ECF0F9"
+surface      = "#FBFCFD"
+surface-alt  = "#DBE0EA"
+foreground   = "#181F2E"
+accent       = "#E54903"
+structure    = "#6B47D8"
+success      = "#4B6D01"
+error        = "#C8081B"
+warning      = "#B21A93"
+focus        = "#628C07"
+border       = "#8566F9"
+
+[themes.steelbore-dawn.contrast.vs-background]  # vs #ECF0F9
+foreground   = "14.44:1"
+accent       = "3.48:1"
+structure    = "5.23:1"
+success      = "5.28:1"
+error        = "5.25:1"
+warning      = "5.31:1"
+focus        = "3.49:1"
+border       = "3.49:1"
+
+[themes.steelbore-dawn.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.04:1"
+accent       = "3.87:1"
+structure    = "5.81:1"
+success      = "5.86:1"
+error        = "5.83:1"
+warning      = "5.91:1"
+focus        = "3.88:1"
+border       = "3.88:1"
+
+[themes.steelbore-dawn.contrast.vs-surface-alt]  # vs #DBE0EA
+foreground   = "12.45:1"
+accent       = "3.00:1"
+structure    = "4.51:1"
+success      = "4.55:1"
+error        = "4.52:1"
+warning      = "4.58:1"
+focus        = "3.01:1"
+border       = "3.01:1"
+
+[themes.steelbore-dawn.extended]  # roles beyond §11.1's eleven
+info         = "#6B47D8"  # = structure
+diff-add     = "#4B6D01"  # = success
+diff-remove  = "#C8081B"  # = error
+diff-change  = "#B21A93"  # = warning
+
+[themes.steelbore-dawn.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181F2E"
+color1   = "#C8081B"
+color2   = "#4B6D01"
+color3   = "#B21A93"
+color4   = "#6B47D8"
+color5   = "#AF38A9"
+color6   = "#047781"
+color7   = "#DBE0EA"
+color8   = "#636C7E"
+color9   = "#B82B01"
+color10  = "#346E01"
+color11  = "#B90282"
+color12  = "#8500FB"
+color13  = "#B40296"
+color14  = "#046B7B"
+color15  = "#FBFCFD"
+
+[themes.steelbore-dawn.rules]
+display-name            = "Steelbore Dawn"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+accent-restriction = "Dawn Plasma; large-text/icon/non-text-UI only on every background (>=3:1, <4.5:1)"
+accent-on-background = "large-text-or-ui-only"  # 3.48:1
+accent-on-surface = "large-text-or-ui-only"  # 3.87:1
+accent-on-surface-alt = "large-text-or-ui-only"  # 3.00:1
+
+[themes.steelbore-dawn-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-dawn
+background   = "#ECF0F9"
+surface      = "#FBFCFD"
+surface-alt  = "#DBE0EA"
+foreground   = "#181F2E"
+accent       = "#843B02"
+structure    = "#5A30C1"
+success      = "#3D5805"
+error        = "#A40413"
+warning      = "#8F007B"
+focus        = "#537805"
+border       = "#7452E3"
+
+[themes.steelbore-dawn-high-contrast.contrast.vs-background]  # vs #ECF0F9
+foreground   = "14.44:1"
+accent       = "7.06:1"
+structure    = "7.00:1"
+success      = "7.09:1"
+error        = "7.06:1"
+warning      = "7.50:1"
+focus        = "4.54:1"
+border       = "4.53:1"
+
+[themes.steelbore-dawn-high-contrast.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.04:1"
+accent       = "7.84:1"
+structure    = "7.78:1"
+success      = "7.87:1"
+error        = "7.85:1"
+warning      = "8.33:1"
+focus        = "5.04:1"
+border       = "5.04:1"
+
+[themes.steelbore-dawn-high-contrast.contrast.vs-surface-alt]  # vs #DBE0EA
+foreground   = "12.45:1"
+accent       = "6.08:1"
+structure    = "6.04:1"
+success      = "6.11:1"
+error        = "6.09:1"
+warning      = "6.46:1"
+focus        = "3.91:1"
+border       = "3.91:1"
+
+[themes.steelbore-dawn-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#5A30C1"  # = structure
+diff-add     = "#3D5805"  # = success
+diff-remove  = "#A40413"  # = error
+diff-change  = "#8F007B"  # = warning
+
+[themes.steelbore-dawn-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181F2E"
+color1   = "#A40413"
+color2   = "#3D5805"
+color3   = "#8F007B"
+color4   = "#5A30C1"
+color5   = "#8F0E8A"
+color6   = "#025961"
+color7   = "#DBE0EA"
+color8   = "#485161"
+color9   = "#8E2001"
+color10  = "#275402"
+color11  = "#8E0168"
+color12  = "#6603C2"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#FBFCFD"
+
+[themes.steelbore-dawn-high-contrast.rules]
+display-name            = "Steelbore Dawn High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-dawn-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-dawn (v2.21)
+background   = "#ECF0F9"
+surface      = "#FBFCFD"
+surface-alt  = "#DBE0EA"
+foreground   = "#181F2E"
+accent       = "#8C0936"
+structure    = "#6940E5"
+success      = "#4B6D01"
+error        = "#4C0200"
+warning      = "#AF088C"
+focus        = "#628C07"
+border       = "#6940E5"
+
+[themes.steelbore-dawn-cvd.contrast.vs-background]  # vs #ECF0F9
+foreground   = "14.44:1"
+accent       = "8.33:1"
+structure    = "5.31:1"
+success      = "5.28:1"
+error        = "13.98:1"
+warning      = "5.69:1"
+focus        = "3.49:1"
+border       = "5.31:1"
+
+[themes.steelbore-dawn-cvd.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.04:1"
+accent       = "9.26:1"
+structure    = "5.90:1"
+success      = "5.86:1"
+error        = "15.54:1"
+warning      = "6.32:1"
+focus        = "3.88:1"
+border       = "5.90:1"
+
+[themes.steelbore-dawn-cvd.contrast.vs-surface-alt]  # vs #DBE0EA
+foreground   = "12.45:1"
+accent       = "7.19:1"
+structure    = "4.58:1"
+success      = "4.55:1"
+error        = "12.05:1"
+warning      = "4.90:1"
+focus        = "3.01:1"
+border       = "4.58:1"
+
+[themes.steelbore-dawn-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#6940E5"  # = structure
+diff-add     = "#4B6D01"  # = success
+diff-remove  = "#4C0200"  # = error
+diff-change  = "#AF088C"  # = warning
+
+[themes.steelbore-dawn-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181F2E"
+color1   = "#4C0200"  # = error
+color2   = "#4B6D01"  # = success
+color3   = "#AF088C"  # = warning
+color4   = "#8C0936"  # = accent
+color5   = "#AF38A9"
+color6   = "#047781"
+color7   = "#DBE0EA"
+color8   = "#636C7E"
+color9   = "#B82B01"
+color10  = "#447546"
+color11  = "#B21F89"
+color12  = "#8500FB"
+color13  = "#B40296"
+color14  = "#156A79"
+color15  = "#FBFCFD"
+
+[themes.steelbore-dawn-cvd.rules]
+cvd-sibling-of          = "steelbore-dawn"
+display-name            = "Steelbore Dawn CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-dawn-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-dawn (v2.21)
+background   = "#ECF0F9"
+surface      = "#FBFCFD"
+surface-alt  = "#DBE0EA"
+foreground   = "#181F2E"
+accent       = "#843B02"
+structure    = "#1E003E"
+success      = "#003334"
+error        = "#6A316A"
+warning      = "#3F3724"
+focus        = "#537805"
+border       = "#1E003E"
+
+[themes.steelbore-dawn-cvd-high-contrast.contrast.vs-background]  # vs #ECF0F9
+foreground   = "14.44:1"
+accent       = "7.06:1"
+structure    = "16.36:1"
+success      = "12.08:1"
+error        = "8.14:1"
+warning      = "10.32:1"
+focus        = "4.54:1"
+border       = "16.36:1"
+
+[themes.steelbore-dawn-cvd-high-contrast.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.04:1"
+accent       = "7.84:1"
+structure    = "18.18:1"
+success      = "13.42:1"
+error        = "9.05:1"
+warning      = "11.46:1"
+focus        = "5.04:1"
+border       = "18.18:1"
+
+[themes.steelbore-dawn-cvd-high-contrast.contrast.vs-surface-alt]  # vs #DBE0EA
+foreground   = "12.45:1"
+accent       = "6.08:1"
+structure    = "14.10:1"
+success      = "10.41:1"
+error        = "7.02:1"
+warning      = "8.89:1"
+focus        = "3.91:1"
+border       = "14.10:1"
+
+[themes.steelbore-dawn-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#1E003E"  # = structure
+diff-add     = "#003334"  # = success
+diff-remove  = "#6A316A"  # = error
+diff-change  = "#3F3724"  # = warning
+
+[themes.steelbore-dawn-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181F2E"
+color1   = "#6A316A"  # = error
+color2   = "#003334"  # = success
+color3   = "#3F3724"  # = warning
+color4   = "#843B02"  # = accent
+color5   = "#A423B9"
+color6   = "#1E5B5F"
+color7   = "#DBE0EA"
+color8   = "#485161"
+color9   = "#8E2001"
+color10  = "#3A623F"
+color11  = "#83186D"
+color12  = "#6603C2"
+color13  = "#8A0574"
+color14  = "#144E59"
+color15  = "#FBFCFD"
+
+[themes.steelbore-dawn-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-dawn"
+display-name            = "Steelbore Dawn CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Steelbore Blue Light (§11.3.11, v2.21) — light counterpart of steelbore-blue. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-blue here and back.
+# -------------------------------------------------------------------------
+[palettes.steelbore-blue-light]
+reference = "bluelight-color-palette"
+"Arctic Haze" = "#ECF0FA"  # all variants (background)
+"Frost Glass" = "#FBFCFE"  # all variants (surface)
+"Arctic Steel" = "#DBDFEB"  # all variants (surface-alt)
+"Arctic Ink" = "#181E30"  # all variants (foreground)
+"Electric Blue Deep" = "#0159DF"  # base (accent)
+"Cobalt Deep" = "#03458A"  # cvd, base (structure, border)
+"Signal Green Deep" = "#0A723C"  # base (success)
+"Ember Brick" = "#BB2A34"  # base (error)
+"Solar Bronze" = "#805D03"  # base (warning)
+"Arctic Ember" = "#CE5E15"  # cvd, base (focus)
+"Arctic Blue Edge" = "#1C7EEB"  # base (border)
+"Electric Blue Abyss" = "#0148B9"  # cvd-high-contrast, high-contrast (accent)
+"Cobalt Abyss" = "#013267"  # cvd-high-contrast, high-contrast (structure, border)
+"Signal Green Abyss" = "#055D2F"  # high-contrast (success)
+"Ember Brick Deep" = "#A40521"  # high-contrast (error)
+"Arctic Bronze" = "#684C06"  # high-contrast (warning)
+"Arctic Ember Deep" = "#B54F06"  # cvd-high-contrast, high-contrast (focus)
+"Arctic Blue Edge Deep" = "#056CD2"  # high-contrast (border)
+"Ion Blue Deep" = "#1557D8"  # cvd (accent)
+"Aurora Moss Deep" = "#394B27"  # cvd (success)
+"Ember Rose Deep" = "#A73F51"  # cvd (error)
+"Arctic Amber" = "#7B5F00"  # cvd (warning)
+"Aurora Moss Abyss" = "#222F0B"  # cvd-high-contrast (success)
+"Ember Rose Abyss" = "#8F2845"  # cvd-high-contrast (error)
+"Arctic Amber Deep" = "#674C05"  # cvd-high-contrast (warning)
+
+[themes.steelbore-blue-light]  # §11.3.11 — light counterpart of steelbore-blue (v2.21)
+background   = "#ECF0FA"
+surface      = "#FBFCFE"
+surface-alt  = "#DBDFEB"
+foreground   = "#181E30"
+accent       = "#0159DF"
+structure    = "#03458A"
+success      = "#0A723C"
+error        = "#BB2A34"
+warning      = "#805D03"
+focus        = "#CE5E15"
+border       = "#1C7EEB"
+
+[themes.steelbore-blue-light.contrast.vs-background]  # vs #ECF0FA
+foreground   = "14.53:1"
+accent       = "5.27:1"
+structure    = "8.29:1"
+success      = "5.28:1"
+error        = "5.27:1"
+warning      = "5.28:1"
+focus        = "3.52:1"
+border       = "3.52:1"
+
+[themes.steelbore-blue-light.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "5.85:1"
+structure    = "9.21:1"
+success      = "5.87:1"
+error        = "5.86:1"
+warning      = "5.87:1"
+focus        = "3.91:1"
+border       = "3.91:1"
+
+[themes.steelbore-blue-light.contrast.vs-surface-alt]  # vs #DBDFEB
+foreground   = "12.44:1"
+accent       = "4.51:1"
+structure    = "7.10:1"
+success      = "4.52:1"
+error        = "4.51:1"
+warning      = "4.52:1"
+focus        = "3.01:1"
+border       = "3.01:1"
+
+[themes.steelbore-blue-light.extended]  # roles beyond §11.1's eleven
+info         = "#03458A"  # = structure
+diff-add     = "#0A723C"  # = success
+diff-remove  = "#BB2A34"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-blue-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181E30"
+color1   = "#BB2A34"
+color2   = "#0A723C"
+color3   = "#805D03"
+color4   = "#0159DF"
+color5   = "#AF38A9"
+color6   = "#047781"
+color7   = "#DBDFEB"
+color8   = "#656C7E"
+color9   = "#C11800"
+color10  = "#036F49"
+color11  = "#775E02"
+color12  = "#3244FE"
+color13  = "#B40296"
+color14  = "#046B7B"
+color15  = "#FBFCFE"
+
+[themes.steelbore-blue-light.rules]
+display-name            = "Steelbore Blue Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-blue-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-blue-light
+background   = "#ECF0FA"
+surface      = "#FBFCFE"
+surface-alt  = "#DBDFEB"
+foreground   = "#181E30"
+accent       = "#0148B9"
+structure    = "#013267"
+success      = "#055D2F"
+error        = "#A40521"
+warning      = "#684C06"
+focus        = "#B54F06"
+border       = "#056CD2"
+
+[themes.steelbore-blue-light-high-contrast.contrast.vs-background]  # vs #ECF0FA
+foreground   = "14.53:1"
+accent       = "7.00:1"
+structure    = "11.14:1"
+success      = "7.05:1"
+error        = "7.02:1"
+warning      = "7.01:1"
+focus        = "4.51:1"
+border       = "4.51:1"
+
+[themes.steelbore-blue-light-high-contrast.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "7.78:1"
+structure    = "12.37:1"
+success      = "7.83:1"
+error        = "7.80:1"
+warning      = "7.79:1"
+focus        = "5.01:1"
+border       = "5.01:1"
+
+[themes.steelbore-blue-light-high-contrast.contrast.vs-surface-alt]  # vs #DBDFEB
+foreground   = "12.44:1"
+accent       = "6.00:1"
+structure    = "9.54:1"
+success      = "6.03:1"
+error        = "6.01:1"
+warning      = "6.01:1"
+focus        = "3.86:1"
+border       = "3.86:1"
+
+[themes.steelbore-blue-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#013267"  # = structure
+diff-add     = "#055D2F"  # = success
+diff-remove  = "#A40521"  # = error
+diff-change  = "#684C06"  # = warning
+
+[themes.steelbore-blue-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181E30"
+color1   = "#A40521"
+color2   = "#055D2F"
+color3   = "#684C06"
+color4   = "#0148B9"
+color5   = "#8F0E8A"
+color6   = "#025961"
+color7   = "#DBDFEB"
+color8   = "#4A5061"
+color9   = "#951102"
+color10  = "#025537"
+color11  = "#5A4703"
+color12  = "#2702F0"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#FBFCFE"
+
+[themes.steelbore-blue-light-high-contrast.rules]
+display-name            = "Steelbore Blue Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-blue-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-blue-light (v2.21)
+background   = "#ECF0FA"
+surface      = "#FBFCFE"
+surface-alt  = "#DBDFEB"
+foreground   = "#181E30"
+accent       = "#1557D8"
+structure    = "#03458A"
+success      = "#394B27"
+error        = "#A73F51"
+warning      = "#7B5F00"
+focus        = "#CE5E15"
+border       = "#03458A"
+
+[themes.steelbore-blue-light-cvd.contrast.vs-background]  # vs #ECF0FA
+foreground   = "14.53:1"
+accent       = "5.44:1"
+structure    = "8.29:1"
+success      = "8.33:1"
+error        = "5.30:1"
+warning      = "5.29:1"
+focus        = "3.52:1"
+border       = "8.29:1"
+
+[themes.steelbore-blue-light-cvd.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "6.04:1"
+structure    = "9.21:1"
+success      = "9.26:1"
+error        = "5.89:1"
+warning      = "5.88:1"
+focus        = "3.91:1"
+border       = "9.21:1"
+
+[themes.steelbore-blue-light-cvd.contrast.vs-surface-alt]  # vs #DBDFEB
+foreground   = "12.44:1"
+accent       = "4.66:1"
+structure    = "7.10:1"
+success      = "7.14:1"
+error        = "4.54:1"
+warning      = "4.53:1"
+focus        = "3.01:1"
+border       = "7.10:1"
+
+[themes.steelbore-blue-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#03458A"  # = structure
+diff-add     = "#394B27"  # = success
+diff-remove  = "#A73F51"  # = error
+diff-change  = "#7B5F00"  # = warning
+
+[themes.steelbore-blue-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181E30"
+color1   = "#A73F51"  # = error
+color2   = "#394B27"  # = success
+color3   = "#7B5F00"  # = warning
+color4   = "#1557D8"  # = accent
+color5   = "#A63FB5"
+color6   = "#1A6365"
+color7   = "#DBDFEB"
+color8   = "#656C7E"
+color9   = "#CF164E"
+color10  = "#06704C"
+color11  = "#6B5400"
+color12  = "#3244FE"
+color13  = "#B40296"
+color14  = "#0B6A79"
+color15  = "#FBFCFE"
+
+[themes.steelbore-blue-light-cvd.rules]
+cvd-sibling-of          = "steelbore-blue-light"
+display-name            = "Steelbore Blue Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-blue-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-blue-light (v2.21)
+background   = "#ECF0FA"
+surface      = "#FBFCFE"
+surface-alt  = "#DBDFEB"
+foreground   = "#181E30"
+accent       = "#0148B9"
+structure    = "#013267"
+success      = "#222F0B"
+error        = "#8F2845"
+warning      = "#674C05"
+focus        = "#B54F06"
+border       = "#013267"
+
+[themes.steelbore-blue-light-cvd-high-contrast.contrast.vs-background]  # vs #ECF0FA
+foreground   = "14.53:1"
+accent       = "7.00:1"
+structure    = "11.14:1"
+success      = "12.44:1"
+error        = "7.20:1"
+warning      = "7.05:1"
+focus        = "4.51:1"
+border       = "11.14:1"
+
+[themes.steelbore-blue-light-cvd-high-contrast.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "7.78:1"
+structure    = "12.37:1"
+success      = "13.83:1"
+error        = "8.00:1"
+warning      = "7.83:1"
+focus        = "5.01:1"
+border       = "12.37:1"
+
+[themes.steelbore-blue-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #DBDFEB
+foreground   = "12.44:1"
+accent       = "6.00:1"
+structure    = "9.54:1"
+success      = "10.66:1"
+error        = "6.17:1"
+warning      = "6.03:1"
+focus        = "3.86:1"
+border       = "9.54:1"
+
+[themes.steelbore-blue-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#013267"  # = structure
+diff-add     = "#222F0B"  # = success
+diff-remove  = "#8F2845"  # = error
+diff-change  = "#674C05"  # = warning
+
+[themes.steelbore-blue-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#181E30"
+color1   = "#8F2845"  # = error
+color2   = "#222F0B"  # = success
+color3   = "#674C05"  # = warning
+color4   = "#0148B9"  # = accent
+color5   = "#832194"
+color6   = "#08494B"
+color7   = "#DBDFEB"
+color8   = "#4A5061"
+color9   = "#B01B4D"
+color10  = "#07553D"
+color11  = "#5A4703"
+color12  = "#2702F0"
+color13  = "#8A0473"
+color14  = "#00515E"
+color15  = "#FBFCFE"
+
+[themes.steelbore-blue-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-blue-light"
+display-name            = "Steelbore Blue Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Steelbore Magnetar Light (§11.3.11, v2.21) — light counterpart of steelbore-magnetar. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-magnetar here and back.
+# -------------------------------------------------------------------------
+[palettes.steelbore-magnetar-light]
+reference = "magnetarlight-color-palette"
+"Magnetar Haze" = "#EFEFF8"  # all variants (background)
+"Frost White" = "#FBFCFD"  # all variants (surface)
+"Magnetar Steel" = "#DEDEE9"  # all variants (surface-alt)
+"Magnetar Ink" = "#1E1D2D"  # all variants (foreground)
+"Magnetar Flare" = "#A901C1"  # cvd, base (accent)
+"Magnetar Core" = "#79017F"  # cvd, base (structure, border)
+"Magnetar Mint" = "#047244"  # base (success)
+"Ember Brick" = "#BB2A34"  # base (error)
+"Solar Bronze" = "#805D03"  # base (warning)
+"Magnetar Glow" = "#A669A9"  # cvd, base (focus)
+"Magnetar Edge" = "#C051C4"  # base (border)
+"Magnetar Flare Deep" = "#8C00A0"  # cvd-high-contrast, high-contrast (accent)
+"Magnetar Core Deep" = "#5B025F"  # cvd-high-contrast, high-contrast (structure, border)
+"Magnetar Mint Deep" = "#045D36"  # high-contrast (success)
+"Ember Brick Deep" = "#A40521"  # high-contrast (error)
+"Solar Bronze Deep" = "#674B05"  # high-contrast (warning)
+"Magnetar Glow Deep" = "#935896"  # cvd-high-contrast, high-contrast (focus)
+"Magnetar Edge Deep" = "#AC3DB0"  # high-contrast (border)
+"Mint Pulse Deep" = "#0B5D42"  # cvd (success)
+"Ember Glow Deep" = "#B52E54"  # cvd (error)
+"Solar Bronze Warm" = "#805D02"  # cvd (warning)
+"Mint Pulse Abyss" = "#055747"  # cvd-high-contrast (success)
+"Ember Glow Abyss" = "#A20144"  # cvd-high-contrast (error)
+"Magnetar Bronze" = "#4A3800"  # cvd-high-contrast (warning)
+
+[themes.steelbore-magnetar-light]  # §11.3.11 — light counterpart of steelbore-magnetar (v2.21)
+background   = "#EFEFF8"
+surface      = "#FBFCFD"
+surface-alt  = "#DEDEE9"
+foreground   = "#1E1D2D"
+accent       = "#A901C1"
+structure    = "#79017F"
+success      = "#047244"
+error        = "#BB2A34"
+warning      = "#805D03"
+focus        = "#A669A9"
+border       = "#C051C4"
+
+[themes.steelbore-magnetar-light.contrast.vs-background]  # vs #EFEFF8
+foreground   = "14.48:1"
+accent       = "5.31:1"
+structure    = "8.65:1"
+success      = "5.26:1"
+error        = "5.26:1"
+warning      = "5.27:1"
+focus        = "3.52:1"
+border       = "3.52:1"
+
+[themes.steelbore-magnetar-light.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.11:1"
+accent       = "5.91:1"
+structure    = "9.63:1"
+success      = "5.85:1"
+error        = "5.85:1"
+warning      = "5.87:1"
+focus        = "3.92:1"
+border       = "3.92:1"
+
+[themes.steelbore-magnetar-light.contrast.vs-surface-alt]  # vs #DEDEE9
+foreground   = "12.40:1"
+accent       = "4.54:1"
+structure    = "7.41:1"
+success      = "4.50:1"
+error        = "4.50:1"
+warning      = "4.51:1"
+focus        = "3.02:1"
+border       = "3.02:1"
+
+[themes.steelbore-magnetar-light.extended]  # roles beyond §11.1's eleven
+info         = "#79017F"  # = structure
+diff-add     = "#047244"  # = success
+diff-remove  = "#BB2A34"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-magnetar-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1E1D2D"
+color1   = "#BB2A34"
+color2   = "#047244"
+color3   = "#805D03"
+color4   = "#236CC1"
+color5   = "#AF38A9"
+color6   = "#047781"
+color7   = "#DEDEE9"
+color8   = "#6B6A7E"
+color9   = "#C11800"
+color10  = "#036F4F"
+color11  = "#775E02"
+color12  = "#004CF6"
+color13  = "#B40296"
+color14  = "#046B7B"
+color15  = "#FBFCFD"
+
+[themes.steelbore-magnetar-light.rules]
+display-name            = "Steelbore Magnetar Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-magnetar-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-magnetar-light
+background   = "#EFEFF8"
+surface      = "#FBFCFD"
+surface-alt  = "#DEDEE9"
+foreground   = "#1E1D2D"
+accent       = "#8C00A0"
+structure    = "#5B025F"
+success      = "#045D36"
+error        = "#A40521"
+warning      = "#674B05"
+focus        = "#935896"
+border       = "#AC3DB0"
+
+[themes.steelbore-magnetar-light-high-contrast.contrast.vs-background]  # vs #EFEFF8
+foreground   = "14.48:1"
+accent       = "7.01:1"
+structure    = "11.35:1"
+success      = "7.00:1"
+error        = "7.01:1"
+warning      = "7.11:1"
+focus        = "4.51:1"
+border       = "4.54:1"
+
+[themes.steelbore-magnetar-light-high-contrast.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.11:1"
+accent       = "7.80:1"
+structure    = "12.63:1"
+success      = "7.79:1"
+error        = "7.80:1"
+warning      = "7.91:1"
+focus        = "5.01:1"
+border       = "5.05:1"
+
+[themes.steelbore-magnetar-light-high-contrast.contrast.vs-surface-alt]  # vs #DEDEE9
+foreground   = "12.40:1"
+accent       = "6.00:1"
+structure    = "9.72:1"
+success      = "5.99:1"
+error        = "6.00:1"
+warning      = "6.08:1"
+focus        = "3.86:1"
+border       = "3.89:1"
+
+[themes.steelbore-magnetar-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#5B025F"  # = structure
+diff-add     = "#045D36"  # = success
+diff-remove  = "#A40521"  # = error
+diff-change  = "#674B05"  # = warning
+
+[themes.steelbore-magnetar-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1E1D2D"
+color1   = "#A40521"
+color2   = "#045D36"
+color3   = "#674B05"
+color4   = "#024F9C"
+color5   = "#8F0E8A"
+color6   = "#025961"
+color7   = "#DEDEE9"
+color8   = "#4F4E61"
+color9   = "#940F01"
+color10  = "#04543B"
+color11  = "#5A4702"
+color12  = "#0039BF"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#FBFCFD"
+
+[themes.steelbore-magnetar-light-high-contrast.rules]
+display-name            = "Steelbore Magnetar Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-magnetar-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-magnetar-light (v2.21)
+background   = "#EFEFF8"
+surface      = "#FBFCFD"
+surface-alt  = "#DEDEE9"
+foreground   = "#1E1D2D"
+accent       = "#A901C1"
+structure    = "#79017F"
+success      = "#0B5D42"
+error        = "#B52E54"
+warning      = "#805D02"
+focus        = "#A669A9"
+border       = "#79017F"
+
+[themes.steelbore-magnetar-light-cvd.contrast.vs-background]  # vs #EFEFF8
+foreground   = "14.48:1"
+accent       = "5.31:1"
+structure    = "8.65:1"
+success      = "6.91:1"
+error        = "5.27:1"
+warning      = "5.27:1"
+focus        = "3.52:1"
+border       = "8.65:1"
+
+[themes.steelbore-magnetar-light-cvd.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.11:1"
+accent       = "5.91:1"
+structure    = "9.63:1"
+success      = "7.69:1"
+error        = "5.87:1"
+warning      = "5.87:1"
+focus        = "3.92:1"
+border       = "9.63:1"
+
+[themes.steelbore-magnetar-light-cvd.contrast.vs-surface-alt]  # vs #DEDEE9
+foreground   = "12.40:1"
+accent       = "4.54:1"
+structure    = "7.41:1"
+success      = "5.92:1"
+error        = "4.52:1"
+warning      = "4.51:1"
+focus        = "3.02:1"
+border       = "7.41:1"
+
+[themes.steelbore-magnetar-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#79017F"  # = structure
+diff-add     = "#0B5D42"  # = success
+diff-remove  = "#B52E54"  # = error
+diff-change  = "#805D02"  # = warning
+
+[themes.steelbore-magnetar-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1E1D2D"
+color1   = "#B52E54"  # = error
+color2   = "#0B5D42"  # = success
+color3   = "#805D02"  # = warning
+color4   = "#A901C1"  # = accent
+color5   = "#AC3BAC"
+color6   = "#367473"
+color7   = "#DEDEE9"
+color8   = "#6B6A7E"
+color9   = "#C11800"
+color10  = "#0C745B"
+color11  = "#5D3E2F"
+color12  = "#044CF6"
+color13  = "#B40296"
+color14  = "#156976"
+color15  = "#FBFCFD"
+
+[themes.steelbore-magnetar-light-cvd.rules]
+cvd-sibling-of          = "steelbore-magnetar-light"
+display-name            = "Steelbore Magnetar Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-magnetar-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-magnetar-light (v2.21)
+background   = "#EFEFF8"
+surface      = "#FBFCFD"
+surface-alt  = "#DEDEE9"
+foreground   = "#1E1D2D"
+accent       = "#8C00A0"
+structure    = "#5B025F"
+success      = "#055747"
+error        = "#A20144"
+warning      = "#4A3800"
+focus        = "#935896"
+border       = "#5B025F"
+
+[themes.steelbore-magnetar-light-cvd-high-contrast.contrast.vs-background]  # vs #EFEFF8
+foreground   = "14.48:1"
+accent       = "7.01:1"
+structure    = "11.35:1"
+success      = "7.47:1"
+error        = "7.00:1"
+warning      = "9.89:1"
+focus        = "4.51:1"
+border       = "11.35:1"
+
+[themes.steelbore-magnetar-light-cvd-high-contrast.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.11:1"
+accent       = "7.80:1"
+structure    = "12.63:1"
+success      = "8.31:1"
+error        = "7.79:1"
+warning      = "11.01:1"
+focus        = "5.01:1"
+border       = "12.63:1"
+
+[themes.steelbore-magnetar-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #DEDEE9
+foreground   = "12.40:1"
+accent       = "6.00:1"
+structure    = "9.72:1"
+success      = "6.39:1"
+error        = "5.99:1"
+warning      = "8.47:1"
+focus        = "3.86:1"
+border       = "9.72:1"
+
+[themes.steelbore-magnetar-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#5B025F"  # = structure
+diff-add     = "#055747"  # = success
+diff-remove  = "#A20144"  # = error
+diff-change  = "#4A3800"  # = warning
+
+[themes.steelbore-magnetar-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1E1D2D"
+color1   = "#A20144"  # = error
+color2   = "#055747"  # = success
+color3   = "#4A3800"  # = warning
+color4   = "#8C00A0"  # = accent
+color5   = "#8F0E8A"
+color6   = "#205556"
+color7   = "#DEDEE9"
+color8   = "#4F4E61"
+color9   = "#9D0743"
+color10  = "#0E5C4F"
+color11  = "#493700"
+color12  = "#0239C8"
+color13  = "#840E74"
+color14  = "#0D505C"
+color15  = "#FBFCFD"
+
+[themes.steelbore-magnetar-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-magnetar-light"
+display-name            = "Steelbore Magnetar Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Steelbore Biolume Light (§11.3.11, v2.21) — light counterpart of steelbore-biolume. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-biolume here and back.
+# Accent Biolume Lime Deep #558D05 is RESTRICTED (accent-restriction): 3:1+,
+# large text, icons and non-text UI only; the CVD siblings use AA accents.
+# -------------------------------------------------------------------------
+[palettes.steelbore-biolume-light]
+reference = "biolumelight-color-palette"
+"Biolume Haze" = "#EBF1F8"  # all variants (background)
+"Frost White" = "#FBFCFD"  # all variants (surface)
+"Biolume Steel" = "#D9E0E9"  # all variants (surface-alt)
+"Biolume Ink" = "#15202D"  # all variants (foreground)
+"Biolume Lime Deep" = "#558D05"  # base (accent)
+"Biolume Cyan Deep" = "#0F5A76"  # base (structure)
+"Biolume Teal Deep" = "#0E7060"  # cvd, base (success)
+"Ember Brick" = "#BB2A34"  # base (error)
+"Solar Bronze" = "#805D03"  # base (warning)
+"Biolume Lime Glow" = "#608C08"  # cvd, base (focus)
+"Biolume Cyan Edge" = "#148C95"  # base (border)
+"Biolume Lime Abyss" = "#345A02"  # high-contrast (accent)
+"Biolume Cyan Abyss" = "#004B66"  # high-contrast (structure)
+"Biolume Teal Abyss" = "#0B5B4E"  # high-contrast (success)
+"Ember Brick Deep" = "#A40521"  # high-contrast (error)
+"Solar Umber Deep" = "#694C07"  # high-contrast (warning)
+"Biolume Lime Glow Deep" = "#527907"  # cvd-high-contrast, high-contrast (focus)
+"Biolume Cyan Edge Deep" = "#077981"  # high-contrast (border)
+"Biolume Kelp" = "#1D4100"  # cvd (accent)
+"Biolume Trench" = "#06465D"  # cvd (structure, border)
+"Ember Coral Deep" = "#992742"  # cvd (error)
+"Solar Bronze Warm" = "#805D02"  # cvd (warning)
+"Biolume Kelp Lift" = "#415804"  # cvd-high-contrast (accent)
+"Biolume Abyss Blue" = "#002F61"  # cvd-high-contrast (structure, border)
+"Biolume Lagoon" = "#075B53"  # cvd-high-contrast (success)
+"Ember Coral Abyss" = "#84113E"  # cvd-high-contrast (error)
+"Biolume Silt" = "#302B00"  # cvd-high-contrast (warning)
+
+[themes.steelbore-biolume-light]  # §11.3.11 — light counterpart of steelbore-biolume (v2.21)
+background   = "#EBF1F8"
+surface      = "#FBFCFD"
+surface-alt  = "#D9E0E9"
+foreground   = "#15202D"
+accent       = "#558D05"
+structure    = "#0F5A76"
+success      = "#0E7060"
+error        = "#BB2A34"
+warning      = "#805D03"
+focus        = "#608C08"
+border       = "#148C95"
+
+[themes.steelbore-biolume-light.contrast.vs-background]  # vs #EBF1F8
+foreground   = "14.47:1"
+accent       = "3.55:1"
+structure    = "6.73:1"
+success      = "5.27:1"
+error        = "5.29:1"
+warning      = "5.30:1"
+focus        = "3.52:1"
+border       = "3.54:1"
+
+[themes.steelbore-biolume-light.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.02:1"
+accent       = "3.93:1"
+structure    = "7.45:1"
+success      = "5.83:1"
+error        = "5.85:1"
+warning      = "5.87:1"
+focus        = "3.89:1"
+border       = "3.92:1"
+
+[themes.steelbore-biolume-light.contrast.vs-surface-alt]  # vs #D9E0E9
+foreground   = "12.37:1"
+accent       = "3.04:1"
+structure    = "5.75:1"
+success      = "4.50:1"
+error        = "4.52:1"
+warning      = "4.53:1"
+focus        = "3.01:1"
+border       = "3.03:1"
+
+[themes.steelbore-biolume-light.extended]  # roles beyond §11.1's eleven
+info         = "#0F5A76"  # = structure
+diff-add     = "#0E7060"  # = success
+diff-remove  = "#BB2A34"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-biolume-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#15202D"
+color1   = "#BB2A34"
+color2   = "#0E7060"
+color3   = "#805D03"
+color4   = "#0F5A76"
+color5   = "#B039AA"
+color6   = "#047781"
+color7   = "#D9E0E9"
+color8   = "#606D7D"
+color9   = "#C11800"
+color10  = "#036D65"
+color11  = "#775E02"
+color12  = "#046794"
+color13  = "#B50097"
+color14  = "#046B7B"
+color15  = "#FBFCFD"
+
+[themes.steelbore-biolume-light.rules]
+display-name            = "Steelbore Biolume Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+accent-restriction = "Biolume Lime Deep; large-text/icon/non-text-UI only on every background (>=3:1, <4.5:1)"
+accent-on-background = "large-text-or-ui-only"  # 3.55:1
+accent-on-surface = "large-text-or-ui-only"  # 3.93:1
+accent-on-surface-alt = "large-text-or-ui-only"  # 3.04:1
+
+[themes.steelbore-biolume-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-biolume-light
+background   = "#EBF1F8"
+surface      = "#FBFCFD"
+surface-alt  = "#D9E0E9"
+foreground   = "#15202D"
+accent       = "#345A02"
+structure    = "#004B66"
+success      = "#0B5B4E"
+error        = "#A40521"
+warning      = "#694C07"
+focus        = "#527907"
+border       = "#077981"
+
+[themes.steelbore-biolume-light-high-contrast.contrast.vs-background]  # vs #EBF1F8
+foreground   = "14.47:1"
+accent       = "7.08:1"
+structure    = "8.40:1"
+success      = "7.05:1"
+error        = "7.04:1"
+warning      = "7.00:1"
+focus        = "4.51:1"
+border       = "4.55:1"
+
+[themes.steelbore-biolume-light-high-contrast.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.02:1"
+accent       = "7.84:1"
+structure    = "9.30:1"
+success      = "7.80:1"
+error        = "7.80:1"
+warning      = "7.75:1"
+focus        = "4.99:1"
+border       = "5.03:1"
+
+[themes.steelbore-biolume-light-high-contrast.contrast.vs-surface-alt]  # vs #D9E0E9
+foreground   = "12.37:1"
+accent       = "6.05:1"
+structure    = "7.18:1"
+success      = "6.02:1"
+error        = "6.02:1"
+warning      = "5.99:1"
+focus        = "3.85:1"
+border       = "3.89:1"
+
+[themes.steelbore-biolume-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#004B66"  # = structure
+diff-add     = "#0B5B4E"  # = success
+diff-remove  = "#A40521"  # = error
+diff-change  = "#694C07"  # = warning
+
+[themes.steelbore-biolume-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#15202D"
+color1   = "#A40521"
+color2   = "#0B5B4E"
+color3   = "#694C07"
+color4   = "#004B66"
+color5   = "#90108B"
+color6   = "#025961"
+color7   = "#D9E0E9"
+color8   = "#455261"
+color9   = "#951102"
+color10  = "#05534C"
+color11  = "#5B4702"
+color12  = "#024E74"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#FBFCFD"
+
+[themes.steelbore-biolume-light-high-contrast.rules]
+display-name            = "Steelbore Biolume Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-biolume-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-biolume-light (v2.21)
+background   = "#EBF1F8"
+surface      = "#FBFCFD"
+surface-alt  = "#D9E0E9"
+foreground   = "#15202D"
+accent       = "#1D4100"
+structure    = "#06465D"
+success      = "#0E7060"
+error        = "#992742"
+warning      = "#805D02"
+focus        = "#608C08"
+border       = "#06465D"
+
+[themes.steelbore-biolume-light-cvd.contrast.vs-background]  # vs #EBF1F8
+foreground   = "14.47:1"
+accent       = "10.21:1"
+structure    = "9.05:1"
+success      = "5.27:1"
+error        = "6.78:1"
+warning      = "5.30:1"
+focus        = "3.52:1"
+border       = "9.05:1"
+
+[themes.steelbore-biolume-light-cvd.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.02:1"
+accent       = "11.31:1"
+structure    = "10.01:1"
+success      = "5.83:1"
+error        = "7.51:1"
+warning      = "5.87:1"
+focus        = "3.89:1"
+border       = "10.01:1"
+
+[themes.steelbore-biolume-light-cvd.contrast.vs-surface-alt]  # vs #D9E0E9
+foreground   = "12.37:1"
+accent       = "8.73:1"
+structure    = "7.73:1"
+success      = "4.50:1"
+error        = "5.80:1"
+warning      = "4.53:1"
+focus        = "3.01:1"
+border       = "7.73:1"
+
+[themes.steelbore-biolume-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#06465D"  # = structure
+diff-add     = "#0E7060"  # = success
+diff-remove  = "#992742"  # = error
+diff-change  = "#805D02"  # = warning
+
+[themes.steelbore-biolume-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#15202D"
+color1   = "#992742"  # = error
+color2   = "#0E7060"  # = success
+color3   = "#805D02"  # = warning
+color4   = "#1D4100"  # = accent
+color5   = "#B039AA"
+color6   = "#047781"
+color7   = "#D9E0E9"
+color8   = "#606D7D"
+color9   = "#C21A00"
+color10  = "#016D66"
+color11  = "#7A6348"
+color12  = "#016FA0"
+color13  = "#B50097"
+color14  = "#09525C"
+color15  = "#FBFCFD"
+
+[themes.steelbore-biolume-light-cvd.rules]
+cvd-sibling-of          = "steelbore-biolume-light"
+display-name            = "Steelbore Biolume Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-biolume-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-biolume-light (v2.21)
+background   = "#EBF1F8"
+surface      = "#FBFCFD"
+surface-alt  = "#D9E0E9"
+foreground   = "#15202D"
+accent       = "#415804"
+structure    = "#002F61"
+success      = "#075B53"
+error        = "#84113E"
+warning      = "#302B00"
+focus        = "#527907"
+border       = "#002F61"
+
+[themes.steelbore-biolume-light-cvd-high-contrast.contrast.vs-background]  # vs #EBF1F8
+foreground   = "14.47:1"
+accent       = "7.04:1"
+structure    = "11.70:1"
+success      = "7.02:1"
+error        = "8.67:1"
+warning      = "12.55:1"
+focus        = "4.51:1"
+border       = "11.70:1"
+
+[themes.steelbore-biolume-light-cvd-high-contrast.contrast.vs-surface]  # vs #FBFCFD
+foreground   = "16.02:1"
+accent       = "7.80:1"
+structure    = "12.95:1"
+success      = "7.77:1"
+error        = "9.59:1"
+warning      = "13.90:1"
+focus        = "4.99:1"
+border       = "12.95:1"
+
+[themes.steelbore-biolume-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #D9E0E9
+foreground   = "12.37:1"
+accent       = "6.02:1"
+structure    = "10.00:1"
+success      = "6.00:1"
+error        = "7.41:1"
+warning      = "10.73:1"
+focus        = "3.85:1"
+border       = "10.00:1"
+
+[themes.steelbore-biolume-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#002F61"  # = structure
+diff-add     = "#075B53"  # = success
+diff-remove  = "#84113E"  # = error
+diff-change  = "#302B00"  # = warning
+
+[themes.steelbore-biolume-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#15202D"
+color1   = "#84113E"  # = error
+color2   = "#075B53"  # = success
+color3   = "#302B00"  # = warning
+color4   = "#415804"  # = accent
+color5   = "#8E1B91"
+color6   = "#025961"
+color7   = "#D9E0E9"
+color8   = "#455261"
+color9   = "#AE492D"
+color10  = "#05534C"
+color11  = "#483400"
+color12  = "#02639F"
+color13  = "#8B0373"
+color14  = "#004853"
+color15  = "#FBFCFD"
+
+[themes.steelbore-biolume-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-biolume-light"
+display-name            = "Steelbore Biolume Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Tokyo Night Light (§11.3.11, v2.21) — light counterpart of tokyonight. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# tokyonight here and back.
+# -------------------------------------------------------------------------
+[palettes.tokyonight-light]
+reference = "tokyonightlight-color-palette"
+"Tokyo Day Haze" = "#EEEFFA"  # all variants (background)
+"Frost Glass" = "#FBFCFE"  # all variants (surface)
+"Tokyo Day Steel" = "#DDDFEB"  # all variants (surface-alt)
+"Tokyo Day Ink" = "#1C1D30"  # all variants (foreground)
+"Tokyo Day Blue" = "#3D60AF"  # cvd, base (accent)
+"Tokyo Day Purple" = "#7352A8"  # cvd, base (structure, border)
+"Tokyo Day Green" = "#466E01"  # cvd, base (success)
+"Tokyo Day Red" = "#B03553"  # base (error)
+"Tokyo Day Amber" = "#875A01"  # base (warning)
+"Tokyo Day Cyan" = "#3387B4"  # cvd, base (focus)
+"Tokyo Day Purple Edge" = "#8F6FC8"  # base (border)
+"Tokyo Day Blue Deep" = "#2B4C99"  # cvd-high-contrast, high-contrast (accent)
+"Tokyo Day Purple Deep" = "#603E93"  # cvd-high-contrast, high-contrast (structure, border)
+"Tokyo Day Green Deep" = "#395905"  # high-contrast (success)
+"Tokyo Day Red Deep" = "#991D41"  # high-contrast (error)
+"Tokyo Day Amber Deep" = "#6E4904"  # high-contrast (warning)
+"Tokyo Day Cyan Deep" = "#1974A0"  # cvd-high-contrast, high-contrast (focus)
+"Tokyo Day Purple Edge Deep" = "#7D5CB3"  # high-contrast (border)
+"Sakura Rose Deep" = "#AF3556"  # cvd (error)
+"Lantern Bronze Deep" = "#513706"  # cvd (warning)
+"Bamboo Green Abyss" = "#1B2F00"  # cvd-high-contrast (success)
+"Sakura Rose Abyss" = "#962249"  # cvd-high-contrast (error)
+"Lantern Bronze Abyss" = "#654D07"  # cvd-high-contrast (warning)
+
+[themes.tokyonight-light]  # §11.3.11 — light counterpart of tokyonight (v2.21)
+background   = "#EEEFFA"
+surface      = "#FBFCFE"
+surface-alt  = "#DDDFEB"
+foreground   = "#1C1D30"
+accent       = "#3D60AF"
+structure    = "#7352A8"
+success      = "#466E01"
+error        = "#B03553"
+warning      = "#875A01"
+focus        = "#3387B4"
+border       = "#8F6FC8"
+
+[themes.tokyonight-light.contrast.vs-background]  # vs #EEEFFA
+foreground   = "14.48:1"
+accent       = "5.26:1"
+structure    = "5.24:1"
+success      = "5.26:1"
+error        = "5.28:1"
+warning      = "5.26:1"
+focus        = "3.49:1"
+border       = "3.48:1"
+
+[themes.tokyonight-light.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "5.86:1"
+structure    = "5.84:1"
+success      = "5.86:1"
+error        = "5.88:1"
+warning      = "5.86:1"
+focus        = "3.89:1"
+border       = "3.88:1"
+
+[themes.tokyonight-light.contrast.vs-surface-alt]  # vs #DDDFEB
+foreground   = "12.49:1"
+accent       = "4.53:1"
+structure    = "4.52:1"
+success      = "4.53:1"
+error        = "4.55:1"
+warning      = "4.53:1"
+focus        = "3.01:1"
+border       = "3.00:1"
+
+[themes.tokyonight-light.extended]  # roles beyond §11.1's eleven
+info         = "#7352A8"  # = structure
+diff-add     = "#466E01"  # = success
+diff-remove  = "#B03553"  # = error
+diff-change  = "#875A01"  # = warning
+
+[themes.tokyonight-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1C1D30"
+color1   = "#B03553"
+color2   = "#466E01"
+color3   = "#875A01"
+color4   = "#3D60AF"
+color5   = "#AF38A9"
+color6   = "#047781"
+color7   = "#DDDFEB"
+color8   = "#686A7D"
+color9   = "#C20337"
+color10  = "#296F00"
+color11  = "#7C5B03"
+color12  = "#413FFF"
+color13  = "#B40296"
+color14  = "#046B7B"
+color15  = "#FBFCFE"
+
+[themes.tokyonight-light.rules]
+display-name            = "Tokyo Night Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.tokyonight-light-high-contrast]  # §11.1.1 — accessible-mode sibling of tokyonight-light
+background   = "#EEEFFA"
+surface      = "#FBFCFE"
+surface-alt  = "#DDDFEB"
+foreground   = "#1C1D30"
+accent       = "#2B4C99"
+structure    = "#603E93"
+success      = "#395905"
+error        = "#991D41"
+warning      = "#6E4904"
+focus        = "#1974A0"
+border       = "#7D5CB3"
+
+[themes.tokyonight-light-high-contrast.contrast.vs-background]  # vs #EEEFFA
+foreground   = "14.48:1"
+accent       = "7.07:1"
+structure    = "7.04:1"
+success      = "7.05:1"
+error        = "7.04:1"
+warning      = "7.01:1"
+focus        = "4.54:1"
+border       = "4.53:1"
+
+[themes.tokyonight-light-high-contrast.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "7.88:1"
+structure    = "7.84:1"
+success      = "7.85:1"
+error        = "7.85:1"
+warning      = "7.81:1"
+focus        = "5.05:1"
+border       = "5.05:1"
+
+[themes.tokyonight-light-high-contrast.contrast.vs-surface-alt]  # vs #DDDFEB
+foreground   = "12.49:1"
+accent       = "6.10:1"
+structure    = "6.07:1"
+success      = "6.08:1"
+error        = "6.07:1"
+warning      = "6.05:1"
+focus        = "3.91:1"
+border       = "3.90:1"
+
+[themes.tokyonight-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#603E93"  # = structure
+diff-add     = "#395905"  # = success
+diff-remove  = "#991D41"  # = error
+diff-change  = "#6E4904"  # = warning
+
+[themes.tokyonight-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1C1D30"
+color1   = "#991D41"
+color2   = "#395905"
+color3   = "#6E4904"
+color4   = "#2B4C99"
+color5   = "#8F0E8A"
+color6   = "#025961"
+color7   = "#DDDFEB"
+color8   = "#4D4F61"
+color9   = "#960229"
+color10  = "#1F5400"
+color11  = "#604501"
+color12  = "#3401EB"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#FBFCFE"
+
+[themes.tokyonight-light-high-contrast.rules]
+display-name            = "Tokyo Night Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.tokyonight-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of tokyonight-light (v2.21)
+background   = "#EEEFFA"
+surface      = "#FBFCFE"
+surface-alt  = "#DDDFEB"
+foreground   = "#1C1D30"
+accent       = "#3D60AF"
+structure    = "#7352A8"
+success      = "#466E01"
+error        = "#AF3556"
+warning      = "#513706"
+focus        = "#3387B4"
+border       = "#7352A8"
+
+[themes.tokyonight-light-cvd.contrast.vs-background]  # vs #EEEFFA
+foreground   = "14.48:1"
+accent       = "5.26:1"
+structure    = "5.24:1"
+success      = "5.26:1"
+error        = "5.30:1"
+warning      = "9.67:1"
+focus        = "3.49:1"
+border       = "5.24:1"
+
+[themes.tokyonight-light-cvd.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "5.86:1"
+structure    = "5.84:1"
+success      = "5.86:1"
+error        = "5.90:1"
+warning      = "10.77:1"
+focus        = "3.89:1"
+border       = "5.84:1"
+
+[themes.tokyonight-light-cvd.contrast.vs-surface-alt]  # vs #DDDFEB
+foreground   = "12.49:1"
+accent       = "4.53:1"
+structure    = "4.52:1"
+success      = "4.53:1"
+error        = "4.57:1"
+warning      = "8.34:1"
+focus        = "3.01:1"
+border       = "4.52:1"
+
+[themes.tokyonight-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#7352A8"  # = structure
+diff-add     = "#466E01"  # = success
+diff-remove  = "#AF3556"  # = error
+diff-change  = "#513706"  # = warning
+
+[themes.tokyonight-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1C1D30"
+color1   = "#AF3556"  # = error
+color2   = "#466E01"  # = success
+color3   = "#513706"  # = warning
+color4   = "#3D60AF"  # = accent
+color5   = "#A941AE"
+color6   = "#064E50"
+color7   = "#DDDFEB"
+color8   = "#686A7D"
+color9   = "#811C39"
+color10  = "#266800"
+color11  = "#856752"
+color12  = "#413FFF"
+color13  = "#B40396"
+color14  = "#0B6A79"
+color15  = "#FBFCFE"
+
+[themes.tokyonight-light-cvd.rules]
+cvd-sibling-of          = "tokyonight-light"
+display-name            = "Tokyo Night Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.tokyonight-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of tokyonight-light (v2.21)
+background   = "#EEEFFA"
+surface      = "#FBFCFE"
+surface-alt  = "#DDDFEB"
+foreground   = "#1C1D30"
+accent       = "#2B4C99"
+structure    = "#603E93"
+success      = "#1B2F00"
+error        = "#962249"
+warning      = "#654D07"
+focus        = "#1974A0"
+border       = "#603E93"
+
+[themes.tokyonight-light-cvd-high-contrast.contrast.vs-background]  # vs #EEEFFA
+foreground   = "14.48:1"
+accent       = "7.07:1"
+structure    = "7.04:1"
+success      = "12.64:1"
+error        = "7.00:1"
+warning      = "7.01:1"
+focus        = "4.54:1"
+border       = "7.04:1"
+
+[themes.tokyonight-light-cvd-high-contrast.contrast.vs-surface]  # vs #FBFCFE
+foreground   = "16.14:1"
+accent       = "7.88:1"
+structure    = "7.84:1"
+success      = "14.08:1"
+error        = "7.80:1"
+warning      = "7.81:1"
+focus        = "5.05:1"
+border       = "7.84:1"
+
+[themes.tokyonight-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #DDDFEB
+foreground   = "12.49:1"
+accent       = "6.10:1"
+structure    = "6.07:1"
+success      = "10.89:1"
+error        = "6.04:1"
+warning      = "6.05:1"
+focus        = "3.91:1"
+border       = "6.07:1"
+
+[themes.tokyonight-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#603E93"  # = structure
+diff-add     = "#1B2F00"  # = success
+diff-remove  = "#962249"  # = error
+diff-change  = "#654D07"  # = warning
+
+[themes.tokyonight-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1C1D30"
+color1   = "#962249"  # = error
+color2   = "#1B2F00"  # = success
+color3   = "#654D07"  # = warning
+color4   = "#2B4C99"  # = accent
+color5   = "#841D90"
+color6   = "#00393B"
+color7   = "#DDDFEB"
+color8   = "#4D4F61"
+color9   = "#B6164E"
+color10  = "#29523B"
+color11  = "#634703"
+color12  = "#3401EB"
+color13  = "#8B0373"
+color14  = "#00515E"
+color15  = "#FBFCFE"
+
+[themes.tokyonight-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "tokyonight-light"
+display-name            = "Tokyo Night Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# BlackPinkPanther Light (§11.3.11, v2.21) — light counterpart of steelbore-blackpinkpanther. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-blackpinkpanther here and back.
+# -------------------------------------------------------------------------
+[palettes.steelbore-blackpinkpanther-light]
+reference = "blackpinkpantherlight-color-palette"
+"Panther Blush" = "#FDEAF2"  # all variants (background)
+"Panther Pearl" = "#FDFBFC"  # all variants (surface)
+"Panther Rose Fog" = "#EED9E2"  # all variants (surface-alt)
+"Panther Ink" = "#301423"  # all variants (foreground)
+"Panther Pink Deep" = "#BC047C"  # cvd, base (accent)
+"Panther Berry" = "#810254"  # cvd, base (structure, border)
+"Panther Mint" = "#037143"  # base (success)
+"Panther Red" = "#BB2933"  # base (error)
+"Panther Bronze" = "#7F5C00"  # base (warning)
+"Panther Neon" = "#F0039E"  # cvd, base (focus)
+"Panther Pink Edge" = "#E82B96"  # base (border)
+"Panther Pink Abyss" = "#9A0664"  # high-contrast (accent)
+"Panther Berry Deep" = "#5C023E"  # high-contrast (structure)
+"Panther Mint Deep" = "#035C36"  # high-contrast (success)
+"Panther Red Deep" = "#A30220"  # high-contrast (error)
+"Solar Bronze Deep" = "#674B05"  # cvd-high-contrast, high-contrast (warning)
+"Panther Neon Deep" = "#CF0488"  # cvd-high-contrast, high-contrast (focus)
+"Panther Pink Edge Deep" = "#D00583"  # high-contrast (border)
+"Mint Glow Deep" = "#1A721E"  # cvd (success)
+"Peach Ember Deep" = "#865257"  # cvd (error)
+"Marquee Bronze" = "#493500"  # cvd (warning)
+"Spotlight Pink Deep" = "#990466"  # cvd-high-contrast (accent)
+"Panther Plum" = "#521146"  # cvd-high-contrast (structure, border)
+"Mint Glow Abyss" = "#0E5A40"  # cvd-high-contrast (success)
+"Runway Oxblood" = "#5D0012"  # cvd-high-contrast (error)
+
+[themes.steelbore-blackpinkpanther-light]  # §11.3.11 — light counterpart of steelbore-blackpinkpanther (v2.21)
+background   = "#FDEAF2"
+surface      = "#FDFBFC"
+surface-alt  = "#EED9E2"
+foreground   = "#301423"
+accent       = "#BC047C"
+structure    = "#810254"
+success      = "#037143"
+error        = "#BB2933"
+warning      = "#7F5C00"
+focus        = "#F0039E"
+border       = "#E82B96"
+
+[themes.steelbore-blackpinkpanther-light.contrast.vs-background]  # vs #FDEAF2
+foreground   = "14.58:1"
+accent       = "5.29:1"
+structure    = "8.81:1"
+success      = "5.29:1"
+error        = "5.24:1"
+warning      = "5.31:1"
+focus        = "3.50:1"
+border       = "3.49:1"
+
+[themes.steelbore-blackpinkpanther-light.contrast.vs-surface]  # vs #FDFBFC
+foreground   = "16.30:1"
+accent       = "5.91:1"
+structure    = "9.85:1"
+success      = "5.91:1"
+error        = "5.86:1"
+warning      = "5.94:1"
+focus        = "3.91:1"
+border       = "3.91:1"
+
+[themes.steelbore-blackpinkpanther-light.contrast.vs-surface-alt]  # vs #EED9E2
+foreground   = "12.53:1"
+accent       = "4.54:1"
+structure    = "7.56:1"
+success      = "4.54:1"
+error        = "4.50:1"
+warning      = "4.56:1"
+focus        = "3.00:1"
+border       = "3.00:1"
+
+[themes.steelbore-blackpinkpanther-light.extended]  # roles beyond §11.1's eleven
+info         = "#810254"  # = structure
+diff-add     = "#037143"  # = success
+diff-remove  = "#BB2933"  # = error
+diff-change  = "#7F5C00"  # = warning
+
+[themes.steelbore-blackpinkpanther-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#301423"
+color1   = "#BB2933"
+color2   = "#037143"
+color3   = "#7F5C00"
+color4   = "#226BC0"
+color5   = "#AF38A9"
+color6   = "#047781"
+color7   = "#EED9E2"
+color8   = "#7A666F"
+color9   = "#BE1A02"
+color10  = "#026E4E"
+color11  = "#765D00"
+color12  = "#004BF5"
+color13  = "#B30095"
+color14  = "#026A7B"
+color15  = "#FDFBFC"
+
+[themes.steelbore-blackpinkpanther-light.rules]
+display-name            = "BlackPinkPanther Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-blackpinkpanther-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-blackpinkpanther-light
+background   = "#FDEAF2"
+surface      = "#FDFBFC"
+surface-alt  = "#EED9E2"
+foreground   = "#301423"
+accent       = "#9A0664"
+structure    = "#5C023E"
+success      = "#035C36"
+error        = "#A30220"
+warning      = "#674B05"
+focus        = "#CF0488"
+border       = "#D00583"
+
+[themes.steelbore-blackpinkpanther-light-high-contrast.contrast.vs-background]  # vs #FDEAF2
+foreground   = "14.58:1"
+accent       = "7.05:1"
+structure    = "11.89:1"
+success      = "7.04:1"
+error        = "7.05:1"
+warning      = "7.05:1"
+focus        = "4.53:1"
+border       = "4.52:1"
+
+[themes.steelbore-blackpinkpanther-light-high-contrast.contrast.vs-surface]  # vs #FDFBFC
+foreground   = "16.30:1"
+accent       = "7.89:1"
+structure    = "13.29:1"
+success      = "7.88:1"
+error        = "7.88:1"
+warning      = "7.88:1"
+focus        = "5.06:1"
+border       = "5.06:1"
+
+[themes.steelbore-blackpinkpanther-light-high-contrast.contrast.vs-surface-alt]  # vs #EED9E2
+foreground   = "12.53:1"
+accent       = "6.06:1"
+structure    = "10.21:1"
+success      = "6.05:1"
+error        = "6.05:1"
+warning      = "6.06:1"
+focus        = "3.89:1"
+border       = "3.88:1"
+
+[themes.steelbore-blackpinkpanther-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#5C023E"  # = structure
+diff-add     = "#035C36"  # = success
+diff-remove  = "#A30220"  # = error
+diff-change  = "#674B05"  # = warning
+
+[themes.steelbore-blackpinkpanther-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#301423"
+color1   = "#A30220"
+color2   = "#035C36"
+color3   = "#674B05"
+color4   = "#024F9C"
+color5   = "#8F0E8A"
+color6   = "#005960"
+color7   = "#EED9E2"
+color8   = "#5E4A53"
+color9   = "#940F01"
+color10  = "#03543B"
+color11  = "#5A4701"
+color12  = "#0039BE"
+color13  = "#8A0172"
+color14  = "#04505C"
+color15  = "#FDFBFC"
+
+[themes.steelbore-blackpinkpanther-light-high-contrast.rules]
+display-name            = "BlackPinkPanther Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-blackpinkpanther-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-blackpinkpanther-light (v2.21)
+background   = "#FDEAF2"
+surface      = "#FDFBFC"
+surface-alt  = "#EED9E2"
+foreground   = "#301423"
+accent       = "#BC047C"
+structure    = "#810254"
+success      = "#1A721E"
+error        = "#865257"
+warning      = "#493500"
+focus        = "#F0039E"
+border       = "#810254"
+
+[themes.steelbore-blackpinkpanther-light-cvd.contrast.vs-background]  # vs #FDEAF2
+foreground   = "14.58:1"
+accent       = "5.29:1"
+structure    = "8.81:1"
+success      = "5.25:1"
+error        = "5.43:1"
+warning      = "10.17:1"
+focus        = "3.50:1"
+border       = "8.81:1"
+
+[themes.steelbore-blackpinkpanther-light-cvd.contrast.vs-surface]  # vs #FDFBFC
+foreground   = "16.30:1"
+accent       = "5.91:1"
+structure    = "9.85:1"
+success      = "5.87:1"
+error        = "6.07:1"
+warning      = "11.37:1"
+focus        = "3.91:1"
+border       = "9.85:1"
+
+[themes.steelbore-blackpinkpanther-light-cvd.contrast.vs-surface-alt]  # vs #EED9E2
+foreground   = "12.53:1"
+accent       = "4.54:1"
+structure    = "7.56:1"
+success      = "4.51:1"
+error        = "4.66:1"
+warning      = "8.74:1"
+focus        = "3.00:1"
+border       = "7.56:1"
+
+[themes.steelbore-blackpinkpanther-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#810254"  # = structure
+diff-add     = "#1A721E"  # = success
+diff-remove  = "#865257"  # = error
+diff-change  = "#493500"  # = warning
+
+[themes.steelbore-blackpinkpanther-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#301423"
+color1   = "#865257"  # = error
+color2   = "#1A721E"  # = success
+color3   = "#493500"  # = warning
+color4   = "#BC047C"  # = accent
+color5   = "#C11BAD"
+color6   = "#03759C"
+color7   = "#EED9E2"
+color8   = "#7A666F"
+color9   = "#BE1A02"
+color10  = "#026E4E"
+color11  = "#342800"
+color12  = "#004BF5"
+color13  = "#B30095"
+color14  = "#0C6675"
+color15  = "#FDFBFC"
+
+[themes.steelbore-blackpinkpanther-light-cvd.rules]
+cvd-sibling-of          = "steelbore-blackpinkpanther-light"
+display-name            = "BlackPinkPanther Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-blackpinkpanther-light (v2.21)
+background   = "#FDEAF2"
+surface      = "#FDFBFC"
+surface-alt  = "#EED9E2"
+foreground   = "#301423"
+accent       = "#990466"
+structure    = "#521146"
+success      = "#0E5A40"
+error        = "#5D0012"
+warning      = "#674B05"
+focus        = "#CF0488"
+border       = "#521146"
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.contrast.vs-background]  # vs #FDEAF2
+foreground   = "14.58:1"
+accent       = "7.11:1"
+structure    = "11.93:1"
+success      = "7.13:1"
+error        = "12.36:1"
+warning      = "7.05:1"
+focus        = "4.53:1"
+border       = "11.93:1"
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.contrast.vs-surface]  # vs #FDFBFC
+foreground   = "16.30:1"
+accent       = "7.95:1"
+structure    = "13.34:1"
+success      = "7.98:1"
+error        = "13.83:1"
+warning      = "7.88:1"
+focus        = "5.06:1"
+border       = "13.34:1"
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #EED9E2
+foreground   = "12.53:1"
+accent       = "6.11:1"
+structure    = "10.25:1"
+success      = "6.13:1"
+error        = "10.62:1"
+warning      = "6.06:1"
+focus        = "3.89:1"
+border       = "10.25:1"
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#521146"  # = structure
+diff-add     = "#0E5A40"  # = success
+diff-remove  = "#5D0012"  # = error
+diff-change  = "#674B05"  # = warning
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#301423"
+color1   = "#5D0012"  # = error
+color2   = "#0E5A40"  # = success
+color3   = "#674B05"  # = warning
+color4   = "#990466"  # = accent
+color5   = "#8F0E8A"
+color6   = "#00393D"
+color7   = "#EED9E2"
+color8   = "#5E4A53"
+color9   = "#B54C24"
+color10  = "#05563E"
+color11  = "#4A3900"
+color12  = "#0339BD"
+color13  = "#8A0272"
+color14  = "#154E56"
+color15  = "#FDFBFC"
+
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-blackpinkpanther-light"
+display-name            = "BlackPinkPanther Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Steelbore Green Light (§11.3.11, v2.21) — light counterpart of steelbore-green. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-green here and back.
+# Accent Erin Deep #047F21 is AA on the canvas and surface and RESTRICTED on
+# surface-alt (large text, icons and non-text UI only there).
+# -------------------------------------------------------------------------
+[palettes.steelbore-green-light]
+reference = "greenlight-color-palette"
+"Matrix Paper" = "#E9F3EB"  # all variants (background)
+"Matrix White" = "#F8FDF9"  # all variants (surface)
+"Matrix Fog" = "#D7E3D9"  # all variants (surface-alt)
+"Erin Ink" = "#023608"  # all variants (foreground)
+"Erin Deep" = "#047F21"  # base (accent)
+"Matrix Jade" = "#0B6254"  # base (structure)
+"Matrix Forest" = "#044700"  # base (success)
+"Signal Brick" = "#BC2A35"  # base (error)
+"Solar Bronze" = "#805D03"  # cvd, base (warning)
+"Matrix Sage" = "#708477"  # cvd, base (focus)
+"Signal Grass" = "#059347"  # base (border)
+"Erin Abyss" = "#005E15"  # high-contrast (accent)
+"Matrix Jade Deep" = "#013632"  # cvd-high-contrast, high-contrast (structure, border)
+"Matrix Olive" = "#50541A"  # high-contrast (success)
+"Ember Brick Deep" = "#A40521"  # high-contrast (error)
+"Solar Umber Deep" = "#694C07"  # high-contrast (warning)
+"Matrix Sage Deep" = "#5E7265"  # cvd-high-contrast, high-contrast (focus)
+"Signal Grass Deep" = "#027E3C"  # high-contrast (border)
+"Lucky Jade Deep" = "#05644E"  # cvd (accent)
+"Matrix Jade Alt" = "#0B6354"  # cvd (structure, border)
+"Chartreuse Code Deep" = "#114000"  # cvd (success)
+"Signal Rose Deep" = "#BE0C55"  # cvd (error)
+"Lucky Jade Abyss" = "#28543C"  # cvd-high-contrast (accent)
+"Matrix Moss Abyss" = "#2D2D00"  # cvd-high-contrast (success)
+"Signal Mauve Deep" = "#912361"  # cvd-high-contrast (error)
+"Matrix Bronze" = "#674D05"  # cvd-high-contrast (warning)
+
+[themes.steelbore-green-light]  # §11.3.11 — light counterpart of steelbore-green (v2.21)
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#023608"
+accent       = "#047F21"
+structure    = "#0B6254"
+success      = "#044700"
+error        = "#BC2A35"
+warning      = "#805D03"
+focus        = "#708477"
+border       = "#059347"
+
+[themes.steelbore-green-light.contrast.vs-background]  # vs #E9F3EB
+foreground   = "12.05:1"
+accent       = "4.55:1"
+structure    = "6.40:1"
+success      = "9.70:1"
+error        = "5.25:1"
+warning      = "5.30:1"
+focus        = "3.52:1"
+border       = "3.51:1"
+
+[themes.steelbore-green-light.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "13.31:1"
+accent       = "5.02:1"
+structure    = "7.06:1"
+success      = "10.71:1"
+error        = "5.80:1"
+warning      = "5.86:1"
+focus        = "3.88:1"
+border       = "3.87:1"
+
+[themes.steelbore-green-light.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "10.35:1"
+accent       = "3.91:1"
+structure    = "5.50:1"
+success      = "8.33:1"
+error        = "4.51:1"
+warning      = "4.56:1"
+focus        = "3.02:1"
+border       = "3.01:1"
+
+[themes.steelbore-green-light.extended]  # roles beyond §11.1's eleven
+info         = "#0B6254"  # = structure
+diff-add     = "#044700"  # = success
+diff-remove  = "#BC2A35"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-green-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#023608"
+color1   = "#BC2A35"
+color2   = "#044700"
+color3   = "#805D03"
+color4   = "#236CC1"
+color5   = "#B039AA"
+color6   = "#067882"
+color7   = "#D7E3D9"
+color8   = "#617060"
+color9   = "#C21500"
+color10  = "#017131"
+color11  = "#775F03"
+color12  = "#004DF8"
+color13  = "#B50097"
+color14  = "#046B7B"
+color15  = "#F8FDF9"
+
+[themes.steelbore-green-light.rules]
+display-name            = "Steelbore Green Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+accent-restriction = "Erin Deep; large-text/icon/non-text-UI only on surface-alt (>=3:1, <4.5:1)"
+accent-on-surface-alt = "large-text-or-ui-only"  # 3.91:1
+
+[themes.steelbore-green-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-green-light
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#023608"
+accent       = "#005E15"
+structure    = "#013632"
+success      = "#50541A"
+error        = "#A40521"
+warning      = "#694C07"
+focus        = "#5E7265"
+border       = "#027E3C"
+
+[themes.steelbore-green-light-high-contrast.contrast.vs-background]  # vs #E9F3EB
+foreground   = "12.05:1"
+accent       = "7.08:1"
+structure    = "11.74:1"
+success      = "7.04:1"
+error        = "7.05:1"
+warning      = "7.01:1"
+focus        = "4.54:1"
+border       = "4.56:1"
+
+[themes.steelbore-green-light-high-contrast.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "13.31:1"
+accent       = "7.81:1"
+structure    = "12.96:1"
+success      = "7.78:1"
+error        = "7.78:1"
+warning      = "7.74:1"
+focus        = "5.01:1"
+border       = "5.04:1"
+
+[themes.steelbore-green-light-high-contrast.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "10.35:1"
+accent       = "6.08:1"
+structure    = "10.08:1"
+success      = "6.05:1"
+error        = "6.06:1"
+warning      = "6.02:1"
+focus        = "3.90:1"
+border       = "3.92:1"
+
+[themes.steelbore-green-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#013632"  # = structure
+diff-add     = "#50541A"  # = success
+diff-remove  = "#A40521"  # = error
+diff-change  = "#694C07"  # = warning
+
+[themes.steelbore-green-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#023608"
+color1   = "#A40521"
+color2   = "#50541A"
+color3   = "#694C07"
+color4   = "#024F9C"
+color5   = "#90108B"
+color6   = "#025961"
+color7   = "#D7E3D9"
+color8   = "#465446"
+color9   = "#951102"
+color10  = "#404F00"
+color11  = "#5B4702"
+color12  = "#013AC0"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#F8FDF9"
+
+[themes.steelbore-green-light-high-contrast.rules]
+display-name            = "Steelbore Green Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-green-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-green-light (v2.21)
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#023608"
+accent       = "#05644E"
+structure    = "#0B6354"
+success      = "#114000"
+error        = "#BE0C55"
+warning      = "#805D03"
+focus        = "#708477"
+border       = "#0B6354"
+
+[themes.steelbore-green-light-cvd.contrast.vs-background]  # vs #E9F3EB
+foreground   = "12.05:1"
+accent       = "6.29:1"
+structure    = "6.32:1"
+success      = "10.52:1"
+error        = "5.48:1"
+warning      = "5.30:1"
+focus        = "3.52:1"
+border       = "6.32:1"
+
+[themes.steelbore-green-light-cvd.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "13.31:1"
+accent       = "6.94:1"
+structure    = "6.97:1"
+success      = "11.61:1"
+error        = "6.05:1"
+warning      = "5.86:1"
+focus        = "3.88:1"
+border       = "6.97:1"
+
+[themes.steelbore-green-light-cvd.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "10.35:1"
+accent       = "5.40:1"
+structure    = "5.43:1"
+success      = "9.04:1"
+error        = "4.71:1"
+warning      = "4.56:1"
+focus        = "3.02:1"
+border       = "5.43:1"
+
+[themes.steelbore-green-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#0B6354"  # = structure
+diff-add     = "#114000"  # = success
+diff-remove  = "#BE0C55"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-green-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#023608"
+color1   = "#BE0C55"  # = error
+color2   = "#114000"  # = success
+color3   = "#805D03"  # = warning
+color4   = "#05644E"  # = accent
+color5   = "#B039AA"
+color6   = "#0071BB"
+color7   = "#D7E3D9"
+color8   = "#617060"
+color9   = "#D5194F"
+color10  = "#18754E"
+color11  = "#6F5800"
+color12  = "#004DF8"
+color13  = "#B50297"
+color14  = "#176A77"
+color15  = "#F8FDF9"
+
+[themes.steelbore-green-light-cvd.rules]
+cvd-sibling-of          = "steelbore-green-light"
+display-name            = "Steelbore Green Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-green-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-green-light (v2.21)
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#023608"
+accent       = "#28543C"
+structure    = "#013632"
+success      = "#2D2D00"
+error        = "#912361"
+warning      = "#674D05"
+focus        = "#5E7265"
+border       = "#013632"
+
+[themes.steelbore-green-light-cvd-high-contrast.contrast.vs-background]  # vs #E9F3EB
+foreground   = "12.05:1"
+accent       = "7.63:1"
+structure    = "11.74:1"
+success      = "12.43:1"
+error        = "7.06:1"
+warning      = "7.00:1"
+focus        = "4.54:1"
+border       = "11.74:1"
+
+[themes.steelbore-green-light-cvd-high-contrast.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "13.31:1"
+accent       = "8.42:1"
+structure    = "12.96:1"
+success      = "13.73:1"
+error        = "7.80:1"
+warning      = "7.73:1"
+focus        = "5.01:1"
+border       = "12.96:1"
+
+[themes.steelbore-green-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "10.35:1"
+accent       = "6.55:1"
+structure    = "10.08:1"
+success      = "10.68:1"
+error        = "6.07:1"
+warning      = "6.01:1"
+focus        = "3.90:1"
+border       = "10.08:1"
+
+[themes.steelbore-green-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#013632"  # = structure
+diff-add     = "#2D2D00"  # = success
+diff-remove  = "#912361"  # = error
+diff-change  = "#674D05"  # = warning
+
+[themes.steelbore-green-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#023608"
+color1   = "#912361"  # = error
+color2   = "#2D2D00"  # = success
+color3   = "#674D05"  # = warning
+color4   = "#28543C"  # = accent
+color5   = "#8E2BAC"
+color6   = "#00737D"
+color7   = "#D7E3D9"
+color8   = "#465446"
+color9   = "#B62E3D"
+color10  = "#404F00"
+color11  = "#2E2604"
+color12  = "#013AC0"
+color13  = "#8B0273"
+color14  = "#0F4C54"
+color15  = "#F8FDF9"
+
+[themes.steelbore-green-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-green-light"
+display-name            = "Steelbore Green Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Steelbore Green Alt Light (§11.3.11, v2.21) — light counterpart of steelbore-greenalt. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-greenalt here and back.
+# -------------------------------------------------------------------------
+[palettes.steelbore-greenalt-light]
+reference = "greenaltlight-color-palette"
+"Matrix Paper" = "#E9F3EB"  # all variants (background)
+"Matrix White" = "#F8FDF9"  # all variants (surface)
+"Matrix Fog" = "#D7E3D9"  # all variants (surface-alt)
+"Rain Ink" = "#102515"  # all variants (foreground)
+"Rain Jade" = "#007052"  # base (accent)
+"Rain Pine" = "#044A33"  # base (structure)
+"Rain Olive" = "#384700"  # base (success)
+"Signal Brick" = "#BC2A35"  # base (error)
+"Solar Bronze" = "#805D03"  # cvd, base (warning)
+"Rain Erin" = "#0C9425"  # cvd, base (focus)
+"Signal Grass" = "#059347"  # base (border)
+"Rain Jade Deep" = "#035B01"  # high-contrast (accent)
+"Rain Pine Deep" = "#033602"  # high-contrast (structure)
+"Rain Teal Deep" = "#174F48"  # high-contrast (success)
+"Ember Brick Deep" = "#A40521"  # high-contrast (error)
+"Solar Umber Deep" = "#694C07"  # high-contrast (warning)
+"Rain Erin Deep" = "#02801C"  # cvd-high-contrast, high-contrast (focus)
+"Signal Grass Deep" = "#027E3C"  # high-contrast (border)
+"Moss Code Deep" = "#076949"  # cvd (accent)
+"Rain Spruce" = "#074C39"  # cvd (structure, border)
+"Rain Olive Deep" = "#333F00"  # cvd (success)
+"Rain Rose Deep" = "#AF3074"  # cvd (error)
+"Rain Sage Deep" = "#414E38"  # cvd-high-contrast (accent)
+"Rain Spruce Abyss" = "#023100"  # cvd-high-contrast (structure, border)
+"Cascade Teal" = "#125756"  # cvd-high-contrast (success)
+"Rain Rose Abyss" = "#4C0B2A"  # cvd-high-contrast (error)
+"Rain Sand Deep" = "#5F500C"  # cvd-high-contrast (warning)
+
+[themes.steelbore-greenalt-light]  # §11.3.11 — light counterpart of steelbore-greenalt (v2.21)
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#102515"
+accent       = "#007052"
+structure    = "#044A33"
+success      = "#384700"
+error        = "#BC2A35"
+warning      = "#805D03"
+focus        = "#0C9425"
+border       = "#059347"
+
+[themes.steelbore-greenalt-light.contrast.vs-background]  # vs #E9F3EB
+foreground   = "14.25:1"
+accent       = "5.37:1"
+structure    = "9.09:1"
+success      = "8.93:1"
+error        = "5.25:1"
+warning      = "5.30:1"
+focus        = "3.50:1"
+border       = "3.51:1"
+
+[themes.steelbore-greenalt-light.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "15.73:1"
+accent       = "5.93:1"
+structure    = "10.04:1"
+success      = "9.86:1"
+error        = "5.80:1"
+warning      = "5.86:1"
+focus        = "3.87:1"
+border       = "3.87:1"
+
+[themes.steelbore-greenalt-light.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "12.24:1"
+accent       = "4.62:1"
+structure    = "7.81:1"
+success      = "7.67:1"
+error        = "4.51:1"
+warning      = "4.56:1"
+focus        = "3.01:1"
+border       = "3.01:1"
+
+[themes.steelbore-greenalt-light.extended]  # roles beyond §11.1's eleven
+info         = "#044A33"  # = structure
+diff-add     = "#384700"  # = success
+diff-remove  = "#BC2A35"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-greenalt-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#102515"
+color1   = "#BC2A35"
+color2   = "#384700"
+color3   = "#805D03"
+color4   = "#236CC1"
+color5   = "#B039AA"
+color6   = "#067882"
+color7   = "#D7E3D9"
+color8   = "#5F7062"
+color9   = "#C21500"
+color10  = "#446C01"
+color11  = "#775F03"
+color12  = "#004DF8"
+color13  = "#B50097"
+color14  = "#046B7B"
+color15  = "#F8FDF9"
+
+[themes.steelbore-greenalt-light.rules]
+display-name            = "Steelbore Green Alt Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-greenalt-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-greenalt-light
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#102515"
+accent       = "#035B01"
+structure    = "#033602"
+success      = "#174F48"
+error        = "#A40521"
+warning      = "#694C07"
+focus        = "#02801C"
+border       = "#027E3C"
+
+[themes.steelbore-greenalt-light-high-contrast.contrast.vs-background]  # vs #E9F3EB
+foreground   = "14.25:1"
+accent       = "7.39:1"
+structure    = "12.06:1"
+success      = "8.22:1"
+error        = "7.05:1"
+warning      = "7.01:1"
+focus        = "4.50:1"
+border       = "4.56:1"
+
+[themes.steelbore-greenalt-light-high-contrast.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "15.73:1"
+accent       = "8.16:1"
+structure    = "13.32:1"
+success      = "9.08:1"
+error        = "7.78:1"
+warning      = "7.74:1"
+focus        = "4.97:1"
+border       = "5.04:1"
+
+[themes.steelbore-greenalt-light-high-contrast.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "12.24:1"
+accent       = "6.35:1"
+structure    = "10.36:1"
+success      = "7.06:1"
+error        = "6.06:1"
+warning      = "6.02:1"
+focus        = "3.87:1"
+border       = "3.92:1"
+
+[themes.steelbore-greenalt-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#033602"  # = structure
+diff-add     = "#174F48"  # = success
+diff-remove  = "#A40521"  # = error
+diff-change  = "#694C07"  # = warning
+
+[themes.steelbore-greenalt-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#102515"
+color1   = "#A40521"
+color2   = "#174F48"
+color3   = "#694C07"
+color4   = "#024F9C"
+color5   = "#90108B"
+color6   = "#025961"
+color7   = "#D7E3D9"
+color8   = "#445547"
+color9   = "#951102"
+color10  = "#025351"
+color11  = "#5B4702"
+color12  = "#013AC0"
+color13  = "#8B0273"
+color14  = "#00515E"
+color15  = "#F8FDF9"
+
+[themes.steelbore-greenalt-light-high-contrast.rules]
+display-name            = "Steelbore Green Alt Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-greenalt-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-greenalt-light (v2.21)
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#102515"
+accent       = "#076949"
+structure    = "#074C39"
+success      = "#333F00"
+error        = "#AF3074"
+warning      = "#805D03"
+focus        = "#0C9425"
+border       = "#074C39"
+
+[themes.steelbore-greenalt-light-cvd.contrast.vs-background]  # vs #E9F3EB
+foreground   = "14.25:1"
+accent       = "5.91:1"
+structure    = "8.79:1"
+success      = "9.98:1"
+error        = "5.28:1"
+warning      = "5.30:1"
+focus        = "3.50:1"
+border       = "8.79:1"
+
+[themes.steelbore-greenalt-light-cvd.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "15.73:1"
+accent       = "6.53:1"
+structure    = "9.71:1"
+success      = "11.02:1"
+error        = "5.83:1"
+warning      = "5.86:1"
+focus        = "3.87:1"
+border       = "9.71:1"
+
+[themes.steelbore-greenalt-light-cvd.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "12.24:1"
+accent       = "5.08:1"
+structure    = "7.55:1"
+success      = "8.58:1"
+error        = "4.54:1"
+warning      = "4.56:1"
+focus        = "3.01:1"
+border       = "7.55:1"
+
+[themes.steelbore-greenalt-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#074C39"  # = structure
+diff-add     = "#333F00"  # = success
+diff-remove  = "#AF3074"  # = error
+diff-change  = "#805D03"  # = warning
+
+[themes.steelbore-greenalt-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#102515"
+color1   = "#AF3074"  # = error
+color2   = "#333F00"  # = success
+color3   = "#805D03"  # = warning
+color4   = "#076949"  # = accent
+color5   = "#A344B9"
+color6   = "#0070C1"
+color7   = "#D7E3D9"
+color8   = "#5F7062"
+color9   = "#8E5E56"
+color10  = "#456E03"
+color11  = "#4A3B06"
+color12  = "#004DF8"
+color13  = "#B50197"
+color14  = "#176A77"
+color15  = "#F8FDF9"
+
+[themes.steelbore-greenalt-light-cvd.rules]
+cvd-sibling-of          = "steelbore-greenalt-light"
+display-name            = "Steelbore Green Alt Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-greenalt-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-greenalt-light (v2.21)
+background   = "#E9F3EB"
+surface      = "#F8FDF9"
+surface-alt  = "#D7E3D9"
+foreground   = "#102515"
+accent       = "#414E38"
+structure    = "#023100"
+success      = "#125756"
+error        = "#4C0B2A"
+warning      = "#5F500C"
+focus        = "#02801C"
+border       = "#023100"
+
+[themes.steelbore-greenalt-light-cvd-high-contrast.contrast.vs-background]  # vs #E9F3EB
+foreground   = "14.25:1"
+accent       = "7.79:1"
+structure    = "12.82:1"
+success      = "7.33:1"
+error        = "13.31:1"
+warning      = "7.00:1"
+focus        = "4.50:1"
+border       = "12.82:1"
+
+[themes.steelbore-greenalt-light-cvd-high-contrast.contrast.vs-surface]  # vs #F8FDF9
+foreground   = "15.73:1"
+accent       = "8.61:1"
+structure    = "14.15:1"
+success      = "8.09:1"
+error        = "14.70:1"
+warning      = "7.73:1"
+focus        = "4.97:1"
+border       = "14.15:1"
+
+[themes.steelbore-greenalt-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #D7E3D9
+foreground   = "12.24:1"
+accent       = "6.70:1"
+structure    = "11.01:1"
+success      = "6.29:1"
+error        = "11.44:1"
+warning      = "6.02:1"
+focus        = "3.87:1"
+border       = "11.01:1"
+
+[themes.steelbore-greenalt-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#023100"  # = structure
+diff-add     = "#125756"  # = success
+diff-remove  = "#4C0B2A"  # = error
+diff-change  = "#5F500C"  # = warning
+
+[themes.steelbore-greenalt-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#102515"
+color1   = "#4C0B2A"  # = error
+color2   = "#125756"  # = success
+color3   = "#5F500C"  # = warning
+color4   = "#414E38"  # = accent
+color5   = "#90108B"
+color6   = "#025961"
+color7   = "#D7E3D9"
+color8   = "#445547"
+color9   = "#951102"
+color10  = "#025351"
+color11  = "#665843"
+color12  = "#013AC4"
+color13  = "#8B0273"
+color14  = "#054D58"
+color15  = "#F8FDF9"
+
+[themes.steelbore-greenalt-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-greenalt-light"
+display-name            = "Steelbore Green Alt Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Steelbore Umbra CVD Light (§11.3.11, v2.21) — light counterpart of steelbore-umbra-cvd. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-umbra-cvd here and back.
+# CVD-NATIVE like its dark counterpart: its own tokens pass the §11.1.1 CVD
+# method, so it has no sibling and [resolution.cvd] maps it to itself.
+# -------------------------------------------------------------------------
+[palettes.steelbore-umbra-cvd-light]
+reference = "umbralight-color-palette"
+"Umbra Dawn" = "#EDF0F7"  # all variants (background)
+"Umbra Glass" = "#FBFCFC"  # all variants (surface)
+"Umbra Mist" = "#DCDFE8"  # all variants (surface-alt)
+"Umbra Ink" = "#1A1F2B"  # all variants (foreground)
+"Umbra Slate" = "#47586C"  # base (accent)
+"Umbra Cobalt" = "#1C4EB3"  # base (structure, border)
+"Umbra Jade" = "#0C714E"  # base (success)
+"Umbra Rust" = "#782214"  # base (error)
+"Umbra Bronze" = "#815D02"  # base (warning)
+"Umbra Signal" = "#029164"  # base (focus)
+"Umbra Slate Deep" = "#0E5773"  # high-contrast (accent)
+"Umbra Cobalt Deep" = "#18439F"  # high-contrast (structure, border)
+"Umbra Jade Deep" = "#003A20"  # high-contrast (success)
+"Umbra Wine" = "#893145"  # high-contrast (error)
+"Umbra Bronze Deep" = "#654D0A"  # high-contrast (warning)
+"Umbra Signal Deep" = "#0E7D57"  # high-contrast (focus)
+
+[themes.steelbore-umbra-cvd-light]  # §11.3.11 — light counterpart of steelbore-umbra-cvd (v2.21); CVD-native
+background   = "#EDF0F7"
+surface      = "#FBFCFC"
+surface-alt  = "#DCDFE8"
+foreground   = "#1A1F2B"
+accent       = "#47586C"
+structure    = "#1C4EB3"
+success      = "#0C714E"
+error        = "#782214"
+warning      = "#815D02"
+focus        = "#029164"
+border       = "#1C4EB3"
+
+[themes.steelbore-umbra-cvd-light.contrast.vs-background]  # vs #EDF0F7
+foreground   = "14.44:1"
+accent       = "6.39:1"
+structure    = "6.60:1"
+success      = "5.28:1"
+error        = "9.03:1"
+warning      = "5.26:1"
+focus        = "3.52:1"
+border       = "6.60:1"
+
+[themes.steelbore-umbra-cvd-light.contrast.vs-surface]  # vs #FBFCFC
+foreground   = "16.03:1"
+accent       = "7.09:1"
+structure    = "7.32:1"
+success      = "5.86:1"
+error        = "10.03:1"
+warning      = "5.84:1"
+focus        = "3.90:1"
+border       = "7.32:1"
+
+[themes.steelbore-umbra-cvd-light.contrast.vs-surface-alt]  # vs #DCDFE8
+foreground   = "12.37:1"
+accent       = "5.47:1"
+structure    = "5.65:1"
+success      = "4.52:1"
+error        = "7.74:1"
+warning      = "4.50:1"
+focus        = "3.01:1"
+border       = "5.65:1"
+
+[themes.steelbore-umbra-cvd-light.extended]  # roles beyond §11.1's eleven
+info         = "#1C4EB3"  # = structure
+diff-add     = "#0C714E"  # = success
+diff-remove  = "#782214"  # = error
+diff-change  = "#815D02"  # = warning
+
+[themes.steelbore-umbra-cvd-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1A1F2B"
+color1   = "#782214"
+color2   = "#0C714E"
+color3   = "#815D02"
+color4   = "#47586C"
+color5   = "#AF38A9"
+color6   = "#0D74A8"
+color7   = "#DCDFE8"
+color8   = "#656C7E"
+color9   = "#AD3A01"
+color10  = "#0B7661"
+color11  = "#684B38"
+color12  = "#0059E2"
+color13  = "#B01AA0"
+color14  = "#206772"
+color15  = "#FBFCFC"
+
+[themes.steelbore-umbra-cvd-light.rules]
+cvd-native              = true
+display-name            = "Steelbore Umbra CVD Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-umbra-cvd-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-umbra-cvd-light; CVD-native like its base (v2.21)
+background   = "#EDF0F7"
+surface      = "#FBFCFC"
+surface-alt  = "#DCDFE8"
+foreground   = "#1A1F2B"
+accent       = "#0E5773"
+structure    = "#18439F"
+success      = "#003A20"
+error        = "#893145"
+warning      = "#654D0A"
+focus        = "#0E7D57"
+border       = "#18439F"
+
+[themes.steelbore-umbra-cvd-light-high-contrast.contrast.vs-background]  # vs #EDF0F7
+foreground   = "14.44:1"
+accent       = "7.00:1"
+structure    = "7.86:1"
+success      = "11.32:1"
+error        = "7.11:1"
+warning      = "7.03:1"
+focus        = "4.50:1"
+border       = "7.86:1"
+
+[themes.steelbore-umbra-cvd-light-high-contrast.contrast.vs-surface]  # vs #FBFCFC
+foreground   = "16.03:1"
+accent       = "7.77:1"
+structure    = "8.72:1"
+success      = "12.56:1"
+error        = "7.89:1"
+warning      = "7.80:1"
+focus        = "5.00:1"
+border       = "8.72:1"
+
+[themes.steelbore-umbra-cvd-light-high-contrast.contrast.vs-surface-alt]  # vs #DCDFE8
+foreground   = "12.37:1"
+accent       = "5.99:1"
+structure    = "6.73:1"
+success      = "9.69:1"
+error        = "6.09:1"
+warning      = "6.02:1"
+focus        = "3.85:1"
+border       = "6.73:1"
+
+[themes.steelbore-umbra-cvd-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#18439F"  # = structure
+diff-add     = "#003A20"  # = success
+diff-remove  = "#893145"  # = error
+diff-change  = "#654D0A"  # = warning
+
+[themes.steelbore-umbra-cvd-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#1A1F2B"
+color1   = "#893145"
+color2   = "#003A20"
+color3   = "#654D0A"
+color4   = "#0E5773"
+color5   = "#811E99"
+color6   = "#003638"
+color7   = "#DCDFE8"
+color8   = "#495061"
+color9   = "#99033B"
+color10  = "#015D4C"
+color11  = "#755F01"
+color12  = "#015882"
+color13  = "#8B0273"
+color14  = "#003941"
+color15  = "#FBFCFC"
+
+[themes.steelbore-umbra-cvd-light-high-contrast.rules]
+cvd-native              = true
+display-name            = "Steelbore Umbra CVD Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+# -------------------------------------------------------------------------
+# Hanzo Steel Light (§11.3.11, v2.21) — light counterpart of steelbore-hanzosteel. RECOMMENDED
+# (SHOULD-register, `[meta] light-set`), not part of the MUST set. Same hues as
+# the dark palette, deepened to read on a light canvas; [resolution.pair] maps
+# steelbore-hanzosteel here and back.
+# Deliberately a yellow canvas: Hanzo Ink #101010 on Hanzo Yellow #FFF131,
+# with a crimson accent. Not a deepened copy of the dark palette.
+# -------------------------------------------------------------------------
+[palettes.steelbore-hanzosteel-light]
+reference = "hanzosteellight-color-palette"
+"Hanzo Yellow" = "#FFF131"  # all variants (background)
+"Hanzo Paper" = "#FFFAAA"  # all variants (surface)
+"Hanzo Gold Leaf" = "#F2DA07"  # all variants (surface-alt)
+"Hanzo Ink" = "#101010"  # all variants (foreground, focus)
+"Hanzo Crimson" = "#890120"  # base (accent)
+"Hanzo Steel Blue" = "#396182"  # cvd, base (structure, border)
+"Hanzo Jade" = "#006C2F"  # base (success)
+"Hanzo Red" = "#BE010C"  # base (error)
+"Hanzo Rust" = "#974603"  # base (warning)
+"Hanzo Crimson Deep" = "#9C0151"  # cvd-high-contrast, high-contrast (accent)
+"Hanzo Steel Blue Deep" = "#1D4564"  # high-contrast (structure, border)
+"Hanzo Jade Deep" = "#004E20"  # high-contrast (success)
+"Hanzo Red Deep" = "#8A0207"  # high-contrast (error)
+"Hanzo Rust Deep" = "#6E3101"  # high-contrast (warning)
+"Hanzo Plum" = "#65163E"  # cvd (accent)
+"Hanzo Pine" = "#14461E"  # cvd (success)
+"Hanzo Rose" = "#96404C"  # cvd (error)
+"Hanzo Bronze" = "#725C03"  # cvd (warning)
+"Abyssal Violet" = "#1E003E"  # cvd-high-contrast (structure, border)
+"Hanzo Pine Deep" = "#02362F"  # cvd-high-contrast (success)
+"Hanzo Magenta" = "#8C0B8E"  # cvd-high-contrast (error)
+"Umber Lift" = "#4B3D1B"  # cvd-high-contrast (warning)
+
+[themes.steelbore-hanzosteel-light]  # §11.3.11 — light counterpart of steelbore-hanzosteel (v2.21)
+background   = "#FFF131"
+surface      = "#FFFAAA"
+surface-alt  = "#F2DA07"
+foreground   = "#101010"
+accent       = "#890120"
+structure    = "#396182"
+success      = "#006C2F"
+error        = "#BE010C"
+warning      = "#974603"
+focus        = "#101010"
+border       = "#396182"
+
+[themes.steelbore-hanzosteel-light.contrast.vs-background]  # vs #FFF131
+foreground   = "16.20:1"
+accent       = "8.56:1"
+structure    = "5.58:1"
+success      = "5.61:1"
+error        = "5.59:1"
+warning      = "5.60:1"
+focus        = "16.20:1"
+border       = "5.58:1"
+
+[themes.steelbore-hanzosteel-light.contrast.vs-surface]  # vs #FFFAAA
+foreground   = "17.68:1"
+accent       = "9.34:1"
+structure    = "6.08:1"
+success      = "6.12:1"
+error        = "6.10:1"
+warning      = "6.11:1"
+focus        = "17.68:1"
+border       = "6.08:1"
+
+[themes.steelbore-hanzosteel-light.contrast.vs-surface-alt]  # vs #F2DA07
+foreground   = "13.42:1"
+accent       = "7.09:1"
+structure    = "4.62:1"
+success      = "4.65:1"
+error        = "4.63:1"
+warning      = "4.64:1"
+focus        = "13.42:1"
+border       = "4.62:1"
+
+[themes.steelbore-hanzosteel-light.extended]  # roles beyond §11.1's eleven
+info         = "#396182"  # = structure
+diff-add     = "#006C2F"  # = success
+diff-remove  = "#BE010C"  # = error
+diff-change  = "#974603"  # = warning
+
+[themes.steelbore-hanzosteel-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#101010"
+color1   = "#BE010C"
+color2   = "#006C2F"
+color3   = "#974603"
+color4   = "#396182"
+color5   = "#AD36A7"
+color6   = "#07757E"
+color7   = "#F2DA07"
+color8   = "#706956"
+color9   = "#B13002"
+color10  = "#016D43"
+color11  = "#904D03"
+color12  = "#005FB1"
+color13  = "#B10294"
+color14  = "#076979"
+color15  = "#FFFAAA"
+
+[themes.steelbore-hanzosteel-light.rules]
+display-name            = "Hanzo Steel Light"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-hanzosteel-light-high-contrast]  # §11.1.1 — accessible-mode sibling of steelbore-hanzosteel-light
+background   = "#FFF131"
+surface      = "#FFFAAA"
+surface-alt  = "#F2DA07"
+foreground   = "#101010"
+accent       = "#9C0151"
+structure    = "#1D4564"
+success      = "#004E20"
+error        = "#8A0207"
+warning      = "#6E3101"
+focus        = "#101010"
+border       = "#1D4564"
+
+[themes.steelbore-hanzosteel-light-high-contrast.contrast.vs-background]  # vs #FFF131
+foreground   = "16.20:1"
+accent       = "7.05:1"
+structure    = "8.56:1"
+success      = "8.47:1"
+error        = "8.54:1"
+warning      = "8.50:1"
+focus        = "16.20:1"
+border       = "8.56:1"
+
+[themes.steelbore-hanzosteel-light-high-contrast.contrast.vs-surface]  # vs #FFFAAA
+foreground   = "17.68:1"
+accent       = "7.69:1"
+structure    = "9.34:1"
+success      = "9.24:1"
+error        = "9.32:1"
+warning      = "9.28:1"
+focus        = "17.68:1"
+border       = "9.34:1"
+
+[themes.steelbore-hanzosteel-light-high-contrast.contrast.vs-surface-alt]  # vs #F2DA07
+foreground   = "13.42:1"
+accent       = "5.84:1"
+structure    = "7.09:1"
+success      = "7.02:1"
+error        = "7.08:1"
+warning      = "7.04:1"
+focus        = "13.42:1"
+border       = "7.09:1"
+
+[themes.steelbore-hanzosteel-light-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#1D4564"  # = structure
+diff-add     = "#004E20"  # = success
+diff-remove  = "#8A0207"  # = error
+diff-change  = "#6E3101"  # = warning
+
+[themes.steelbore-hanzosteel-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#101010"
+color1   = "#8A0207"
+color2   = "#004E20"
+color3   = "#6E3101"
+color4   = "#1D4564"
+color5   = "#8D0A89"
+color6   = "#04575E"
+color7   = "#F2DA07"
+color8   = "#554E3C"
+color9   = "#882200"
+color10  = "#025332"
+color11  = "#6F3A02"
+color12  = "#014887"
+color13  = "#880171"
+color14  = "#014F5B"
+color15  = "#FFFAAA"
+
+[themes.steelbore-hanzosteel-light-high-contrast.rules]
+display-name            = "Hanzo Steel Light High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-hanzosteel-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-hanzosteel-light (v2.21)
+background   = "#FFF131"
+surface      = "#FFFAAA"
+surface-alt  = "#F2DA07"
+foreground   = "#101010"
+accent       = "#65163E"
+structure    = "#396182"
+success      = "#14461E"
+error        = "#96404C"
+warning      = "#725C03"
+focus        = "#101010"
+border       = "#396182"
+
+[themes.steelbore-hanzosteel-light-cvd.contrast.vs-background]  # vs #FFF131
+foreground   = "16.20:1"
+accent       = "10.29:1"
+structure    = "5.58:1"
+success      = "9.29:1"
+error        = "5.70:1"
+warning      = "5.51:1"
+focus        = "16.20:1"
+border       = "5.58:1"
+
+[themes.steelbore-hanzosteel-light-cvd.contrast.vs-surface]  # vs #FFFAAA
+foreground   = "17.68:1"
+accent       = "11.23:1"
+structure    = "6.08:1"
+success      = "10.14:1"
+error        = "6.22:1"
+warning      = "6.01:1"
+focus        = "17.68:1"
+border       = "6.08:1"
+
+[themes.steelbore-hanzosteel-light-cvd.contrast.vs-surface-alt]  # vs #F2DA07
+foreground   = "13.42:1"
+accent       = "8.52:1"
+structure    = "4.62:1"
+success      = "7.69:1"
+error        = "4.72:1"
+warning      = "4.56:1"
+focus        = "13.42:1"
+border       = "4.62:1"
+
+[themes.steelbore-hanzosteel-light-cvd.extended]  # roles beyond §11.1's eleven
+info         = "#396182"  # = structure
+diff-add     = "#14461E"  # = success
+diff-remove  = "#96404C"  # = error
+diff-change  = "#725C03"  # = warning
+
+[themes.steelbore-hanzosteel-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#101010"
+color1   = "#96404C"  # = error
+color2   = "#14461E"  # = success
+color3   = "#725C03"  # = warning
+color4   = "#65163E"  # = accent
+color5   = "#A241B6"
+color6   = "#07757E"
+color7   = "#F2DA07"
+color8   = "#706956"
+color9   = "#BC440E"
+color10  = "#0D6F4D"
+color11  = "#6A2F00"
+color12  = "#014588"
+color13  = "#A61494"
+color14  = "#077081"
+color15  = "#FFFAAA"
+
+[themes.steelbore-hanzosteel-light-cvd.rules]
+cvd-sibling-of          = "steelbore-hanzosteel-light"
+display-name            = "Hanzo Steel Light CVD"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-hanzosteel-light (v2.21)
+background   = "#FFF131"
+surface      = "#FFFAAA"
+surface-alt  = "#F2DA07"
+foreground   = "#101010"
+accent       = "#9C0151"
+structure    = "#1E003E"
+success      = "#02362F"
+error        = "#8C0B8E"
+warning      = "#4B3D1B"
+focus        = "#101010"
+border       = "#1E003E"
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.contrast.vs-background]  # vs #FFF131
+foreground   = "16.20:1"
+accent       = "7.05:1"
+structure    = "15.90:1"
+success      = "11.38:1"
+error        = "7.00:1"
+warning      = "9.02:1"
+focus        = "16.20:1"
+border       = "15.90:1"
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.contrast.vs-surface]  # vs #FFFAAA
+foreground   = "17.68:1"
+accent       = "7.69:1"
+structure    = "17.34:1"
+success      = "12.41:1"
+error        = "7.64:1"
+warning      = "9.84:1"
+focus        = "17.68:1"
+border       = "17.34:1"
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.contrast.vs-surface-alt]  # vs #F2DA07
+foreground   = "13.42:1"
+accent       = "5.84:1"
+structure    = "13.16:1"
+success      = "9.42:1"
+error        = "5.80:1"
+warning      = "7.47:1"
+focus        = "13.42:1"
+border       = "13.16:1"
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.extended]  # roles beyond §11.1's eleven
+info         = "#1E003E"  # = structure
+diff-add     = "#02362F"  # = success
+diff-remove  = "#8C0B8E"  # = error
+diff-change  = "#4B3D1B"  # = warning
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+color0   = "#101010"
+color1   = "#8C0B8E"  # = error
+color2   = "#02362F"  # = success
+color3   = "#4B3D1B"  # = warning
+color4   = "#9C0151"  # = accent
+color5   = "#B83B76"
+color6   = "#246061"
+color7   = "#F2DA07"
+color8   = "#554E3C"
+color9   = "#882200"
+color10  = "#06593F"
+color11  = "#3C1500"
+color12  = "#0151BD"
+color13  = "#850C76"
+color14  = "#014B56"
+color15  = "#FFFAAA"
+
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.rules]
+cvd-sibling-of          = "steelbore-hanzosteel-light"
+display-name            = "Hanzo Steel Light CVD High Contrast"
+surface-tokens-as-text  = "forbidden"
+surface-boundary-border = "structure"
+high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
 
 # -------------------------------------------------------------------------

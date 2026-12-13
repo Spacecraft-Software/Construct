@@ -386,7 +386,8 @@ a GitHub release. Nobody runs it by hand in the normal flow:
 
 ## Palette CVD tooling (`tools/steelbore-cvd/`, `check-palette-cvd.py`)
 
-Standard §11.1.1 (v2.18, extended to every conforming palette at v2.20)
+Standard §11.1.1 (v2.18, extended to every conforming palette at v2.20 and
+to the §11.3.11 light palettes at v2.21)
 defines color-vision-deficiency (CVD) siblings —
 `<base>-cvd` and `<base>-cvd-high-contrast` — whose values live in
 `steelbore-color-palette/assets/steelbore.toml` (`[meta] cvd-set`, the
@@ -398,7 +399,8 @@ v2.19 CVD-native palettes in `[meta] cvd-native`,
   declared contrast ratio in the family, runs the Machado (2009) simulation
   over every `cvd-set` and `cvd-native` theme (CIEDE2000 floor, contrast before and after
   simulation), and fails if `steelbore-color-palette/assets/wezterm/` drifts
-  from the TOML. `--write-wezterm` regenerates those schemes; `--export`
+  from the TOML — one scheme per gated theme and, since v2.21, per any other
+  theme with an `ansi` table (the light palettes). `--write-wezterm` regenerates those schemes; `--export`
   prints the flat input the Rust tool reads. Never hand-edit the WezTerm
   files.
 - **`tools/steelbore-cvd/`** is a dependency-free Rust binary (GPL-3.0-or-later)

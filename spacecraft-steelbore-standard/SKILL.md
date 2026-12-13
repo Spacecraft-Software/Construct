@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.20 (§11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, requirements, V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes + §11.6 system theme; §18 accessibility; §17 progress reports; §3.3 security-by-design) so
+  The Steelbore Standard v2.21 (§11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress reports; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.20 | **Date:** 2026-12-12 | **Author:** Mohamed Hammad
+**Version:** 2.21 | **Date:** 2026-12-13 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
@@ -287,10 +287,10 @@ security hardening **must be rejected**, no exceptions.
 **Full text: [`references/palettes.md`](references/palettes.md).** Load it
 before any color, theme, contrast, or palette-token decision.
 
-Spacecraft Software ships a **palette family** — fourteen palettes, each declaring
+Spacecraft Software ships a **palette family** — twenty-four palettes, each declaring
 one canvas, a full set of §11.1 role tokens, and a verified contrast guarantee.
 `references/palettes.md` carries §11.0 through §11.6 in full: Modern and
-Classic, the ten alternates, the two Solarized fidelity palettes, the
+Classic, the ten alternates, the ten light palettes (§11.3.11), the two Solarized fidelity palettes, the
 accessibility variants, and the system-theme contract.
 
 The rules that gate everyday work, and hold without loading the reference:
@@ -305,14 +305,18 @@ The rules that gate everyday work, and hold without loading the reference:
   never authoritative.
 - **`steelbore` (Modern) is the default.** Classic, Blue, Magnetar, Biolume,
   NavyWhite, Tokyo Night, Hanzo Steel, BlackPinkPanther, Green, Green Alt and
-  Umbra are opt-in (§11.4). **`steelbore-blackpinkpanther` changed meaning at v2.08** —
+  Umbra are opt-in (§11.4), and so is each one's light palette (§11.3.11, v2.21:
+  `steelbore-dawn` for Modern, `<palette>-light` for the rest — RECOMMENDED to
+  register, paired with its dark palette in `[resolution.pair]`; three accents
+  are †restricted to large text and UI). **`steelbore-blackpinkpanther` changed meaning at v2.08** —
   it named the violet palette now called Magnetar.
 - **Fidelity palettes are not adoptable.** The §11.5 Solarized pair is
   registered for interoperability only and ships no high-contrast sibling.
 - **Color-vision deficiency is a sibling, not a palette (v2.18).**
   `<base>-cvd` and `<base>-cvd-high-contrast` (§11.1.1) exist for every
-  conforming palette except the CVD-native Umbra — Modern and NavyWhite since
-  v2.18, the other eight since v2.20 — selected by `cvd = true` in the theme declaration or a pinned
+  conforming palette except the CVD-native Umbra and Umbra CVD Light — Modern
+  and NavyWhite since v2.18, the other eight since v2.20, the nine other light
+  palettes since v2.21 — selected by `cvd = true` in the theme declaration or a pinned
   slug — never by default and never by `--accessible`. They are gated by
   Machado (2009) simulation, CIEDE2000 ≥12 (the maintainer's threshold, not
   WCAG) and contrast before *and* after simulation; the §18.2.1 status tags

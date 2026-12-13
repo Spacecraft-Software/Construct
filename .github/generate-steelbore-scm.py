@@ -94,6 +94,8 @@ def render(data: dict) -> str:
     w("    (fidelity-palettes . " + f"({' '.join(scm_string(s) for s in meta['fidelity-palettes'])})" + ")")
     w("    ;; §11.6.1 — the themes every application MUST register.")
     w("    (registered-set . " + f"({' '.join(scm_string(s) for s in meta['registered-set'])})" + ")")
+    w("    ;; §11.3.11 / §11.6.1 (v2.21) — the light palettes (SHOULD register).")
+    w("    (light-set . " + f"({' '.join(scm_string(s) for s in meta.get('light-set', []))})" + ")")
     w("    ;; §11.1.1 / §11.6.1 (v2.18) — the CVD siblings (SHOULD register).")
     w("    (cvd-set . " + f"({' '.join(scm_string(s) for s in meta.get('cvd-set', []))})" + ")")
     w("    ;; §11.1.1 (v2.19) — CVD-native themes: no sibling, gated like the cvd-set.")
