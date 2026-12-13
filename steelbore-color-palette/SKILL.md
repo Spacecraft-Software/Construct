@@ -1,17 +1,17 @@
 ---
 name: steelbore-color-palette
 description: >
-  The single source for the Steelbore palette family (§11, last amended v2.20)
-  — fourteen palettes, their hex tokens, WCAG contrast matrices, the §11.1
-  role-token contract, every §11.1.1 variant (high contrast, mono, the -cvd
-  color-vision-deficiency siblings), and the §11.6 system-theme contract.
-  Steelbore Modern is the default; eleven alternates are opt-in (§11.4), among
-  them Hanzo Steel, Magnetar, Biolume, Tokyo Night and the CVD-native Umbra;
-  Solarized Dark and Light are §11.5 fidelity palettes, not adoptable.
-  ALWAYS consult whenever a color, hex, palette token, theme, contrast ratio, or
-  brand hue is needed for ANY Spacecraft Software or Steelbore OS artifact (UI,
-  TUI, editor/terminal themes, documents, SVGs, CSS), even if the user never
-  says "palette". Triggers: "Void Navy", "Plasma Orange",
+  The single source for the Steelbore palette family (§11, last amended v2.21)
+  — twenty-four palettes, ten of them light, their hex tokens, WCAG contrast
+  matrices, the §11.1 role-token contract, every §11.1.1 variant (high
+  contrast, mono, the -cvd color-vision-deficiency siblings), and the §11.6
+  system-theme contract. Steelbore Modern is the default; eleven dark
+  alternates and ten light palettes are opt-in, among them Hanzo Steel,
+  Magnetar, Biolume, Tokyo Night and the CVD-native Umbra; Solarized Dark and
+  Light are §11.5 fidelity palettes, not adoptable. ALWAYS consult whenever a
+  color, hex, palette token, theme, contrast ratio, or brand hue is needed for
+  ANY Spacecraft Software or Steelbore OS artifact (UI, TUI, editor/terminal
+  themes, documents, SVGs, CSS). Triggers: "Void Navy", "Plasma Orange",
   "Erin", "Solarized", "brand colors", "high contrast", "color blind", "CVD",
   "system theme", "light mode", "SPACECRAFT_THEME", and any WCAG or EN 301 549
   question. Never restate a hex.
@@ -26,7 +26,7 @@ website: https://Construct.SpacecraftSoftware.org/
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
-> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.20 —
+> **Authority chain:** The Steelbore Standard **§11** — last amended in v2.21 —
 > is the normative text; this skill is its canonical machine-readable mirror and
 > the **only** place palette hexes should be read from. The version cited is the
 > one in which §11 last *changed*, not the current document version: a release
@@ -38,7 +38,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 ## The family (§11)
 
-Fourteen palettes — twelve conforming, two §11.5 fidelity. **Steelbore Modern is the default** — use it unless the project
+Twenty-four palettes — twenty-two conforming (ten of them the v2.21 light palettes, §11.3.11), two §11.5 fidelity. **Steelbore Modern is the default** — use it unless the project
 has declared an alternate in its `README.md` (§11.4). A project uses **exactly
 one** palette; tokens are never mixed across palettes, because every contrast
 guarantee is computed per-palette.
@@ -57,6 +57,16 @@ guarantee is computed per-palette.
 | `steelbore-green` | Steelbore Green | Vampire Black | Alternate (§11.3.8) — Erin is the *foreground* |
 | `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Alternate (§11.3.9) — same colours, neutral foreground |
 | `steelbore-umbra-cvd` | Steelbore Umbra | Umbral Black | Alternate (§11.3.10) — **CVD-native** (v2.19): passes the §11.1.1 CVD gate on its own tokens |
+| `steelbore-dawn` | Steelbore Dawn | Dawn Haze | **Light** (§11.3.11, v2.21) — light Modern; accent †restricted |
+| `steelbore-blue-light` | Steelbore Blue Light | Arctic Haze | **Light** (§11.3.11) |
+| `steelbore-magnetar-light` | Steelbore Magnetar Light | Magnetar Haze | **Light** (§11.3.11) |
+| `steelbore-biolume-light` | Steelbore Biolume Light | Biolume Haze | **Light** (§11.3.11) — accent †restricted |
+| `tokyonight-light` | Tokyo Night Light | Tokyo Day Haze | **Light** (§11.3.11) |
+| `steelbore-hanzosteel-light` | Hanzo Steel Light | Hanzo Yellow | **Light** (§11.3.11) — a yellow canvas with a crimson accent, by design |
+| `steelbore-blackpinkpanther-light` | BlackPinkPanther Light | Panther Blush | **Light** (§11.3.11) |
+| `steelbore-green-light` | Steelbore Green Light | Matrix Paper | **Light** (§11.3.11) — accent †restricted on surface-alt only |
+| `steelbore-greenalt-light` | Steelbore Green Alt Light | Matrix Paper | **Light** (§11.3.11) |
+| `steelbore-umbra-cvd-light` | Steelbore Umbra CVD Light | Umbra Dawn | **Light** (§11.3.11) — **CVD-native** like its dark counterpart |
 | `solarized-dark` | Solarized Dark | base03 | **Fidelity (§11.5) — non-conforming**, not adoptable |
 | `solarized-light` | Solarized Light | base3 | **Fidelity (§11.5) — non-conforming**, not adoptable; body text 4.13:1 |
 
@@ -72,6 +82,11 @@ the machine identifier: `steelbore-color-palette`,
 `navywhite-color-palette`, `tokyonight-color-palette`,
 `hanzosteel-color-palette`, `blackpinkpanther-color-palette`,
 `green-color-palette`, `greenalt-color-palette`, `umbra-color-palette`,
+the v2.21 light palettes `dawn-color-palette`, `bluelight-color-palette`,
+`magnetarlight-color-palette`, `biolumelight-color-palette`,
+`tokyonightlight-color-palette`, `hanzosteellight-color-palette`,
+`blackpinkpantherlight-color-palette`, `greenlight-color-palette`,
+`greenaltlight-color-palette`, `umbralight-color-palette`,
 `solarizeddark-color-palette`,
 `solarizedlight-color-palette`. Each is carried
 in the TOML as its palette's `reference` key.
@@ -193,19 +208,44 @@ Maps roles to conventional ANSI slots (success→green, error→red,
 warning→yellow, structure→blue, focus→reverse-video), deferring hue entirely
 to the user's terminal palette.
 
-### Color-vision-deficiency siblings (v2.18, extended v2.20)
+### Light palettes (§11.3.11, v2.21)
+
+Each dark §11.1 palette has a **light counterpart** — `steelbore-dawn` for
+Modern, `<palette>-light` for the rest — with its own `-high-contrast`
+reading, a 16-colour `ansi` table and a WezTerm scheme. They keep the dark
+palette's hues, deepened to read on a light canvas; Hanzo Steel Light is the
+deliberate exception (a yellow canvas, Hanzo Ink on Hanzo Yellow, with a
+crimson accent). They are **RECOMMENDED** — listed in `[meta] light-set`,
+SHOULD-register, not part of the must-register set — and every dark palette
+pairs to its own light palette in `[resolution.pair]` and back. Classic has no
+light palette and still pairs to NavyWhite.
+
+- **†Restricted accents.** Dawn Plasma (Dawn), Biolume Lime Deep (Biolume
+  Light) and Erin Deep (Green Light, on `surface-alt` only) keep their hue at
+  ≥3:1 but not 4.5:1, so they are large-text, icon and non-text-UI only, under
+  the same `accent-restriction` rule as Blue's Electric Blue. The
+  `-high-contrast` readings and the CVD siblings use AA accents.
+- **Light ANSI.** Slots 1/2/3 alias error/success/warning; slot 4 is the
+  accent when it is blue, otherwise structure or a blue of its own; slot 7 is
+  `surface-alt` and slot 15 `surface` — the light fills, exempt from the
+  4.5:1 slot floor exactly as the CVD gate exempts them on a light canvas.
+
+### Color-vision-deficiency siblings (v2.18, extended v2.20 and v2.21)
 
 **`<base>-cvd`** and **`<base>-cvd-high-contrast`** are siblings for users with
 color-vision deficiency (CVD) — selected by `cvd = true` in the theme
 declaration or a pinned slug, never by default and never by `--accessible`.
-Twenty ship, listed in `[meta] cvd-set`: a `-cvd` / `-cvd-high-contrast` pair
-for each of the ten conforming bases that need one — Modern and NavyWhite
-(v2.18), then Blue, Magnetar, Biolume, Tokyo Night, Hanzo Steel,
-BlackPinkPanther, Green and Green Alt (v2.20). `[resolution.cvd]` maps each
+Thirty-eight ship, listed in `[meta] cvd-set`: a `-cvd` / `-cvd-high-contrast`
+pair for each of the nineteen conforming bases that need one — Modern and
+NavyWhite (v2.18), then Blue, Magnetar, Biolume, Tokyo Night, Hanzo Steel,
+BlackPinkPanther, Green and Green Alt (v2.20), then the nine light palettes
+that are not CVD-native (v2.21; their siblings keep slot 4 on the accent, as
+the dark siblings do). `[resolution.cvd]` maps each
 base to its sibling; a base with no sibling falls through to its own themes.
 None is defined for `steelbore-mono` (achromatic — hue carries nothing),
 Classic (legacy six-role contract, §11.2), the §11.5 fidelity palettes
-(recorded verbatim), or the CVD-native Umbra (it is its own reading).
+(recorded verbatim), or the CVD-native Umbra and Umbra CVD Light (each is its
+own reading).
 
 - **Same canvas and surfaces as the base**; only tokens that collapse under
   simulated CVD change. Dark: `accent` → Spectra Sky (Plasma Orange drops to
@@ -247,7 +287,8 @@ Classic (legacy six-role contract, §11.2), the §11.5 fidelity palettes
   must-register set. **Steelbore Umbra** is the first; since v2.20 its slugs
   carry the marker — `steelbore-umbra-cvd` and
   `steelbore-umbra-cvd-high-contrast` (renamed from v2.19's `steelbore-umbra`,
-  a breaking slug change).
+  a breaking slug change). Its light counterpart `steelbore-umbra-cvd-light`
+  (v2.21) is CVD-native too.
 
 ## System theme resolution & declaration (§11.6)
 
@@ -259,8 +300,8 @@ already honors `NO_COLOR`, so it already has a theme.
 `steelbore.toml` is the authoritative list: the eleven conforming palettes, each
 with its `-high-contrast` sibling, plus `steelbore-mono`. Classic is **not** in
 it — it binds the legacy six-role contract and carries an `info` token that is
-not one of §11.1's eleven roles. The CVD siblings in `[meta] cvd-set` are
-**SHOULD-register** (v2.18). Registering is not defaulting: the default stays
+not one of §11.1's eleven roles. The CVD siblings in `[meta] cvd-set` (v2.18)
+and the light palettes in `[meta] light-set` (v2.21) are **SHOULD-register**. Registering is not defaulting: the default stays
 the project's §11.4 palette.
 
 **Two-stage resolution.** Stage 1 picks a base palette; stage 2 picks a variant
@@ -284,8 +325,9 @@ through. CVD wins for color; accessible mode still drives behavior. The per-user
 because it is the user's own choice, while the variable is usually the OS
 re-exporting its system selection.
 
-**Light and dark.** `steelbore-navywhite` is the family's only light canvas, so a
-light preference is answered by rendering a *different palette*. That is legal
+**Light and dark.** Since v2.21 each dark palette has its own light palette
+(§11.3.11), and NavyWhite stays the family light default; either way a light
+preference is answered by rendering a *different palette*. That is legal
 because §11.4 forbids **combining** tokens, and a switch combines nothing: the
 whole set is replaced at once and the canvas travels with the palette. The switch
 must be **atomic and whole-surface** — an app that cannot do that resolves once
@@ -352,9 +394,9 @@ Colors ship with type: **Share Tech Mono** (headings) and **Inconsolata**
 
 | File | What it is |
 |------|------------|
-| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all fourteen, `[themes.*]` (47 themes: twelve conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the twenty CVD siblings with their `extended`/`ansi` tables — the CVD-native Umbra carries those tables too), `[cvd]` (the §11.1.1 gate parameters), `[meta] cvd-set` / `cvd-native`, `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list. Copy or parse it; never retype hexes. |
+| [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all twenty-four, `[themes.*]` (85 themes: twenty-two conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the thirty-eight CVD siblings with their `extended`/`ansi` tables — the CVD-native Umbra themes and the light palettes carry those tables too), `[cvd]` (the §11.1.1 gate parameters), `[meta] cvd-set` / `cvd-native`, `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list; `[meta] light-set` the light palettes (SHOULD). Copy or parse it; never retype hexes. |
 | [`assets/steelbore.scm`](assets/steelbore.scm) | **Generated** Guile mirror of `steelbore.toml` — module `(steelbore)`, exporting `steelbore-meta`, `steelbore-themes`, `steelbore-resolution`, and the `steelbore-theme-ref` / `steelbore-polarity` / `steelbore-counterpart` accessors (each raising on an unknown slug, per §11.6.5's evaluate-time validation). Exists because Guix evaluates system configuration in plain Guile and Guile has no TOML reader; Nix reads the TOML directly and needs no mirror. **Never edit it** — regenerate with `python3 .github/generate-steelbore-scm.py`; CI fails on drift. |
-| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every CVD-gated theme — the twenty CVD siblings and the two Umbra themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
+| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every theme with an `ansi` table — the thirty-eight CVD siblings, the four CVD-native Umbra themes and the eighteen other light themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
 | [`assets/spacecraft.css`](assets/spacecraft.css) | The canonical Spacecraft HTML theme for `texi2any --css-include`. The copies in `standard/` and `spacecraft-texinfo-document/assets/` are synced derivatives — edit this one first, keep all three byte-identical. |
 
 ## Where application rules live

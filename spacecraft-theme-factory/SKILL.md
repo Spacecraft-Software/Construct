@@ -25,16 +25,26 @@ website: https://Construct.SpacecraftSoftware.org/
 > `steelbore-classic`, `steelbore-blue`, `steelbore-magnetar`,
 > `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`,
 > `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`,
-> `steelbore-greenalt` and `steelbore-umbra-cvd`; two
+> `steelbore-greenalt` and `steelbore-umbra-cvd`; ten **light palettes**
+> (§11.3.11, v2.21) — `steelbore-dawn`,
+> `steelbore-blue-light`,
+> `steelbore-magnetar-light`,
+> `steelbore-biolume-light`,
+> `tokyonight-light`,
+> `steelbore-hanzosteel-light`,
+> `steelbore-blackpinkpanther-light`,
+> `steelbore-green-light`,
+> `steelbore-greenalt-light` and `steelbore-umbra-cvd-light` — are RECOMMENDED (`[meta] light-set`, SHOULD-register); two
 > **fidelity palettes** (`solarized-dark`, `solarized-light`) are registered but
 > **non-conforming** and not adoptable (§11.5). **Read every value from the
 > `steelbore-color-palette` skill's `assets/steelbore.toml`** — it carries all
-> fourteen palettes, all 47 themes, and every measured matrix. Never mix tokens
+> twenty-four palettes, all 85 themes, and every measured matrix. Never mix tokens
 > across palettes (§11.4).
 >
-> **Color-vision-deficiency siblings (v2.18, extended v2.20).** The twenty
-> `<base>-cvd` / `<base>-cvd-high-contrast` themes in `[meta] cvd-set` — one
-> pair for every conforming base except the CVD-native Umbra — are §11.1.1
+> **Color-vision-deficiency siblings (v2.18, extended v2.20 and v2.21).** The
+> thirty-eight `<base>-cvd` / `<base>-cvd-high-contrast` themes in `[meta]
+> cvd-set` — one pair for every conforming base except the two CVD-native Umbra
+> palettes — are §11.1.1
 > siblings, not palettes. Emit them wherever the
 > platform has room for more than one theme (§11.6.1: SHOULD register), with
 > their `extended` roles (`info`, `diff-*`) mapped to the platform's own
@@ -112,7 +122,9 @@ Never use proprietary fonts. Outfit, Inter, Roboto, and similar non-OFL fonts ar
    conforming palettes, each with its `-high-contrast` sibling, plus
    `steelbore-mono` (4-bit ANSI, palette-independent, deferring to the user's
    terminal palette). Twenty-three themes; read them in a loop rather than writing
-   them out. Classic is **not** in the set — it binds the legacy six-role
+   them out. The light palettes in `[meta] light-set` (v2.21) are SHOULD-emit:
+   each binds an `ansi` table too, and `assets/wezterm/` ships a scheme per
+   theme. Classic is **not** in the set — it binds the legacy six-role
    contract (§11.2) and carries an `info` token that is not one of §11.1's
    eleven roles, so emit it only for a platform whose schema fits that
    contract. Emitting is not defaulting: `steelbore` stays the default, and the

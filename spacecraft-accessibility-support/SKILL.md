@@ -202,7 +202,7 @@ ANSI colors hands control to the user's own terminal theme, which is the only
 way to honor a contrast setup the application cannot see. This is the
 mechanism GitHub adopted for `gh a11y`.
 
-### Color-vision deficiency (§11.1.1, §18.6 — v2.18, extended v2.20)
+### Color-vision deficiency (§11.1.1, §18.6 — v2.18, extended v2.20 and v2.21)
 
 CVD is a **color** axis, independent of the low-vision axis accessible mode
 serves. The two compose; they are never merged into one switch.
@@ -221,15 +221,17 @@ serves. The two compose; they are never merged into one switch.
   `--accessible` / `SPACECRAFT_A11Y` **never** select a CVD sibling.
 - **Siblings:** a `-cvd` / `-cvd-high-contrast` pair for Modern and NavyWhite
   (v2.18) and for Blue, Magnetar, Biolume, Tokyo Night, Hanzo Steel,
-  BlackPinkPanther, Green and Green Alt (v2.20) — twenty themes in
+  BlackPinkPanther, Green and Green Alt (v2.20), and for the nine light
+  palettes that are not CVD-native (v2.21) — thirty-eight themes in
   `[meta] cvd-set`, base → sibling in `[resolution.cvd]`. Mono needs none
   (achromatic); Classic and the §11.5 fidelity palettes have none and fall
   through. Read every value from `steelbore.toml`, including the
   `extended` (`info`, `diff-*`) and `ansi` tables. Never stack the non-CVD
   high-contrast lifts onto a CVD sibling — lifting toward white re-collapses
   the pairs the sibling separates.
-- **CVD-native palettes (v2.19):** `steelbore-umbra-cvd` and its `-high-contrast`
-  sibling (`[meta] cvd-native`) pass the same gate on their own tokens and map
+- **CVD-native palettes (v2.19):** `steelbore-umbra-cvd`, its light counterpart
+  `steelbore-umbra-cvd-light` (v2.21) and their `-high-contrast` siblings
+  (`[meta] cvd-native`) pass the same gate on their own tokens and map
   to themselves in `[resolution.cvd]`. A project that wants CVD-safe color by
   default can declare Umbra under §11.4.
 - **Never infer CVD from an OS color filter**, and tell users not to combine
