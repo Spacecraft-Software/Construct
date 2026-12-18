@@ -27,7 +27,7 @@ fn describe_is_valid_json_and_succeeds() {
     let value: Value = serde_json::from_slice(&out).expect("describe emits valid JSON");
     assert_eq!(value["tool"], "construct");
     assert!(value["commands"].is_array());
-    assert_eq!(value["context_files"][0], "CLAUDE.md");
+    assert_eq!(value["context_files"][0], "AGENTS.md");
     assert_eq!(value["schema_command"], "construct schema");
 }
 

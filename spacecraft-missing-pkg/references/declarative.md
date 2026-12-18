@@ -28,7 +28,7 @@ installed standalone. Look for the config tree before concluding it is absent.
 Locate the real file before proposing anything. Do not assume `/etc/nixos` —
 the host may keep its config in a git repo elsewhere, with `/etc/nixos` as a
 symlink or a thin entry point. `nixos-rebuild --flake` invocations, the value
-of `nixpkgs.flake` inputs, and the maintainer's own `CLAUDE.md`/`AGENTS.md` are
+of `nixpkgs.flake` inputs, and the maintainer's own `AGENTS.md` are
 better evidence than a guess.
 
 ---

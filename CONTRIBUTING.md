@@ -7,9 +7,8 @@ suite: every artifact is content, and "shipping" is rebuilding the bundle.
 
 This document is the **version-controlled workflow** for changing a skill. It is
 the contributor-facing companion to the terse [`AGENTS.md`](AGENTS.md) digest.
-(A maintainer-local `CLAUDE.md` overlay also exists on the maintainer's host with
-host-specific notes; it is intentionally gitignored and not required to
-contribute.)
+(There is no `CLAUDE.md`: Standard §5.7 makes `AGENTS.md` the only agent
+context file, and Claude Code reads it directly.)
 
 For project stance and general etiquette, see the umbrella
 [CONTRIBUTING](https://github.com/Spacecraft-Software) guidance — Spacecraft

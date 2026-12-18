@@ -3,8 +3,7 @@
 `construct` is the Spacecraft Software **Construct** skills package manager (Rust
 CLI + TUI) — the first executable in the Construct catalogue repository. It
 conforms to the Spacecraft Software Dual-Mode Self-Documenting CLI Standard
-(v1.1.0). This is the authoritative agent context file (Standard §5.7); `CLAUDE.md`
-imports it and adds only Claude-Code-only notes.
+(v1.1.0). This is the only agent context file (Standard §5.7); there is no `CLAUDE.md`.
 
 ## Build / test / lint
 

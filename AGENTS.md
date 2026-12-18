@@ -1,8 +1,8 @@
 # AGENTS.md — Construct skill catalogue
 
-Authoritative agent context (Standard §5.7). Every agent reads this file —
-Claude, Codex, Gemini, Grok, Cursor, opencode. `CLAUDE.md` imports it and adds
-only Claude-Code-only notes. The full, version-controlled procedure (bundling
+The only agent context file (Standard §5.7). Every agent reads this file —
+Claude, Codex, Gemini, Grok, Cursor, opencode. There is no `CLAUDE.md`;
+Claude-Code-only notes sit in their own section at the end. The full, version-controlled procedure (bundling
 commands, drift sweep, branch/PR flow) lives in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
@@ -764,7 +764,7 @@ The assistant performs no `rsync`, no symlink setup, and no
 - `Excluded/` is the holding pen for inputs that produce skill content but must
   not ship with it. Don't reference it from inside any `SKILL.md`.
 - **This file is the single agent-facing source of truth** (Standard §5.7).
-  There is no second copy to keep in sync: `CLAUDE.md` imports it, and the full
+  There is no second copy to keep in sync and no `CLAUDE.md`; the full
   procedure lives in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **REUSE compliance** (`LICENSES/` + `REUSE.toml`) applies repo-wide per
   Standard §4.3 — every shipped file needs SPDX tags or `REUSE.toml` coverage.
@@ -791,3 +791,14 @@ construct.homeManagerModules.default
 `nix flake update construct` in the consumer flake bumps to the latest commit.
 
 The SSH remote is configured for [Gitway](https://github.com/Spacecraft-Software/Gitway).
+
+## Claude Code
+
+Only Claude Code acts on this section; other harnesses can skip it.
+
+### Session habits
+- `microsoft-rust-guidelines` is `user-invocable: false` on purpose — it is the
+  mandatory auto-load Rust base and is hidden from the `/` menu by design. See
+  the editing rules in `AGENTS.md`; do not "fix" its absence from the menu.
+- Skills reach Claude at `~/.claude/skills/<skill>`, one of the per-harness paths
+  Home Manager provisions (see "Local agent fan-out" in `AGENTS.md`).

@@ -1,4 +1,4 @@
-# AGENTS.md / CLAUDE.md / SKILL.md Authoring Patterns
+# AGENTS.md / SKILL.md Authoring Patterns
 
 Context files are runtime configuration for AI agents, not documentation
 for humans. They are loaded into the agent's context window every time
@@ -13,7 +13,7 @@ does NOT belong, and provides anti-pattern catalogs.
 
 - §1 — File responsibilities (what each file is for)
 - §2 — AGENTS.md: contents and structure
-- §3 — CLAUDE.md: how it differs from AGENTS.md
+- §3 — Harness-specific content, and why there is no CLAUDE.md
 - §4 — SKILL.md: the CLI's own skill manifest
 - §5 — CONTRIBUTING.md: human contributor guidance
 - §6 — Anti-patterns to avoid
@@ -25,8 +25,7 @@ does NOT belong, and provides anti-pattern catalogs.
 
 | File | Reader | Lifetime | Authoritative on |
 |------|--------|----------|------------------|
-| `AGENTS.md` | **Every** agent, Claude included (via the import below) | Loaded each session | **Authoritative.** Coding conventions, build/test commands, project invariants |
-| `CLAUDE.md` | Claude Code | Loaded each session | An `@AGENTS.md` import plus Claude-only tool/skill/MCP context — nothing else |
+| `AGENTS.md` | **Every** agent, Claude Code included | Loaded each session | **The only agent context file.** Coding conventions, build/test commands, project invariants, plus a named section per harness for harness-only content |
 | `SKILL.md` | Spacecraft Software Skills, CLI-Anything, `gws`-style skill systems | Loaded by skill loader | The CLI's own capability surface and triggering description |
 | `CONTRIBUTING.md` | Human contributors | Read once during onboarding | Dev environment setup, PR conventions |
 
@@ -121,76 +120,64 @@ Cargo workspace. It targets POSIX shell environments first and PowerShell
 
 ---
 
-## §3 — CLAUDE.md: how it differs from AGENTS.md
+## §3 — Harness-specific content, and why there is no CLAUDE.md
 
-**Standard §5.7 governs this file.** CLAUDE.md is an `@AGENTS.md` import
-plus Claude-only content — it MUST NOT restate, summarize, or mirror
-AGENTS.md. Copying or symlinking AGENTS.md into it is non-compliant: the
-two copies are edited in different sessions, drift, and the agent reading
-the stale one is never told it is stale.
+**Standard §5.7 (v2.22) governs this.** `AGENTS.md` is a project's **only**
+agent context file. A project MUST NOT ship `CLAUDE.md`, `CLAUDE.local.md`,
+`.claude/CLAUDE.md`, `AGENT.md`, `GEMINI.md`, `.cursorrules` or any other
+harness-specific context file, unless the maintainer has explicitly agreed
+an exception for that repository and it is recorded in `AGENTS.md` under
+`## Context-file exception`.
 
-> **This rule was inverted when §5.7 was added.** Earlier revisions of this
-> reference told authors to make CLAUDE.md a strict superset by symlinking
-> or copying. That produced duplication by construction. If you find a
-> project still arranged that way, or a file carrying a "keep these two in
-> sync" instruction, that instruction is the bug — fold the content into
-> AGENTS.md and reduce CLAUDE.md to the shape below.
+Why a second file is forbidden, not just redundant: Claude Code 2.1.277+
+reads `AGENTS.md` only when there is **no** `CLAUDE.md` in the working
+directory or any directory above it. One `CLAUDE.md` — even an
+`@AGENTS.md` overlay, even at a workspace root — hides every `AGENTS.md`
+beneath it. With no `CLAUDE.md`, Claude Code walks up the tree and loads
+every `AGENTS.md` it finds, ancestors included.
 
-Anything that is true of the *project* goes in AGENTS.md. Only what a
-non-Claude harness cannot act on belongs here:
+> **History.** Until v2.21, §5.7 required a thin `CLAUDE.md` overlay (an
+> `@AGENTS.md` import plus Claude-only content), because Claude Code read
+> only `CLAUDE.md`. Before that, this reference told authors to make
+> CLAUDE.md a copy or symlink of AGENTS.md. Both are now non-compliant. If
+> you find either, fold anything Claude-only into a `## Claude Code`
+> section of AGENTS.md, fold anything project-wide into the body, and
+> delete the CLAUDE.md in the same change. If a project has *only* a
+> CLAUDE.md, rename it to AGENTS.md.
+
+Content only one harness can act on — Skill-tool invocations, `.claude/`
+paths, slash commands, client MCP configuration — goes at the end of
+AGENTS.md under a heading naming that harness. Other harnesses read past it:
 
 ```markdown
-# CLAUDE.md — <project-name>
+## Claude Code
 
-@AGENTS.md
+Only Claude Code acts on this section; other harnesses can skip it.
 
-> Record project knowledge in `AGENTS.md`, not here. This file holds
-> only Claude-Code-only context.
-
-## Skills referenced
+### Skills to load
 - `spacecraft-steelbore-standard` — master Standard
-- `spacecraft-cli-standard` — structural CLI Standard
-- `spacecraft-agentic-cli` — agent-facing UX
-- `spacecraft-brand-guidelines` — color palette
-- `microsoft-rust-guidelines` — Microsoft Pragmatic Rust
+- `spacecraft-cli-standard` + `spacecraft-agentic-cli` — the CLI surface
+- `microsoft-rust-guidelines` — before any `.rs` file
 
-## MCP servers expected
-- `<tool> mcp` — this project's own MCP surface
-- (Any others the project expects to coexist with)
-
-## Tool preferences
-- Use `rg` over `grep`, `fd` over `find`, `bat` over `cat`. (Aligns with
-  spacecraft-cli-preference.)
-- Use `cargo nextest` over `cargo test` if available; fall back if not.
-
-## Notes for Claude specifically
-- The repository has a `tasks/` directory with TaskMaster MCP task
-  definitions. Claude Code uses these as work units.
-- Inline TODOs use `// TODO(claude):` to distinguish from human TODOs.
+### Notes for Claude specifically
+- `/project:<command>` slash commands live in `.claude/commands/`.
 ```
 
-The Claude-specific sections matter because Claude Code has features
-(skills, MCP, TaskMaster integration) that other agents may not use.
-Mentioning them in AGENTS.md would mislead a Codex CLI session into
-expecting capabilities it doesn't have.
-
 **The test for where a fact belongs:** would a Codex CLI or Cursor session
-be worse off without it? If yes, it goes in AGENTS.md. `CLAUDECODE=1` is
-the classic false positive — a CLI that detects it alongside `CURSOR_AGENT`
-and `GEMINI_CLI` is documenting its own product behavior, which every
-harness needs to know, so it belongs in AGENTS.md.
+be worse off without it? If yes, it goes in the body of AGENTS.md, not the
+harness section. `CLAUDECODE=1` is the classic false positive — a CLI that
+detects it alongside `CURSOR_AGENT` and `GEMINI_CLI` is documenting its own
+product behavior, which every harness needs to know. A harness section
+never restates a rule from the body.
 
-**CLAUDE.md is mandatory, even when it holds nothing else.** Claude Code
-reads `CLAUDE.md`, not `AGENTS.md` — a project with only an AGENTS.md
-gives a Claude session *no* project context at all. When there is nothing
-Claude-only to say, the file is still four lines: the heading, the
-`@AGENTS.md` import, and the blockquote.
+A harness that cannot read AGENTS.md is pointed at it through its own
+settings (for example Gemini CLI's `context.fileName`), never through a
+second context file.
 
-Both files are tracked (§5.7). Neither may be gitignored: an ignored
-AGENTS.md makes the import dangle on a fresh clone. Because they are
-published artifacts, keep credentials, private hostnames, and personal
-filesystem paths out of both — and review a previously-ignored context
-file for sensitive content *before* un-ignoring it.
+AGENTS.md is tracked and never gitignored. Because it is a published
+artifact, keep credentials, private hostnames, and personal filesystem
+paths out of it — and review a previously-ignored context file for
+sensitive content *before* un-ignoring it.
 
 Tooling that renders managed blocks into context files (rule
 synchronizers, task systems) targets AGENTS.md only.
@@ -332,7 +319,6 @@ are inline in `#[cfg(test)] mod tests {}` blocks."
 | File | Target length | Hard cap |
 |------|---------------|----------|
 | AGENTS.md | 80–200 lines | 400 lines |
-| CLAUDE.md | 5–40 lines | 80 lines |
 | SKILL.md | 50–150 lines | 300 lines |
 | CONTRIBUTING.md | (no agent-loaded budget) | — |
 

@@ -51,7 +51,7 @@ pub(crate) fn tool_info() -> ToolInfo {
             "--term-protocols",
         ],
         output_formats: &["json", "jsonl", "yaml", "csv", "explore"],
-        context_files: &["CLAUDE.md", "AGENTS.md", "SKILL.md", "CONTRIBUTING.md"],
+        context_files: &["AGENTS.md", "SKILL.md", "CONTRIBUTING.md"],
         mcp_available: true,
     }
 }

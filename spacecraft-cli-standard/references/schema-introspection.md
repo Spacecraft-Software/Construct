@@ -163,7 +163,7 @@ output and is what an agent fetches first for discovery.
   "output_formats": ["json", "jsonl", "yaml", "csv", "explore"],
   "mcp_available": true,
   "schema_command": "caliper schema",
-  "context_files": ["CLAUDE.md", "AGENTS.md", "SKILL.md", "CONTRIBUTING.md"]
+  "context_files": ["AGENTS.md", "SKILL.md", "CONTRIBUTING.md"]
 }
 ```
 
@@ -257,13 +257,17 @@ Aliases MUST NOT appear in:
 
 ## §4 — Context Files at Repository Root
 
-Every Spacecraft Software CLI repository MUST include these four files at the repo
-root. Missing any one is a MAJOR compliance finding.
+Every Spacecraft Software CLI repository MUST include these three files at the
+repo root. Missing any one is a MAJOR compliance finding.
 
-`CLAUDE.md` and `AGENTS.md` are **peer agent-context files**. Different AI
-coding agents read different filenames by convention — both must be
-present, and their content MUST be kept in sync. Treat them as two copies
-of the same document, not as agent-specific variants.
+`AGENTS.md` is the repository's **only** agent context file (Steelbore
+Standard §5.7). Every current harness reads it, Claude Code included, which
+reads `AGENTS.md` only when no `CLAUDE.md` exists at or above the working
+directory. A repository therefore MUST NOT ship `CLAUDE.md`, `AGENT.md`,
+`GEMINI.md` or another harness-specific copy, unless the maintainer has agreed
+an exception recorded in `AGENTS.md` under `## Context-file exception`.
+Content that only one harness can act on goes in a section of `AGENTS.md`
+named for that harness (for example `## Claude Code`).
 
 **Scaffolding these onto the user's machine is no-clobber and consent-gated.**
 Writing a context file is a durable change to a real repo that often already
@@ -274,16 +278,16 @@ file creation; see `references/local-host-authoring.md`.
 
 | File | Purpose | Primary consumers (non-exhaustive) |
 |------|---------|-------------------------------------|
-| `CLAUDE.md` | AI coding-agent context: project invariants, build/test/lint commands, architectural constraints, forbidden patterns | Claude Code, Claude Desktop, Oh-My-ClaudeCode |
-| `AGENTS.md` | Same content as `CLAUDE.md`, under the filename preferred by non-Anthropic agents | OpenAI Codex CLI, Cursor, Gemini CLI, Aider, generic agents |
+| `AGENTS.md` | AI coding-agent context: project invariants, build/test/lint commands, architectural constraints, forbidden patterns | Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI (via `context.fileName`), Aider, generic agents |
 | `SKILL.md` | Spacecraft Software skill file with YAML frontmatter: command capabilities, constraints, usage patterns | Any skill-aware AI runtime (Claude Code skills, CLI-Anything, `gws`, custom harnesses) |
 | `CONTRIBUTING.md` | Human contributor guidelines | Human developers |
 
-Keeping `CLAUDE.md` and `AGENTS.md` in sync is a CI check: run a diff and
-fail the build if they diverge in substance. Some repos implement this by
-having one be a symlink to the other; both approaches are acceptable.
+A CI check fails the build if a `CLAUDE.md` (or another harness context
+file) appears anywhere in the tree without a recorded exception. A copy or
+symlink is not an acceptable substitute: it still hides `AGENTS.md` from
+Claude Code's fallback and invites drift.
 
-### Minimum content (for both `CLAUDE.md` and `AGENTS.md`)
+### Minimum content (for `AGENTS.md`)
 
 ```markdown
 # <tool> — AI Coding-Agent Context
@@ -345,7 +349,8 @@ Recommended patterns (full Rust examples in `rust-implementation.md`):
 - Adding a new verb (`rebuild`, `refresh`, `purge`) when an existing standard verb fits.
 - Including aliases in `--json` output or schema.
 - Missing `examples` in the schema output. Agents rely on these for few-shot prompting.
-- Shipping without `CLAUDE.md` and `AGENTS.md` because "the README covers it". It doesn't; agents parse these specific files.
+- Shipping without `AGENTS.md` because "the README covers it". It doesn't; agents parse this specific file.
+- Shipping a `CLAUDE.md` next to `AGENTS.md`. Claude Code then reads only `CLAUDE.md`.
 - `describe` having side effects. It is a pure query.
 
 ---

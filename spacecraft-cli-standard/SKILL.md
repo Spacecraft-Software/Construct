@@ -70,7 +70,7 @@ one-liners are the mental anchor, not the spec.
 1. **Structured output is not optional** — every data command MUST support `--json`; `--format` accepts `json` (default structured), `jsonl`, `yaml`, `csv`, `explore`. JSON is a superset of text. [`references/output-modes.md`]
 2. **Exit codes are the agent's control flow** — use the canonical map (§4). Non-zero exit + JSON error object to stderr. [`references/exit-codes-errors.md`]
 3. **Make commands idempotent** — same invocation twice, same result. Prefer `ensure` / `apply` / `sync` over `create` / `delete`. Every destructive command supports `--dry-run`. [`references/validation-safety.md`]
-4. **Self-documenting beats external docs** — every tool ships `<tool> schema` and `<tool> describe` sub-commands, plus `CLAUDE.md`, `AGENTS.md`, `SKILL.md`, `CONTRIBUTING.md` at repo root. [`references/schema-introspection.md`]
+4. **Self-documenting beats external docs** — every tool ships `<tool> schema` and `<tool> describe` sub-commands, plus `AGENTS.md` (the only agent context file, Steelbore Standard §5.7), `SKILL.md`, `CONTRIBUTING.md` at repo root. [`references/schema-introspection.md`]
 5. **Structured errors, not narrative messages** — JSON error object on stderr in machine mode. The `hint` field carries the exact command to fix the error ("tips thinking"). Non-error messages use the same discipline: four severities (`error`/`warn`/`ok`/`info`) carrying the §18.2.1 text tags, with `hint` as a field on any diagnostic — never a severity of its own. [`references/exit-codes-errors.md`, `references/diagnostics.md`]
 6. **Design for composability** — stdout is pure data payload. `--fields` limits payload for token budgets. `jsonl` for streaming. [`references/output-modes.md`]
 7. **Consistent noun-verb structure** — `<tool> <noun-singular> <verb>`. Standard verbs: `list`, `get`, `create`, `update`, `delete`, `apply`, `sync`, `describe`, `schema`. Global flags identical across all Spacecraft Software CLIs. [`references/schema-introspection.md`]
@@ -188,7 +188,7 @@ Read before implementing; don't fly blind.
 | `references/output-modes.md` | Human mode rendering, machine mode output, color precedence, Spacecraft Software palette tokens, JSON envelope, metadata wrapper |
 | `references/exit-codes-errors.md` | Any error path, structured error schema, "tips thinking" hint pattern, `error.code` enum values |
 | `references/diagnostics.md` | Any non-payload message — severity ladder (`[ERROR]`/`[WARN]`/`[OK]`/`[INFO]`), message style rules, the `diagnostic` machine envelope, the `--quiet`/`--verbose`/agent severity floor, human-mode tag rendering and colors |
-| `references/schema-introspection.md` | `<tool> schema` (JSON Schema Draft 2020-12), `<tool> describe` manifest, `CLAUDE.md` / `AGENTS.md` / `SKILL.md` / `CONTRIBUTING.md` context files, noun-verb structure |
+| `references/schema-introspection.md` | `<tool> schema` (JSON Schema Draft 2020-12), `<tool> describe` manifest, `AGENTS.md` / `SKILL.md` / `CONTRIBUTING.md` context files, noun-verb structure |
 | `references/shell-compat.md` | Output that must parse in POSIX sh, Bash 5+, Brush, Nushell 0.111+, PowerShell 7.6+, or Ion (RedoxOS) |
 | `references/tui-explore.md` | `--format explore` / `-E` TUI mode, ratatui+crossterm, dual CUA+Vim keybindings, alt-screen buffer, search/filter/sort/detail/export |
 | `references/validation-safety.md` | File path arguments, string arguments, `--dry-run`, destructive-op confirmation flow, Wizard Fallback pattern, threat model |
@@ -212,7 +212,7 @@ logic. Each step has a reference file to consult.
 6. **Structured error type.** Single `AppError` struct with all `error.*` fields. See `references/exit-codes-errors.md`.
 7. **Noun-verb tree.** Draft the full sub-command tree using singular nouns and the standard verb set before implementing any leaf.
 8. **`schema` + `describe` sub-commands.** Wire these early; they force introspectability.
-9. **Context files.** Add `CLAUDE.md`, `AGENTS.md`, `SKILL.md`, `CONTRIBUTING.md` at repo root on day one — **no-clobber**: on a real repo one may already exist with project context, so read it first and merge/propose a diff rather than overwriting. See `references/local-host-authoring.md`.
+9. **Context files.** Add `AGENTS.md`, `SKILL.md`, `CONTRIBUTING.md` at repo root on day one, and no `CLAUDE.md` (Standard §5.7) — **no-clobber**: on a real repo one may already exist with project context, so read it first and merge/propose a diff rather than overwriting. See `references/local-host-authoring.md`.
 10. **Test stubs.** Add all categories from `references/testing-compliance.md` (JSON schema validation, exit codes, TTY/non-TTY, agent env, idempotency, input validation, cross-shell, UTF-8) as failing stubs so nothing gets forgotten.
 
 ---
@@ -227,7 +227,7 @@ come from the CLI Standard §11.2 Compliance Matrix.
 - **CRITICAL** — fix this release cycle.
   `NO_COLOR` not honored, missing `--dry-run` on a write command, `AI_AGENT` not detected when **set to any non-empty value** (matching only `=1` is the bug — real harnesses set descriptive strings).
 - **MAJOR** — fix before next minor release.
-  TUI doesn't fall back when stdout is piped, missing `CLAUDE.md` / `AGENTS.md` / `SKILL.md`.
+  TUI doesn't fall back when stdout is piped, missing `AGENTS.md` / `SKILL.md`, a `CLAUDE.md` present without a recorded §5.7 exception.
 
 Full matrix + verification methods: `references/testing-compliance.md`.
 
