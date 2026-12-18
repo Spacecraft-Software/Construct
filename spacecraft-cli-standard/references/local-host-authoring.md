@@ -71,7 +71,7 @@ for extra coverage. See [testing-compliance.md](testing-compliance.md).
 
 ## 3. No-clobber scaffolding
 
-Writing `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or `CONTRIBUTING.md` (§8 step 9)
+Writing `AGENTS.md`, `SKILL.md`, or `CONTRIBUTING.md` (§8 step 9)
 is the one durable change the authoring flow makes to the user's disk. A real
 repo often already has one carrying project context.
 

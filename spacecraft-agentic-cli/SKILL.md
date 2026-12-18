@@ -4,8 +4,8 @@ description: >
   The agent-facing UX layer for Spacecraft Software CLIs — loads alongside
   spacecraft-cli-standard. cli-standard defines structure; this skill
   defines how the CLI must feel to an AI agent. ALWAYS use when
-  scaffolding or auditing a Spacecraft Software CLI, writing AGENTS.md or
-  CLAUDE.md, designing tips-thinking error hints, implementing agent
+  scaffolding or auditing a Spacecraft Software CLI, writing AGENTS.md (the sole
+  context file), designing tips-thinking error hints, implementing agent
   env-var detection (AI_AGENT, AGENT, CI, CLAUDECODE, CURSOR_AGENT,
   GEMINI_CLI), shaping schema output for LLM function-calling
   (Anthropic, OpenAI, Gemini, MCP), defending against prompt injection
@@ -23,7 +23,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 # Spacecraft Software Agentic CLI — Agent-Facing UX Layer
 
-**Version:** 1.0.0 | **Spec Date:** 2026-04-10 | **Author:** Mohamed Hammad
+**Version:** 1.1.0 | **Spec Date:** 2026-12-18 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/) | **Source Spec:** Spacecraft Software Dual-Mode Self-Documenting CLI Standard (v1.0.0)
@@ -35,7 +35,7 @@ TUI graceful degradation, shell compat). This skill goes deeper on the
 disciplines that determine whether an AI agent can actually *use* the CLI
 well in practice:
 
-- AGENTS.md / CLAUDE.md / SKILL.md as first-class repository artifacts
+- AGENTS.md / SKILL.md as first-class repository artifacts
 - Tips-thinking error hints that prevent agent hallucination loops
 - Agent environment-variable detection cascades (concrete, behavioral)
 - `<tool> schema` output that drops directly into LLM function-calling APIs
@@ -74,42 +74,45 @@ hallucinate here? Would `gh` ship this?"
 
 ---
 
-## §2 — AGENTS.md / CLAUDE.md / SKILL.md as First-Class Artifacts
+## §2 — AGENTS.md / SKILL.md as First-Class Artifacts
 
 Context files are not documentation — they are **runtime configuration for
-agents**. Every Spacecraft Software CLI repository ships these four files at the
+agents**. Every Spacecraft Software CLI repository ships these three files at the
 repository root, on day one, before business logic:
 
 | File | Primary consumer | Contents |
 |------|------------------|----------|
-| `AGENTS.md` | **Every** agent (Codex CLI, Cursor, Aider, OpenCode, and Claude Code via the import) | **Authoritative.** Coding conventions, test/build commands, forbidden patterns, repository invariants |
-| `CLAUDE.md` | Claude Code agent | An `@AGENTS.md` import plus Claude-only context (skills, `.claude/`, slash commands, MCP client) — never a restatement of AGENTS.md |
+| `AGENTS.md` | **Every** agent (Codex CLI, Cursor, Aider, OpenCode, Claude Code) | **The only agent context file.** Coding conventions, test/build commands, forbidden patterns, repository invariants, plus a named section per harness for harness-only content |
 | `SKILL.md` | Spacecraft Software Skills + CLI-Anything + `gws` | YAML frontmatter (name, description, license) + capability surface for the CLI itself |
 | `CONTRIBUTING.md` | Human contributors | Onboarding, dev environment setup, PR conventions |
 
 **Read `references/agents-md-authoring.md` before writing any of these
-files.** It contains canonical templates, the difference between AGENTS.md
-and CLAUDE.md content, and anti-patterns (e.g., dumping the CLI Standard verbatim
+files.** It contains canonical templates, where harness-specific content
+goes, and anti-patterns (e.g., dumping the CLI Standard verbatim
 into AGENTS.md is wrong — agents already have the cli-standard skill;
 AGENTS.md is for *project-specific* invariants).
 
-Drop-in templates live in `assets/agents-md.template.md` and
-`assets/claude-md.template.md`. Never copy them blindly — each file must be
-specialized for the project.
+The drop-in template lives in `assets/agents-md.template.md`. Never copy it
+blindly — each file must be specialized for the project.
 
-**Standard §5.7 is binding here.** `AGENTS.md` is the single source of
-truth and every project must ship one; `CLAUDE.md` is an `@AGENTS.md`
-import plus Claude-only content and must not restate it. Both are tracked
-— a gitignored `AGENTS.md` makes the import dangle on a fresh clone — and
-neither carries credentials, private hostnames, or personal filesystem
-paths. Tooling that renders managed blocks into context files targets
-`AGENTS.md` only. A "keep these two files in sync" instruction is not a
-solution to drift; it is evidence the split is wrong.
+**Standard §5.7 is binding here.** `AGENTS.md` is a project's **only** agent
+context file. Do not ship `CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`,
+`AGENT.md`, `GEMINI.md`, `.cursorrules` or any other harness-specific context
+file. Claude Code 2.1.277+ reads `AGENTS.md` only when no `CLAUDE.md` exists in
+the working directory or above it, so a second file is not redundant: it hides
+every `AGENTS.md` beneath it. Content only one harness can act on (Skill-tool
+invocations, `.claude/` paths, slash commands, client MCP config) goes at the end
+of `AGENTS.md` under a heading naming that harness, such as `## Claude Code`. A
+repo the maintainer has explicitly exempted records it in `AGENTS.md` under
+`## Context-file exception`. `AGENTS.md` is tracked, never gitignored, and
+carries no credentials, private hostnames, or personal filesystem paths.
+Tooling that renders managed blocks into context files targets `AGENTS.md` only.
 
 **No-clobber: read before you write.** Scaffolding these files is the one
 durable change this skill triggers on the user's own machine, and a repo often
-already has an `AGENTS.md` or `CLAUDE.md` with real project context. **Read any
-existing context file first.** If it exists, propose a merge or a diff — never
+already has an `AGENTS.md`, or a legacy `CLAUDE.md`, with real project context.
+**Read any existing context file first.** A legacy `CLAUDE.md` is folded into
+`AGENTS.md` and deleted in the same change, never left beside it. If it exists, propose a merge or a diff — never
 overwrite it wholesale. Treat a scaffold as a proposal, not a force-write; the
 consent-before-durable principle from `spacecraft-missing-pkg` applies here too.
 See `references/local-host-authoring.md`.
@@ -341,7 +344,7 @@ then drive the CLI with those real values.
 | # | Check | Severity if missing |
 |---|-------|---------------------|
 | 1 | `AGENTS.md` exists at repo root | MAJOR |
-| 2 | `CLAUDE.md` exists at repo root | MAJOR |
+| 2 | No `CLAUDE.md` (or other harness context file) anywhere in the tree, unless a recorded §5.7 exception | MAJOR |
 | 3 | `SKILL.md` exists at repo root | MAJOR |
 | 4 | Every error response has a non-empty `hint` field | CRITICAL |
 | 5 | Hints are runnable commands, not prose | CRITICAL |
@@ -365,7 +368,7 @@ Findings categorized as BLOCKER / CRITICAL / MAJOR per
 
 | File | Read when implementing... |
 |------|---------------------------|
-| `references/agents-md-authoring.md` | Writing AGENTS.md / CLAUDE.md / SKILL.md / CONTRIBUTING.md; choosing what goes where; avoiding template anti-patterns |
+| `references/agents-md-authoring.md` | Writing AGENTS.md / SKILL.md / CONTRIBUTING.md; choosing what goes where; migrating a legacy CLAUDE.md; avoiding template anti-patterns |
 | `references/tips-thinking.md` | Authoring the `hint` field of any error; designing cascading hints; avoiding vague hint anti-patterns |
 | `references/agent-env-detection.md` | Implementing the env-var detection cascade; writing detection in Rust / Nushell / PowerShell; behavioral adaptation per variable |
 | `references/llm-tool-calling.md` | Shaping `<tool> schema` output for Anthropic / OpenAI / Gemini / MCP; provider-specific wrappers; required-field rules |
@@ -375,7 +378,6 @@ Findings categorized as BLOCKER / CRITICAL / MAJOR per
 
 Assets:
 - `assets/agents-md.template.md` — drop-in AGENTS.md template
-- `assets/claude-md.template.md` — drop-in CLAUDE.md template
 - `assets/error-hint-catalog.json` — canonical hint strings keyed by `error.code`
 
 ---

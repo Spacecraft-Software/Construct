@@ -1,14 +1,15 @@
 # AGENTS.md — <PROJECT_NAME>
 
 <!--
-  Spacecraft Software AGENTS.md template, version 2.0.0.
+  Spacecraft Software AGENTS.md template, version 3.0.0.
   License: GPL-3.0-or-later
 
-  THIS FILE IS THE AUTHORITY (Standard §5.7). Every agent reads it —
-  Codex CLI, Cursor, Aider, OpenCode, Goose, and Claude Code (which
-  imports it from CLAUDE.md via `@AGENTS.md`). New project knowledge
-  goes HERE, not into a harness-specific file. CLAUDE.md holds only
-  what is meaningless to a non-Claude harness.
+  THIS IS THE ONLY AGENT CONTEXT FILE (Standard §5.7). Every agent
+  reads it — Codex CLI, Cursor, Aider, OpenCode, Goose, and Claude Code.
+  Do not add CLAUDE.md, AGENT.md, GEMINI.md or any other harness file:
+  a CLAUDE.md anywhere at or above this directory stops Claude Code
+  from reading AGENTS.md at all. Content only one harness can act on
+  goes in the optional harness section at the end of this file.
 
   This file is tracked, never gitignored, and never carries credentials,
   private hostnames, or personal filesystem paths.
@@ -85,3 +86,16 @@ This project follows the Spacecraft Software Dual-Mode Self-Documenting CLI Stan
 `spacecraft-cli-standard` and `spacecraft-agentic-cli` skills are
 authoritative on structural and agentic conventions. This file
 documents project-specific deviations and supplements only.
+
+<!--
+  OPTIONAL. Keep only if the project has content that a single harness
+  can act on and others cannot (Skill-tool invocations, `.claude/`
+  paths, slash commands, client MCP config). Never restate a rule from
+  above here. Delete the whole section otherwise.
+-->
+
+## Claude Code
+
+Only Claude Code acts on this section; other harnesses can skip it.
+
+- Skills to load: <SKILL-NAMES>

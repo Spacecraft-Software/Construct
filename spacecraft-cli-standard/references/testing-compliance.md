@@ -131,9 +131,8 @@ Verification: `file --mime-encoding` on captured output must return
 Repo-root file existence checks — run as part of CI, not just as a
 one-time lint:
 
-- `CLAUDE.md` exists and has non-empty build/test sections.
 - `AGENTS.md` exists and has non-empty build/test sections.
-- `CLAUDE.md` and `AGENTS.md` are kept in sync (substantive diff check — they MAY use different filenames but MUST convey the same content to their respective agent audiences).
+- No `CLAUDE.md`, `AGENT.md`, `GEMINI.md` or other harness context file exists anywhere in the tree, unless `AGENTS.md` records a `## Context-file exception` (Steelbore Standard §5.7).
 - `SKILL.md` exists with valid YAML frontmatter (keys: `name`, `description`, `license`).
 - `CONTRIBUTING.md` exists.
 
@@ -166,7 +165,7 @@ release), **MAJOR** (fix before next minor release).
 | 18 | Control character rejection | Invoke with argument containing `\x00` → exit 2 | CRITICAL |
 | 19 | TUI falls back when stdout not TTY | `<tool> list --format explore \| cat` → `--format json` fallback + stderr warning | MAJOR |
 | 20 | TUI falls back when `AI_AGENT` set | `AI_AGENT=claude-code_2-1-218_agent <tool> list --format explore` → `--format json` fallback | MAJOR |
-| 21 | `SKILL.md` / `CLAUDE.md` / `AGENTS.md` / `CONTRIBUTING.md` at repo root | File existence check in CI | MAJOR |
+| 21 | `SKILL.md` / `AGENTS.md` / `CONTRIBUTING.md` at repo root, and no `CLAUDE.md` | File existence check in CI | MAJOR |
 | 22 | Cross-shell roundtrip: jaq / from json / ConvertFrom-Json | Three-way pipe test per sub-command | MAJOR |
 | 23 | Windows console code page 65001 set | Windows-specific test: `chcp` query after tool start | MAJOR |
 | 24 | `--print0` NUL-delimited output works | Pipe through `xargs -0` and verify | MAJOR |

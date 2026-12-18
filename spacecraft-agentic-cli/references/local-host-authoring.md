@@ -110,7 +110,7 @@ Contrast the two failure signals:
 
 ## 4. No-clobber scaffolding
 
-Writing `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or `CONTRIBUTING.md` is the one
+Writing `AGENTS.md`, `SKILL.md`, or `CONTRIBUTING.md` is the one
 durable change this skill triggers on the user's disk. A real repo often
 already has one, carrying project context you must not destroy.
 

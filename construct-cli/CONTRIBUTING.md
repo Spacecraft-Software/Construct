@@ -27,11 +27,12 @@ repo root.
 - **SPDX on every source file.** `.rs` and `.toml` start with the two-line
   header (`SPDX-FileCopyrightText` + `SPDX-License-Identifier: GPL-3.0-or-later`).
   Markdown is covered by the repo `REUSE.toml` default. `reuse lint` must pass.
-- **The CLI Standard is law.** Read `construct-cli/CLAUDE.md` (= `AGENTS.md`) for
+- **The CLI Standard is law.** Read `construct-cli/AGENTS.md` for
   the invariants: stdout writes only in `src/output/`, ISO 8601 UTC timestamps,
   structured errors with runnable hints, the canonical exit-code map, and the
   `manifest.rs`-as-single-source-of-truth rule for `schema`/`describe`.
-- **Keep `CLAUDE.md` and `AGENTS.md` identical.** They are peers.
+- **`AGENTS.md` is the only agent context file.** Do not add a `CLAUDE.md`
+  (Standard §5.7).
 - **Dates are ISO 8601 UTC** (`YYYY-MM-DD`), no local time.
 
 ## Commits
