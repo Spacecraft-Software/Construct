@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.21 (§11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §5.7 AGENTS.md; §6.4 contribution targets; §5.6 skill packaging; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress reports; §3.3 security-by-design) so
+  The Steelbore Standard v2.22 (§5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 contribution targets; §5.6 skill packaging; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.21 | **Date:** 2026-12-13 | **Author:** Mohamed Hammad
+**Version:** 2.22 | **Date:** 2026-12-18 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
@@ -548,7 +548,7 @@ Before finalising **any** Spacecraft Software artifact, mentally verify:
 - [ ] **§5** Project Posture: README/NOTICE/CONTRIBUTING present; default personal-hobby stance applied; general-use carve-outs declared in project README
 - [ ] **§5.5** Package distribution: `packaging/guix.scm`, `packaging/default.nix`, and `packaging/PKGBUILD` present, buildable, and carrying correct version + SHA-256 checksum (in each package manager's native format) before any release tag is pushed
 - [ ] **§5.6** Skill packaging: every `SKILL.md` `description` measures ≤ 1000 rendered characters (folded scalars counted as the loader sees them, not as raw lines); the cap is enforced by CI *and* by the command that produces the bundle, not only by a local git hook; every skill directory carries a `LICENSE` (§4.3 naming, byte-identical to the repo root, a regular file) and every bundle ships it — N/A for projects that ship no skills
-- [ ] **§5.7** Agent context files: `AGENTS.md` and `CLAUDE.md` both present at the repository root and version-controlled; `CLAUDE.md` is an `@AGENTS.md` import plus Claude-only content and restates nothing; neither file is gitignored; no credentials, private hostnames, or personal filesystem paths in either; managed blocks rendered into `AGENTS.md` only
+- [ ] **§5.7** Agent context files: `AGENTS.md` present at the repository root, version-controlled and not gitignored; no `CLAUDE.md`, `AGENT.md`, `GEMINI.md`, `.cursorrules` or other harness-specific context file anywhere in the tree unless an exception is recorded under `## Context-file exception`; harness-only content sits in a named harness section of `AGENTS.md`; no credentials, private hostnames, or personal filesystem paths; managed blocks rendered into `AGENTS.md` only
 - [ ] **§6.1** POSIX-compliant CLI/system tools
 - [ ] **§6.5** Text files are LF-terminated, UTF-8 without BOM, and end with a newline; `.gitattributes` (`* text=auto eol=lf`) and `.editorconfig` (`charset`, `end_of_line`, `insert_final_newline`) present at the repository root; CI fails on a CR byte in a tracked text file; CRLF exceptions (vendored upstream, `cmd.exe` scripts) pinned explicitly in `.gitattributes`
 - [ ] **§7** Shell scripts are POSIX-compatible; Nushell/Ion native variants provided where shell-native idioms are required; no Bashisms in shared scripts; two or more commands handed to a user end with one combined line that stops at the first failure (`&&` in POSIX shells, `;` in Nushell) (§7.2)
@@ -596,7 +596,7 @@ for a pure Rust library), note it as N/A rather than silently skipping it.
 | Creating IDE / terminal themes        | `spacecraft-theme-factory`                         |
 | Resolving or declaring the system theme (§11.6) | `steelbore-color-palette`                |
 | Implementing or auditing accessibility (§18) | `spacecraft-accessibility-support`          |
-| Authoring `AGENTS.md` / `CLAUDE.md` (§5.7) | `spacecraft-agentic-cli`                     |
+| Authoring `AGENTS.md` (§5.7)              | `spacecraft-agentic-cli`                     |
 | All other Spacecraft Software work    | `spacecraft-steelbore-standard`                 |
 
 ---
