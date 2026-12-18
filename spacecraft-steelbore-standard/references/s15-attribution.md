@@ -239,8 +239,8 @@ the same file. It SHOULD also be excluded from the file context agents are given
 (`.cursorignore` and the equivalent for other harnesses): it grows without bound, and
 an agent that reads its own log wastes context on data it cannot act upon.
 
-This does not conflict with §5.7, which requires `AGENTS.md` and `CLAUDE.md` to be
-tracked. Those are context files that carry project knowledge a fresh clone needs;
+This does not conflict with §5.7, which requires `AGENTS.md` to be tracked. That
+is the context file that carries project knowledge a fresh clone needs;
 the log is a local measurement record that a fresh clone has no use for.
 
 **The harness writes it, not the model.** Token counts are not observable by a model
