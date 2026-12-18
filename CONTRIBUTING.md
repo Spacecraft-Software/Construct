@@ -280,6 +280,10 @@ what is missing and fails if any existing asset differs from the rebuild.
   - **The [pre-commit hook](#pre-commit-hook)** — the fast local signal. It is
     opt-in per clone, so it is explicitly *not* the gate; §5.6 requires the two
     above precisely because a hook can be skipped.
+- **No tag-like text in a `description`.** claude.ai refuses any description
+  holding something shaped like an XML tag, quoted or not (`"<family> only"`
+  was rejected on 2026-12-18). Write `"Claude only"` instead.
+  `.githooks/check-description-length.py` fails on it, in CI and pre-commit.
 - **`SKILL.md` frontmatter must be YAML a strict parser accepts — write the
   description as a block scalar.** A plain scalar stops being a string the
   moment it contains `: ` (`… the house look: slide decks …`): to a YAML parser
