@@ -110,7 +110,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
-          fetch-depth: 1
+          # Full history: the manifest's per-skill standard_version is read
+          # from the last commit that touched each skill.
+          fetch-depth: 0
           persist-credentials: false
 
       # The tag carries the commit's UTC date, not the build's. The tag is then
@@ -248,7 +250,8 @@ jobs:
       # and a .skill for each one, so the bundle count is double.
       #
       # `skills` records, per skill, its `metadata.version`, a fingerprint of
-      # its shipped source files, and each target's bundle sha256
+      # its shipped source files, the Standard version it was last revised
+      # under (from git history), and each target's bundle sha256
       # (.github/skill-release-manifest.py). The fingerprint identifies the
       # revision a platform holds; `check` compares a checkout against it.
       - name: Write manifest
@@ -311,7 +314,7 @@ jobs:
           gh attestation verify construct-bundles-<target>.zip --repo Spacecraft-Software/Construct --signer-workflow Spacecraft-Software/Construct/.github/workflows/release.yml --source-ref refs/heads/main
           \`\`\`
 
-          \`manifest.json\` records the source commit ($SHA7), build time, construct version, per-target counts, and for every skill its \`metadata.version\`, a fingerprint of its source files, and each bundle's sha256. Building the same commit with \`construct skill build --target all\` reproduces every file inside the archives byte for byte. The skills whose bundles changed since the previous release are listed, per platform, in an issue labelled \`skill-upload\`.
+          \`manifest.json\` records the source commit ($SHA7), build time, construct version, per-target counts, and for every skill its \`metadata.version\`, a fingerprint of its source files, the Standard version it was last revised under, and each bundle's sha256. Building the same commit with \`construct skill build --target all\` reproduces every file inside the archives byte for byte. The skills whose bundles changed since the previous release are listed, per platform, in an issue labelled \`skill-upload\`.
           EOF
 
       # Absent when no bundle changed; the upload-todo job then does nothing.

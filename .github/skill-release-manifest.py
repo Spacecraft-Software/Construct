@@ -17,6 +17,13 @@ this script records, for every skill, two things that do:
     Secondary and human-readable; on targets that keep `metadata:` it is also
     visible in the uploaded bundle, which helps when in doubt.
 
+  * standard_version: the Steelbore Standard version the skill was last
+    revised under, i.e. the version `spacecraft-steelbore-standard` carried
+    at the last commit that touched the skill's shipped files. Derived from
+    git history, never written by hand, so it cannot go stale the way a pin
+    in the skill would (check-skill-refs.py forbids those). Needs full
+    history; null in a shallow clone.
+
 and, per target, the sha256 of each skill's bundle. Comparing those bundle
 hashes with the previous release's archives says exactly which uploads each
 platform needs; `todo` writes that as a checklist for a GitHub issue.
@@ -43,6 +50,7 @@ read line-based from the frontmatter.
 import hashlib
 import json
 import os
+import re
 import sys
 
 NOT_ROOT_SKILLS = {
@@ -148,6 +156,54 @@ def frontmatter_version(path):
     return None
 
 
+STANDARD_SKILL = "spacecraft-steelbore-standard/SKILL.md"
+_STD_CACHE = {}
+
+
+def _git(root, *args):
+    import subprocess
+    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def standard_at(root, commit):
+    """Major.minor of the Standard skill at COMMIT: metadata.version, else the
+    'Standard vX.Y' its description has always carried."""
+    if commit in _STD_CACHE:
+        return _STD_CACHE[commit]
+    text = _git(root, "show", f"{commit}:{STANDARD_SKILL}")
+    ver = None
+    if text:
+        lines = text.splitlines()
+        fm = []
+        if lines and lines[0].strip() == "---":
+            for line in lines[1:]:
+                if line.strip() == "---":
+                    break
+                fm.append(line)
+        in_meta = False
+        for line in fm:
+            if line and not line[0].isspace():
+                in_meta = line.startswith("metadata:")
+            elif in_meta and line.strip().startswith("version:"):
+                m = re.search(r"(\d+)\.(\d+)", line)
+                ver = f"{m.group(1)}.{m.group(2)}" if m else None
+        if ver is None:
+            m = re.search(r"Standard v(\d+\.\d+)", "\n".join(fm))
+            ver = m.group(1) if m else None
+    _STD_CACHE[commit] = ver
+    return ver
+
+
+def standard_version(root, name, path):
+    rels = [os.path.relpath(full, root).replace(os.sep, "/")
+            for _, full in shipped_files(root, name, path)]
+    if not rels or _git(root, "rev-parse", "--is-shallow-repository") != "false\n":
+        return None
+    commit = (_git(root, "log", "-1", "--format=%H", "--", *rels) or "").strip()
+    return standard_at(root, commit) if commit else None
+
+
 def bundle_files(build_json):
     """{target: {skill: path}} for the file a person uploads (.zip, else .md)."""
     data = json.load(open(build_json, encoding="utf-8"))["data"]
@@ -166,10 +222,11 @@ def cmd_skills(root, build_json):
     out = {}
     built = sorted({s for per in bundles.values() for s in per})
     for name in built:
-        entry = {"version": None, "fingerprint": None, "bundles": {}}
+        entry = {"version": None, "fingerprint": None, "standard_version": None, "bundles": {}}
         if name in dirs:
             entry["version"] = frontmatter_version(dirs[name])
             entry["fingerprint"] = fingerprint(root, name, dirs[name])
+            entry["standard_version"] = standard_version(root, name, dirs[name])
         for target in sorted(bundles):
             if name in bundles[target]:
                 entry["bundles"][target] = "sha256:" + sha256_file(bundles[target][name])
@@ -207,8 +264,9 @@ def cmd_todo(root, build_json, previous_dir, tag, prev_tag, out_md):
             path = dirs.get(name)
             ver = frontmatter_version(path) if path else None
             fp = fingerprint(root, name, path) if path else None
+            std = standard_version(root, name, path) if path else None
             why = "changed" if old else ("new" if have_previous else "upload")
-            items.append(f"- [ ] {name} · {why} · v{ver or '-'} · `{short(fp)}`")
+            items.append(f"- [ ] {name} · {why} · v{ver or '-'} · Standard {std or '-'} · `{short(fp)}`")
         for name in sorted(set(prev) - set(current)) if have_previous else []:
             items.append(f"- [ ] {name} · removed: delete it from this platform")
         if items:

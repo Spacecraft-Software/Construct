@@ -375,8 +375,10 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   byte-stable), `SHA256SUMS` over those archives, and `manifest.json` (commit,
   UTC commit and build times, construct version, per-target skill counts,
   and a `skills` map: per skill its `metadata.version`, a `fingerprint` —
-  sha256 over its shipped source files, the vendored palette included — and
-  each target's bundle sha256).
+  sha256 over its shipped source files, the vendored palette included — its
+  `standard_version` (the Standard version `spacecraft-steelbore-standard`
+  carried at the last commit touching the skill, derived from history, never
+  written by hand), and each target's bundle sha256).
   Each archive also carries a Sigstore build-provenance attestation binding it
   to `release.yml` on `main`; verify with `gh attestation verify <archive>
   --repo Spacecraft-Software/Construct --signer-workflow
