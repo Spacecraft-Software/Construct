@@ -72,14 +72,13 @@ def write_lock(repo: Path, verified: set[str], old: dict[str, str]) -> None:
     """Re-hash only copies just verified against neo; keep every other entry.
 
     A copy neo cannot vouch for (hand-edited, or gone from neo) keeps its old
-    hash, so --sync never blesses an edit made in the repo.
+    hash, so --sync never blesses an edit made in the repo, and an entry whose
+    copy is missing stays listed until someone removes it on purpose.
     """
-    lines = []
-    for p in sorted((repo / NEO_DIR).glob("neo-*/SKILL.md")):
-        name = p.parent.name
-        digest = sha256(p) if name in verified else old.get(name)
-        if digest:
-            lines.append(f"{digest}  {name}/SKILL.md")
+    entries = dict(old)
+    for name in verified:
+        entries[name] = sha256(repo / NEO_DIR / name / "SKILL.md")
+    lines = [f"{entries[n]}  {n}/SKILL.md" for n in sorted(entries)]
     (repo / NEO_DIR / LOCK).write_text("\n".join(lines) + "\n")
 
 
@@ -139,17 +138,24 @@ def main(argv: list[str]) -> int:
     verified: set[str] = set()
     for name, paths in sorted(live.items()):
         ref = sha256(paths[0])
+        trusted = True
         for other in paths[1:]:
             if sha256(other) != ref:
                 problems.append(f"neo: {other} differs from neo's hub copy {paths[0]}")
+                trusted = False
         marker_hash = json.loads((paths[0].parent / MARKER).read_text()).get("contentHash")
         if marker_hash and marker_hash != ref:
             problems.append(f"neo: {paths[0]} no longer matches its own {MARKER} contentHash")
+            trusted = False
+        if not trusted:
+            # neo's own copies disagree: nothing here is safe to copy or hash.
+            problems.append(f"neo: {name} not synced until neo's copies agree (re-save it in neo)")
+            continue
         if name not in copies:
             problems.append(f"neo: {name} is in neo but not in {NEO_DIR}/ (new skill)")
             to_sync.append(name)
         elif sha256(copies[name]) != ref:
-            problems.append(f"neo: {name} changed in neo since it was copied ({ref[:12]})")
+            problems.append(f"neo: {name} differs from neo's live copy ({ref[:12]}); neo revised it, or the repo copy changed")
             to_sync.append(name)
         elif lock.get(name) != ref:
             verified.add(name)  # copy matches neo; only the lock is stale

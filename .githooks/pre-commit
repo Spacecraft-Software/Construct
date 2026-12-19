@@ -21,10 +21,19 @@ checker="$root/.githooks/check-description-length.py"
 # SHA256SUMS and with neo's live copies on this machine (skipped where neo has
 # none). Drift blocks the commit until `check-neo-drift.py . --sync` copies
 # neo's current skills over and the result is staged.
-python3 "$root/.github/check-neo-drift.py" "$root" || {
-    echo "pre-commit: neo-skills/ has drifted from BrowserOS neo (see above)" >&2
+# The check reads the STAGED neo-skills/ (copies and SHA256SUMS), not the
+# working tree, so a fix made after staging cannot hide what is committed.
+neotmp=$(mktemp -d)
+git ls-files -z -- neo-skills \
+    | (cd "$root" && xargs -0 -r git checkout-index --prefix="$neotmp/" --)
+neo_ok=0
+python3 "$root/.github/check-neo-drift.py" "$neotmp" || neo_ok=1
+rm -rf "$neotmp"
+if [ "$neo_ok" -ne 0 ]; then
+    echo "pre-commit: staged neo-skills/ has drifted from BrowserOS neo (see above);" >&2
+    echo "  run check-neo-drift.py . --sync, then stage neo-skills/" >&2
     exit 1
-}
+fi
 
 # Staged SKILL.md files (added / copied / modified).
 staged=$(git diff --cached --name-only --diff-filter=ACM \
