@@ -77,6 +77,15 @@ PLATFORMS = [
     ("perplexity", "Perplexity"),
 ]
 
+# A step owed after uploading a skill to one platform, appended to its todo
+# item so it is done in the same pass. Keyed by (target, skill).
+AFTER_UPLOAD = {
+    ("grok", "spacecraft-markdown-document"): (
+        "then disable it (its page → More options → Disable): Grok's own "
+        "gfm-markdown handles Markdown there; tick only once its menu offers Enable"
+    ),
+}
+
 MARKER = "<!-- construct-upload-todo"
 
 
@@ -260,7 +269,11 @@ def cmd_todo(root, build_json, previous_dir, tag, prev_tag, out_md):
             fp = fingerprint(root, name, path) if path else None
             std = standard_version(root, name, path) if path else None
             why = "changed" if old else ("new" if have_previous else "upload")
-            items.append(f"- [ ] {name} · {why} · v{ver or '-'} · Standard {std or '-'} · `{short(fp)}`")
+            note = AFTER_UPLOAD.get((target, name))
+            items.append(
+                f"- [ ] {name} · {why} · v{ver or '-'} · Standard {std or '-'} · `{short(fp)}`"
+                + (f" · **{note}**" if note else "")
+            )
         for name in sorted(set(prev) - set(current)) if have_previous else []:
             items.append(f"- [ ] {name} · removed: delete it from this platform")
         if items:

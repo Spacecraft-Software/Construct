@@ -396,7 +396,13 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   new one, which closes them, so one open issue holds everything still owed;
   a release whose bundles did not change opens none. On claude.ai always
   update with **Upload new version**, never delete and re-upload: deleting
-  resets its counter to v1 and breaks the `metadata.version` match. When in doubt about
+  resets its counter to v1 and breaks the `metadata.version` match. On Grok,
+  `spacecraft-markdown-document` stays **disabled** (its page → More options
+  → Disable), because Grok's own `gfm-markdown` handles Markdown there: after
+  every Grok upload of it, disable it again and tick the item only once its
+  menu offers Enable. The todo item says so (`AFTER_UPLOAD` in the script),
+  and the step is in the `neo-construct-skill-upload` BrowserOS neo skill
+  that drives these uploads. When in doubt about
   what a platform holds, compare the skill's `metadata.version` there (where
   the target keeps it) with `manifest.json`, or run
   `python3 .github/skill-release-manifest.py check . manifest.json` to
