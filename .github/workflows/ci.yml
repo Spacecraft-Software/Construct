@@ -90,14 +90,21 @@ jobs:
       - name: SKILL.md frontmatter (§5.6 distribution metadata)
         run: python3 .github/check-skill-frontmatter.py .
 
-      # metadata.version is the secondary, human-readable identifier of a
-      # skill revision (the release's fingerprint is the primary one), so a
-      # skill changed without a bump gets a warning annotation, never a
-      # failure. Pull requests only: it needs the base branch to diff against.
+      # metadata.version N.0.0 tracks claude.ai's own upload counter vN: a
+      # release uploads each changed skill once, so a skill moves one major
+      # per release it changed in, never per pull request. Checked against
+      # the latest release's manifest.json; advisory (warnings only), as the
+      # release fingerprint is the primary identifier.
       - name: Skill version bumps (advisory)
         if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 .github/skill-release-manifest.py bumps . "origin/${{ github.base_ref }}"
+          if gh release download --repo "${{ github.repository }}" -p manifest.json -D "$RUNNER_TEMP/rel"; then
+            python3 .github/skill-release-manifest.py bumps . "$RUNNER_TEMP/rel/manifest.json"
+          else
+            echo "::warning::no release manifest to compare skill versions against"
+          fi
 
       # The gates above verify each skill in isolation. This one verifies that a
       # skill still agrees with the catalogue around it: that every skill id it

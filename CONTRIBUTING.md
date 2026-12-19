@@ -284,11 +284,12 @@ what is missing and fails if any existing asset differs from the rebuild.
   holding something shaped like an XML tag, quoted or not (`"<family> only"`
   was rejected on 2026-12-18). Write `"Claude only"` instead.
   `.githooks/check-description-length.py` fails on it, in CI and pre-commit.
-- **Bump `metadata.version` with every skill change.** Each root skill
-  carries `metadata.version` (semver) and `metadata.short-description` (one
-  line, at most 120 characters, shown by Muse Code). Bump the version in the
-  same change as any edit to the skill's shipped files; CI warns when you
-  forget. Each release records every skill's version, source fingerprint, the
+- **Bump `metadata.version` once per release a skill changes in.** Each
+  root skill carries `metadata.version` (`N.0.0`, matching claude.ai's own
+  upload counter `vN`) and `metadata.short-description` (one line, at most
+  120 characters, shown by Muse Code). Bump the major by one in the first
+  change to a skill after a release, and not again until the next release;
+  CI warns when a version is out of step with the latest release. Each release records every skill's version, source fingerprint, the
   Standard version it was last revised under (derived from git history, so
   never pin one in the skill) and bundle hashes in `manifest.json`, and opens a `skill-upload` issue listing
   the uploads each web platform needs.
