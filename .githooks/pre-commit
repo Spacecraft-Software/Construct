@@ -17,6 +17,15 @@ set -eu
 root=$(git rev-parse --show-toplevel)
 checker="$root/.githooks/check-description-length.py"
 
+# BrowserOS neo skills: on every commit, compare neo-skills/ with its
+# SHA256SUMS and with neo's live copies on this machine (skipped where neo has
+# none). Drift blocks the commit until `check-neo-drift.py . --sync` copies
+# neo's current skills over and the result is staged.
+python3 "$root/.github/check-neo-drift.py" "$root" || {
+    echo "pre-commit: neo-skills/ has drifted from BrowserOS neo (see above)" >&2
+    exit 1
+}
+
 # Staged SKILL.md files (added / copied / modified).
 staged=$(git diff --cached --name-only --diff-filter=ACM \
          | grep -E '(^|/)SKILL\.md$' || true)

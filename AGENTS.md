@@ -211,7 +211,9 @@ for d in */; do n="${d%/}"; [ -f "$n/SKILL.md" ] || continue
 done
 ```
 
-Any `DRIFT:` line means rebuild that skill's bundles and commit. The sweep now
+Any `DRIFT:` line means rebuild that skill's bundles and commit. Then run
+`python3 .github/check-neo-drift.py .` for the BrowserOS neo copies (see
+*BrowserOS neo skills*); its `DRIFT (neo)` lines mean `--sync` and commit. The sweep now
 walks the **whole** bundle: `(a)` content-diffs every file the `.zip` contains
 (`SKILL.md`, `references/**`, `LICENSE`, `CREDITS.md`, `assets/**`) against the
 working tree, and `(b)` flags any shippable file on disk that the bundle is
@@ -513,12 +515,25 @@ they are **local-only**:
   directories, and a read-only store copy at one of those paths would block
   it from re-saving. Turn it on for a host whose agents connect to BrowserOS
   neo but whose neo does not have the skills.
-- **Updating.** neo is the writer; this tree follows it. After neo saves or
-  revises a skill, copy its `SKILL.md` verbatim from the agent directory and
-  leave out neo's `.browserclaw-managed.json` marker:
-  `cp ~/.agents/skills/neo-<name>/SKILL.md neo-skills/neo-<name>/` (a new
-  skill also gets `cp LICENSE neo-skills/neo-<name>/`). Never edit the copy
-  by hand: a change belongs in neo, through `save_skill`.
+- **Drift — always checked.** neo is the writer; this tree follows it, and
+  `neo-skills/SHA256SUMS` records the sha256 each copy was taken at. That is
+  the same value neo keeps as `contentHash` in each live copy's
+  `.browserclaw-managed.json`. `.github/check-neo-drift.py` compares all
+  three: copy vs `SHA256SUMS` (a hand edit), and copy vs neo's live copies in
+  `~/.agents/skills` and the agents' directories (neo revised a skill, saved
+  a new one, or dropped one). It runs **on every commit** from the
+  pre-commit hook, blocking on drift, in CI as `--repo-only` (CI has no neo),
+  and in the drift sweep below. Run it before any skill or release work:
+  ```sh
+  python3 .github/check-neo-drift.py .          # report; exit 1 on drift
+  python3 .github/check-neo-drift.py . --sync   # copy neo's current skills over
+  ```
+  `--sync` copies each changed or new skill's `SKILL.md` verbatim (never
+  neo's marker), gives a new one a `LICENSE`, and re-hashes only the copies
+  it just verified against neo: it never blesses an edit made in the repo and
+  never deletes a skill neo dropped. Commit `neo-skills/` and `SHA256SUMS`
+  together through a PR. Never edit a copy by hand: a change belongs in neo,
+  through `save_skill`.
 
 ## Grok skills (`grok-skills/`)
 

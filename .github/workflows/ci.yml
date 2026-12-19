@@ -82,6 +82,10 @@ jobs:
             echo "::error::neo-* skills belong in neo-skills/, and neo-skills/ holds only neo-* skills"
             exit 1
           fi
+          # Each copy still matches the hash it was taken from neo at. CI has
+          # no neo, so the comparison with neo's live copies runs locally
+          # (pre-commit, and the drift sweep in AGENTS.md).
+          python3 .github/check-neo-drift.py . --repo-only
 
       # Standard §5.6 license carriage: a bundle is a distribution in its own
       # right, so the repo-root LICENSE never reaches a consumer who installs
