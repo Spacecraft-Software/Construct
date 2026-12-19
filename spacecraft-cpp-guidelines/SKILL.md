@@ -4,6 +4,9 @@ description: Use for writing memory-safe highly-hardened C++ code following Spac
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Memory-safe, hardened modern C++"
 ---
 
 # Spacecraft C++ Guidelines

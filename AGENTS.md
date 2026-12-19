@@ -348,13 +348,15 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   from `main`, refuses any commit not on `main`, and does not re-check CI:
   `gh workflow run release.yml --ref main -f ref=<full-40-char-sha>` (a
   7-character sha fails checkout).
-- **Two jobs, split on the token.** `build` (`contents: read`) compiles
+- **Three jobs, split on the token.** `build` (`contents: read`) compiles
   `construct` from a clean `cargo build --release --locked` — no rust-cache,
   so no restored artifact can reach the shipped binary — builds every target
   twice and fails on any byte difference, then packages. `publish`
   (`contents: write`, plus `id-token`/`attestations` for provenance) runs no
   repository code: it takes `build`'s artifact and talks to the Releases API
-  with `gh`. Every action is pinned to a full commit sha.
+  with `gh`. `upload-todo` (`issues: write` only, no repository code) opens
+  the upload issue described below. Every action is pinned to a full commit
+  sha.
 - **Tag.** `bundles-YYYY-MM-DD-<sha7>`, dated by the commit's UTC committer
   date, not the build — the tag is a function of the sha, so a re-run lands on
   the same tag. A tag on another commit, or any tag lookup failure other than a
@@ -371,7 +373,10 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   `.skill` per skill, the
   others one file per skill; the outer archives are themselves
   byte-stable), `SHA256SUMS` over those archives, and `manifest.json` (commit,
-  UTC commit and build times, construct version, per-target skill counts).
+  UTC commit and build times, construct version, per-target skill counts,
+  and a `skills` map: per skill its `metadata.version`, a `fingerprint` —
+  sha256 over its shipped source files, the vendored palette included — and
+  each target's bundle sha256).
   Each archive also carries a Sigstore build-provenance attestation binding it
   to `release.yml` on `main`; verify with `gh attestation verify <archive>
   --repo Spacecraft-Software/Construct --signer-workflow
@@ -380,6 +385,19 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   attestation is minted only after the digest checks pass; `manifest.json`,
   not the attestation, names the source commit. The notes carry a
   per-platform install table.
+- **Upload todo.** The web platforms are updated by hand, so each release
+  opens one issue labelled `skill-upload` that lists, per platform, every
+  skill whose bundle bytes differ from the previous release's archive (a
+  metadata-only change therefore skips Grok and Gemini, which strip
+  `metadata:`). Tick an item only after that upload is verified on the
+  platform. Unticked items of older open upload issues are carried into the
+  new one, which closes them, so one open issue holds everything still owed;
+  a release whose bundles did not change opens none. When in doubt about
+  what a platform holds, compare the skill's `metadata.version` there (where
+  the target keeps it) with `manifest.json`, or run
+  `python3 .github/skill-release-manifest.py check . manifest.json` to
+  compare a checkout with a release. The same script computes the manifest
+  map (`skills`) and the todo (`todo`) in CI.
 - **No new commits.** The tag is created by Actions through the Releases API
   on the squash commit already on `main`, which is signed and Verified under
   Standard §6.3.
@@ -715,6 +733,18 @@ The assistant performs no `rsync`, no symlink setup, and no
   other platform accepted it. Write `"Claude only"`, not `"<family> only"`.
   `.githooks/check-description-length.py` fails on it (CI and pre-commit);
   `construct skill ship` / `build` do not check it yet.
+- **`metadata.version` and `metadata.short-description` in every root
+  skill.** `version` is semver, starting at `1.0.0`
+  (`spacecraft-steelbore-standard` carries the Standard's own version): bump
+  it in the same change as any edit to the skill's shipped files. It is the
+  secondary, human-readable revision marker; the release fingerprint is the
+  primary one, so CI only warns (`Skill version bumps (advisory)`) when a
+  changed skill keeps its version. `short-description` is a one-line summary
+  of at most 120 characters, no tag-like text, which Muse Code shows in its
+  skill list in place of the full description. Both are quoted strings
+  (the build rejects a non-string `metadata` value) and stay nested under
+  `metadata:`; the build carries them into the `claude`, `chatgpt`,
+  `perplexity` and `minimax` bundles and drops them for `grok` and `gemini`.
 - **`microsoft-rust-guidelines` is intentionally `user-invocable: false`.** It is
   the mandatory auto-load Rust base — `spacecraft-steelbore-standard` mandates loading it
   before any Rust, `spacecraft-rust-guidelines` defers to it as "load first," and

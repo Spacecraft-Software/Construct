@@ -20,6 +20,9 @@ description: >
   consent-gated last resort.
   On the user's host, never run sudo, never use system-distro managers, never
   leave durable state without asking first.
+metadata:
+  version: "1.0.0"
+  short-description: "Provide missing tools ephemerally (nix run, guix shell, uvx), never mutating the host"
 ---
 
 # Spacecraft Software Missing-Package Provisioner

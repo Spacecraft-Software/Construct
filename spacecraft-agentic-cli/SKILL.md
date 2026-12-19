@@ -19,6 +19,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Agent-facing UX for Spacecraft CLIs: AGENTS.md, agent detection, schemas, MCP"
 ---
 
 # Spacecraft Software Agentic CLI — Agent-Facing UX Layer

@@ -17,6 +17,8 @@ description: >-
 license: GPL-3.0-or-later
 metadata:
   author: Mohamed Hammad
+  version: "1.0.0"
+  short-description: "Make software, manuals and projects comply with Free Software in the FSF/GNU tradition"
 ---
 
 # Producing and Enforcing Free Software (FSF/GNU)

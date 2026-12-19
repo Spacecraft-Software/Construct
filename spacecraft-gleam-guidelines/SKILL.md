@@ -4,6 +4,9 @@ description: Use for writing type-safe fault-tolerant highly-concurrent Gleam co
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Type-safe, fault-tolerant Gleam on the BEAM"
 ---
 
 # Spacecraft Gleam Guidelines

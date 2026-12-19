@@ -4,6 +4,9 @@ description: Write idiomatic, functional, safe, concurrent Chez Scheme following
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Idiomatic, functional, concurrent Chez Scheme"
 ---
 
 # Chez Scheme: Functional, Safe & Concurrent Programming

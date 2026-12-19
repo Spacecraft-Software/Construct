@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Per-skill fingerprints, versions and the upload todo for a Construct release.
+
+A release ships one archive per platform, and the web platforms (claude.ai,
+ChatGPT, Gemini, Grok, MiniMax, Perplexity) are updated by hand, one skill at
+a time. Nothing in a platform's UI says which revision of a skill it holds, so
+this script records, for every skill, two things that do:
+
+  * fingerprint: sha256 over the skill's shipped source files (SKILL.md,
+    LICENSE*, CREDITS.md, references/**, assets/**, plus the palette the build
+    vendors into two skills). The same checkout always gives the same value,
+    so `check` can tell whether the tree in front of you is what a release
+    shipped. It is the primary identifier.
+  * version: `metadata.version` from the SKILL.md frontmatter, when present.
+    Secondary and human-readable; on targets that keep `metadata:` it is also
+    visible in the uploaded bundle, which helps when in doubt.
+
+and, per target, the sha256 of each skill's bundle. Comparing those bundle
+hashes with the previous release's archives says exactly which uploads each
+platform needs; `todo` writes that as a checklist for a GitHub issue.
+
+Usage:
+    skill-release-manifest.py skills ROOT BUILD_JSON
+        JSON object {skill: {version, fingerprint, bundles: {target: sha}}}.
+    skill-release-manifest.py todo ROOT BUILD_JSON PREVIOUS_DIR TAG PREV_TAG OUT_MD
+        Checklist of uploads that differ from the archives extracted under
+        PREVIOUS_DIR (construct-bundles-<target>/<file>). Writes nothing and
+        exits 0 when no upload is needed. PREV_TAG may be empty.
+    skill-release-manifest.py check ROOT MANIFEST_JSON
+        Compare the checkout's fingerprints with a release's manifest.json.
+        Exits 1 when any skill differs.
+    skill-release-manifest.py bumps ROOT BASE_REF
+        For a pull request: warn (GitHub annotation, exit 0) about every skill
+        whose shipped files changed since BASE_REF while its metadata.version
+        did not. The version is the optional, secondary identifier, so this
+        never fails CI.
+
+Standard library only: the release runner has no PyYAML, so the version is
+read line-based from the frontmatter.
+"""
+import hashlib
+import json
+import os
+import sys
+
+NOT_ROOT_SKILLS = {
+    "grok-skills", "android-skills", "orca-skills", "perplexity-skills",
+    "Excluded", "construct-cli", "LICENSES", ".git", ".github", ".githooks",
+    ".claude", "dist", "tools", "result",
+}
+
+# `construct skill build` copies the palette into these skills for every
+# non-source target (construct-cli/src/bundle/palette.rs), so a palette change
+# changes their bundles and must change their fingerprint.
+PALETTE = "steelbore-color-palette/assets/steelbore.toml"
+PALETTE_VENDORED = {"spacecraft-brand-guidelines", "spacecraft-accessibility-support"}
+
+# Upload targets, in the order the checklist shows them. single-file has no
+# skill loader to upload to, so it never appears.
+PLATFORMS = [
+    ("claude", "claude.ai"),
+    ("chatgpt", "ChatGPT"),
+    ("gemini", "Gemini"),
+    ("grok", "Grok"),
+    ("minimax", "MiniMax (My skills only; never Publish)"),
+    ("perplexity", "Perplexity"),
+]
+
+MARKER = "<!-- construct-upload-todo"
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def skill_dirs(root):
+    """Map skill name to its source directory: root skills, then Grok-native."""
+    out = {}
+    for entry in sorted(os.listdir(root)):
+        path = os.path.join(root, entry)
+        if entry in NOT_ROOT_SKILLS or not os.path.isdir(path):
+            continue
+        if os.path.isfile(os.path.join(path, "SKILL.md")):
+            out[entry] = path
+    grok = os.path.join(root, "grok-skills")
+    if os.path.isdir(grok):
+        for entry in sorted(os.listdir(grok)):
+            path = os.path.join(grok, entry)
+            if os.path.isdir(path) and os.path.isfile(os.path.join(path, "SKILL.md")):
+                out.setdefault(entry, path)
+    return out
+
+
+def shipped_files(root, name, path):
+    """(relative path, absolute path) for every file the bundles carry."""
+    files = []
+    for entry in sorted(os.listdir(path)):
+        full = os.path.join(path, entry)
+        if os.path.isfile(full) and (
+            entry == "SKILL.md" or entry == "CREDITS.md"
+            or entry == "LICENSE" or entry.startswith("LICENSE.")
+        ):
+            files.append((entry, full))
+    for sub in ("references", "assets"):
+        base = os.path.join(path, sub)
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames.sort()
+            for fn in sorted(filenames):
+                full = os.path.join(dirpath, fn)
+                files.append((os.path.relpath(full, path).replace(os.sep, "/"), full))
+    if name in PALETTE_VENDORED:
+        palette = os.path.join(root, PALETTE)
+        if os.path.isfile(palette) and not any(r == "assets/steelbore.toml" for r, _ in files):
+            files.append(("assets/steelbore.toml", palette))
+    return sorted(files)
+
+
+def fingerprint(root, name, path):
+    h = hashlib.sha256()
+    for rel, full in shipped_files(root, name, path):
+        h.update(f"{rel}\0{sha256_file(full)}\n".encode())
+    return "sha256:" + h.hexdigest()
+
+
+def frontmatter_version(path):
+    """metadata.version from SKILL.md, or None. Line-based, quotes stripped."""
+    try:
+        lines = open(os.path.join(path, "SKILL.md"), encoding="utf-8").read().splitlines()
+    except OSError:
+        return None
+    if not lines or lines[0].strip() != "---":
+        return None
+    in_meta = False
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        if line and not line[0].isspace():
+            in_meta = line.startswith("metadata:")
+            continue
+        if in_meta and line.strip().startswith("version:"):
+            return line.split(":", 1)[1].strip().strip("'\"") or None
+    return None
+
+
+def bundle_files(build_json):
+    """{target: {skill: path}} for the file a person uploads (.zip, else .md)."""
+    data = json.load(open(build_json, encoding="utf-8"))["data"]
+    out = {}
+    for b in data["bundles"]:
+        path = b["path"]
+        if not (path.endswith(".zip") or path.endswith(".md")):
+            continue
+        out.setdefault(b["target"], {})[b["skill"]] = path
+    return out
+
+
+def cmd_skills(root, build_json):
+    dirs = skill_dirs(root)
+    bundles = bundle_files(build_json)
+    out = {}
+    built = sorted({s for per in bundles.values() for s in per})
+    for name in built:
+        entry = {"version": None, "fingerprint": None, "bundles": {}}
+        if name in dirs:
+            entry["version"] = frontmatter_version(dirs[name])
+            entry["fingerprint"] = fingerprint(root, name, dirs[name])
+        for target in sorted(bundles):
+            if name in bundles[target]:
+                entry["bundles"][target] = "sha256:" + sha256_file(bundles[target][name])
+        out[name] = entry
+    json.dump(out, sys.stdout, indent=2, sort_keys=True)
+    print()
+    return 0
+
+
+def short(fp):
+    return fp.split(":", 1)[1][:12] if fp else "-"
+
+
+def cmd_todo(root, build_json, previous_dir, tag, prev_tag, out_md):
+    dirs = skill_dirs(root)
+    bundles = bundle_files(build_json)
+    have_previous = os.path.isdir(previous_dir) and any(
+        n.startswith("construct-bundles-") for n in os.listdir(previous_dir)
+    )
+    sections, total = [], 0
+    for target, label in PLATFORMS:
+        current = bundles.get(target, {})
+        prev_root = os.path.join(previous_dir, f"construct-bundles-{target}")
+        prev = {}
+        if os.path.isdir(prev_root):
+            for fn in os.listdir(prev_root):
+                stem, ext = os.path.splitext(fn)
+                if ext in (".zip", ".md"):
+                    prev[stem] = os.path.join(prev_root, fn)
+        items = []
+        for name in sorted(current):
+            old = prev.get(name)
+            if old and sha256_file(old) == sha256_file(current[name]):
+                continue
+            path = dirs.get(name)
+            ver = frontmatter_version(path) if path else None
+            fp = fingerprint(root, name, path) if path else None
+            why = "changed" if old else ("new" if have_previous else "upload")
+            items.append(f"- [ ] {name} · {why} · v{ver or '-'} · `{short(fp)}`")
+        for name in sorted(set(prev) - set(current)) if have_previous else []:
+            items.append(f"- [ ] {name} · removed: delete it from this platform")
+        if items:
+            total += len(items)
+            sections.append(f"### {label}\n\n" + "\n".join(items))
+    if not total:
+        print("no uploads needed")
+        return 0
+    against = f"`{prev_tag}`" if prev_tag and have_previous else "no earlier release (every skill listed)"
+    body = (
+        f"{MARKER} tag={tag} -->\n"
+        f"Skill uploads for release `{tag}`, compared with {against}. "
+        "Each item is one skill bundle on one platform whose bytes differ from "
+        "the earlier release.\n\n"
+        "Tick an item only after that upload is verified on the platform. "
+        "The version and the 12-character fingerprint prefix match "
+        "`manifest.json`; `python3 .github/skill-release-manifest.py check . "
+        "manifest.json` compares a checkout against it.\n\n"
+        + "\n\n".join(sections) + "\n"
+    )
+    with open(out_md, "w", encoding="utf-8") as f:
+        f.write(body)
+    print(f"{total} uploads listed in {out_md}")
+    return 0
+
+
+def cmd_check(root, manifest_json):
+    skills = json.load(open(manifest_json, encoding="utf-8")).get("skills")
+    if not skills:
+        print("manifest.json has no per-skill fingerprints (released before they were recorded)",
+              file=sys.stderr)
+        return 2
+    dirs = skill_dirs(root)
+    differ = 0
+    for name in sorted(set(skills) | set(dirs)):
+        rel = skills.get(name)
+        if name not in dirs:
+            print(f"only in release: {name}")
+            differ += 1
+            continue
+        if rel is None:
+            print(f"only in checkout: {name}")
+            differ += 1
+            continue
+        fp = fingerprint(root, name, dirs[name])
+        if fp != rel.get("fingerprint"):
+            print(f"differs: {name} (checkout v{frontmatter_version(dirs[name]) or '-'} "
+                  f"{short(fp)}, release v{rel.get('version') or '-'} {short(rel.get('fingerprint'))})")
+            differ += 1
+    print(f"{len(dirs) - differ if differ <= len(dirs) else 0} match, {differ} differ")
+    return 1 if differ else 0
+
+
+def cmd_bumps(root, base):
+    import subprocess
+
+    def git(*args):
+        return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+
+    diff = git("diff", "--name-only", f"{base}...HEAD")
+    if diff.returncode:
+        print(f"::warning::cannot diff against {base}: {diff.stderr.strip()}")
+        return 0
+    changed = set(diff.stdout.split())
+    warned = 0
+    for name, path in skill_dirs(root).items():
+        rels = {os.path.relpath(full, root).replace(os.sep, "/") for _, full in shipped_files(root, name, path)}
+        if not rels & changed:
+            continue
+        rel_skill = os.path.relpath(os.path.join(path, "SKILL.md"), root).replace(os.sep, "/")
+        old = git("show", f"{base}:{rel_skill}")
+        if old.returncode:
+            continue  # a new skill: whatever version it starts at is fine
+        old_ver = None
+        in_meta = False
+        for line in old.stdout.splitlines()[1:]:
+            if line.strip() == "---":
+                break
+            if line and not line[0].isspace():
+                in_meta = line.startswith("metadata:")
+            elif in_meta and line.strip().startswith("version:"):
+                old_ver = line.split(":", 1)[1].strip().strip("'\"")
+        new_ver = frontmatter_version(path)
+        if new_ver is None or new_ver == old_ver:
+            print(f"::warning file={rel_skill}::{name} changed but metadata.version is still "
+                  f"{new_ver or 'absent'}; bump it so the uploaded copy can be told apart")
+            warned += 1
+    print(f"{warned} skill(s) changed without a version bump")
+    return 0
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[0] == "skills":
+        return cmd_skills(argv[1], argv[2])
+    if len(argv) == 7 and argv[0] == "todo":
+        return cmd_todo(*argv[1:])
+    if len(argv) == 3 and argv[0] == "bumps":
+        return cmd_bumps(argv[1], argv[2])
+    if len(argv) == 3 and argv[0] == "check":
+        return cmd_check(argv[1], argv[2])
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

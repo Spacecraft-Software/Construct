@@ -4,6 +4,9 @@ description: Expert guidelines for writing correct, maintainable, type-safe Nick
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Correct, type-safe Nickel configuration"
 ---
 
 # Spacecraft Nickel Guidelines

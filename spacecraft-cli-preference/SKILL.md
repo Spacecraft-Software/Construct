@@ -19,6 +19,9 @@ license: GPL-3.0-or-later
 compatibility: "Written for the user's own host (Nix/Guix, Nushell). Also runs in disposable sandboxes and with no shell tool; classify the context first per references/execution-context.md."
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Prefer modern CLI tools (eza, bat, rg, fd, jaq, xh) when installed"
 ---
 
 # Spacecraft Software CLI Preference — Modern Alternatives over Legacy Tools

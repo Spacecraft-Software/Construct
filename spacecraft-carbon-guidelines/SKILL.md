@@ -4,6 +4,9 @@ description: Use for writing type-safe highly-interoperable memory-safe Carbon c
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Type-safe, interoperable Carbon code to Spacecraft standards"
 ---
 
 # Spacecraft Carbon Guidelines

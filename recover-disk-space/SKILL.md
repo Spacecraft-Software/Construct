@@ -18,6 +18,8 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
+  version: "1.0.0"
+  short-description: "Guided, approval-gated disk cleanup with Vacuum plus Nix and NixOS generations"
 ---
 
 # Recover disk space

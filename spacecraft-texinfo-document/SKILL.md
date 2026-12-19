@@ -16,6 +16,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Author, build and convert GNU Texinfo manuals in house style"
 ---
 
 # Spacecraft Software Texinfo — Single-Source Documentation

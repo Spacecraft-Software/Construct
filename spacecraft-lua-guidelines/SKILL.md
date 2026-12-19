@@ -4,6 +4,9 @@ description: Expert guidelines for writing memory-safe, high-performance Lua tar
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Safe, fast Lua for Lua 5.1/LuaJIT and 5.4+"
 ---
 
 # Spacecraft Lua Guidelines

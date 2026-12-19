@@ -4,6 +4,9 @@ description: Write idiomatic, functional, concurrent GNU Guile (Scheme 3.x) code
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Idiomatic, functional, concurrent GNU Guile Scheme with fibers"
 ---
 
 # GNU Guile: Functional & Concurrent Programming

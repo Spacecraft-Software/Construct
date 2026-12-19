@@ -17,6 +17,8 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
+  version: "1.0.0"
+  short-description: "One evidence-backed task checklist shown at the top of each response"
 ---
 
 # Task Checklist

@@ -284,6 +284,13 @@ what is missing and fails if any existing asset differs from the rebuild.
   holding something shaped like an XML tag, quoted or not (`"<family> only"`
   was rejected on 2026-12-18). Write `"Claude only"` instead.
   `.githooks/check-description-length.py` fails on it, in CI and pre-commit.
+- **Bump `metadata.version` with every skill change.** Each root skill
+  carries `metadata.version` (semver) and `metadata.short-description` (one
+  line, at most 120 characters, shown by Muse Code). Bump the version in the
+  same change as any edit to the skill's shipped files; CI warns when you
+  forget. Each release records every skill's version, source fingerprint and
+  bundle hashes in `manifest.json`, and opens a `skill-upload` issue listing
+  the uploads each web platform needs.
 - **`SKILL.md` frontmatter must be YAML a strict parser accepts — write the
   description as a block scalar.** A plain scalar stops being a string the
   moment it contains `: ` (`… the house look: slide decks …`): to a YAML parser
