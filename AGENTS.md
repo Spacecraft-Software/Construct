@@ -743,7 +743,14 @@ The assistant performs no `rsync`, no symlink setup, and no
   2026-12-19). claude.ai adds one version per upload and a release uploads
   each changed skill once, so bump the **major by exactly one per release in
   which the skill changes** — not per pull request: a second PR before the
-  next release leaves it alone. The Standard's own version lives in the
+  next release leaves it alone. This assumes every release's upload issue
+  is worked off before the next skill-changing release: two releases that
+  change a skill before it is uploaded move its metadata two majors while
+  the single carried-over upload moves claude.ai one. Finish the open
+  `skill-upload` issue first, or bump only once across both. A
+  construct-cli change can also alter bundle bytes with no source change;
+  that re-upload moves claude.ai without a metadata bump, so bump the
+  affected skills in the same release. The Standard's own version lives in the
   skill's description and in the manifest's `standard_version`, not here.
   The release fingerprint stays the primary identifier, so CI only warns
   (`Skill version bumps (advisory)`, checked against the latest release's

@@ -168,8 +168,9 @@ def _git(root, *args):
 
 
 def standard_at(root, commit):
-    """Major.minor of the Standard skill at COMMIT: metadata.version, else the
-    'Standard vX.Y' its description has always carried."""
+    """Major.minor of the Standard at COMMIT, from the 'Standard vX.Y' the
+    Standard skill's description has always carried. Never metadata.version:
+    that tracks claude.ai's upload counter, not the Standard."""
     if commit in _STD_CACHE:
         return _STD_CACHE[commit]
     text = _git(root, "show", f"{commit}:{STANDARD_SKILL}")
@@ -182,16 +183,8 @@ def standard_at(root, commit):
                 if line.strip() == "---":
                     break
                 fm.append(line)
-        in_meta = False
-        for line in fm:
-            if line and not line[0].isspace():
-                in_meta = line.startswith("metadata:")
-            elif in_meta and line.strip().startswith("version:"):
-                m = re.search(r"(\d+)\.(\d+)", line)
-                ver = f"{m.group(1)}.{m.group(2)}" if m else None
-        if ver is None:
-            m = re.search(r"Standard v(\d+\.\d+)", "\n".join(fm))
-            ver = m.group(1) if m else None
+        m = re.search(r"Standard v(\d+\.\d+)", "\n".join(fm))
+        ver = m.group(1) if m else None
     _STD_CACHE[commit] = ver
     return ver
 
@@ -322,10 +315,10 @@ def cmd_check(root, manifest_json):
 
 
 def _major(v):
-    m = re.match(r"(\d+)(?:\.(\d+))?(?:\.(\d+))?$", v or "")
+    m = re.match(r"(\d+)\.(\d+)\.(\d+)$", v or "")
     if not m:
         return None, False
-    return int(m.group(1)), (m.group(2) in (None, "0") and m.group(3) in (None, "0"))
+    return int(m.group(1)), (m.group(2) == "0" and m.group(3) == "0")
 
 
 def cmd_bumps(root, manifest_json):
