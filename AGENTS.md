@@ -394,7 +394,9 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   `metadata:`). Tick an item only after that upload is verified on the
   platform. Unticked items of older open upload issues are carried into the
   new one, which closes them, so one open issue holds everything still owed;
-  a release whose bundles did not change opens none. When in doubt about
+  a release whose bundles did not change opens none. On claude.ai always
+  update with **Upload new version**, never delete and re-upload: deleting
+  resets its counter to v1 and breaks the `metadata.version` match. When in doubt about
   what a platform holds, compare the skill's `metadata.version` there (where
   the target keeps it) with `manifest.json`, or run
   `python3 .github/skill-release-manifest.py check . manifest.json` to
@@ -736,12 +738,16 @@ The assistant performs no `rsync`, no symlink setup, and no
   `.githooks/check-description-length.py` fails on it (CI and pre-commit);
   `construct skill ship` / `build` do not check it yet.
 - **`metadata.version` and `metadata.short-description` in every root
-  skill.** `version` is semver, starting at `1.0.0`
-  (`spacecraft-steelbore-standard` carries the Standard's own version): bump
-  it in the same change as any edit to the skill's shipped files. It is the
-  secondary, human-readable revision marker; the release fingerprint is the
-  primary one, so CI only warns (`Skill version bumps (advisory)`) when a
-  changed skill keeps its version. `short-description` is a one-line summary
+  skill.** `version` is `N.0.0`, where N is claude.ai's own upload counter
+  for the skill (`vN` on its page; every skill was re-uploaded at v1 on
+  2026-12-19). claude.ai adds one version per upload and a release uploads
+  each changed skill once, so bump the **major by exactly one per release in
+  which the skill changes** — not per pull request: a second PR before the
+  next release leaves it alone. The Standard's own version lives in the
+  skill's description and in the manifest's `standard_version`, not here.
+  The release fingerprint stays the primary identifier, so CI only warns
+  (`Skill version bumps (advisory)`, checked against the latest release's
+  `manifest.json`) when a version is out of step. `short-description` is a one-line summary
   of at most 120 characters, no tag-like text, which Muse Code shows in its
   skill list in place of the full description. Both are quoted strings
   (the build rejects a non-string `metadata` value) and stay nested under

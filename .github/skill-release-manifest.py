@@ -38,11 +38,12 @@ Usage:
     skill-release-manifest.py check ROOT MANIFEST_JSON
         Compare the checkout's fingerprints with a release's manifest.json.
         Exits 1 when any skill differs.
-    skill-release-manifest.py bumps ROOT BASE_REF
+    skill-release-manifest.py bumps ROOT MANIFEST_JSON
         For a pull request: warn (GitHub annotation, exit 0) about every skill
-        whose shipped files changed since BASE_REF while its metadata.version
-        did not. The version is the optional, secondary identifier, so this
-        never fails CI.
+        whose metadata.version is out of step with the latest release: N.0.0
+        tracks claude.ai's upload counter vN, so a skill changed since that
+        release must be one major above it, an unchanged one equal. Never
+        fails CI.
 
 Standard library only: the release runner has no PyYAML, so the version is
 read line-based from the frontmatter.
@@ -320,41 +321,55 @@ def cmd_check(root, manifest_json):
     return 1 if differ else 0
 
 
-def cmd_bumps(root, base):
-    import subprocess
+def _major(v):
+    m = re.match(r"(\d+)(?:\.(\d+))?(?:\.(\d+))?$", v or "")
+    if not m:
+        return None, False
+    return int(m.group(1)), (m.group(2) in (None, "0") and m.group(3) in (None, "0"))
 
-    def git(*args):
-        return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
 
-    diff = git("diff", "--name-only", f"{base}...HEAD")
-    if diff.returncode:
-        print(f"::warning::cannot diff against {base}: {diff.stderr.strip()}")
+def cmd_bumps(root, manifest_json):
+    """metadata.version N.0.0 tracks claude.ai's own upload counter vN.
+
+    claude.ai adds one version per upload, and a release produces one upload
+    per changed skill, so a skill moves exactly one major per release in
+    which it changed, however many pull requests touched it. Compared with
+    the latest release's manifest.json: a skill whose fingerprint differs
+    must be at released major + 1, an unchanged one at its released
+    version. Advisory: warnings, exit 0.
+    """
+    try:
+        released = json.load(open(manifest_json, encoding="utf-8")).get("skills") or {}
+    except (OSError, ValueError) as e:
+        print(f"::warning::cannot read release manifest {manifest_json}: {e}")
         return 0
-    changed = set(diff.stdout.split())
     warned = 0
     for name, path in skill_dirs(root).items():
-        rels = {os.path.relpath(full, root).replace(os.sep, "/") for _, full in shipped_files(root, name, path)}
-        if not rels & changed:
-            continue
         rel_skill = os.path.relpath(os.path.join(path, "SKILL.md"), root).replace(os.sep, "/")
-        old = git("show", f"{base}:{rel_skill}")
-        if old.returncode:
-            continue  # a new skill: whatever version it starts at is fine
-        old_ver = None
-        in_meta = False
-        for line in old.stdout.splitlines()[1:]:
-            if line.strip() == "---":
-                break
-            if line and not line[0].isspace():
-                in_meta = line.startswith("metadata:")
-            elif in_meta and line.strip().startswith("version:"):
-                old_ver = line.split(":", 1)[1].strip().strip("'\"")
-        new_ver = frontmatter_version(path)
-        if new_ver is None or new_ver == old_ver:
-            print(f"::warning file={rel_skill}::{name} changed but metadata.version is still "
-                  f"{new_ver or 'absent'}; bump it so the uploaded copy can be told apart")
+        cur = frontmatter_version(path)
+        rel = released.get(name)
+        if rel is None or cur is None and rel.get("version") is None:
+            continue  # new skill, or one that carries no version (Grok-native)
+        cur_major, cur_clean = _major(cur)
+        rel_major, rel_clean = _major(rel.get("version"))
+        if not rel_clean:
+            rel_major = None  # released before versions tracked claude.ai (2.22.0)
+        changed = fingerprint(root, name, path) != rel.get("fingerprint")
+        want = (rel_major + 1) if changed and rel_major is not None else rel_major
+        problem = None
+        if cur_major is None:
+            problem = f"metadata.version {cur!r} is not N.0.0"
+        elif not cur_clean:
+            problem = f"metadata.version {cur} should be {cur_major}.0.0: only the major tracks claude.ai"
+        elif want is not None and cur_major != want:
+            problem = (f"metadata.version is {cur}, expected {want}.0.0: "
+                       + ("it changed since the last release, which uploads it once (claude.ai "
+                          f"v{want})" if changed else "it has not changed since the last release")
+                       + "; bump at most one major per release")
+        if problem:
+            print(f"::warning file={rel_skill}::{name}: {problem}")
             warned += 1
-    print(f"{warned} skill(s) changed without a version bump")
+    print(f"{warned} skill version(s) out of step with claude.ai's upload counter")
     return 0
 
 
