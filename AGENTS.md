@@ -708,6 +708,13 @@ The assistant performs no `rsync`, no symlink setup, and no
   find . -name SKILL.md -not -path './.git/*' -print0 \
     | xargs -0 python3 .githooks/check-description-length.py
   ```
+- **No tag-like text in a `description`.** claude.ai refuses a skill whose
+  description holds anything shaped like an XML tag (`SKILL.md description
+  cannot contain XML tags`), quoted or not: `"<family> only"` kept
+  `spacecraft-coding-orchestrator` off claude.ai until 2026-12-19, while every
+  other platform accepted it. Write `"Claude only"`, not `"<family> only"`.
+  `.githooks/check-description-length.py` fails on it (CI and pre-commit);
+  `construct skill ship` / `build` do not check it yet.
 - **`microsoft-rust-guidelines` is intentionally `user-invocable: false`.** It is
   the mandatory auto-load Rust base — `spacecraft-steelbore-standard` mandates loading it
   before any Rust, `spacecraft-rust-guidelines` defers to it as "load first," and

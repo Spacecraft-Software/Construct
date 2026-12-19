@@ -35,9 +35,18 @@ remaining headroom is small enough that the next wording change is likely to
 trip the gate. Files without frontmatter or a `description` key are skipped
 silently.
 """
+import re
 import sys
 
 CAP = 1000
+
+# claude.ai refuses a skill whose description holds anything shaped like an
+# XML or HTML tag ("SKILL.md description cannot contain XML tags"), even inside
+# quotes or backticks. `spacecraft-coding-orchestrator` shipped `"<family>
+# only"` and was rejected at upload on 2026-12-18 while every other platform
+# accepted it. A `<` followed by a letter, `/`, `!` or `?` and later closed by
+# `>` is what that loader treats as a tag; a bare `<` or `<=` is not.
+TAG = re.compile(r"<[A-Za-z/!?][^<>]*>")
 
 # Report (without failing) descriptions this close to the cap. A description at
 # 998 is compliant but has four characters of room; surfacing that at authoring
@@ -46,7 +55,7 @@ WARN_MARGIN = 40
 
 
 def _fold(fm, di, trailing):
-    """Fold the indented continuation lines after `fm[di]` and return the length.
+    """Fold the indented continuation lines after `fm[di]` and return the text.
 
     Shared by the block-scalar and plain multi-line forms, which fold
     identically: wrapped lines join with a single space, a blank line becomes a
@@ -75,11 +84,17 @@ def _fold(fm, di, trailing):
             buf.append(b)
     if buf:
         out.append(" ".join(buf))
-    return len("\n".join(out)) + (1 if trailing else 0)
+    return "\n".join(out) + ("\n" if trailing else "")
 
 
 def rendered_length(path):
     """Return the rendered description length, or None if there is none."""
+    text = rendered_description(path)
+    return None if text is None else len(text)
+
+
+def rendered_description(path):
+    """Return the rendered description text, or None if there is none."""
     lines = open(path, encoding="utf-8").read().splitlines()
     if not lines or lines[0].strip() != "---":
         return None
@@ -104,7 +119,7 @@ def rendered_length(path):
     if head:
         if len(head) >= 2 and head[0] == head[-1] and head[0] in ("'", '"'):
             head = head[1:-1]
-        return len(head)
+        return head
 
     # Plain multi-line scalar: a bare `description:` whose value is the indented
     # block beneath it. Folds like `>` but, as a plain scalar, gains no trailing
@@ -116,15 +131,20 @@ def rendered_length(path):
 def main(argv):
     offenders = []
     near = []
+    tagged = []
     for path in argv:
         try:
-            n = rendered_length(path)
+            text = rendered_description(path)
         except OSError as e:
             print(f"  ! cannot read {path}: {e}", file=sys.stderr)
             offenders.append((path, -1))
             continue
-        if n is None:
+        if text is None:
             continue
+        n = len(text)
+        tags = TAG.findall(text)
+        if tags:
+            tagged.append((path, tags))
         if n > CAP:
             offenders.append((path, n))
         elif n > CAP - WARN_MARGIN:
@@ -134,6 +154,13 @@ def main(argv):
               f"(compliant — not a failure):", file=sys.stderr)
         for path, n in sorted(near, key=lambda p: -p[1]):
             print(f"  {path}: {n} chars ({CAP - n} left)", file=sys.stderr)
+    if tagged:
+        print("SKILL.md description holds tag-like text (claude.ai refuses "
+              "XML tags in a description):", file=sys.stderr)
+        for path, tags in tagged:
+            print(f"  {path}: {', '.join(tags)}", file=sys.stderr)
+        print("Reword without angle brackets (\"Claude only\", not "
+              "\"<family> only\").", file=sys.stderr)
     if offenders:
         print(f"SKILL.md description cap (<= {CAP} rendered chars) exceeded:",
               file=sys.stderr)
@@ -143,7 +170,7 @@ def main(argv):
         print("Trim the `description` and re-stage. See CONTRIBUTING.md "
               "(Editing rules) for the folded-scalar rationale.", file=sys.stderr)
         return 1
-    return 0
+    return 1 if tagged else 0
 
 
 if __name__ == "__main__":

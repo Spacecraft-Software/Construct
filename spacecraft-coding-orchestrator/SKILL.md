@@ -5,18 +5,19 @@ maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 description: >
   Makes the session's own model (Claude, GPT, Kimi, any other) the planner
-  and reviewer while other models write or review the code: OpenCode Go through the oc-* subagents, OpenAI Codex (codex exec,
-  codex review, @codex review), Poe API models, Google Antigravity (agy), xAI
-  Grok Build (grok), Qwen Code, or Qwen Coder.
+  and reviewer while other models write or review the code: OpenCode Go
+  (oc-* subagents), OpenAI Codex (codex, @codex review), Poe API models,
+  Google Antigravity (agy), xAI Grok Build (grok), Meta Muse Code (muse),
+  Xiaomi MiMo Code (mimo), Qwen Code, or Qwen Coder.
   Use ONLY when the user explicitly asks to orchestrate or delegate coding, or
   names one of those backends or this skill; never on its own for ordinary
-  edits, and only the backends the user named. The orchestrator plans, splits the work
+  edits, and only the backends the user named. It plans, splits the work
   into bounded tasks, writes a brief for each, checks every diff and runs the
   repository's own gates, then runs the review chain and opens the pull
   request. Delegates never commit to or push the working branch. Private code
   goes only to backends whose data use the user has cleared. Also use for
-  "orchestrator off", "no delegation" or "<family> only" (only the
-  orchestrator's model family works for the session) and "orchestrator on".
+  "orchestrator off", "no delegation" or "Claude only" (any family
+  name: only the orchestrator's model family works) and "orchestrator on".
 ---
 
 # Spacecraft coding orchestrator
@@ -41,7 +42,9 @@ backend is in use:
 | Poe API | [`references/backend-poe.md`](references/backend-poe.md) | One-shot calls to a named model (Mistral, Grok, …) for small, self-contained tasks or a second opinion |
 | Google Antigravity (`agy`, IDE, Desktop) | [`references/backend-antigravity.md`](references/backend-antigravity.md) | Gemini models as a headless coder or read-only reviewer (Hydrogen by default, Carbon for detailed and security reviews); the IDE or Desktop for work the user drives |
 | xAI Grok Build (`grok`, SuperGrok plan) | [`references/backend-grok.md`](references/backend-grok.md) | Grok models as a headless coder on the subscription; a second-family reviewer |
-| Qwen Code (Token Plan, Coding Plan) | [`references/backend-qwen.md`](references/backend-qwen.md) | Qwen models in a session the user drives (the plans forbid headless use); headless only on a pay-as-you-go key |
+| Meta Muse Code (`muse`, Muse subscription) | [`references/backend-muse.md`](references/backend-muse.md) | Muse Spark models as a headless coder on the subscription, contributor mode off; a second-family reviewer |
+| Xiaomi MiMo Code (`mimo`) | [`references/backend-mimo.md`](references/backend-mimo.md) | MiMo models in a session the user drives; headless only once the user has cleared it |
+| Qwen Code (Token Plan, Coding Plan) | [`references/backend-qwen.md`](references/backend-qwen.md) | Qwen models as a coder or reviewer: the orchestrator runs it on a Token Plan key only inside a session the user is driving, never unattended; the legacy Coding Plan is a hand-off |
 | Qwen Coder (cloud agent, Qwen Go plan) | [`references/backend-qwen-coder.md`](references/backend-qwen-coder.md) | A cloud task the user starts in the web app; it publishes a branch and PR that the orchestrator checks and re-applies |
 
 This skill holds **no model list and no routing table**. Models change
@@ -102,8 +105,8 @@ models"), or the like, turns it off. From then on:
 - no task, review or second opinion goes to a model of any other family, or
   to a service that runs one: none of this skill's backends whose models are
   outside the family (for a Claude orchestrator that is all of them: `oc-*`
-  subagents, `codex`, Poe's non-Claude models, `agy`, `grok`, `qwen`, a Qwen
-  Coder hand-off, `coderabbit`, an `@codex review` comment), and no CLI, API
+  subagents, `codex`, Poe's non-Claude models, `agy`, `grok`, `muse`,
+  `mimo`, `qwen`, a Qwen Coder hand-off, `coderabbit`, an `@codex review` comment), and no CLI, API
   or agent that reaches another family, including Claude (`claude -p`) when
   Claude is not the orchestrator's family;
 - the same holds for every other route to another family: another skill,
@@ -157,8 +160,9 @@ question, not the switch: answer it and stay off.
    When they asked to orchestrate without naming one, **ask** (see *Asking
    the user*): one option per backend that is reachable
    (§0.2), **Codex marked recommended** and listed first, then OpenCode Go, a
-   Poe model, Antigravity, Grok Build, Qwen Code and Qwen Coder (noting that
-   both are hand-offs the user drives), and a mix where the work splits
+   Poe model, Antigravity, Grok Build, Muse Code, MiMo Code, Qwen Code and
+   Qwen Coder (noting that MiMo Code and Qwen Coder are hand-offs the user
+   drives, and Qwen Code is one on the legacy Coding Plan), and a mix where the work splits
    naturally (for example Codex writes, another model reviews). Each option says in a line what it
    is good for. When the tool takes fewer options than there are backends
    (`AskUserQuestion` takes four), keep Codex first and recommended, offer the
@@ -168,7 +172,8 @@ question, not the switch: answer it and stay off.
    so in the plan. Never add a backend the user did not choose, and never
    move to another backend as a fallback without telling them.
 2. **Check each named backend is reachable**, as its reference says (the
-   `oc-*` agents are listed, `codex` / `agy` / `grok` / `qwen` are on `PATH`
+   `oc-*` agents are listed, `codex` / `agy` / `grok` / `muse` / `mimo` /
+   `qwen` are on `PATH`
    and signed in, `POE_API_KEY` is set, the user confirms Qwen Coder's GitHub
    app is installed). If one is not, stop and say which, rather than
    installing anything, signing in, or quietly writing everything yourself.
@@ -223,7 +228,7 @@ applies to those contents too.
 
 Within the backends §0.1 allows, match the task to the model whose stated
 purpose fits it: the `oc-*` agent descriptions, `codex` / `agy` model lists,
-the `grok` / `qwen` defaults, or the Poe model the user named. Prefer the
+the `grok` / `muse` / `mimo` / `qwen` defaults, or the Poe model the user named. Prefer the
 cheap, high-allowance models for routine work and keep the expensive ones for
 hard, multi-file or stuck work.
 When the user named a specific model, use that model; if it is unavailable,
@@ -232,8 +237,8 @@ say so instead of substituting another.
 ## 4. Checking what comes back
 
 A delegate's "done" is a claim, not a result. This applies to every backend
-that writes into the tree (OpenCode Go, Codex, Antigravity, Grok Build, Qwen
-Code, including a session the user drove) and to Qwen Coder, whose published
+that writes into the tree (OpenCode Go, Codex, Antigravity, Grok Build, Muse
+Code, MiMo Code, Qwen Code, including a session the user drove) and to Qwen Coder, whose published
 branch the orchestrator re-applies as a patch. Qwen Coder is the one delegate allowed to
 push, and only a single new branch of its own (its reference says how that is
 checked). A Poe reply is text: the orchestrator applies it (§4a) and then checks it the
@@ -352,7 +357,7 @@ different model family than the writer.
   `gemini-4-hydrogen-medium` by default, `gemini-4-carbon-high` when the
   diff is security-relevant (the list above), and `gemini-4-carbon-medium`
   when the user asks for a detailed review of any other diff. See the Antigravity reference.
-- **Another named model** (a Poe, Grok or Qwen model): the same
+- **Another named model** (a Poe, Grok, Muse, MiMo or Qwen model): the same
   read-only review prompt the reference gives, on `git diff <base>`.
 
 For every reviewer:
