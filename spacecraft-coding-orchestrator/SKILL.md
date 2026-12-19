@@ -44,7 +44,7 @@ backend is in use:
 | xAI Grok Build (`grok`, SuperGrok plan) | [`references/backend-grok.md`](references/backend-grok.md) | Grok models as a headless coder on the subscription; a second-family reviewer |
 | Meta Muse Code (`muse`, Muse subscription) | [`references/backend-muse.md`](references/backend-muse.md) | Muse Spark models as a headless coder on the subscription, contributor mode off; a second-family reviewer |
 | Xiaomi MiMo Code (`mimo`) | [`references/backend-mimo.md`](references/backend-mimo.md) | MiMo models in a session the user drives; headless only once the user has cleared it |
-| Qwen Code (Token Plan, Coding Plan) | [`references/backend-qwen.md`](references/backend-qwen.md) | Qwen models in a session the user drives (the plans forbid headless use); headless only on a pay-as-you-go key |
+| Qwen Code (Token Plan, Coding Plan) | [`references/backend-qwen.md`](references/backend-qwen.md) | Qwen models as a coder or reviewer: the orchestrator runs it on a Token Plan key only inside a session the user is driving, never unattended; the legacy Coding Plan is a hand-off |
 | Qwen Coder (cloud agent, Qwen Go plan) | [`references/backend-qwen-coder.md`](references/backend-qwen-coder.md) | A cloud task the user starts in the web app; it publishes a branch and PR that the orchestrator checks and re-applies |
 
 This skill holds **no model list and no routing table**. Models change
@@ -161,8 +161,8 @@ question, not the switch: answer it and stay off.
    the user*): one option per backend that is reachable
    (§0.2), **Codex marked recommended** and listed first, then OpenCode Go, a
    Poe model, Antigravity, Grok Build, Muse Code, MiMo Code, Qwen Code and
-   Qwen Coder (noting that MiMo Code, Qwen Code and Qwen Coder are hand-offs
-   the user drives unless their reference says otherwise), and a mix where the work splits
+   Qwen Coder (noting that MiMo Code and Qwen Coder are hand-offs the user
+   drives, and Qwen Code is one on the legacy Coding Plan), and a mix where the work splits
    naturally (for example Codex writes, another model reviews). Each option says in a line what it
    is good for. When the tool takes fewer options than there are backends
    (`AskUserQuestion` takes four), keep Codex first and recommended, offer the
