@@ -64,6 +64,29 @@ jobs:
           find . -name SKILL.md -not -path './.git/*' -print0 \
             | xargs -0 python3 .githooks/check-description-length.py
 
+      # BrowserOS neo skills (neo-<name>, saved by neo's save_skill) live only
+      # under neo-skills/: version-controlled and opt-in for local agents
+      # (flake `enableNeo`), never built, released or uploaded to a web
+      # platform. A neo-* directory anywhere else would join the catalogue.
+      - name: BrowserOS neo skills stay in neo-skills/
+        run: |
+          bad="$(find . -path ./.git -prune -o -path ./neo-skills -prune \
+            -o -type d -name 'neo-*' -print)"
+          for d in neo-skills/*/; do
+            [ -d "$d" ] || continue
+            case "$(basename "$d")" in neo-*) ;; *) bad="$bad${bad:+
+          }$d";; esac
+          done
+          if [ -n "$bad" ]; then
+            printf '%s\n' "$bad"
+            echo "::error::neo-* skills belong in neo-skills/, and neo-skills/ holds only neo-* skills"
+            exit 1
+          fi
+          # Each copy still matches the hash it was taken from neo at. CI has
+          # no neo, so the comparison with neo's live copies runs locally
+          # (pre-commit, and the drift sweep in AGENTS.md).
+          python3 .github/check-neo-drift.py . --repo-only
+
       # Standard §5.6 license carriage: a bundle is a distribution in its own
       # right, so the repo-root LICENSE never reaches a consumer who installs
       # the .zip/.skill. Every skill therefore carries its own license text,

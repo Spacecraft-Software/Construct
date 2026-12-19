@@ -54,7 +54,7 @@ EXPECTED_ASSETS_SITES = 2    # layout diagram, rebuild step 1
 STANDARD_SKILL = "spacecraft-steelbore-standard"
 
 NOT_ROOT_SKILLS = {
-    "grok-skills", "android-skills", "orca-skills", "perplexity-skills",
+    "grok-skills", "android-skills", "orca-skills", "neo-skills", "perplexity-skills",
     "Excluded", "construct-cli", "LICENSES", ".git", ".github", ".githooks",
     ".claude",
 }

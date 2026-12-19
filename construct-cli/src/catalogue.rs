@@ -14,11 +14,13 @@ use std::path::{Path, PathBuf};
 
 /// Top-level catalogue directories that never hold a root skill, even when
 /// one of them carries its own `SKILL.md`. Vendored trees (`android-skills`,
-/// `orca-skills`) are never read, let alone rewritten.
+/// `orca-skills`) are never read, let alone rewritten, and the local-only
+/// skills of the neo browser agent (`neo-skills`) never reach a build or a release.
 pub(crate) const EXCLUDED_DIRS: &[&str] = &[
     "grok-skills",
     "android-skills",
     "orca-skills",
+    "neo-skills",
     "perplexity-skills",
     "Excluded",
     "construct-cli",

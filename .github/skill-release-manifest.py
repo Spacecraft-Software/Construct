@@ -55,7 +55,7 @@ import re
 import sys
 
 NOT_ROOT_SKILLS = {
-    "grok-skills", "android-skills", "orca-skills", "perplexity-skills",
+    "grok-skills", "android-skills", "orca-skills", "neo-skills", "perplexity-skills",
     "Excluded", "construct-cli", "LICENSES", ".git", ".github", ".githooks",
     ".claude", "dist", "tools", "result",
 }
