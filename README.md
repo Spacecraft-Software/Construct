@@ -224,6 +224,16 @@ the bytes match. Pair `enableOrca = false` with
 them. Turn `enableOrca` on where nothing else provides these skills;
 `packages.skills-with-orca` builds that tree.
 
+### BrowserOS neo skills
+
+[`neo-skills/`](neo-skills/) keeps a version-controlled copy of the skills
+BrowserOS neo saves (`neo-<name>`, such as `neo-construct-skill-upload`).
+They drive neo's browser tools, so they are **local-only**: never built,
+released or uploaded to a web platform, and outside the §2 catalogue. They
+are **opt-in** for local agents (`spacecraft.construct.enableNeo = true`,
+`packages.skills-with-neo`); leave that off where neo saved them, since neo
+installs its own copies there.
+
 ### Perplexity skills
 
 Perplexity caps an uploaded skill zip at **100 files**, which the

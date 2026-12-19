@@ -64,15 +64,22 @@ jobs:
           find . -name SKILL.md -not -path './.git/*' -print0 \
             | xargs -0 python3 .githooks/check-description-length.py
 
-      # BrowserOS neo saves its own skills as neo-<name> in the agents' skill
-      # directories. They are local automation, never Construct skills: none
-      # may enter the catalogue, and so none reaches a release or a web upload.
-      - name: No BrowserOS neo skills in the catalogue
+      # BrowserOS neo skills (neo-<name>, saved by neo's save_skill) live only
+      # under neo-skills/: version-controlled and opt-in for local agents
+      # (flake `enableNeo`), never built, released or uploaded to a web
+      # platform. A neo-* directory anywhere else would join the catalogue.
+      - name: BrowserOS neo skills stay in neo-skills/
         run: |
-          found="$(find . -path ./.git -prune -o -type d -name 'neo-*' -print)"
-          if [ -n "$found" ]; then
-            printf '%s\n' "$found"
-            echo "::error::neo-* skills are BrowserOS neo's local skills; keep them out of Construct"
+          bad="$(find . -path ./.git -prune -o -path ./neo-skills -prune \
+            -o -type d -name 'neo-*' -print)"
+          for d in neo-skills/*/; do
+            [ -d "$d" ] || continue
+            case "$(basename "$d")" in neo-*) ;; *) bad="$bad${bad:+
+          }$d";; esac
+          done
+          if [ -n "$bad" ]; then
+            printf '%s\n' "$bad"
+            echo "::error::neo-* skills belong in neo-skills/, and neo-skills/ holds only neo-* skills"
             exit 1
           fi
 

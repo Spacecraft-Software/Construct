@@ -14,7 +14,7 @@
       # A "cross-platform" skill is any top-level directory that contains a
       # SKILL.md and is not in the excluded list. A "Grok" skill is any
       # subdirectory of grok-skills/ that contains a SKILL.md.
-      excludedDirs = [ "grok-skills" "android-skills" "orca-skills" "perplexity-skills" "Excluded" ".claude" ".git" "construct-cli" ];
+      excludedDirs = [ "grok-skills" "android-skills" "orca-skills" "neo-skills" "perplexity-skills" "Excluded" ".claude" ".git" "construct-cli" ];
 
       hasSkillMd = parent: name:
         builtins.pathExists (parent + "/${name}/SKILL.md");
@@ -67,6 +67,21 @@
         else
           [];
 
+      # BrowserOS neo skills — written by BrowserOS neo (`save_skill`) and
+      # copied here for version control. OPT-IN (`enableNeo`), off by default,
+      # and never built, released or uploaded to a web platform: they drive
+      # neo's own browser tools, so they are useful only to a local agent
+      # connected to BrowserOS neo. On a host that runs neo, leave this off —
+      # neo installs its own copies into ~/.agents/skills and the agents'
+      # directories, and a read-only store copy at the same path would block it
+      # from re-saving. Leaf names all start with `neo-`, which no other
+      # Construct skill may use, so the flat merge below cannot collide.
+      neoSkills =
+        if builtins.pathExists (self + "/neo-skills") then
+          skillNamesIn (self + "/neo-skills")
+        else
+          [];
+
       # ───────────────────────────────────────────────────────────────────
       # System support
       # ───────────────────────────────────────────────────────────────────
@@ -107,10 +122,12 @@
       # records that the generic Orca leaf names (`computer-use`,
       # `orchestration`) are reserved and must not be claimed by a future
       # Spacecraft skill, whether or not this tree carries them.
-      baseSources = orca: [
+      baseSources = orca: neo: [
         { source = self; names = crossPlatformSkills; }
       ] ++ nixpkgs.lib.optional (orca && orcaSkills != [])
-        { source = self + "/orca-skills"; names = orcaSkills; };
+        { source = self + "/orca-skills"; names = orcaSkills; }
+        ++ nixpkgs.lib.optional (neo && neoSkills != [])
+        { source = self + "/neo-skills"; names = neoSkills; };
 
       # THE skill tree builder. Every consumer goes through this — the
       # `packages` outputs below and the Home-Manager module alike.
@@ -122,16 +139,16 @@
       # pins" against "what is installed" must pass one derivation from here to
       # both sides; comparing `packages.skills` against a separately-built
       # module tree compares two nixpkgs, and reports drift forever.
-      mkSkills = { pkgs, android ? false, grok ? false, orca ? false }:
+      mkSkills = { pkgs, android ? false, grok ? false, orca ? false, neo ? false }:
         if grok then
           mkCombined pkgs (self + "/grok-skills") grokSkills "construct-grok-skills"
         else if android && androidSkills != [] then
           mkMerged pkgs "construct-skills-with-android"
-            (baseSources orca ++ [
+            (baseSources orca neo ++ [
               { source = self + "/android-skills"; names = androidSkills; }
             ])
         else
-          mkMerged pkgs "construct-skills" (baseSources orca);
+          mkMerged pkgs "construct-skills" (baseSources orca neo);
     in {
 
       # ───────────────────────────────────────────────────────────────────
@@ -159,6 +176,12 @@
           name = "orca-${n}";
           value = mkSkillPackage pkgs (self + "/orca-skills") n;
         }) orcaSkills))
+        //
+        # Already `neo-` prefixed, so no namespace prefix is added.
+        (builtins.listToAttrs (map (n: {
+          name = n;
+          value = mkSkillPackage pkgs (self + "/neo-skills") n;
+        }) neoSkills))
         // {
           # The whole trees, as buildable outputs. `skills` is what a consumer
           # points a mutable pointer at (see `mutablePointer` below): building
@@ -177,6 +200,14 @@
           skills-with-orca = mkSkills {
             inherit pkgs;
             orca = true;
+          };
+        }
+        // nixpkgs.lib.optionalAttrs (neoSkills != [ ]) {
+          # The BrowserOS neo skills merged in, for a host whose agents use
+          # neo but where neo does not install them itself. See `neoSkills`.
+          skills-with-neo = mkSkills {
+            inherit pkgs;
+            neo = true;
           };
         }
         // nixpkgs.lib.optionalAttrs (grokSkills != [ ]) {
@@ -486,12 +517,25 @@
               installed, an air-gapped host, a container image)
             '';
 
+            enableNeo = lib.mkEnableOption ''
+              the BrowserOS neo skills (`neo-skills/`, every name `neo-*`) in
+              the canonical tree.
+
+              Leave this OFF on any host where BrowserOS neo saved them: neo
+              installs its own writable copies into ~/.agents/skills and the
+              agents' own directories, and a read-only store copy at the same
+              path would block it from re-saving a skill. Turn it on for a host
+              whose agents connect to BrowserOS neo but whose neo does not
+              have these skills. They never reach a release or a web platform
+            '';
+
             package = lib.mkOption {
               type = lib.types.package;
               default = mkSkills {
                 inherit pkgs;
                 android = cfg.enableAndroid;
                 orca = cfg.enableOrca;
+                neo = cfg.enableNeo;
               };
               defaultText = lib.literalExpression
                 "this flake's own combined skill tree (Android merged in when enableAndroid)";
@@ -505,7 +549,7 @@
                 from this flake's — and any pinned-vs-live comparison built on
                 store paths reports drift that is not there.
 
-                Setting this supersedes `enableAndroid` and `enableOrca` for
+                Setting this supersedes `enableAndroid`, `enableOrca` and `enableNeo` for
                 the installed tree; those flags then only select this option's
                 default.
               '';
@@ -843,7 +887,7 @@
       # Convenience: list of detected skill names (useful for `nix eval`).
       # ───────────────────────────────────────────────────────────────────
       lib = {
-        inherit crossPlatformSkills grokSkills androidSkills orcaSkills;
+        inherit crossPlatformSkills grokSkills androidSkills orcaSkills neoSkills;
 
         # Build a skill tree with the CALLER's nixpkgs. Pass the result to both
         # your own flake output and `spacecraft.construct.package` so the two

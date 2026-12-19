@@ -47,7 +47,7 @@ REQUIRED_GROK = ("name", "description")
 # Directories that are not root skills. Mirrors `excludedDirs` in flake.nix —
 # if a directory is added there, add it here too.
 NOT_ROOT_SKILLS = {
-    "grok-skills", "android-skills", "orca-skills", "perplexity-skills",
+    "grok-skills", "android-skills", "orca-skills", "neo-skills", "perplexity-skills",
     "Excluded", "construct-cli", "LICENSES", ".git", ".github", ".githooks",
     ".claude",
 }

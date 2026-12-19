@@ -41,7 +41,8 @@ namespaced) and ships `homeManagerModules.default` that wires up the canonical
 `~/.agents/skills/` location plus per-agent directories. **`flake.lock` is
 tracked and must be committed.** Skill auto-detection is by `SKILL.md`
 presence — adding a new skill directory is enough; no flake edit needed.
-`grok-skills`, `android-skills`, `Excluded`, `.claude`, `.git`, and
+`grok-skills`, `android-skills`, `orca-skills`, `neo-skills`,
+`perplexity-skills`, `Excluded`, `.claude`, `.git`, and
 `construct-cli` are explicitly excluded from top-level skill auto-detection
 (see `excludedDirs` in `flake.nix`).
 
@@ -327,7 +328,7 @@ verifies it byte-identical to the source. The build
 enforces the §5.6 description cap (the same check `ship` uses) and the spec's
 500-character `compatibility` cap, emitting nothing for an offending skill.
 Scope is root skills (the `excludedDirs` set; `android-skills/` and
-`orca-skills/` are never rewritten) plus `grok-skills/*` for the `grok` target.
+`orca-skills/` are never rewritten, and `neo-skills/` is never built) plus `grok-skills/*` for the `grok` target.
 The committed root `<name>.zip` / `<name>.skill` and `grok-skills/*.zip`
 bundles are separate and untouched by `build`.
 
@@ -489,6 +490,35 @@ prunes only symlinks pointing into its own tree.
 Turn `enableOrca` on only where nothing else provides these skills — no Orca
 app, an air-gapped host, a container image. `packages.skills-with-orca` builds
 that merged tree.
+
+## BrowserOS neo skills (`neo-skills/`)
+
+BrowserOS neo saves the skills it learns (`save_skill`) as `neo-<name>` —
+for example `neo-construct-skill-upload`, which drives the web uploads in
+*Releases*. `neo-skills/` keeps a version-controlled copy of each. They are
+our own work (GPL-3.0-or-later, a `LICENSE` in each, like a root skill), but
+they are **local-only**:
+
+- **Never released or uploaded.** `neo-skills` is in `excludedDirs` and in
+  every gate's exclusion list, so `construct skill build`, the release
+  manifest and the upload todo never see it; there are no root
+  `<name>.zip` / `<name>.skill` bundles for them. They call neo's own MCP
+  tools, so a web platform could not run them anyway. CI fails on a
+  `neo-*` directory outside `neo-skills/`, or a non-`neo-*` one inside it.
+- **Opt-in for local agents** (`spacecraft.construct.enableNeo`, default
+  off; `packages.skills-with-neo` builds that tree). Keep it **off on a host
+  where neo saved them**: neo itself writes writable copies into
+  `~/.agents/skills` (read by Codex, Gemini CLI, Goose, Kimi, Grok,
+  OpenCode) and into Claude Code's, Copilot's, Cursor's and OpenCode's own
+  directories, and a read-only store copy at one of those paths would block
+  it from re-saving. Turn it on for a host whose agents connect to BrowserOS
+  neo but whose neo does not have the skills.
+- **Updating.** neo is the writer; this tree follows it. After neo saves or
+  revises a skill, copy its `SKILL.md` verbatim from the agent directory and
+  leave out neo's `.browserclaw-managed.json` marker:
+  `cp ~/.agents/skills/neo-<name>/SKILL.md neo-skills/neo-<name>/` (a new
+  skill also gets `cp LICENSE neo-skills/neo-<name>/`). Never edit the copy
+  by hand: a change belongs in neo, through `save_skill`.
 
 ## Grok skills (`grok-skills/`)
 
@@ -809,12 +839,9 @@ The assistant performs no `rsync`, no symlink setup, and no
   delete the row.
 - **Dates are ISO 8601 UTC** anywhere they appear in SKILL.md, references, or
   changelogs (Standard §12). No AM/PM, no local-time strings.
-- **No `neo-*` skills here.** BrowserOS neo saves its own skills as
-  `neo-<name>` in the agents' skill directories (for example
-  `neo-construct-skill-upload`, which drives the web uploads). They are local
-  automation, not Construct skills: never copy one into this repo, so none
-  is built, released or uploaded to a web platform. CI fails on any `neo-*`
-  directory.
+- **`neo-*` skills live only in `neo-skills/`.** They are BrowserOS neo's
+  local skills and never reach a release or a web platform; see *BrowserOS
+  neo skills* above. CI fails on a `neo-*` directory anywhere else.
 - **Don't import skill content into a memory file or a context file.** The
   skills are the source of truth and are already loaded on demand.
 - `Chat.txt` / `Chat2.txt` / `Chat3.txt` are session exports and are gitignored
