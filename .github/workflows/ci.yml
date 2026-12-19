@@ -64,6 +64,18 @@ jobs:
           find . -name SKILL.md -not -path './.git/*' -print0 \
             | xargs -0 python3 .githooks/check-description-length.py
 
+      # BrowserOS neo saves its own skills as neo-<name> in the agents' skill
+      # directories. They are local automation, never Construct skills: none
+      # may enter the catalogue, and so none reaches a release or a web upload.
+      - name: No BrowserOS neo skills in the catalogue
+        run: |
+          found="$(find . -path ./.git -prune -o -type d -name 'neo-*' -print)"
+          if [ -n "$found" ]; then
+            printf '%s\n' "$found"
+            echo "::error::neo-* skills are BrowserOS neo's local skills; keep them out of Construct"
+            exit 1
+          fi
+
       # Standard §5.6 license carriage: a bundle is a distribution in its own
       # right, so the repo-root LICENSE never reaches a consumer who installs
       # the .zip/.skill. Every skill therefore carries its own license text,

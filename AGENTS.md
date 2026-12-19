@@ -809,6 +809,12 @@ The assistant performs no `rsync`, no symlink setup, and no
   delete the row.
 - **Dates are ISO 8601 UTC** anywhere they appear in SKILL.md, references, or
   changelogs (Standard §12). No AM/PM, no local-time strings.
+- **No `neo-*` skills here.** BrowserOS neo saves its own skills as
+  `neo-<name>` in the agents' skill directories (for example
+  `neo-construct-skill-upload`, which drives the web uploads). They are local
+  automation, not Construct skills: never copy one into this repo, so none
+  is built, released or uploaded to a web platform. CI fails on any `neo-*`
+  directory.
 - **Don't import skill content into a memory file or a context file.** The
   skills are the source of truth and are already loaded on demand.
 - `Chat.txt` / `Chat2.txt` / `Chat3.txt` are session exports and are gitignored
