@@ -4,6 +4,9 @@ description: Use for writing memory-safe Qt 6 desktop applications following Spa
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Qt 6 desktop apps, preferring Rust CXX-Qt over C++"
 ---
 
 # Spacecraft Qt 6 Guidelines

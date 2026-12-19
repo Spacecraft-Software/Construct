@@ -4,6 +4,9 @@ description: Use for writing memory-safe GTK 4 desktop applications following Sp
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "GTK 4 desktop apps, preferring Rust gtk-rs over C"
 ---
 
 # Spacecraft GTK 4 Guidelines

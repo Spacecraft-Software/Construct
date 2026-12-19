@@ -4,6 +4,9 @@ description: Use for writing provably-correct safety-critical Ada and SPARK code
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Provably correct Ada and SPARK with contracts and gnatprove"
 ---
 
 # Spacecraft Ada / SPARK Guidelines

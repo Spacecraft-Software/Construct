@@ -18,6 +18,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Steelbore palette tokens, contrast matrices, CVD and high-contrast variants"
 ---
 
 # Steelbore Color Palette Family

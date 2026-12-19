@@ -17,6 +17,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Modern terminal protocols (kitty keyboard and graphics, OSC 52/9;4/22) with safe detection"
 ---
 
 # Spacecraft Software TUI Protocols

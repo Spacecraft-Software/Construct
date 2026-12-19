@@ -17,6 +17,8 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
+  version: "1.0.0"
+  short-description: "Well-formed GitHub-Flavored Markdown in Spacecraft house style"
 ---
 
 <!--

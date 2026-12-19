@@ -4,6 +4,9 @@ description: Expert guidelines for writing high-performance, clean, reproducible
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Clean, reproducible Nix: flakes, derivations, NixOS and Home Manager modules"
 ---
 
 # Spacecraft Nix Guidelines

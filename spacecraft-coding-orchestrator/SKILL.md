@@ -18,6 +18,9 @@ description: >
   goes only to backends whose data use the user has cleared. Also use for
   "orchestrator off", "no delegation" or "Claude only" (any family
   name: only the orchestrator's model family works) and "orchestrator on".
+metadata:
+  version: "1.0.0"
+  short-description: "Plan and review while other models (Codex, Grok, Muse, Qwen, others) write the code"
 ---
 
 # Spacecraft coding orchestrator

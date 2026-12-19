@@ -110,7 +110,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
-          fetch-depth: 1
+          # Full history: the manifest's per-skill standard_version is read
+          # from the last commit that touched each skill.
+          fetch-depth: 0
           persist-credentials: false
 
       # The tag carries the commit's UTC date, not the build's. The tag is then
@@ -223,11 +225,40 @@ jobs:
           done
           (cd release && sha256sum construct-bundles-*.zip > SHA256SUMS)
 
+      # The upload todo compares each skill's bundle with the previous
+      # release's, so fetch that release's archives. A failure here never
+      # fails the release: the todo then lists every skill, which errs
+      # towards uploading too much rather than too little.
+      - name: Fetch previous release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/prev"
+          prev=$(gh release list --exclude-drafts --limit 30 --json tagName --jq '.[].tagName' \
+            | grep '^bundles-' | grep -vxF "$TAG" | head -n 1 || true)
+          if [ -n "$prev" ] && gh release download "$prev" -p 'construct-bundles-*.zip' \
+               -D "$RUNNER_TEMP/prev-zips"; then
+            for z in "$RUNNER_TEMP"/prev-zips/*.zip; do unzip -q "$z" -d "$RUNNER_TEMP/prev"; done
+          else
+            echo "::warning::no previous release archives (${prev:-none}); the upload todo lists every skill"
+            prev=""
+          fi
+          echo "PREV_TAG=$prev" >> "$GITHUB_ENV"
+
       # Per-target skill counts dedupe on the skill: claude and grok emit a .zip
       # and a .skill for each one, so the bundle count is double.
+      #
+      # `skills` records, per skill, its `metadata.version`, a fingerprint of
+      # its shipped source files, the Standard version it was last revised
+      # under (from git history), and each target's bundle sha256
+      # (.github/skill-release-manifest.py). The fingerprint identifies the
+      # revision a platform holds; `check` compares a checkout against it.
       - name: Write manifest
         run: |
-          jq --arg tag "$TAG" --arg commit "$SHA" --arg commit_time "$COMMIT_TIME" \
+          python3 .github/skill-release-manifest.py skills . "$RUNNER_TEMP/build.json" \
+            > "$RUNNER_TEMP/skills.json"
+          jq --slurpfile skills "$RUNNER_TEMP/skills.json" --arg tag "$TAG" --arg commit "$SHA" --arg commit_time "$COMMIT_TIME" \
              --arg built_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
             {
               tag: $tag,
@@ -247,7 +278,8 @@ jobs:
                     }
                   })
                 | from_entries
-              )
+              ),
+              skills: $skills[0]
             }' "$RUNNER_TEMP/build.json" > release/manifest.json
 
       # Written into the workspace, not $RUNNER_TEMP: it crosses to the
@@ -282,8 +314,14 @@ jobs:
           gh attestation verify construct-bundles-<target>.zip --repo Spacecraft-Software/Construct --signer-workflow Spacecraft-Software/Construct/.github/workflows/release.yml --source-ref refs/heads/main
           \`\`\`
 
-          \`manifest.json\` records the source commit ($SHA7), build time, construct version, and per-target counts. Building the same commit with \`construct skill build --target all\` reproduces every file inside the archives byte for byte.
+          \`manifest.json\` records the source commit ($SHA7), build time, construct version, per-target counts, and for every skill its \`metadata.version\`, a fingerprint of its source files, the Standard version it was last revised under, and each bundle's sha256. Building the same commit with \`construct skill build --target all\` reproduces every file inside the archives byte for byte. The skills whose bundles changed since the previous release are listed, per platform, in an issue labelled \`skill-upload\`.
           EOF
+
+      # Absent when no bundle changed; the upload-todo job then does nothing.
+      - name: Write upload todo
+        run: |
+          python3 .github/skill-release-manifest.py todo . "$RUNNER_TEMP/build.json" \
+            "$RUNNER_TEMP/prev" "$TAG" "$PREV_TAG" release-notes/upload-todo.md
 
       # Two artifacts, not one upload with two paths: a multi-path upload
       # roots the artifact at the paths' common ancestor, and the layout the
@@ -455,3 +493,72 @@ jobs:
       - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-path: release/construct-bundles-*.zip
+
+  # The web platforms are updated by hand, so each release opens one issue
+  # listing, per platform, the skills whose bundles changed. An item is
+  # ticked only once that upload is verified. Unticked items of older open
+  # upload issues are carried into the new one, which then closes them, so
+  # one open issue always holds everything still owed. Its own job, with
+  # only `issues: write`, and like publish it runs no repository code.
+  upload-todo:
+    name: Open upload todo
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-notes
+          path: release-notes
+
+      - name: Open or update the upload issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          todo=release-notes/upload-todo.md
+          if [ ! -f "$todo" ]; then echo "no bundle changed; no upload issue"; exit 0; fi
+          gh label create skill-upload --color 0E8A16 \
+            --description "Skill bundles to upload to the web platforms" 2>/dev/null || true
+          # Idempotent: a re-run finds the issue this tag already opened.
+          if [ -n "$(gh issue list --label skill-upload --state all --search "\"$TAG\" in:title" --json number --jq '.[].number')" ]; then
+            echo "upload issue for $TAG already exists"; exit 0
+          fi
+          gh issue list --label skill-upload --state open --json number,body --limit 50 > older.json
+          python3 - "$todo" older.json body.md <<'PY'
+          import json, re, sys
+          todo, older, out = sys.argv[1:]
+          head, _, rest = open(todo).read().partition("\n### ")
+          sections, order = {}, []
+          for block in ("### " + rest).split("\n### "):
+              label, _, items = block.removeprefix("### ").partition("\n")
+              order.append(label)
+              sections[label] = [l for l in items.splitlines() if l.startswith("- [")]
+          for issue in json.load(open(older)):
+              label = None
+              for line in issue["body"].splitlines():
+                  if line.startswith("### "):
+                      label = line[4:].strip()
+                  elif label and line.startswith("- [ ] "):
+                      skill = line[6:].split(" ", 1)[0]
+                      have = sections.setdefault(label, [])
+                      if label not in order:
+                          order.append(label)
+                      if not any(l[6:].split(" ", 1)[0] == skill for l in have):
+                          have.append(re.sub(r" · carried from #\d+$", "", line) + f" · carried from #{issue['number']}")
+          body = head.rstrip() + "\n\n" + "\n\n".join(
+              f"### {l}\n\n" + "\n".join(sections[l]) for l in order if sections.get(l)) + "\n"
+          open(out, "w").write(body)
+          print(sum(len(v) for v in sections.values()))
+          PY
+          n=$(grep -c '^- \[ \]' body.md)
+          url=$(gh issue create --label skill-upload --title "Upload skills: $TAG ($n items)" --body-file body.md)
+          echo "opened $url"
+          for old in $(jq -r '.[].number' older.json); do
+            gh issue close "$old" --reason "not planned" --comment "Superseded by $url, which carries every unticked item from here."
+          done

@@ -13,6 +13,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "2.22.0"
+  short-description: "The Steelbore Standard: compliance reference for all Spacecraft Software work"
 ---
 
 # The Steelbore Standard — Compliance Reference

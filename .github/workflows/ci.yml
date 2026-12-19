@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history so the version-bump step can diff against the base.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -86,6 +89,15 @@ jobs:
       # and vendored third-party trees are exempt entirely under §4.2.
       - name: SKILL.md frontmatter (§5.6 distribution metadata)
         run: python3 .github/check-skill-frontmatter.py .
+
+      # metadata.version is the secondary, human-readable identifier of a
+      # skill revision (the release's fingerprint is the primary one), so a
+      # skill changed without a bump gets a warning annotation, never a
+      # failure. Pull requests only: it needs the base branch to diff against.
+      - name: Skill version bumps (advisory)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 .github/skill-release-manifest.py bumps . "origin/${{ github.base_ref }}"
 
       # The gates above verify each skill in isolation. This one verifies that a
       # skill still agrees with the catalogue around it: that every skill id it

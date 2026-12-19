@@ -18,6 +18,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Dual-Mode Self-Documenting CLI Standard: commands, JSON output, exit codes, TUI"
 ---
 
 # Spacecraft Software CLI Standard — Dual-Mode Self-Documenting CLI Framework

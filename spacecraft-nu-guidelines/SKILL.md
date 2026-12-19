@@ -4,6 +4,9 @@ description: Expert guidelines for authoring high-performance, clean, type-safe 
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Clean, typed Nushell scripts and custom commands"
 ---
 
 # Spacecraft Nushell Guidelines

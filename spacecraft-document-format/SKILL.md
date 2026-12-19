@@ -15,6 +15,9 @@ description: >
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Pick the right document format: Texinfo for prose, GFM, office files downstream"
 ---
 
 # Spacecraft Software Document Format — Texinfo-First Documents & Office Suite

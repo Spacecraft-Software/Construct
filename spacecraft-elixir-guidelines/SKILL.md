@@ -4,6 +4,9 @@ description: Use for writing fault-tolerant highly-concurrent Elixir/OTP code fo
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
+metadata:
+  version: "1.0.0"
+  short-description: "Fault-tolerant, concurrent Elixir/OTP"
 ---
 
 # Spacecraft Elixir Guidelines
