@@ -20,7 +20,7 @@ With that said, there are a few guidelines which are particularly important to h
 
 * **Create Idiomatic Rust API Patterns**. The more your APIs, whether public or internal, look and feel like the majority of
 Rust code in the world, the better it is for AI. Follow the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/checklist.html)
-along with the guidelines from [Library / UX](../libs/ux).
+along with the guidelines from [Library / UX](12_libraries_ux_guidelines.md).
 
 * **Provide Thorough Docs**. Agents love good detailed docs. Include docs for all of your modules and public items in your crate.
 Assume the reader has a solid, but not expert, level of understanding of Rust, and that the reader understands the standard library.
@@ -28,8 +28,8 @@ Follow
 [C-CRATE-DOC](https://rust-lang.github.io/api-guidelines/checklist.html#c-crate-doc),
 [C-FAILURE](https://rust-lang.github.io/api-guidelines/checklist.html#c-failure),
 [C-LINK](https://rust-lang.github.io/api-guidelines/checklist.html#c-link), and
-[M-MODULE-DOCS](../docs/#M-MODULE-DOCS)
-[M-CANONICAL-DOCS](../docs/#M-CANONICAL-DOCS).
+[M-MODULE-DOCS](03_documentation.md#M-MODULE-DOCS)
+[M-CANONICAL-DOCS](03_documentation.md#M-CANONICAL-DOCS).
 
 * **Provide Thorough Examples**. Your documentation should have directly usable examples, the repository should include more elaborate ones.
 Follow

@@ -122,7 +122,7 @@ async fn read_database(x: &DataAccess) { ... }
 ```
 
 [M-AVOID-WRAPPERS]: ./#M-AVOID-WRAPPERS
-[M-MOCKABLE-SYSCALLS]: ../resilience/#M-MOCKABLE-SYSCALLS
+[M-MOCKABLE-SYSCALLS]: 11_libraries_resilience_guidelines.md#M-MOCKABLE-SYSCALLS
 [M-ABSTRACTIONS-DONT-NEST]: ./#M-ABSTRACTIONS-DONT-NEST
 
 
@@ -375,7 +375,6 @@ Synchronous functions should use [`std::io::Read`](https://doc.rust-lang.org/std
 [`futures::io::AsyncRead`](https://docs.rs/futures/latest/futures/io/trait.AsyncRead.html) and similar.
 _Types_ that need to perform runtime-specific, continuous I/O should follow [M-RUNTIME-ABSTRACTED] instead.
 
-[M-RUNTIME-ABSTRACTED]: ./#M-RUNTIME-ABSTRACTED
 
 
 
