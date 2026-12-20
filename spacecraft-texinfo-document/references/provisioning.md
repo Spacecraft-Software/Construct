@@ -1,4 +1,4 @@
-<!-- distilled-from: spacecraft-missing-pkg/SKILL.md sha256=2ed42cac78dcaeff3f7708ff1432806c0a731ff3e26f9defe0da97d9b7ce8b1b -->
+<!-- distilled-from: spacecraft-missing-pkg sha256=f9f15b39a8c7214c390c5ad9925e574623c9f7ee677421bcc3a1f68ab4238fd0 -->
 # Getting the Texinfo Toolchain on Any Host
 
 This file lets the skill stand alone. It is a short, Texinfo-only version of
@@ -21,10 +21,13 @@ Decide once, before running anything:
 | Mode | How to tell | What you may do |
 |------|-------------|-----------------|
 | **Local host** (default) | The user's own machine or a container that lives on it: Nix or Guix present, a personal login shell, a home under `/home/<user>` for a personal account (a generic cloud account such as `user`, `ubuntu` or `runner` does not count) | Ephemeral runs freely; anything durable only with consent |
-| **Disposable sandbox** | A hosted VM thrown away after the session, with a positive marker (`CLAUDE_CODE_REMOTE=true`, or the harness or user says so), and no Nix or Guix | Install with the sandbox's own manager, no consent needed |
+| **Disposable sandbox** | A hosted VM thrown away after the session. Needs **all** of: a positive marker (`CLAUDE_CODE_REMOTE=true`, or the harness or user says so); no Nix or Guix; no local-container marker (distrobox, toolbox, a local devcontainer, Codespaces, a `$HOME` bind-mounted from the host); no personal login shell | Install with the sandbox's own manager, no consent needed |
 | **No execution** | No shell or code tool at all (most web chat uploads) | Write the `.texi` and hand the user the build command |
 
-If the evidence is partial or conflicting, treat it as **local host**. That
+A container signal alone (`/.dockerenv`, root, passwordless `sudo`) never
+makes a session a sandbox: a container that persists on the user's machine is
+a local host. If the evidence is partial or conflicting, treat it as **local
+host**. That
 mode has the strictest rules, so a wrong guess costs a consent prompt, not a
 mutated machine.
 

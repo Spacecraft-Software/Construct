@@ -866,10 +866,13 @@ The assistant performs no `rsync`, no symlink setup, and no
   value at the spec's 500 characters.
 - **`spacecraft-texinfo-document/references/provisioning.md` is a distilled
   summary** of `spacecraft-missing-pkg`'s rules, so the Texinfo skill works when
-  uploaded alone. Its first line records the sha256 of
-  `spacecraft-missing-pkg/SKILL.md`; `.github/check-shared-blocks.py` (CI) fails
-  when that file changes. Re-read the summary against it, fix anything stale,
-  update the hash, and rebuild the Texinfo bundles in the same commit.
+  uploaded alone. Its first line records a digest of its sources, which are
+  fixed in the checker's `DISTILLED` table (`spacecraft-missing-pkg/SKILL.md`
+  and `references/execution-context.md`); `.github/check-shared-blocks.py` (CI)
+  fails when any of them changes. Re-read the summary against them, fix
+  anything stale, update the hash (`python3 .github/check-shared-blocks.py
+  --digest <summary>` prints it), and rebuild the Texinfo bundles in the same
+  commit.
 - **README §2 catalogue is load-bearing.** When adding a skill directory, add a
   matching alphabetical row to the table in `README.md`. When removing one,
   delete the row.

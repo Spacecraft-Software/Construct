@@ -50,13 +50,22 @@ SHARED = {
 
 # Distilled summaries: a file that restates another skill's rules in short
 # form, for a bundle that ships without that skill. It cannot be a byte copy,
-# so it records the sha256 of the file it was distilled from in its first
-# line (`<!-- distilled-from: <path> sha256=<hex> -->`). When the source
-# changes, re-read the summary against it, fix anything stale, and update the
-# recorded hash.
-DISTILLED = [
-    "spacecraft-texinfo-document/references/provisioning.md",
-]
+# so it records, in its first line, a digest of the files it was distilled
+# from (`<!-- distilled-from: <name> sha256=<hex> -->`). The sources are fixed
+# here, not read from the marker, so a summary cannot narrow what it is
+# checked against. The digest is sha256 over each source in order, as
+# `<path>\0<bytes>\0`. When any source changes, re-read the summary against
+# them, fix anything stale, and update the recorded hash
+# (`python3 .github/check-shared-blocks.py --digest <summary>` prints it).
+DISTILLED = {
+    "spacecraft-texinfo-document/references/provisioning.md": (
+        "spacecraft-missing-pkg",
+        [
+            "spacecraft-missing-pkg/SKILL.md",
+            "spacecraft-missing-pkg/references/execution-context.md",
+        ],
+    ),
+}
 
 COMPATIBILITY_MAX = 500  # Agent Skills specification limit
 
@@ -95,32 +104,42 @@ def check_shared(root):
     return problems
 
 
-def check_distilled(root):
+def distilled_digest(root, sources):
+    """The digest of a summary's sources, or None if one is missing."""
     import hashlib
+    h = hashlib.sha256()
+    for source in sources:
+        data = read_bytes(os.path.join(root, source))
+        if data is None:
+            return None
+        h.update(source.encode() + b"\0" + data + b"\0")
+    return h.hexdigest()
+
+
+def check_distilled(root):
     import re
     problems = []
     marker = re.compile(r"<!-- distilled-from: (\S+) sha256=([0-9a-f]{64}) -->")
-    for summary in DISTILLED:
+    for summary, (name, sources) in DISTILLED.items():
         data = read_bytes(os.path.join(root, summary))
         if data is None:
             problems.append(f"{summary}: missing (distilled summary)")
             continue
         first = data.decode("utf-8", "replace").splitlines()[:1]
         m = marker.fullmatch(first[0].strip()) if first else None
-        if not m:
+        if not m or m.group(1) != name:
             problems.append(
                 f"{summary}: first line must be "
-                f"`<!-- distilled-from: <path> sha256=<hex> -->`")
+                f"`<!-- distilled-from: {name} sha256=<hex> -->`")
             continue
-        source, recorded = m.groups()
-        src = read_bytes(os.path.join(root, source))
-        if src is None:
-            problems.append(f"{summary}: source {source} is missing")
-        elif hashlib.sha256(src).hexdigest() != recorded:
+        digest = distilled_digest(root, sources)
+        if digest is None:
+            problems.append(f"{summary}: a source is missing: {', '.join(sources)}")
+        elif digest != m.group(2):
             problems.append(
-                f"{summary}: {source} changed since this summary was written "
-                f"— re-check the summary against it, then update the sha256 "
-                f"on its first line")
+                f"{summary}: its sources changed since it was written "
+                f"({', '.join(sources)}) — re-check the summary against them, "
+                f"then update the sha256 on its first line")
     return problems
 
 
@@ -199,6 +218,9 @@ def check_compatibility(root):
 
 
 def main(argv):
+    if argv[:1] == ["--digest"] and len(argv) == 2 and argv[1] in DISTILLED:
+        print(distilled_digest(".", DISTILLED[argv[1]][1]))
+        return 0
     root = argv[0] if argv else "."
     problems = check_shared(root) + check_distilled(root) + check_compatibility(root)
 
