@@ -44,6 +44,7 @@ pub(crate) fn tool_info() -> ToolInfo {
             "--print0",
             "--accessible",
             "--no-accessible",
+            "--theme",
             "--yes",
             "--force",
             "--help",

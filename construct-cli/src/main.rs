@@ -7,7 +7,7 @@
 //! discovering, syncing, and shipping agent *skills* across the ~70 AI coding
 //! agents Construct knows about. It is the first executable artifact in the
 //! Construct catalogue repository and conforms to the Spacecraft Software
-//! Dual-Mode Self-Documenting CLI Standard (v1.0.0).
+//! Dual-Mode Self-Documenting CLI Standard (v1.1.0).
 //!
 //! The binary is intentionally thin: argument parsing lives in [`cli`], the
 //! output contract (envelope, structured errors, mode detection) lives in
@@ -105,6 +105,10 @@ fn real_main() -> i32 {
         serde_json::Value::String(ctx.accessible_source.label().to_owned()),
     )
     .emit(&ctx);
+
+    // Standard §11.6: the resolved theme under `--verbose`, and a warning for
+    // any declaration or `--theme` slug that was skipped.
+    output::diagnostic::emit_theme(&ctx);
 
     // Terminal protocols (output::term): the overrides are validated here so
     // a typo is a usage error before any work starts; the probe itself runs

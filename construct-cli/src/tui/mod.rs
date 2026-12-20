@@ -14,7 +14,7 @@ use std::sync::OnceLock;
 
 use ratatui::crossterm::event::{self, Event, KeyCode, KeyEventKind};
 use ratatui::layout::{Constraint, Direction, Layout};
-use ratatui::style::{Color, Modifier, Style};
+use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, List, ListItem, ListState, Paragraph, Tabs, Wrap};
 use ratatui::{DefaultTerminal, Frame};
@@ -411,10 +411,6 @@ fn handle_key(app: &mut App, code: KeyCode) -> Option<TuiAction> {
 
 // ── rendering ───────────────────────────────────────────────────────────────
 
-fn rgb((r, g, b): (u8, u8, u8)) -> Color {
-    Color::Rgb(r, g, b)
-}
-
 fn ui(frame: &mut Frame, app: &App) {
     let chunks = Layout::default()
         .direction(Direction::Vertical)
@@ -451,12 +447,12 @@ fn render_tabs(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
             Block::default()
                 .borders(Borders::ALL)
                 .title(" construct explore ")
-                .border_style(Style::default().fg(rgb(theme::STRUCTURE))),
+                .border_style(Style::default().fg(theme::active().structure.tui())),
         )
         .select(selected)
         .highlight_style(
             Style::default()
-                .fg(rgb(theme::ACCENT))
+                .fg(theme::active().accent.tui())
                 .add_modifier(Modifier::BOLD),
         );
     frame.render_widget(tabs, area);
@@ -466,12 +462,12 @@ fn render_list(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
     // Selected/active rows are Acid Lime per tui-explore §3; inverted text on
     // the fill is the verified 16.75:1 pairing (§11.0.2).
     let highlight = Style::default()
-        .bg(rgb(theme::SUCCESS))
-        .fg(rgb(theme::BACKGROUND))
+        .bg(theme::active().success.tui())
+        .fg(theme::active().background.tui())
         .add_modifier(Modifier::BOLD);
     let border = Block::default()
         .borders(Borders::ALL)
-        .border_style(Style::default().fg(rgb(theme::STRUCTURE)));
+        .border_style(Style::default().fg(theme::active().structure.tui()));
 
     match app.tab {
         Tab::Skills => {
@@ -486,7 +482,7 @@ fn render_list(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
                         "[ ] "
                     };
                     ListItem::new(Line::from(vec![
-                        Span::styled(mark, Style::default().fg(rgb(theme::SUCCESS))),
+                        Span::styled(mark, Style::default().fg(theme::active().success.tui())),
                         Span::raw(s.name.clone()),
                     ]))
                 })
@@ -504,9 +500,9 @@ fn render_list(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
                 .map(|i| {
                     let a = &app.agents[i];
                     let flag = if a.hm_managed {
-                        Span::styled(" hm", Style::default().fg(rgb(theme::ACCENT)))
+                        Span::styled(" hm", Style::default().fg(theme::active().accent.tui()))
                     } else if a.installed {
-                        Span::styled(" ✓", Style::default().fg(rgb(theme::SUCCESS)))
+                        Span::styled(" ✓", Style::default().fg(theme::active().success.tui()))
                     } else {
                         Span::raw("")
                     };
@@ -526,9 +522,9 @@ fn render_detail(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
     let border = Block::default()
         .borders(Borders::ALL)
         .title(" Detail ")
-        .border_style(Style::default().fg(rgb(theme::STRUCTURE)));
-    let value = Style::default().fg(rgb(theme::FOREGROUND));
-    let label = Style::default().fg(rgb(theme::STRUCTURE));
+        .border_style(Style::default().fg(theme::active().structure.tui()));
+    let value = Style::default().fg(theme::active().foreground.tui());
+    let label = Style::default().fg(theme::active().structure.tui());
 
     let lines: Vec<Line> = match app.tab {
         Tab::Skills => match app.current_skill() {
@@ -605,7 +601,7 @@ fn render_help(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
         // Two lines, wrapped: at 80 columns the key list and a copy result
         // run past one line, and cutting them would hide `y copy` / `q quit`.
         Paragraph::new(help)
-            .style(Style::default().fg(rgb(theme::STRUCTURE)))
+            .style(Style::default().fg(theme::active().structure.tui()))
             .wrap(Wrap { trim: true }),
         area,
     );

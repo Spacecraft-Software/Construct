@@ -135,6 +135,12 @@ pub(crate) struct GlobalArgs {
     #[arg(long, global = true)]
     pub(crate) no_accessible: bool,
 
+    /// Steelbore theme slug (Standard §11.6, stage-1 source 1): beats the
+    /// per-user and system `theme.toml` and `SPACECRAFT_THEME`. An unknown
+    /// slug is skipped with a warning, never fatal.
+    #[arg(long, global = true, value_name = "SLUG")]
+    pub(crate) theme: Option<String>,
+
     /// Assume "yes" for confirmations in non-interactive contexts.
     #[arg(long, short = 'y', visible_alias = "force", global = true)]
     pub(crate) yes: bool,

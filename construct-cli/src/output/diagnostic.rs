@@ -11,7 +11,6 @@
 //! `ok`+, `--verbose` → `info`+) gates emission. Errors are not diagnostics —
 //! they are [`crate::output::error::AppError`], which is never suppressible.
 
-use owo_colors::OwoColorize as _;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
@@ -47,14 +46,78 @@ impl Severity {
     }
 
     /// The theme role token for the tag (diagnostics.md §5).
-    fn color(self) -> (u8, u8, u8) {
+    fn color(self) -> theme::Paint {
+        let t = theme::active();
         match self {
-            Self::Info => theme::STRUCTURE,
-            Self::Ok => theme::SUCCESS,
-            Self::Warn => theme::WARNING,
-            Self::Error => theme::ERROR,
+            Self::Info => t.structure,
+            Self::Ok => t.success,
+            Self::Warn => t.warning,
+            Self::Error => t.error,
         }
     }
+}
+
+/// Report Standard §11.6 theme resolution: an ignored declaration file or a
+/// skipped `--theme` slug as `warn` (the user can act on it), every other
+/// skipped slug and the resolved theme as `info` (`--verbose`, which §11.6.3
+/// requires to show the resolved theme, deciding source and overlay).
+pub(crate) fn emit_theme(ctx: &Context) {
+    use crate::output::theme_resolve::Source;
+    let Some(outcome) = &ctx.theme else { return };
+    for problem in &outcome.file_problems {
+        Diagnostic::new(
+            ctx,
+            Severity::Warn,
+            "THEME_FILE_IGNORED",
+            format!(
+                "theme declaration `{}` ignored: {}",
+                problem.path.display(),
+                problem.reason
+            ),
+        )
+        .with_hint("construct describe --verbose  # reports the theme that resolved instead")
+        .emit(ctx);
+    }
+    let Some(r) = &outcome.resolution else { return };
+    for skipped in &r.skipped {
+        let severity = if skipped.source == Source::Flag {
+            Severity::Warn
+        } else {
+            Severity::Info
+        };
+        Diagnostic::new(
+            ctx,
+            severity,
+            "THEME_SLUG_SKIPPED",
+            format!(
+                "theme `{}` from {} is not a registered Steelbore theme; skipped",
+                skipped.slug,
+                skipped.source.label()
+            ),
+        )
+        .with_hint("construct describe --theme=steelbore-high-contrast --verbose  # any registered slug, e.g. steelbore-blue, steelbore-cvd")
+        .emit(ctx);
+    }
+    let mut message = format!(
+        "theme {} (base {} from {}; overlay {})",
+        r.theme.slug,
+        r.base,
+        r.source.label(),
+        r.overlay.label()
+    );
+    if let Some(why) = &r.cvd_fallthrough {
+        message.push_str("; cvd request fell through: ");
+        message.push_str(why);
+    }
+    let mut d = Diagnostic::new(ctx, Severity::Info, "THEME", message)
+        .with_extension("theme", Value::String(r.theme.slug.clone()))
+        .with_extension("base", Value::String(r.base.clone()))
+        .with_extension("source", Value::String(r.source.label().to_owned()))
+        .with_extension("overlay", Value::String(r.overlay.label().to_owned()));
+    if let Some(why) = &r.cvd_fallthrough {
+        d = d.with_extension("cvd_fallthrough", Value::String(why.clone()));
+    }
+    d.emit(ctx);
 }
 
 /// A non-error diagnostic bound to the invocation that produced it.
@@ -138,17 +201,13 @@ impl Diagnostic {
 
         let mut out = String::new();
         if color {
-            let (r, g, b) = self.severity.color();
-            let tag = self.severity.tag().truecolor(r, g, b).bold().to_string();
-            let msg = self.message.truecolor(
-                theme::FOREGROUND.0,
-                theme::FOREGROUND.1,
-                theme::FOREGROUND.2,
-            );
+            let t = theme::active();
+            let tag = self.severity.color().paint_bold(self.severity.tag());
+            let msg = t.foreground.paint(&self.message);
             let _ = writeln!(out, "{tag} {msg}");
             if let Some(hint) = &self.hint {
-                let label = "hint:".truecolor(theme::ACCENT.0, theme::ACCENT.1, theme::ACCENT.2);
-                let text = hint.truecolor(theme::ACCENT.0, theme::ACCENT.1, theme::ACCENT.2);
+                let label = t.accent.paint("hint:");
+                let text = t.accent.paint(hint);
                 let _ = writeln!(out, "  {label} {text}");
             }
         } else {

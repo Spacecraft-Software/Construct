@@ -14,6 +14,7 @@ pub(crate) mod progress;
 pub(crate) mod render;
 pub(crate) mod term;
 pub(crate) mod theme;
+pub(crate) mod theme_resolve;
 
 use serde_json::Value;
 
