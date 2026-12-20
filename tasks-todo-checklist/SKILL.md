@@ -17,11 +17,18 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "One evidence-backed task checklist shown at the top of each response"
 ---
 
 # Task Checklist
+
+> **Manual only — check this first.** Use this skill only when the user has
+> named it in this conversation (`/tasks-todo-checklist`, or by name in a
+> message). If they have not, stop here and do nothing this skill describes,
+> even when the request looks like a fit. Some platforms drop the
+> `disable-model-invocation` flag that enforces this in Claude Code, so this
+> line is the guard everywhere else.
 
 A checklist exists so that nothing the user asked for is lost between turns,
 and so that "done" means *checked*, not *attempted*. Keep one checklist for the
