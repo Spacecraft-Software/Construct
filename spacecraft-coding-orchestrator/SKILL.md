@@ -18,8 +18,9 @@ description: >
   goes only to backends whose data use the user has cleared. Also use for
   "orchestrator off", "no delegation" or "Claude only" (any family
   name: only the orchestrator's model family works) and "orchestrator on".
+compatibility: "Needs the user's machine (a shell there, or a remote-control or folder bridge to it) to drive backends. In a hosted sandbox only what is installed there is reachable; in a chat surface with no shell (claude.ai, ChatGPT, Gemini, Grok, Perplexity) it plans only or hands off. Check first per Where this runs."
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Plan and review while other models (Codex, Grok, Muse, Qwen, others) write the code"
 ---
 
@@ -155,6 +156,47 @@ not reused without asking. Confirm in one line (`Orchestrator: on.`).
 Asking about delegation while it is off ("could Codex do this faster?") is a
 question, not the switch: answer it and stay off.
 
+## Where this runs (check first)
+
+Almost every backend here runs on a machine: a CLI on `PATH` that the user
+has signed in to, a Claude Code subagent, or an API key in the environment.
+Only the user's own machine has those. So before §0, tell from the tool list
+and the harness's own instructions which of three places this session is in.
+No probe is needed to see that there is no shell.
+
+| Where | How to tell | What happens |
+|-------|-------------|--------------|
+| **The user's machine** | A shell on it, or a remote-control or folder bridge to it | The full procedure, from §0 |
+| **A hosted coding sandbox** (Claude Code on the web, a similar cloud agent container) | A shell and a checkout, plus a positive hosted marker: `CLAUDE_CODE_REMOTE=true`, or the harness or the user saying so | §0 as written, but §0.2 checks *this* sandbox, where the user's CLIs, sign-ins and keys are usually absent. Say which backends are missing and ask (see *Asking the user*): hand off (below), work through what is reachable here (same-family subagents, `@codex review` on the PR), or keep the work single-family |
+| **A chat surface** (claude.ai, ChatGPT, Gemini, Grok, Perplexity, MiniMax Agent) | No shell, or a code tool with neither the repository nor the user's sign-ins | Web mode, below |
+
+In a hosted sandbox or a chat surface, never install a backend CLI, sign in
+to one, or ask the user to paste an API key or token into the conversation.
+
+**Web mode.** Nothing can be delegated from a chat surface, because no
+backend can be started or steered from it. Say so in one line before
+anything else, then ask once (see *Asking the user*):
+
+1. **Plan only** (recommended): the plan (§0.5) and one brief per task
+   (§2, [`references/task-brief.md`](references/task-brief.md)), built from
+   what the user pastes or the chat can read, ready for this skill to run
+   later on the user's machine.
+2. **Hand off**: write the briefs, and the user runs each one in a backend
+   they drive themselves: Qwen Coder's web app
+   ([`references/backend-qwen-coder.md`](references/backend-qwen-coder.md)),
+   or the *Hand-off* section of the Muse, MiMo or Qwen Code reference, or the
+   Antigravity IDE or Desktop app, on their own machine. When they bring back
+   a diff or a pull request link, check it as §4 says, as far as the chat can
+   read it.
+3. **Single-family here**: the orchestrator does the work itself in this
+   chat, as with orchestration off.
+
+The §0.3 data-use guard still applies to a hand-off. Gates (§0.4) and the
+review chain (§7) cannot run in web mode: the report says they were not run
+and lists the commands for the user to run. Never report a delegate run, a
+gate result or a review that did not happen here. The commit and pull request
+(§8) are the user's, or the hand-off backend's own.
+
 ## 0. Before the first task
 
 1. **Pick the backends from the request, not from habit.** Use only the
@@ -179,7 +221,8 @@ question, not the switch: answer it and stay off.
    `qwen` are on `PATH`
    and signed in, `POE_API_KEY` is set, the user confirms Qwen Coder's GitHub
    app is installed). If one is not, stop and say which, rather than
-   installing anything, signing in, or quietly writing everything yourself.
+   installing anything, signing in, or quietly writing everything yourself Outside the user's machine, see *Where this
+   runs* first.
 3. **Check the data-use guard.** Read the repository's visibility:
    `gh repo view --json visibility -q .visibility`. On anything but `PUBLIC`,
    including no answer, a backend may receive the repository's code only when
