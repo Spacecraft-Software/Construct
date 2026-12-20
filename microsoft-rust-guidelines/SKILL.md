@@ -10,7 +10,7 @@ license: GPL-3.0-or-later OR MIT
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Mandatory base before any Rust: Microsoft Pragmatic Rust Guidelines"
 ---
 

@@ -410,22 +410,7 @@ impl<'a> Rewriter<'a> {
     /// of the skill root: `../<skill>`, `../<skill>/`, or
     /// `../<skill>/SKILL.md` (from `references/`, one more `../`).
     fn sibling<'p>(&self, base: &str, rel: &'p str) -> Option<&'p str> {
-        let mut depth = base.split('/').filter(|s| !s.is_empty()).count();
-        let mut ups = 0usize;
-        let mut parts: Vec<&str> = Vec::new();
-        for seg in rel.split('/') {
-            match seg {
-                "" | "." => {}
-                ".." if parts.pop().is_some() => {}
-                ".." if depth > 0 => depth -= 1,
-                ".." => ups += 1,
-                s => parts.push(s),
-            }
-        }
-        match (ups, parts.as_slice()) {
-            (1, [name] | [name, SKILL_MD]) if self.siblings.contains(*name) => Some(name),
-            _ => None,
-        }
+        super::xlink::sibling(base, rel, self.siblings).map(|(name, _)| name)
     }
 
     /// Emit one inline link, rewritten for the single document.
