@@ -8,7 +8,6 @@
 //! docs_url}` shape. The `hint` is always a runnable command, never prose, so an
 //! agent can self-correct ("tips thinking").
 
-use owo_colors::OwoColorize as _;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
@@ -173,19 +172,11 @@ impl AppError {
     /// Content matches the structured form.
     pub(crate) fn render_human(&self, color: bool) -> String {
         if color {
-            let tag = "[ERROR]"
-                .truecolor(theme::ERROR.0, theme::ERROR.1, theme::ERROR.2)
-                .bold()
-                .to_string();
-            let msg = self.message.truecolor(
-                theme::FOREGROUND.0,
-                theme::FOREGROUND.1,
-                theme::FOREGROUND.2,
-            );
-            let label = "hint:".truecolor(theme::ACCENT.0, theme::ACCENT.1, theme::ACCENT.2);
-            let hint = self
-                .hint
-                .truecolor(theme::ACCENT.0, theme::ACCENT.1, theme::ACCENT.2);
+            let t = theme::active();
+            let tag = t.error.paint_bold("[ERROR]");
+            let msg = t.foreground.paint(&self.message);
+            let label = t.accent.paint("hint:");
+            let hint = t.accent.paint(&self.hint);
             format!("{tag} {msg}\n  {label} {hint}\n")
         } else {
             format!("[ERROR] {}\n  hint: {}\n", self.message, self.hint)

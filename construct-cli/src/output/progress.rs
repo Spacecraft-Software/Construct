@@ -43,8 +43,6 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use owo_colors::OwoColorize as _;
-
 use crate::context::Context;
 use crate::output::theme;
 
@@ -490,15 +488,15 @@ fn animated_line(line: &Live, color: bool, columns: usize) -> String {
         return truncate(&plain, budget);
     }
 
-    let (r, g, b) = theme::ACCENT;
+    let accent = theme::active().accent;
     let bar_colored = if has_bar {
-        format!(" [{}{bar_empty}]", bar_fill.truecolor(r, g, b))
+        format!(" [{}{bar_empty}]", accent.paint(&bar_fill))
     } else {
         String::new()
     };
     format!(
         "{} {}{bar_colored}{counts}{detail}",
-        spin.truecolor(r, g, b),
+        accent.paint(&spin),
         line.label
     )
 }

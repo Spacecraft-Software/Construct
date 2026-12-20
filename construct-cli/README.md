@@ -110,6 +110,34 @@ the percentage rises and at most once per second, ending in
 reports the resolved state and its source as an `ACCESSIBLE_MODE` info
 diagnostic.
 
+### Theme (Standard §11.6)
+
+Colored output renders whichever member of the Steelbore family the machine
+declares, resolved once at startup in two stages. The **base palette** comes
+from the first usable slug in `--theme=<slug>`, the `active` key of the
+per-user `$XDG_CONFIG_HOME/steelbore/theme.toml` (`~/.config` when unset),
+`SPACECRAFT_THEME`, the `active` key of `/etc/steelbore/theme.toml`, else
+Steelbore Modern (`steelbore`). The **variant** is then, first match wins: a
+`-high-contrast` / `-cvd` / `-cvd-high-contrast` / `steelbore-mono` slug named
+by `--theme`, the per-user file or `SPACECRAFT_THEME`; `NO_COLOR` ⇒
+`steelbore-mono`; `cvd = true` ⇒ the palette's color-vision-deficiency
+sibling (its `-high-contrast` reading with accessible mode or
+`high-contrast = true`); accessible mode ⇒ `<palette>-high-contrast`;
+`high-contrast = true` ⇒ the same; else the palette itself. Keys other than
+`active` come from the per-user file first, then the system file.
+
+Every registered theme is accepted — the twenty-three §11.6.1 themes, the
+CVD siblings and the light palettes — and the Solarized fidelity palettes at
+`--theme` only. An unknown slug is skipped with a `THEME_SLUG_SKIPPED`
+warning (a `--theme` typo) or info note (a file or the variable), and a
+declaration file that does not parse or has an unknown key is ignored with a
+`THEME_FILE_IGNORED` warning; neither is ever fatal. `--verbose` reports the
+resolved theme, its base, the deciding source and the variant as a `THEME`
+info diagnostic. Values come from construct's own copy of the palette,
+`assets/steelbore.toml`, which a test keeps byte-identical to
+`steelbore-color-palette/assets/steelbore.toml` — copy it over after any
+palette change.
+
 Terminal protocols (`src/output/term.rs`, the `spacecraft-tui-protocols`
 skill): on terminals known to handle it, a progress bar or a subprocess step
 also shows in the terminal's tab or taskbar (OSC 9;4 — Windows Terminal,

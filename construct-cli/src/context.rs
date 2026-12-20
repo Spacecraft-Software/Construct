@@ -55,6 +55,17 @@ pub(crate) struct Context {
     pub(crate) accessible_source: A11ySource,
     /// How long-operation progress is drawn on stderr (never on stdout).
     pub(crate) progress: progress::Style,
+    /// The Standard §11.6 theme resolution, when anything renders color or
+    /// `--verbose` asked for the report; `None` keeps machine runs from
+    /// parsing the palette at all.
+    pub(crate) theme: Option<ThemeOutcome>,
+}
+
+/// What §11.6 resolution decided, plus the declaration files it ignored.
+#[derive(Debug, Clone)]
+pub(crate) struct ThemeOutcome {
+    pub(crate) resolution: Option<crate::output::theme_resolve::Resolution>,
+    pub(crate) file_problems: Vec<crate::output::theme_resolve::FileProblem>,
 }
 
 /// Where the accessible-mode decision came from (Standard §18.1).
@@ -100,6 +111,14 @@ impl Context {
             g.quiet,
             std::env::var("TERM").as_deref() == Ok("dumb"),
         );
+        let theme = (mode == OutputMode::HumanWithColor
+            || mode == OutputMode::Explore
+            || g.verbose > 0
+            || g.theme.is_some())
+        .then(|| resolve_theme(g.theme.as_deref(), accessible));
+        if let Some(t) = theme.as_ref().and_then(|t| t.resolution.as_ref()) {
+            crate::output::theme::install(t.theme.clone());
+        }
         Self {
             command: invocation_string(),
             mode,
@@ -120,6 +139,7 @@ impl Context {
             accessible,
             accessible_source,
             progress: progress::style(gate, accessible, mode == OutputMode::HumanWithColor),
+            theme,
         }
     }
 
@@ -127,6 +147,17 @@ impl Context {
     /// Errors always do — `AppError` never consults the floor.
     pub(crate) fn allows(&self, severity: Severity) -> bool {
         severity >= self.severity_floor
+    }
+}
+
+/// Run Standard §11.6 resolution against the embedded palette.
+fn resolve_theme(flag: Option<&str>, accessible: bool) -> ThemeOutcome {
+    use crate::output::theme_resolve as tr;
+    let (inputs, file_problems) = tr::gather(flag, accessible);
+    let resolution = tr::Palette::embedded().and_then(|p| tr::resolve(&p, &inputs));
+    ThemeOutcome {
+        resolution,
+        file_problems,
     }
 }
 

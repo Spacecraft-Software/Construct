@@ -8,7 +8,6 @@
 
 use std::io::{IsTerminal as _, Write as _};
 
-use owo_colors::OwoColorize as _;
 use serde_json::Value;
 
 use crate::context::Context;
@@ -183,12 +182,8 @@ fn write_human(out: &mut impl std::io::Write, human: &HumanRender, color: bool) 
                     let _ = writeln!(
                         out,
                         "{}  {}",
-                        label.truecolor(theme::STRUCTURE.0, theme::STRUCTURE.1, theme::STRUCTURE.2),
-                        value.truecolor(
-                            theme::FOREGROUND.0,
-                            theme::FOREGROUND.1,
-                            theme::FOREGROUND.2
-                        )
+                        theme::active().structure.paint(&label),
+                        theme::active().foreground.paint(value)
                     );
                 } else {
                     let _ = writeln!(out, "{label}  {value}");
@@ -199,15 +194,7 @@ fn write_human(out: &mut impl std::io::Write, human: &HumanRender, color: bool) 
             let widths = column_widths(headers, rows);
             let header_line = join_row(headers, &widths);
             if color {
-                let _ = writeln!(
-                    out,
-                    "{}",
-                    header_line.truecolor(
-                        theme::STRUCTURE.0,
-                        theme::STRUCTURE.1,
-                        theme::STRUCTURE.2
-                    )
-                );
+                let _ = writeln!(out, "{}", theme::active().structure.paint(&header_line));
             } else {
                 let _ = writeln!(out, "{header_line}");
             }

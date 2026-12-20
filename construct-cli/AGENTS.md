@@ -53,8 +53,17 @@ so run it locally before adding a dependency (Standard §3.3).
     `… done`. Every stderr writer (`Diagnostic::emit`, `emit_passthrough`,
     `AppError`) goes through `progress::write_stderr`, which erases a live line
     first — never write stderr around it.
-  - `theme.rs` — the `steelbore` theme: the eleven Steelbore 2 role tokens of
-    Standard §11.1 (no inline hex).
+  - `theme.rs` — the active theme: the eleven Standard §11.1 role tokens as
+    `Paint` values (24-bit, or 4-bit ANSI for `steelbore-mono`), installed once
+    at startup; `theme::active()` is the only way to read a color (no inline
+    hex). Before installation it is built-in Steelbore Modern.
+  - `theme_resolve.rs` — Standard §11.6.3 resolution, a pure function of
+    `Inputs` (`--theme`, the per-user and system `theme.toml`,
+    `SPACECRAFT_THEME`, `NO_COLOR`, accessible mode) over the embedded
+    `assets/steelbore.toml`. That file is a copy of
+    `../steelbore-color-palette/assets/steelbore.toml`; `tests/theme.rs`
+    fails on drift, so copy it after any palette change. `Context` resolves
+    only when something renders color or `--verbose` / `--theme` is given.
 - `src/commands/` — one handler per command. `commands/mcp.rs` is the stdio
   MCP server: tool definitions come from `manifest.rs`, arguments map onto the
   clap argument with the same key (`mcp::arg_key`), and each `tools/call` runs
