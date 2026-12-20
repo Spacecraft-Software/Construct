@@ -7,7 +7,7 @@ definition commands, or the node/menu structure that makes a real manual.
 
 ## Provisioning
 
-`pandoc` per `spacecraft-missing-pkg` (ephemeral, never a system manager):
+`pandoc` per [provisioning.md](provisioning.md) (ephemeral, never a system manager):
 
 ```sh
 guix shell pandoc -- pandoc --version

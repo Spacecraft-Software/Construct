@@ -17,7 +17,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Author, build and convert GNU Texinfo manuals in house style"
 ---
 
@@ -57,9 +57,9 @@ Need a specific `@`-command's exact syntax at any point? → `references/command
 (the complete command map, organized by category, with a table of contents).
 
 The toolchain (`texi2any`/`makeinfo`, `texi2pdf`) may not be installed. Provision
-it ephemerally per `spacecraft-missing-pkg` — Guix (`guix shell texinfo`) or Nix
-(`nix shell nixpkgs#texinfo`) first; never a system package manager. Details in
-`references/building.md`.
+it ephemerally — Guix (`guix shell texinfo`) or Nix (`nix shell nixpkgs#texinfo`)
+first; never a system package manager. `references/provisioning.md` covers every
+host, including a web chat with no shell, without needing `spacecraft-missing-pkg`.
 
 ## §2 — House-style essentials (the non-negotiables)
 
@@ -189,7 +189,8 @@ preference).
   conflict.
 - `gnu-coding-standards` — when the manual targets an actual GNU package; that
   skill names Texinfo as canonical and this skill is its execution layer.
-- `spacecraft-missing-pkg` — to provision `texinfo`/`texlive` ephemerally.
+- `spacecraft-missing-pkg` — the full provisioning rules; `references/provisioning.md`
+  is this skill's self-contained summary of them for the Texinfo toolchain.
 - `spacecraft-markdown-document` — for GFM companions and chat-bound Markdown
   (the *non*-prose-deliverable case).
 - `spacecraft-brand-guidelines` — palette/typography quick reference for the

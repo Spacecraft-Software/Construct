@@ -4,7 +4,7 @@
 `texi2pdf`/`texi2dvi` drive TeX for print. They are the same project. This guide
 covers provisioning, every output format, house theming, and a Makefile pattern.
 
-## Provisioning the toolchain (spacecraft-missing-pkg)
+## Provisioning the toolchain
 
 The toolchain is often not installed. Provision it **ephemerally**, never via a
 system package manager (`apt`/`dnf`/`pacman` are forbidden by house policy). In
@@ -18,8 +18,11 @@ guix shell texinfo texlive -- texi2pdf doc/gitway.texi
 
 # Nix:
 nix shell nixpkgs#texinfo -- texi2any --html doc/gitway.texi
-nix shell nixpkgs#texinfo nixpkgs#texlive -- texi2pdf doc/gitway.texi
+nix shell nixpkgs#texinfo nixpkgs#texliveSmall -- texi2pdf doc/gitway.texi
 ```
+
+Other hosts (macOS without Nix, a disposable sandbox, or a web chat with no
+shell) are covered in [provisioning.md](provisioning.md).
 
 `texi2any` is Perl; `texi2pdf` additionally needs a TeX distribution (TeX Live).
 For PDF the relevant TeX Live components are the base engine plus `texinfo.tex`.

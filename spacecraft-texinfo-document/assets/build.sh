@@ -11,9 +11,9 @@
 #                     project.docbook, project.epub}
 #
 # Toolchain: needs `texi2any` (a.k.a. makeinfo) and, for PDF, `texi2pdf` + TeX.
-# Provision ephemerally per spacecraft-missing-pkg, e.g.:
+# Provision ephemerally per references/provisioning.md, e.g.:
 #     guix shell texinfo texlive -- ./build.sh project.texi
-#     nix shell nixpkgs#texinfo nixpkgs#texlive -- ./build.sh project.texi
+#     nix shell nixpkgs#texinfo nixpkgs#texliveSmall -- ./build.sh project.texi
 
 set -eu
 

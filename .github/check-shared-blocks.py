@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Prove shared reference blocks have not drifted, and cap `compatibility:`.
 
+Also checks DISTILLED summaries against the hash of their source.
+
 Some guidance has to reach an agent through more than one skill. The
 execution-context block — how an agent measures which shell, OS, and package
 environment will actually run a command — is needed by `spacecraft-cli-shell`
@@ -46,6 +48,16 @@ SHARED = {
     ],
 }
 
+# Distilled summaries: a file that restates another skill's rules in short
+# form, for a bundle that ships without that skill. It cannot be a byte copy,
+# so it records the sha256 of the file it was distilled from in its first
+# line (`<!-- distilled-from: <path> sha256=<hex> -->`). When the source
+# changes, re-read the summary against it, fix anything stale, and update the
+# recorded hash.
+DISTILLED = [
+    "spacecraft-texinfo-document/references/provisioning.md",
+]
+
 COMPATIBILITY_MAX = 500  # Agent Skills specification limit
 
 # Directories that are not root skills. Mirrors `excludedDirs` in flake.nix —
@@ -80,6 +92,35 @@ def check_shared(root):
                 problems.append(
                     f"{copy}: differs from {canonical} — edit the canonical "
                     f"file and copy it over, never the copy")
+    return problems
+
+
+def check_distilled(root):
+    import hashlib
+    import re
+    problems = []
+    marker = re.compile(r"<!-- distilled-from: (\S+) sha256=([0-9a-f]{64}) -->")
+    for summary in DISTILLED:
+        data = read_bytes(os.path.join(root, summary))
+        if data is None:
+            problems.append(f"{summary}: missing (distilled summary)")
+            continue
+        first = data.decode("utf-8", "replace").splitlines()[:1]
+        m = marker.fullmatch(first[0].strip()) if first else None
+        if not m:
+            problems.append(
+                f"{summary}: first line must be "
+                f"`<!-- distilled-from: <path> sha256=<hex> -->`")
+            continue
+        source, recorded = m.groups()
+        src = read_bytes(os.path.join(root, source))
+        if src is None:
+            problems.append(f"{summary}: source {source} is missing")
+        elif hashlib.sha256(src).hexdigest() != recorded:
+            problems.append(
+                f"{summary}: {source} changed since this summary was written "
+                f"— re-check the summary against it, then update the sha256 "
+                f"on its first line")
     return problems
 
 
@@ -159,7 +200,7 @@ def check_compatibility(root):
 
 def main(argv):
     root = argv[0] if argv else "."
-    problems = check_shared(root) + check_compatibility(root)
+    problems = check_shared(root) + check_distilled(root) + check_compatibility(root)
 
     if problems:
         print("Shared-block / compatibility problems:", file=sys.stderr)
@@ -177,7 +218,7 @@ def main(argv):
 
     copies = sum(len(c) for c in SHARED.values())
     print(f"shared blocks OK ({len(SHARED)} canonical, {copies} copies); "
-          f"compatibility OK")
+          f"distilled OK ({len(DISTILLED)}); compatibility OK")
     return 0
 
 

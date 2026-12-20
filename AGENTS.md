@@ -855,6 +855,12 @@ The assistant performs no `rsync`, no symlink setup, and no
   Perplexity zip in the same commit. `.github/check-shared-blocks.py` (CI)
   fails on any byte difference, and also caps a `compatibility:` frontmatter
   value at the spec's 500 characters.
+- **`spacecraft-texinfo-document/references/provisioning.md` is a distilled
+  summary** of `spacecraft-missing-pkg`'s rules, so the Texinfo skill works when
+  uploaded alone. Its first line records the sha256 of
+  `spacecraft-missing-pkg/SKILL.md`; `.github/check-shared-blocks.py` (CI) fails
+  when that file changes. Re-read the summary against it, fix anything stale,
+  update the hash, and rebuild the Texinfo bundles in the same commit.
 - **README §2 catalogue is load-bearing.** When adding a skill directory, add a
   matching alphabetical row to the table in `README.md`. When removing one,
   delete the row.
