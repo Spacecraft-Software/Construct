@@ -29,6 +29,7 @@ use std::fmt::Write as _;
 
 use super::single::{self, Fence};
 use super::{Member, Members, SKILL_MD};
+use crate::sources::skillmd;
 
 /// Where a sibling skill's source lives.
 pub(crate) const SOURCE_BASE: &str = "https://github.com/Spacecraft-Software/Construct";
@@ -119,17 +120,27 @@ fn rewrite_skill_md(
     siblings: &BTreeSet<String>,
     count: &mut usize,
 ) -> String {
-    let split = text
-        .strip_prefix("---\n")
-        .and_then(|rest| rest.find("\n---\n").map(|i| 4 + i + 5));
-    match split {
-        Some(at) => {
+    // The shared splitter accepts LF and CRLF frontmatter alike; the body it
+    // returns is a suffix of `text`, so everything before it is kept as is.
+    match skillmd::split(text) {
+        Some((_, body)) => {
+            let at = text.len() - body.len();
             let mut out = text[..at].to_owned();
-            out.push_str(&rewrite(skill, &text[at..], "", siblings, count));
+            out.push_str(&rewrite(skill, body, "", siblings, count));
             out
         }
         None => rewrite(skill, text, "", siblings, count),
     }
+}
+
+/// A line with its leading blockquote markers (`>`) removed, so that a fence
+/// inside a blockquote is seen as a fence. Used only for fence detection.
+fn fence_text(line: &str) -> &str {
+    let mut s = line.trim_start_matches(' ');
+    while let Some(rest) = s.strip_prefix('>') {
+        s = rest.strip_prefix(' ').unwrap_or(rest);
+    }
+    s
 }
 
 /// Rewrite every inline sibling link outside fenced code in `text`, a file
@@ -146,13 +157,13 @@ pub(crate) fn rewrite(
     for line in text.split_inclusive('\n') {
         let stripped = line.trim_end_matches(['\n', '\r']);
         if let Some(f) = fence {
-            if f.closed_by(stripped) {
+            if f.closed_by(fence_text(stripped)) {
                 fence = None;
             }
             out.push_str(line);
             continue;
         }
-        if let Some(f) = Fence::open(stripped) {
+        if let Some(f) = Fence::open(fence_text(stripped)) {
             fence = Some(f);
             out.push_str(line);
             continue;
@@ -291,5 +302,25 @@ mod tests {
         let out = rewrite_skill_md("me", text, &s, &mut n);
         assert_eq!(n, 1);
         assert!(out.starts_with("---\nname: me\ndescription: see [s](../std/SKILL.md)\n---\n"));
+    }
+
+    #[test]
+    fn crlf_frontmatter_untouched() {
+        let s = sib(&["me", "std"]);
+        let mut n = 0;
+        let fm = "---\r\nname: me\r\ndescription: see [s](../std/SKILL.md)\r\n---\r\n";
+        let text = format!("{fm}[s](../std/SKILL.md)\r\n");
+        let out = rewrite_skill_md("me", &text, &s, &mut n);
+        assert_eq!(n, 1);
+        assert!(out.starts_with(fm));
+    }
+
+    #[test]
+    fn blockquoted_fence_untouched_prose_rewritten() {
+        let fenced = "> ~~~\n> [x](../std/SKILL.md)\n> ~~~\n";
+        assert_eq!(run(fenced, ""), (fenced.to_owned(), 0));
+        let (out, n) = run("> see [x](../std/SKILL.md)\n", "");
+        assert_eq!(n, 1);
+        assert!(out.contains("the `std` skill"));
     }
 }

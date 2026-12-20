@@ -20,7 +20,7 @@ Decide once, before running anything:
 
 | Mode | How to tell | What you may do |
 |------|-------------|-----------------|
-| **Local host** (default) | The user's own machine or a container that lives on it: Nix or Guix present, a personal login shell, a home under `/home/<user>` | Ephemeral runs freely; anything durable only with consent |
+| **Local host** (default) | The user's own machine or a container that lives on it: Nix or Guix present, a personal login shell, a home under `/home/<user>` for a personal account (a generic cloud account such as `user`, `ubuntu` or `runner` does not count) | Ephemeral runs freely; anything durable only with consent |
 | **Disposable sandbox** | A hosted VM thrown away after the session, with a positive marker (`CLAUDE_CODE_REMOTE=true`, or the harness or user says so), and no Nix or Guix | Install with the sandbox's own manager, no consent needed |
 | **No execution** | No shell or code tool at all (most web chat uploads) | Write the `.texi` and hand the user the build command |
 
@@ -101,7 +101,9 @@ apt-get install -y texlive-base      # add for PDF
 apt-get install -y pandoc            # add for conversion
 ```
 
-Use `sudo` only if the sandbox requires it. Anything that leaves the sandbox
+Use `sudo` only when you are not already root and `sudo -n true` succeeds.
+Do not prompt for a password or retry: install without `sudo`, or report
+the gap. Anything that leaves the sandbox
 (a commit, a push, a file the user keeps) still follows the local-host rules.
 Never pipe an installer into a shell here either.
 

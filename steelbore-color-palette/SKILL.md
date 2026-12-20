@@ -280,8 +280,9 @@ own reading).
   part of this bundle: the CI gate is
   [`.github/check-palette-cvd.py`](https://github.com/Spacecraft-Software/Construct/blob/main/.github/check-palette-cvd.py), and the
   design/search tool is [`tools/steelbore-cvd`](https://github.com/Spacecraft-Software/Construct/blob/main/tools/steelbore-cvd) (Rust),
-  fed by `check-palette-cvd.py --export`. Every value in `assets/steelbore.toml`
-  has already passed the gate.
+  fed by `check-palette-cvd.py --export`. Every theme listed in `[meta] cvd-set`
+  and `cvd-native` in `assets/steelbore.toml` has already passed the gate; the
+  other themes are not gated.
 - Hexes are accessibility-derived, not brand colors, and are never used outside
   their sibling. The §18.2.1 status tags stay mandatory in every theme.
 - **CVD-native palettes (v2.19).** A palette whose *own* tokens pass the gate
