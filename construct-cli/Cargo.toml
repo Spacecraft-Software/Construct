@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 [package]
 name = "construct"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 # The real floor, measured by CI's `msrv` job rather than asserted. It is set
 # by the locked dependency tree, not by this crate's own source: darling 0.23
