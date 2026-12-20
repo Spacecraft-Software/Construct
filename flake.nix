@@ -228,6 +228,13 @@
             # The ship-loop tests shell out to `git`; make it available to the
             # check phase (the binary itself invokes the user's system git/nix).
             nativeCheckInputs = [ pkgs.git ];
+            # Standard §3.2.2: the check phase runs the suite in the release
+            # profile, where overflow checks are off by default, so the
+            # overflow canary would fail. Force them on for the tests only;
+            # the installed binary was already built in buildPhase.
+            preCheck = ''
+              export CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true
+            '';
             meta = {
               description = "Spacecraft Software Construct skills package manager";
               homepage = "https://Construct.SpacecraftSoftware.org/";
