@@ -222,7 +222,7 @@
           # above). Built from the in-tree Cargo.lock for reproducibility.
           construct = pkgs.rustPlatform.buildRustPackage {
             pname = "construct";
-            version = "0.3.0";
+            version = "0.4.0";
             src = self + "/construct-cli";
             cargoLock.lockFile = self + "/construct-cli/Cargo.lock";
             # The ship-loop tests shell out to `git`; make it available to the

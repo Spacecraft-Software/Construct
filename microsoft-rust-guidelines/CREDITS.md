@@ -12,7 +12,7 @@ accordance with [The Steelbore Standard §15.3](../spacecraft-steelbore-standard
 | Author(s)  | Microsoft Corporation                          |
 | License    | MIT License                                    |
 | Source URL | https://github.com/microsoft/rust-guidelines   |
-| Scope      | All twelve files under `references/` (`01_ai_guidelines.md` through `12_libraries_ux_guidelines.md`) are adapted from the upstream text. Section structure, naming, and most rule prose originate with Microsoft; the Spacecraft Software adaptation adds skill-loading triggers, the **Current compliance date** mechanism in `SKILL.md`, and integration with the wider Steelbore Standard. |
+| Scope      | All twelve files under `references/` (`01_ai_guidelines.md` through `12_libraries_ux_guidelines.md`) are adapted from the upstream text. Section structure, naming, and most rule prose originate with Microsoft; the Spacecraft Software adaptation adds skill-loading triggers, the **Current compliance date** mechanism in `SKILL.md`, and integration with the wider Steelbore Standard. Cross-references that pointed into Microsoft's website layout (`../libs/ux/#M-…`) now point at the matching file under `references/`; the two references to `M-RUNTIME-ABSTRACTED`, which has no section upstream either, keep the name without a link (2026-12-20). |
 
 ## License of the Spacecraft Software adaptation
 

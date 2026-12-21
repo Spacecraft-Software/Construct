@@ -19,7 +19,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Steelbore palette tokens, contrast matrices, CVD and high-contrast variants"
 ---
 
@@ -275,9 +275,14 @@ own reading).
   threshold, **not** a WCAG number); WCAG 2.2 text ≥4.5:1 on all three
   backgrounds (≥7:1 on the canvas for any gated `-high-contrast`), non-text ≥3:1; and
   **perceived** contrast after simulation ≥4.5:1 on the canvas, ≥3:1 on the
-  surfaces. Achromatopsia is reported, never gated. CI:
-  `.github/check-palette-cvd.py`; the design/search tool is `tools/steelbore-cvd`
-  (Rust), fed by `check-palette-cvd.py --export`.
+  surfaces. Achromatopsia is reported, never gated. The gate and the
+  design/search tool are maintainer tooling in the Construct repository, not
+  part of this bundle: the CI gate is
+  [`.github/check-palette-cvd.py`](https://github.com/Spacecraft-Software/Construct/blob/main/.github/check-palette-cvd.py), and the
+  design/search tool is [`tools/steelbore-cvd`](https://github.com/Spacecraft-Software/Construct/blob/main/tools/steelbore-cvd) (Rust),
+  fed by `check-palette-cvd.py --export`. Every theme listed in `[meta] cvd-set`
+  and `cvd-native` in `assets/steelbore.toml` has already passed the gate; the
+  other themes are not gated.
 - Hexes are accessibility-derived, not brand colors, and are never used outside
   their sibling. The §18.2.1 status tags stay mandatory in every theme.
 - **CVD-native palettes (v2.19).** A palette whose *own* tokens pass the gate
@@ -398,8 +403,8 @@ Colors ship with type: **Share Tech Mono** (headings) and **Inconsolata**
 | File | What it is |
 |------|------------|
 | [`assets/steelbore.toml`](assets/steelbore.toml) | **The canonical contract for the whole family** — `[palettes.*]` for all twenty-four, `[themes.*]` (85 themes: twenty-two conforming palettes with their `-high-contrast` siblings, two §11.5 fidelity palettes, `steelbore-mono`, and the thirty-eight CVD siblings with their `extended`/`ansi` tables — the CVD-native Umbra themes and the light palettes carry those tables too), `[cvd]` (the §11.1.1 gate parameters), `[meta] cvd-set` / `cvd-native`, `[resolution.cvd]` with measured per-background contrast tables and per-palette rules, plus `[resolution]` / `[resolution.polarity]` / `[resolution.pair]` for §11.6 and `[typography]`. `[meta] registered-set` is the §11.6.1 must-register list; `[meta] light-set` the light palettes (SHOULD). Copy or parse it; never retype hexes. |
-| [`assets/steelbore.scm`](assets/steelbore.scm) | **Generated** Guile mirror of `steelbore.toml` — module `(steelbore)`, exporting `steelbore-meta`, `steelbore-themes`, `steelbore-resolution`, and the `steelbore-theme-ref` / `steelbore-polarity` / `steelbore-counterpart` accessors (each raising on an unknown slug, per §11.6.5's evaluate-time validation). Exists because Guix evaluates system configuration in plain Guile and Guile has no TOML reader; Nix reads the TOML directly and needs no mirror. **Never edit it** — regenerate with `python3 .github/generate-steelbore-scm.py`; CI fails on drift. |
-| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every theme with an `ansi` table — the thirty-eight CVD siblings, the four CVD-native Umbra themes and the eighteen other light themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by `.github/check-palette-cvd.py --write-wezterm`; CI fails on drift. |
+| [`assets/steelbore.scm`](assets/steelbore.scm) | **Generated** Guile mirror of `steelbore.toml` — module `(steelbore)`, exporting `steelbore-meta`, `steelbore-themes`, `steelbore-resolution`, and the `steelbore-theme-ref` / `steelbore-polarity` / `steelbore-counterpart` accessors (each raising on an unknown slug, per §11.6.5's evaluate-time validation). Exists because Guix evaluates system configuration in plain Guile and Guile has no TOML reader; Nix reads the TOML directly and needs no mirror. **Never edit it** — regenerate with [`.github/generate-steelbore-scm.py`](https://github.com/Spacecraft-Software/Construct/blob/main/.github/generate-steelbore-scm.py) (Construct repository, not in this bundle); CI fails on drift. |
+| [`assets/wezterm/`](assets/wezterm/) | **Generated** WezTerm color schemes for every theme with an `ansi` table — the thirty-eight CVD siblings, the four CVD-native Umbra themes and the eighteen other light themes (`<slug>.toml`; install to `~/.config/wezterm/colors/`). Rendered from `steelbore.toml` by [`.github/check-palette-cvd.py`](https://github.com/Spacecraft-Software/Construct/blob/main/.github/check-palette-cvd.py) `--write-wezterm` (Construct repository, not in this bundle); CI fails on drift. |
 | [`assets/spacecraft.css`](assets/spacecraft.css) | The canonical Spacecraft HTML theme for `texi2any --css-include`. The copies in `standard/` and `spacecraft-texinfo-document/assets/` are synced derivatives — edit this one first, keep all three byte-identical. |
 
 ## Where application rules live

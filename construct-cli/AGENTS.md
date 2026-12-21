@@ -92,7 +92,9 @@ so run it locally before adding a dependency (Standard §3.3).
   `chatgpt` (ChatGPT's per-file, per-archive, and file-count limits) /
   `minimax` (`MiniMax` Agent's one-`SKILL.md`-per-bundle rule; the archive is
   the `chatgpt` build, shared through `build_agent_skills`) /
-  `single` (single-file render) →
+  `single` (single-file render) /
+  `xlink` (sibling-skill links → skill name + GitHub fallback, every archive
+  target; `vendor` keeps relative links) →
   `sink` (deterministic zips, atomic writes). `bundle::vendor_plan` runs the
   same gates and `claude` projection for `skill vendor`, and `tree` is its
   directory sink (ownership marker `.construct-vendor.toml`, stage → re-read →

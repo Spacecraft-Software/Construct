@@ -20,7 +20,7 @@ compatibility: "Written for the user's own host (Nix/Guix, Nushell). Also runs i
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Prefer modern CLI tools (eza, bat, rg, fd, jaq, xh) when installed"
 ---
 

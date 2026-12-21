@@ -35,6 +35,7 @@ pub(crate) mod palette;
 pub(crate) mod single;
 pub(crate) mod sink;
 pub(crate) mod tree;
+pub(crate) mod xlink;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -645,6 +646,21 @@ fn build_one(
     siblings: &BTreeSet<String>,
     plan: &mut Plan,
 ) -> Result<Vec<Artifact>, Vec<Problem>> {
+    // Archive targets ship one skill alone, so a relative link to a sibling
+    // skill would dangle: name it and add a GitHub fallback (`xlink`). The
+    // single-file target has its own plain-text rewrite.
+    let linked;
+    let p = if target != Target::SingleFile && p.skill.origin == Origin::Root {
+        let (text, members, _) = xlink::rewrite_skill(&p.skill.name, &p.text, &p.members, siblings);
+        linked = Prepared {
+            skill: p.skill.clone(),
+            text,
+            members,
+        };
+        &linked
+    } else {
+        p
+    };
     match target {
         Target::Claude | Target::Grok => build_archive(p, target),
         Target::ChatGpt | Target::MiniMax => build_agent_skills(p, target),

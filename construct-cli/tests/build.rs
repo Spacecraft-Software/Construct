@@ -1251,7 +1251,16 @@ fn gemini_flat_allowed_extensions_and_rewritten_links() {
         "{guide}"
     );
     assert!(guide.contains("[lic](../LICENSE.txt)"), "{guide}");
-    assert!(guide.contains("[the palette](../../steelbore-color-palette/SKILL.md)"));
+    // A sibling-skill link names the skill and falls back to its source on
+    // GitHub (`bundle::xlink`), on every archive target.
+    assert!(
+        guide.contains(
+            "the palette (the `steelbore-color-palette` skill; use it if installed, otherwise \
+             read [its source](https://github.com/Spacecraft-Software/Construct/blob/main/\
+             steelbore-color-palette/SKILL.md))"
+        ),
+        "{guide}"
+    );
     assert!(guide.contains("[back](../SKILL.md)"));
 
     // Frontmatter: name + description only, description as in the source.
@@ -1468,4 +1477,26 @@ fn progress_never_reaches_json_or_piped_output() {
             );
         }
     }
+}
+
+#[test]
+fn sibling_links_get_github_fallback_on_archive_targets() {
+    let cat = catalogue();
+    let p = cat.path();
+    build(p, &["--target", "claude,chatgpt"]).success();
+    let fallback = "the palette (the `steelbore-color-palette` skill; use it if installed, \
+                    otherwise read [its source](https://github.com/Spacecraft-Software/\
+                    Construct/blob/main/steelbore-color-palette/SKILL.md))";
+    for target in ["claude", "chatgpt"] {
+        let guide = zip_text(
+            &p.join(format!("dist/{target}/alpha.zip")),
+            "alpha/references/guide.md",
+        );
+        assert!(guide.contains(fallback), "{target}: {guide}");
+        // Links inside the skill are left alone.
+        assert!(guide.contains("[back](../SKILL.md)"), "{target}: {guide}");
+    }
+    // The source tree is never edited.
+    let source = fs::read_to_string(p.join("alpha/references/guide.md")).unwrap();
+    assert!(source.contains("[the palette](../../steelbore-color-palette/SKILL.md)"));
 }

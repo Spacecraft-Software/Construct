@@ -323,6 +323,15 @@ target.
 | `minimax` | `dist/minimax/<name>.zip` + `.skill`, nested `<name>/` layout | MiniMax Agent (web): Create → Upload a skill → "Saved to My skills" (personal; never press **Publish skill** — that is a public listing, gated by Standard §6.4). Byte-identical to `chatgpt`, which the uploader was verified to accept on 2026-10-06. Gated on the uploader's one stated rule, exactly one `SKILL.md` per `.zip` / `.skill`: a second one anywhere under `references/` or `assets/` is refused. MiniMax publishes no size limits for this uploader, so none is enforced. Not a MiniMax marketplace plugin (`.minimax-plugin/plugin.json`) — that route is a public submission. |
 | `single-file` | `dist/single-file/<name>.md` | Platforms with no skill loader: a short frontmatter header, the `SKILL.md` body, every `references/` file inlined under its own heading with links rewritten to in-document anchors, text assets in fenced blocks, `CREDITS.md`, then a closing `## License` section carrying every `LICENSE` / `LICENSE.<TAG>` verbatim in fenced `text` blocks (§5.6 license carriage — `microsoft-rust-guidelines.md` ships both the GPL text and the MIT permission notice). No relative link survives outside a fenced block: a reference's `../SKILL.md` back-link points at the body's anchor, a link to a license file (`LICENSE.MIT`, a reference's `../LICENSE`) points at its subsection, a sibling-skill link becomes plain text naming that skill, and any other link that leaves the skill (upstream paths in `microsoft-rust-guidelines`) keeps its text and loses the link. Fenced content is verbatim. |
 
+Every archive target (all but `single-file`) rewrites a relative link to a
+sibling skill (`../<skill>/SKILL.md`, `../<skill>/`), which would dangle in a
+one-skill upload, to name the skill with a GitHub fallback: `text (the
+`<skill>` skill; use it if installed, otherwise read [its source](…/blob/main/<skill>/SKILL.md))`
+(`construct-cli/src/bundle/xlink.rs`). The link targets `main`, so a fetch can
+be newer than the upload; the maintainer accepted that over pinning.
+`construct skill vendor` keeps the relative links, because it writes sibling
+skills side by side.
+
 Every non-source target vendors `steelbore-color-palette/assets/steelbore.toml`
 into `spacecraft-brand-guidelines` and `spacecraft-accessibility-support` as
 `assets/steelbore.toml` (`assets/steelbore.toml.txt` for `gemini`) and
@@ -855,6 +864,15 @@ The assistant performs no `rsync`, no symlink setup, and no
   Perplexity zip in the same commit. `.github/check-shared-blocks.py` (CI)
   fails on any byte difference, and also caps a `compatibility:` frontmatter
   value at the spec's 500 characters.
+- **`spacecraft-texinfo-document/references/provisioning.md` is a distilled
+  summary** of `spacecraft-missing-pkg`'s rules, so the Texinfo skill works when
+  uploaded alone. Its first line records a digest of its sources, which are
+  fixed in the checker's `DISTILLED` table (`spacecraft-missing-pkg/SKILL.md`
+  and `references/execution-context.md`); `.github/check-shared-blocks.py` (CI)
+  fails when any of them changes. Re-read the summary against them, fix
+  anything stale, update the hash (`python3 .github/check-shared-blocks.py
+  --digest <summary>` prints it), and rebuild the Texinfo bundles in the same
+  commit.
 - **README §2 catalogue is load-bearing.** When adding a skill directory, add a
   matching alphabetical row to the table in `README.md`. When removing one,
   delete the row.
