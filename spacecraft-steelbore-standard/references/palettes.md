@@ -350,7 +350,7 @@ token**; boundaries are drawn in `structure` per §11.0.1.
 
 Anchored on **Sumi Black** and **Hanzo Gold**, with colors drawn from the poster
 art for *Kill Bill Vol. 1*. The name is the standard's own — a palette name is
-published prose, and a film title is a trademark this project has no licence to
+published prose, and a film title is a trademark this project has no license to
 use as a label. Sumi Black is the family's **only pure-black canvas**; every
 other member, light or dark, tints its ground.
 
@@ -383,7 +383,7 @@ verbatim.
 
 **This slug changed meaning at v2.08.** Until v2.07 it named the violet palette
 now called Steelbore Magnetar (§11.3.2). A consumer pinned to it renders
-different colours with no error — the break is deliberate and documented here
+different colors with no error — the break is deliberate and documented here
 rather than hidden.
 
 Anchored on **Runway Black** and **Hot Pink**: black, white
@@ -431,7 +431,7 @@ section says so rather than letting an implementor discover it.
 
 #### §11.3.9 — Steelbore Green Alt
 
-The same colours as §11.3.8 with the two brightest roles swapped: `foreground`
+The same colors as §11.3.8 with the two brightest roles swapped: `foreground`
 is **Rain Wash**, a near-white with a green cast, and **Erin** becomes
 `accent` and `focus`. Long prose then reads in a neutral rather than in
 saturated green, and the Matrix green draws the eye instead of carrying every
@@ -594,7 +594,7 @@ below are *the measurement, not a target*.
 | Palette | Slug | Canvas | Body text | Worst pairings |
 |---------|------|--------|-----------|----------------|
 | Solarized Dark | `solarized-dark` | `base03` base03 | `base0` 4.75:1 | 12 below 4.5:1; `structure`/`border` 2.97:1 and `error` 2.81:1 below 3:1 on `base02` |
-| Solarized Light | `solarized-light` | `base3` base3 | `base00` **4.13:1 — under the AA floor** | `success` 2.97:1, `warning` 2.98:1, `focus` 2.93:1 below 3:1 — status cannot be signalled by color at all |
+| Solarized Light | `solarized-light` | `base3` base3 | `base00` **4.13:1 — under the AA floor** | `success` 2.97:1, `warning` 2.98:1, `focus` 2.93:1 below 3:1 — status cannot be signaled by color at all |
 
 Rules:
 

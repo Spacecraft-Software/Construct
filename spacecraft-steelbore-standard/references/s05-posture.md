@@ -31,7 +31,7 @@ root, derived from the canonical Spacecraft Software templates:
 | `README.md`       | Includes a "Project Posture" section linking to the two below |
 | `NOTICE.md`       | Full no-warranty / no-liability statement; defers to the project's GPL/AGPL license (§4.1) for binding terms |
 | `CONTRIBUTING.md` | Contribution scope, PR-acceptance discretion, sign-off, security reporting, license-of-contributions |
-| `SECURITY.md`     | Private reporting channel, acknowledgement target, supported versions, and coordinated-disclosure terms (§26.1) |
+| `SECURITY.md`     | Private reporting channel, acknowledgment target, supported versions, and coordinated-disclosure terms (§26.1) |
 | `LICENSES/`       | REUSE license directory (§4.3): verbatim text of every license used (`GPL-3.0-or-later` or `AGPL-3.0-or-later`, plus any upstream licenses per §4.2). |
 | `LICENSE`         | Verbatim, canonical text of the project's primary license, as a regular file (§4.3). `LICENSES/<SPDX-id>.txt` for that license is a symbolic link back to it — `ln -s ../LICENSE LICENSES/GPL-3.0-or-later.txt` — so the text exists once. |
 

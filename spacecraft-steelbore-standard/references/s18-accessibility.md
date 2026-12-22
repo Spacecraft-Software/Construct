@@ -116,7 +116,7 @@ Rust GUI work (§3.1 already makes Rust the preferred language).
   VoiceOver (macOS) — confirming every interactive element announces name and role.
 - **Contrast:** measure the actual pairings used, not just foreground-on-background,
   and record the ratios (§11).
-- **Color-vision deficiency:** confirm every state survives grayscale (no unlabelled
+- **Color-vision deficiency:** confirm every state survives grayscale (no unlabeled
   state disappears when hue is stripped), and that any CVD sibling shipped passes the
   §11.1.1 method (§18.6).
 - **Keyboard:** complete every primary task without a pointing device.
@@ -151,7 +151,7 @@ the maintainer's discretion (§5.4).
 or a widget tree with roles and names. Games satisfy neither. They are real-time
 simulations rendering custom, non-widget interfaces where play itself is the
 purpose, and the accessibility techniques that suit them (remappable controls,
-colorblind-safe signalling, subtitles, difficulty options) are a different
+colorblind-safe signaling, subtitles, difficulty options) are a different
 discipline from the one §18 codifies.
 
 This is the **only** carve-out in §18, and it is narrow: it applies to registered
@@ -184,7 +184,7 @@ needs no justification:
 - **Leave screen-reader chords alone** — `Insert`, `CapsLock`, `KP_Insert`, and
   `Ctrl`+`Option` are claimed by NVDA, Orca, and VoiceOver. Capturing them
   collides with a screen reader the player may be running.
-- **Colorblind-safe signalling** — pair hue with shape, icon, or text.
+- **Colorblind-safe signaling** — pair hue with shape, icon, or text.
 - **Subtitles and captions** for spoken or plot-critical audio.
 - **Honor the system reduced-motion preference** where the engine exposes it.
 

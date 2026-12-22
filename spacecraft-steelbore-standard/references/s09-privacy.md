@@ -27,7 +27,7 @@ project does not control at render time.
 
 | Rule | Detail |
 |------|--------|
-| Fonts resolve locally | Baseline is `@font-face` whose `src` names `local()` only, backed by the generic `monospace` fallback. An artifact needing faithful rendering for every reader MAY also ship the file beside itself, listed after `local()` — §12's licence whitelist exists so it may be redistributed. Bundling is a fidelity choice; the fetch is what is forbidden |
+| Fonts resolve locally | Baseline is `@font-face` whose `src` names `local()` only, backed by the generic `monospace` fallback. An artifact needing faithful rendering for every reader MAY also ship the file beside itself, listed after `local()` — §12's license whitelist exists so it may be redistributed. Bundling is a fidelity choice; the fetch is what is forbidden |
 | All subresource classes | Scripts, stylesheets, images and media follow the same rule. A CDN reference is third-party whatever it carries |
 | Degrading is not complying | A fallback that renders acceptably when the fetch fails does not cure the fetch. The request **is** the disclosure |
 | Hyperlinks are unaffected | A link the reader chooses to follow is not a subresource; this governs what an artifact loads unasked |
