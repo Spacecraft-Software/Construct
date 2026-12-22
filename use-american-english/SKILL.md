@@ -160,11 +160,12 @@ this skill.
 
 Reread what you wrote, looking for the patterns above, and fix what you own.
 Reading is enough, so the check works where there is no shell. With a shell, this
-optional search helps on a long text; every hit is a candidate to judge, not an
-error:
+optional search helps on a long text. It is partial: it covers the spellings
+listed above, except *dialogue*, and the most common *-ise* verbs. A clean result
+does not replace rereading, and a hit may be text you should leave unchanged:
 
 ```sh
-grep -nEi '(col|behavi|fav|hon|lab|neighb|flav|hum|rum)our|(cent|fib|theat|lit|met)re([^a-z]|d|s|$)|[a-z]{3,}(is|ys)(e|ed|es|ing|ation)([^a-z]|$)|(cancel|label|model|travel|signal)l(ed|ing)|(licen|defen|offen)ce|catalogue|artefact|whilst|amongst|grey' FILE
+grep -nEi '(arm|behavi|col|endeav|fav|flav|harb|hon|hum|lab|neighb|rig|rum|sav|vap|vig)our|(calib|cent|fib|lit|lust|met|theat)(re|res|red|ring)([^a-z]|$)|(apolog|author|capital|categor|central|character|critic|custom|emphas|final|general|initial|local|maxim|memor|minim|modern|normal|optim|organ|parallel|personal|priorit|random|real|recogn|sanit|serial|special|stabil|standard|summar|synchron|token|util|visual)is(e|ed|er|ers|es|ing|ation|ations)([^a-z]|$)|(anal|catal|paral)ys(e|ed|er|ers|ing)([^a-z]|$)|(cancel|counsel|fuel|label|level|model|signal|travel)l(ed|er|ers|ing)|(defen|licen|offen|preten)ce|(analog|catalog)ue|(enrol|fulfil)(s|ment)?([^a-z]|$)|skilful|instalment|encyclopaed|anaesthe|manoeuv|foet(al|us)|(acknowledge|judge)ment|ageing|(burn|dream|learn|spel)t([^a-z]|$)|(kerb|maths|programme|storey|tyre)s?([^a-z]|$)|aeroplane|aluminium|amongst|artefact|cheque|grey|mould|plough|practis|pyjama|sceptic|towards|whilst' FILE
 ```
 
 If you notice British English in something you already sent, use the American
@@ -173,10 +174,11 @@ you can edit; do not apologize for it at length.
 
 ## Making it always-on
 
-An agent sees this skill's description in every session where the skill is
-installed, and the description carries the core rule. To enforce it even where
-the skill is not installed or the agent does not load skills, put this line in
-the project's `AGENTS.md` or in the agent's custom instructions:
+The skill's description carries the core rule, and most agents see it before they
+load the skill. That is not guaranteed: an agent with many skills installed can
+drop some descriptions to save space, and some agents do not load skills at all.
+To enforce the rule in every session, put this line in the project's `AGENTS.md`
+or in the agent's custom instructions:
 
 ```text
 Write American English (spelling, vocabulary, punctuation) in all replies, code, comments, and documents unless the user explicitly says otherwise. Leave legal texts, quotations, proper names, third-party files, and existing identifiers unchanged.
