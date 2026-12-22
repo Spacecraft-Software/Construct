@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.22 (§5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 contribution targets; §5.6 skill packaging; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress; §3.3 security-by-design) so
+  The Steelbore Standard v2.23 (§1.1 American English; §5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 contribution targets; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -20,7 +20,7 @@ metadata:
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.22 | **Date:** 2026-12-18 | **Author:** Mohamed Hammad
+**Version:** 2.23 | **Date:** 2026-12-22 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
@@ -43,6 +43,22 @@ The Steelbore Standard defines the engineering principles, compliance requiremen
 **Precedence over guidance skills.** This Standard is the supreme authority for every Spacecraft Software project. The convention- and language-guidance skills — `gnu-coding-standards`, the `*-guidelines` language skills, and the like — are **subordinate**: they supply idiom, craft, and (for `gnu-coding-standards`) GNU interoperability conventions where this Standard is silent, and **where any of them conflicts with this Standard, this Standard prevails**. The one deliberate exception is an artifact whose goal is to be **GNU-compliant** — an official GNU package, upstreamed to GNU/FSF, or hosted on Savannah — whose GNU/FSF requirements flatly oppose this Standard's *identity* clauses (§2 naming, §11–§12 branding, §15 attribution, GitHub hosting). Such an artifact MAY adopt the **free-software/GNU posture** (the self-sufficient `gnu-free-software` skill); under it those identity clauses yield, while this Standard's GNU-silent clauses — §6.3 signed commits, §14 UTC dates, §3.3 security-by-design — still apply and stack. Absent that posture (the default for every Spacecraft project), this Standard governs in full and GNU conventions are adopted only where they aid interoperability (the GNU-*compatible* posture; see `gnu-coding-standards`).
 
 **Standard name vs. project naming.** "The Steelbore Standard" is the canonical, stable name of *this standard*. It is independent of the projects it governs and of the umbrella organization name — the standard retains this name regardless of any future renames. The v1.7 umbrella rename (Steelbore → Spacecraft Software) and the v1.8 reinstatement of this standard's name are recorded in the changelog. Versioning of project codenames (see §2) and versioning of the standard are separate concerns.
+
+### §1.1 — Working Language: American English
+
+**AI and LLM agents MUST use American English in everything they write**, unless the maintainer explicitly instructs otherwise. This is the default for every agent, model, and harness, and it needs no reminder: an agent does not ask which variety to use, and does not switch because the surrounding text, a source it read, or its own training leans another way.
+
+It covers everything an agent produces:
+
+- **Communication** — chat replies, questions, progress reports, summaries, and messages to people or to other agents.
+- **Code** — the identifiers it names, comments, docstrings, log and error messages, CLI help, and user-interface text.
+- **Written artifacts** — documentation, specifications, changelogs, commit messages, pull requests, issues, and reviews.
+
+American English means American spelling, vocabulary, and punctuation: *color*, *behavior*, *license* (noun and verb), *optimize*, *center*, *canceled*. Dates, times, and units are not a language choice; they follow §14.
+
+**Only the maintainer lifts the rule**, by an explicit instruction, and only for the scope that instruction names. A request for a translation or for localized text is such an instruction for that text.
+
+**Text the agent does not own is left as it is:** verbatim quotations, license texts and upstream files (§4.2), proper names, and identifiers already fixed by an existing API, file format, or protocol. Existing prose in another variety is corrected when it is next edited; this section does not require a separate conversion pass. Human contributors are encouraged, not required, to follow it.
 
 ---
 
@@ -67,7 +83,7 @@ maps each section to its file.
 
 | § | Title | File | Scope (in the section's own words) |
 |---|-------|------|-------------------------------------|
-| §1 | Preamble | core (above) | The Steelbore Standard defines the engineering principles, compliance requirements, and design conventions that govern all software produced under Spacecraft Software. |
+| §1 | Preamble | core (above) | §1.1: AI and LLM agents write in American English. The Steelbore Standard defines the engineering principles, compliance requirements, and design conventions that govern all software produced under Spacecraft Software. |
 | §2 | Aerospace, Sci-Fi & AI Naming Convention | [`references/s02-naming.md`](references/s02-naming.md) | All **new** project codenames, module identifiers, and public-facing component names **must** draw from one of the following domains: Real aerospace and astronomy; Science-fiction franchises with space / AI / cybernetic themes; Generic sci-fi / AI vocabulary. Legacy Metallurgical Registry (pre-v1.2); Skill IDs are functional, not codenamed |
 | §3 | Priority Hierarchy (Non-Negotiable Order) | core (below) | A higher-numbered priority **may never compromise** a lower-numbered one. |
 | §4 | Licensing & Compliance | [`references/s04-licensing.md`](references/s04-licensing.md) | Project License (GPL-3.0-or-later or AGPL-3.0-or-later); Upstream License Compliance (preserve what you build on); SPDX & REUSE Compliance |
@@ -539,6 +555,7 @@ category — read §19 before assuming a §20–§26 obligation applies.
 
 Before finalising **any** Spacecraft Software artifact, mentally verify:
 
+- [ ] **§1.1** Everything an AI or LLM agent wrote — replies, code, comments, documentation, commit messages — is in American English, unless the maintainer explicitly instructed otherwise
 - [ ] **§2** Aerospace/Sci-Fi/AI naming convention applied to all **new** identifiers; legacy (pre-v1.2) names preserved unless explicitly renamed
 - [ ] **§3.1** Stability: memory safety (Rust, or ASLR+CFI documented); robust error handling, fault tolerance, and test-verified
 - [ ] **§3.1.1** Where the JavaScript runtime is required, source is **TypeScript** under `"strict": true` (plus `noUncheckedIndexedAccess`, `noImplicitOverride`, `exactOptionalPropertyTypes`); no `any` / `!` / `@ts-ignore` in production paths; boundary data validated at run time; `tsc --noEmit` gates CI; any plain-JavaScript source outside the listed exemptions is documented — N/A for projects with no JavaScript runtime
