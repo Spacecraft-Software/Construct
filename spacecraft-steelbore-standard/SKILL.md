@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.22 (§5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 contribution targets; §5.6 skill packaging; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress; §3.3 security-by-design) so
+  The Steelbore Standard v2.23 (§1.1 American English; §5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 contribution targets; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -20,14 +20,14 @@ metadata:
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.22 | **Date:** 2026-12-18 | **Author:** Mohamed Hammad
+**Version:** 2.23 | **Date:** 2026-12-22 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
 This skill encodes The Steelbore Standard in full. Apply every applicable section
 to any artifact you produce under the standard. The compliance checklist
-in §16 is your audit gate — run through it mentally before finalising any output.
+in §16 is your audit gate — run through it mentally before finalizing any output.
 
 > **License note:** This skill is `GPL-3.0-or-later` (skills are software-class, §4.1.1).
 > The *published* Standard document it encodes is licensed `CC-BY-SA-4.0`.
@@ -44,6 +44,22 @@ The Steelbore Standard defines the engineering principles, compliance requiremen
 
 **Standard name vs. project naming.** "The Steelbore Standard" is the canonical, stable name of *this standard*. It is independent of the projects it governs and of the umbrella organization name — the standard retains this name regardless of any future renames. The v1.7 umbrella rename (Steelbore → Spacecraft Software) and the v1.8 reinstatement of this standard's name are recorded in the changelog. Versioning of project codenames (see §2) and versioning of the standard are separate concerns.
 
+### §1.1 — Working Language: American English
+
+**AI and LLM agents MUST use American English in everything they write**, unless the maintainer explicitly instructs otherwise. This is the default for every agent, model, and harness, and it needs no reminder: an agent does not ask which variety to use, and does not switch because the surrounding text, a source it read, or its own training leans another way.
+
+It covers everything an agent produces:
+
+- **Communication** — chat replies, questions, progress reports, summaries, and messages to people or to other agents.
+- **Code** — the identifiers it names, comments, docstrings, log and error messages, CLI help, and user-interface text.
+- **Written artifacts** — documentation, specifications, changelogs, commit messages, pull requests, issues, and reviews.
+
+American English means American spelling, vocabulary, and punctuation: *color*, *behavior*, *license* (noun and verb), *optimize*, *center*, *canceled*. Dates, times, and units are not a language choice; they follow §14.
+
+**Only the maintainer lifts the rule**, by an explicit instruction, and only for the scope that instruction names. A request for a translation or for localized text is such an instruction for that text.
+
+**Text the agent does not own is left as it is:** verbatim quotations, license texts and upstream files (§4.2), proper names, and identifiers already fixed by an existing API, file format, or protocol. Existing prose in another variety is corrected when it is next edited; this section does not require a separate conversion pass. Human contributors are encouraged, not required, to follow it.
+
 ---
 
 ## How to use this skill
@@ -57,7 +73,7 @@ maps each section to its file.
 
 - **Load the reference file for the section in play** before acting on it — the
   §4 file before choosing a license header, the §14 file before writing a
-  timestamp, the §11 palette reference before choosing a colour.
+  timestamp, the §11 palette reference before choosing a color.
 - **For an audit, load §16 (below) plus every section it cites.** Each checklist
   line names its sections; the index resolves each one to its file.
 - Section numbers are the Standard's own, so a citation such as "§5.6" in another
@@ -67,7 +83,7 @@ maps each section to its file.
 
 | § | Title | File | Scope (in the section's own words) |
 |---|-------|------|-------------------------------------|
-| §1 | Preamble | core (above) | The Steelbore Standard defines the engineering principles, compliance requirements, and design conventions that govern all software produced under Spacecraft Software. |
+| §1 | Preamble | core (above) | §1.1: AI and LLM agents write in American English. The Steelbore Standard defines the engineering principles, compliance requirements, and design conventions that govern all software produced under Spacecraft Software. |
 | §2 | Aerospace, Sci-Fi & AI Naming Convention | [`references/s02-naming.md`](references/s02-naming.md) | All **new** project codenames, module identifiers, and public-facing component names **must** draw from one of the following domains: Real aerospace and astronomy; Science-fiction franchises with space / AI / cybernetic themes; Generic sci-fi / AI vocabulary. Legacy Metallurgical Registry (pre-v1.2); Skill IDs are functional, not codenamed |
 | §3 | Priority Hierarchy (Non-Negotiable Order) | core (below) | A higher-numbered priority **may never compromise** a lower-numbered one. |
 | §4 | Licensing & Compliance | [`references/s04-licensing.md`](references/s04-licensing.md) | Project License (GPL-3.0-or-later or AGPL-3.0-or-later); Upstream License Compliance (preserve what you build on); SPDX & REUSE Compliance |
@@ -85,7 +101,7 @@ maps each section to its file.
 | §17 | Development Progress Tracking & Reporting | core (below) | When implementing features or writing code based on a Product Requirements Document (PRD) or project plan, coding assistants and developers must continuously track and report progress. |
 | §18 | Accessibility (Opt-In Mode Layer) | [`references/s18-accessibility.md`](references/s18-accessibility.md) | Spacecraft Software applications must be usable by people who navigate by screen reader, by keyboard alone, or with low vision. Activation; CLI & TUI Requirements; GUI Requirements; Verification & Remediation; Games Carve-Out; Color-Vision Deficiency |
 | §19–§26 | Assurance, Requirements, V&V and Operations | [`references/engineering-process.md`](references/engineering-process.md) (stub: core, below) | **Full text: [`references/engineering-process.md`](references/engineering-process.md).** Load it when doing assurance, requirements, verification, interface-control, baseline, or operations work. |
-| §16 | Compliance Checklist (Audit Gate) | core (below) | Before finalising **any** Spacecraft Software artifact, mentally verify: |
+| §16 | Compliance Checklist (Audit Gate) | core (below) | Before finalizing **any** Spacecraft Software artifact, mentally verify: |
 | — | Skill Cross-References | core (below) | Task → Load this skill |
 
 ---
@@ -239,7 +255,7 @@ Cargo then emits the check flags explicitly.)
 > 3. **Every Rust crate at Category C or above (§19.1) carries a canary test** that fails
 >    when the build it runs in has overflow checks off, so a weakened build reports itself
 >    instead of passing quietly. `cfg(overflow_checks)` is unstable, so the canary checks
->    behaviour:
+>    behavior:
 >
 >    ```rust
 >    #[test]
@@ -260,11 +276,11 @@ Cargo then emits the check flags explicitly.)
 >    differ under optimization are exercised with the check present. Fuzz targets are built
 >    with debug assertions and overflow checks on (`cargo fuzz`'s default unless `-O` is
 >    passed; pass `-a` with `-O`).
-> 5. **Overflow checks are a test-time detector, not a defence.** They are absent from a
+> 5. **Overflow checks are a test-time detector, not a defense.** They are absent from a
 >    default release build, so arithmetic on untrusted input — lengths, offsets, counts,
 >    indices, sizes read from a file or the network — MUST use explicit `checked_*`,
 >    `saturating_*`, or `wrapping_*` operations (or `std::num::Wrapping`) that state the
->    intended behaviour, and MUST surface a checked failure as an error (§3.1), not a panic.
+>    intended behavior, and MUST surface a checked failure as an error (§3.1), not a panic.
 >    A crate that ships with `overflow-checks = true` in `[profile.release]` records that as
 >    an applied flag (§3.2) and still follows this item.
 
@@ -335,7 +351,7 @@ When implementing features or writing code based on a Product Requirements Docum
 
 ### §17.1 — Progress Reporting Format
 
-A progress report is a title line followed by a block of labelled rows, one row per tracked track. Every row carries its own 20-cell bar, its own percentage, and a short description of what the track is, so each figure is legible on its own line rather than compressed into a shared summary line, and a reader who does not know the plan can still tell what each bar measures.
+A progress report is a title line followed by a block of labeled rows, one row per tracked track. Every row carries its own 20-cell bar, its own percentage, and a short description of what the track is, so each figure is legible on its own line rather than compressed into a shared summary line, and a reader who does not know the plan can still tell what each bar measures.
 
 **Format template:**
 ```
@@ -537,8 +553,9 @@ category — read §19 before assuming a §20–§26 obligation applies.
 
 ## §16 — Compliance Checklist (Audit Gate)
 
-Before finalising **any** Spacecraft Software artifact, mentally verify:
+Before finalizing **any** Spacecraft Software artifact, mentally verify:
 
+- [ ] **§1.1** Everything an AI or LLM agent wrote — replies, code, comments, documentation, commit messages — is in American English, unless the maintainer explicitly instructed otherwise
 - [ ] **§2** Aerospace/Sci-Fi/AI naming convention applied to all **new** identifiers; legacy (pre-v1.2) names preserved unless explicitly renamed
 - [ ] **§3.1** Stability: memory safety (Rust, or ASLR+CFI documented); robust error handling, fault tolerance, and test-verified
 - [ ] **§3.1.1** Where the JavaScript runtime is required, source is **TypeScript** under `"strict": true` (plus `noUncheckedIndexedAccess`, `noImplicitOverride`, `exactOptionalPropertyTypes`); no `any` / `!` / `@ts-ignore` in production paths; boundary data validated at run time; `tsc --noEmit` gates CI; any plain-JavaScript source outside the listed exemptions is documented — N/A for projects with no JavaScript runtime
@@ -565,7 +582,7 @@ Before finalising **any** Spacecraft Software artifact, mentally verify:
 - [ ] **§14** ISO 8601 dates; 24h time; UTC Z is the default primary timestamp (companion local time with UTC offset permitted, never a replacement) — unless the project filed the §14.2.1 domain exception for inherently local-time-bound data; ISO 8601 durations; metric units
 - [ ] **§15** Attribution present: maintainer name (`Mohamed Hammad`), contact (`Mohamed.Hammad@SpacecraftSoftware.org`), and project URL in `--version` / README / About
 - [ ] **§15.3** Third-party work credited in `CREDITS.md` at project/skill root when triggers apply; deeper `references/ATTRIBUTION.md` present where reference content is adapted from external sources
-- [ ] **§17** Development progress tracked and reported continuously as the §17.1 labelled-row block — opened by a `Project:` title line naming the registered project, one 20-cell bar per track, milestone rows then MVP then TODO/PLAN/PRD, only the rows that apply, each row ending in a short description of its track (TODO as a done/total count); figures count required work only, never optional; every row set in `█`/`░` with tight brackets, columns aligned, no ASCII bars
+- [ ] **§17** Development progress tracked and reported continuously as the §17.1 labeled-row block — opened by a `Project:` title line naming the registered project, one 20-cell bar per track, milestone rows then MVP then TODO/PLAN/PRD, only the rows that apply, each row ending in a short description of its track (TODO as a done/total count); figures count required work only, never optional; every row set in `█`/`░` with tight brackets, columns aligned, no ASCII bars
 - [ ] **§17.5** `PRD.md`, `PLAN.md`, and `TODO.md`, where kept, open with a project title, state the MVP scope, use one level-2 heading per milestone, and list items as task-list entries with permanent identifiers, marking `(optional)` and `(dropped)` items; a milestone with no required items says why in its heading
 - [ ] **§17.4** Every turn that hands control back to the user ends with a two-line `TL;DR:` block in simplified English, placed last: a plain statement of completion when the work is finished and verified, or a question mark naming the actual decision when the user's input is required; never substituted for the detail or the §17.1 block
 - [ ] **§18** Accessible mode implemented and off by default; §18.1 toggle honored with correct precedence; status never color-only; no animation or decorative art in accessible mode; TUI ships a linear mode and a non-interactive CLI path; GUI publishes accessible names and roles (AccessKit for Rust); verified with a real screen reader; a project that has cut a release or declared itself usable carries a dated remediation entry in `PROJECTS.md` until it conforms, and a pre-release project owes none (§18.4) — N/A for projects registered as games (§18.5), which are exempt in full
@@ -573,10 +590,10 @@ Before finalising **any** Spacecraft Software artifact, mentally verify:
 - [ ] **§20** Requirements written at the level §19.3 requires (Texinfo `Requirements` node for A and B, `AGENTS.md` list for C); each carries a permanent identifier, rationale, source, priority, verification method, and status; §20.2 verbal forms used, with `shall` carrying obligation; the §20.4 characteristics gate run over each requirement and over the set; no unmeasurable adjective, open-ended clause, or escape hatch in requirement text (§20.5) — N/A for Category D
 - [ ] **§21** Every requirement declares one of the four §21.1 methods; verification evidence meets the §21.2 floor for the category; the traceability matrix is generated by tooling on every CI run, fails on an unverified requirement or an unknown identifier, and ships with the release; independence obtained from a §21.4 mechanism for Category A and B; validation performed at G3 against the needs, on the target platform, from installed packaging, and recorded (§21.5)
 - [ ] **§22** Budget ceilings declared at G2 for every applicable resource, each naming its reference machine and workload; measurement automated in CI; margins reported with their band; no red band at the release gate for Category A or B, and no ceiling re-baselined without a dated justification — N/A for Category D
-- [ ] **§23** Interface inventory complete across all seven classes; ICD present as an `Interfaces` node with identity, version, contract, error behaviour, stability class, committed schema, and known consumers; breaking changes carried in a major version after a deprecation period (§26.3); the ICD baselined at G3 — N/A for a project exposing no interface
+- [ ] **§23** Interface inventory complete across all seven classes; ICD present as an `Interfaces` node with identity, version, contract, error behavior, stability class, committed schema, and known consumers; breaking changes carried in a major version after a deprecation period (§26.3); the ICD baselined at G3 — N/A for a project exposing no interface
 - [ ] **§24** Dependencies qualified at the depth §19.3 requires, with purpose, provenance, maintenance, security history, unsafe posture, transitive weight, alternatives, and exit plan recorded; `cargo audit` and `cargo deny` gate CI, not just adoption; lockfile and toolchain pinned; no unqualified software on a Category A path; an SBOM generated from the locked inputs in the release CI run and shipped with a checksum
 - [ ] **§25** Baselines cut at all three gates covering source, dependencies, toolchain, requirements, budgets, and interfaces; anomalies classified S1–S4 by consequence, S1 and S2 closed only by a committed regression test citing the anomaly, and open anomalies listed in the release notes; release manifest assembled with identity, artifacts and checksums, provenance, verification and validation summaries, budgets, known issues, and the conformance claim; installation verified from each of the three §5.5 package definitions in a clean environment before the tag is pushed
-- [ ] **§26** `SECURITY.md` present with reporting channel, acknowledgement target, scope, supported versions, disclosure terms, and credit policy; advisories published for fixed vulnerabilities and citing the SBOM; deprecations announced in `CHANGELOG.md`, the ICD, and at run time, with the notice period the category requires and a named replacement; support window stated for the project's posture; an ended project taken through the §26.4 EOL procedure rather than left silent
+- [ ] **§26** `SECURITY.md` present with reporting channel, acknowledgment target, scope, supported versions, disclosure terms, and credit policy; advisories published for fixed vulnerabilities and citing the SBOM; deprecations announced in `CHANGELOG.md`, the ICD, and at run time, with the notice period the category requires and a named replacement; support window stated for the project's posture; an ended project taken through the §26.4 EOL procedure rather than left silent
 - [ ] **§6.3** All commits to Spacecraft Software Git remotes cryptographically signed with the `Mohamed.Hammad@SpacecraftSoftware.org` key and showing "Verified" on the hosting platform; rewrites preserve signatures; programmatic and assistant-driven commits signed too, only through the signing setup already configured on the host — no agent creates, reads, requests, or exposes a private key, passphrase, password, or token, and a signing failure is reported, never worked around
 - [ ] **§6.4** No commit, pull request, patch, issue, or package publication sent to a namespace outside `Spacecraft-Software` / `UnbreakableMJ` without explicit per-contribution maintainer authorization; automation, CI, and assistant-driven work never initiate an outbound contribution; every push to GitHub goes over HTTPS, never SSH
 

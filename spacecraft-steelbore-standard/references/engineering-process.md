@@ -16,7 +16,7 @@ body carries the entry points and defers here for the detail.
 
 §3 fixes the priority order for every artifact; it does not say how much
 *evidence* a given artifact owes. A bootloader that leaves a machine unbootable
-and a colour-palette skill that renders a swatch wrong were, until v2.00,
+and a color-palette skill that renders a swatch wrong were, until v2.00,
 governed identically. Uniform obligation on unequal consequence produces one of
 two failures: the small artifact carries ceremony it does not need, or the
 critical one carries no more assurance than the small one. **This chapter grades
@@ -175,7 +175,7 @@ throughout this standard, every project specification, and every requirement:
 agreed weight, and this standard has used `must`, `MUST`, and `shall`
 interchangeably. New and revised normative text uses the forms above; existing
 occurrences migrate as their sections are next revised, and until then `must`
-and `MUST` are read as `shall`. Capitalisation is not significant — `shall` and
+and `MUST` are read as `shall`. Capitalization is not significant — `shall` and
 `SHALL` are the same obligation.
 
 ### §20.3 — Identifiers and Attributes
@@ -217,7 +217,7 @@ Run at G1, against each requirement and then against the set.
 
 | The set is | Meaning |
 |------------|---------|
-| **Complete** | Covers every stated need — including error, degraded, and shutdown behaviour, which is where hobby specifications habitually stop |
+| **Complete** | Covers every stated need — including error, degraded, and shutdown behavior, which is where hobby specifications habitually stop |
 | **Consistent** | No requirement contradicts another, and one term means one thing throughout |
 | **Feasible** | Satisfiable *together*, not merely one at a time — the §3 priority order is the tie-break |
 | **Comprehensible** | Readable in order by someone who was not in the room: the maintainer in a year, and every coding agent that loads it |
@@ -237,7 +237,7 @@ Run at G1, against each requirement and then against the set.
   (`should`).
 - **No comparatives without a baseline** — `faster`, `smaller`, `better`
   require a named reference point and a measurement.
-- **No implementation in a requirement** — name the observable behaviour, not
+- **No implementation in a requirement** — name the observable behavior, not
   the crate, data structure, or algorithm. Those belong to the design record and
   change without the obligation changing.
 - **Active voice, named subject** — "The system shall reject", not "the input
@@ -281,7 +281,7 @@ happened to be cheap is declared sufficient.
 
 | Method | What it is, and when it is right |
 |--------|----------------------------------|
-| **Test** | Executing the software against defined inputs and comparing to expected results. The default for behavioural requirements |
+| **Test** | Executing the software against defined inputs and comparing to expected results. The default for behavioral requirements |
 | **Analysis** | Reasoning over the artifact rather than running it: static analysis, model checking, proof, worst-case bounds, exhaustive enumeration of a small state space. The right method for **concurrency invariants and resource bounds**, which tests sample but do not establish |
 | **Inspection** | Direct examination for a property visible without execution: an SPDX header (§4.3), a compiler flag (§3.2.1), a file's line endings (§6.5), the presence of a required file |
 | **Review of design** | Structured reading of the design against the requirement, for properties existing only at design level — privilege separation, failure containment, absence of a global lock on a hot path |
@@ -504,7 +504,7 @@ file, so it builds and ships with the manual.
 |-----------------|--------|
 | Identity and version | Each interface has a name and its own version, which need not track the project version. An interface version changes only when the interface does |
 | Contract | Names, types, ranges, units (§14 metric), encodings (§6.5 UTF-8), and required ordering |
-| Error behaviour | What the interface does with invalid input, and what the consumer may rely on: exit codes, error types, partial-write guarantees |
+| Error behavior | What the interface does with invalid input, and what the consumer may rely on: exit codes, error types, partial-write guarantees |
 | Stability class | `stable` / `unstable` / `internal`, documented at the point of use. **An interface with no declared class is stable by default** — the safe assumption for the consumer, the expensive one for the maintainer |
 | Machine-readable schema | Where the interface is data — JSON output, TOML configuration, a wire message — a schema is committed alongside the prose and is what the tests validate against |
 | Consumers | Known first-party consumers, so the blast radius of a change is visible before the change |
@@ -524,7 +524,7 @@ file, so it builds and ships with the manual.
 ## §24 — Reuse & Third-Party Qualification
 
 §4.2 and §4.3 settle the *legal* question about code this organization did not
-write: preserve the notices, ship the licence, tag the file. They say nothing
+write: preserve the notices, ship the license, tag the file. They say nothing
 about the *engineering* question — whether the dependency is fit to be trusted
 with the stability, performance, and security priorities of §3. **A crate that
 is perfectly licensed and unmaintained is compliant today and a Priority 1
@@ -541,7 +541,7 @@ or on a critical path; Category C and D rely on the §24.2 tooling alone.
 | Field | Content |
 |-------|---------|
 | Purpose | What it does for this project, in one line, and what would have to be written by hand without it |
-| Provenance | Upstream repository, maintainer or organization, and the licence as recorded under §4.2 |
+| Provenance | Upstream repository, maintainer or organization, and the license as recorded under §4.2 |
 | Maintenance | Last release date, release cadence, open-issue posture, and whether the project is archived or has a stated successor |
 | Security history | Past advisories (RUSTSEC or equivalent), and how upstream handled them |
 | Unsafe posture | Volume and location of `unsafe` (`cargo geiger`), and whether the dependency's soundness is load-bearing for ours |
@@ -553,10 +553,10 @@ or on a critical path; Category C and D rely on the §24.2 tooling alone.
 
 | Rule | Detail |
 |------|--------|
-| Audit before adoption | `cargo audit` and `cargo deny` (licence, advisory, source, and duplicate policy) run **before** the dependency enters the lockfile, and in CI thereafter — extending §3.3 from a one-time check to a standing gate |
+| Audit before adoption | `cargo audit` and `cargo deny` (license, advisory, source, and duplicate policy) run **before** the dependency enters the lockfile, and in CI thereafter — extending §3.3 from a one-time check to a standing gate |
 | Pinned and locked | The lockfile is committed and the toolchain pinned (`rust-toolchain.toml`, `flake.lock`) so a build is reproducible from the baseline (§25.1) |
 | Vendoring is first-class | Where upstream is unmaintained or the patch is small, carrying it in-tree under §4.2 is **preferred** to depending on a repository nobody is watching — and to the §6.4 outbound submission that upstreaming would require |
-| Unqualified software in Category A | Software that cannot be qualified — unavailable source, no licence, unauditable, unbuildable from source — **shall not** appear in a Category A path, and shall not enter a Category B path without a tailoring-register entry (§19.5) |
+| Unqualified software in Category A | Software that cannot be qualified — unavailable source, no license, unauditable, unbuildable from source — **shall not** appear in a Category A path, and shall not enter a Category B path without a tailoring-register entry (§19.5) |
 | Re-qualified at G3 | The record is re-read at each release gate. A dependency that has gone quiet since the last release is a finding, not a footnote |
 
 ### §24.3 — Software Bill of Materials
@@ -602,7 +602,7 @@ baselined artifact means re-entering at that gate.
 ### §25.2 — Anomalies
 
 An anomaly is any observed departure from a requirement, a budget, an interface
-contract, or documented behaviour — **including one found by the maintainer
+contract, or documented behavior — **including one found by the maintainer
 before anyone else sees it**. Anomalies are recorded in the project's issue
 tracker under the authorized namespaces of §6.4, never in a private note.
 
@@ -610,14 +610,14 @@ tracker under the authorized namespaces of §6.4, never in a private note.
 |----------|-----------------------------------|
 | **S1 — Critical** | Data loss or corruption, a security or privacy breach, an unbootable or unusable system, or a wrong answer that cannot be detected downstream. **Blocks release in every category** |
 | **S2 — Major** | A requirement is not met, an interface contract is violated, or a budget ceiling is exceeded, with a workaround available. Blocks release for A and B unless carried with a dated justification in the manifest |
-| **S3 — Minor** | Incorrect behaviour with a straightforward workaround, or a cosmetic defect in a documented surface. Carried in known issues |
+| **S3 — Minor** | Incorrect behavior with a straightforward workaround, or a cosmetic defect in a documented surface. Carried in known issues |
 | **S4 — Cosmetic** | No functional effect. Carried indefinitely without ceremony |
 
 | Rule | Detail |
 |------|--------|
 | Severity is assigned by consequence | Not by how hard the fix is, and not by how embarrassing the defect is |
 | Closed by a regression test | An S1 or S2 is closed only when a test that **fails on the defective build and passes on the fix** is committed, citing the anomaly identifier. Closing by inspection permits the same defect to return unnoticed |
-| Traced to a requirement | Where an anomaly reveals that no requirement covered the behaviour, the requirement set is amended (§20) — the anomaly found a specification gap, not only a bug |
+| Traced to a requirement | Where an anomaly reveals that no requirement covered the behavior, the requirement set is amended (§20) — the anomaly found a specification gap, not only a bug |
 | Known issues ship | Open S2–S4 anomalies are listed in the release manifest and release notes. *A defect the maintainer knows about and the user discovers is a trust failure, not a support event* |
 
 ### §25.3 — Release Acceptance and the Manifest
@@ -661,10 +661,10 @@ but no file told a finder how to report what they found. **Every project ships
 | `SECURITY.md` states | Detail |
 |----------------------|--------|
 | Reporting channel | The private channel: the platform's private vulnerability reporting where available, otherwise `Mohamed.Hammad@SpacecraftSoftware.org` (§15), with a public key where one is offered. **Never a public issue tracker** |
-| Acknowledgement target | An honest figure in days, consistent with hobby pace (§5.1). *A modest target that is met beats an ambitious one that is not* |
+| Acknowledgment target | An honest figure in days, consistent with hobby pace (§5.1). *A modest target that is met beats an ambitious one that is not* |
 | Scope | Which projects and which versions are in scope, and what is out of scope |
 | Supported versions | Which versions receive fixes (§26.4), so a reporter knows whether their version is covered before investing the effort |
-| Coordinated disclosure | The embargo the maintainer will honour, and the point at which the finding is published regardless of fix status |
+| Coordinated disclosure | The embargo the maintainer will honor, and the point at which the finding is published regardless of fix status |
 | Credit | Whether the reporter is credited, and where (§15.3) |
 
 Security anomalies are **S1 by default** under §25.2; severity is lowered only
