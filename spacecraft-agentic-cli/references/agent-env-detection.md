@@ -56,7 +56,7 @@ CLAUDECODE=1
 ```
 
 A detector that checks `AI_AGENT == "1"` returns **false** here and fails to
-recognise the very agent it is running under. Test `is_present` (set and
+recognize the very agent it is running under. Test `is_present` (set and
 non-empty). `CI` is the one exception — it carries a genuine truthy/falsy value
 (`true`, `1`, `false`, `0`) — so it uses a value predicate, not mere presence.
 See [local-host-authoring.md](local-host-authoring.md) for the probe that
@@ -444,7 +444,7 @@ matches!(env::var("AI_AGENT").as_deref(), Ok("1") | Ok("true"));
 likes (`claude-code_2-1-218_agent`, a session id, `1`). Match on
 *set-and-non-empty* (`is_present`), never on a specific value. `CI` is the sole
 exception — it has real truthy/falsy semantics — and uses `is_truthy_value`.
-This is the single most common way a CLI silently fails to recognise the agent
+This is the single most common way a CLI silently fails to recognize the agent
 driving it; see [local-host-authoring.md](local-host-authoring.md).
 
 ### Anti-pattern: using CLAUDECODE alone as a profile signal

@@ -6,7 +6,7 @@ office-suite deliverable. Load this whenever you load `odf-authoring.md` or `ms-
 **GFM element syntax/scope is owned by the
 [`spacecraft-markdown-document`](../../spacecraft-markdown-document/SKILL.md) skill — load it** for
 element-level rules (headings, tables, task lists, fenced code, links, the audit checklist; details in
-its `references/gfm-elements.md`). The flavour is **GitHub-Flavored Markdown (GFM)**, no other dialect.
+its `references/gfm-elements.md`). The flavor is **GitHub-Flavored Markdown (GFM)**, no other dialect.
 
 This file defines only the **companion-pairing policy** that `spacecraft-document-format` owns: which
 file pairs with which, the canonical metadata comment, and how office content shapes map to GFM.
@@ -81,6 +81,6 @@ In addition to SKILL.md §8 (general acceptance):
 - [ ] Opens with the §B canonical metadata comment (source file, palette, typography, GFM format).
 - [ ] Heading levels mirror the source structure exactly.
 - [ ] Tables are GFM-syntax (pipe + separator), not HTML; no raw HTML beyond the metadata comment.
-- [ ] No colour or inline-style markup.
+- [ ] No color or inline-style markup.
 - [ ] Element-level GFM conformance per `spacecraft-markdown-document` (renders cleanly on GitHub).
 - [ ] All cross-references (footnotes, image links) resolve.

@@ -2,7 +2,7 @@
 name: spacecraft-rust-guidelines
 description: >
   Concurrency and performance doctrine for Rust — designing, implementing, reviewing, or
-  optimising multi-threaded systems that demand low latency and high throughput on multi-core
+  optimizing multi-threaded systems that demand low latency and high throughput on multi-core
   hardware. Triggers on Rust concurrency and performance work: std::thread, Arc,
   std::sync::RwLock, parking_lot locks, tokio and spawn_blocking, atomics, std::hint::spin_loop,
   catch_unwind, false sharing, lock contention, or benchmarking a hot path. Its
@@ -15,7 +15,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Rust concurrency and performance doctrine, on top of the Microsoft base"
 ---
 
@@ -44,7 +44,7 @@ characteristics, and a clear understanding of the trade‑offs involved.
 3. **Concurrency without fear.** Exploit `Send`/`Sync` to prove data‑race
    freedom at compile time. When you can safely share and transfer, do so
    aggressively; when the compiler stops you, listen.
-4. **Measure, don’t guess.** Every optimisation must be driven by profiling
+4. **Measure, don’t guess.** Every optimization must be driven by profiling
    (flamegraph, `perf`, `criterion`, tracy). Never sacrifice clarity for
    hypothetical performance gains.
 5. **Zero‑cost abstractions are the default.** Iterators, closures, generics,
@@ -53,14 +53,14 @@ characteristics, and a clear understanding of the trade‑offs involved.
 
 ## Concurrency Model Selection
 - **Data‑parallel → Rayon** (`par_iter`, `par_chunks`, `join`). Use chunking to
-  amortise scheduling overhead.
+  amortize scheduling overhead.
 - **Task‑parallel / async I/O → Tokio** with `spawn_blocking` for CPU‑heavy
   work.
 - **Pipeline / message‑passing → `crossbeam` channels** (lock‑free, MPMC).
 - **Thread‑per‑core / shared‑nothing** → manual `std::thread` + sharded data +
   atomics, when latency variance must be minimal.
 
-## Synchronisation Strategy (lightest possible)
+## Synchronization Strategy (lightest possible)
 - **No sharing at all** is the fastest. Partition mutable data so each thread
   owns a slice.
 - **Read‑mostly shared** → `Arc` (immutable) or `parking_lot::RwLock` (prefer
@@ -99,7 +99,7 @@ characteristics, and a clear understanding of the trade‑offs involved.
   `[profile.release]`. Keep the `overflow_checks_are_on` canary test, add
   `CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true cargo test --release` in CI for crates that
   parse untrusted input, and use `checked_*` / `saturating_*` / `wrapping_*` for untrusted
-  arithmetic — overflow checks are a detector, not a defence.
+  arithmetic — overflow checks are a detector, not a defense.
 - `cargo bench` (criterion) for performance‑sensitive components.
 - `cargo llvm-cov` or `cargo tarpaulin` for coverage, though not a substitute for
   thoughtful tests.
@@ -147,7 +147,7 @@ When profiling to identify performance bottlenecks (Standard §3.2):
   sound, citing the invariants that the surrounding safe code upholds.
 - Public APIs must have doc‑tests that also serve as integration tests.
 - Document concurrency contracts: which threads are expected to access a value,
-  and under what synchronisation.
+  and under what synchronization.
 
 ## Anti‑Patterns to Reject
 - `Mutex<Vec<T>>` when a lock‑free queue would do.
@@ -201,12 +201,12 @@ Three Rust skills coexist; they occupy different planes and must not compete to 
   that do real work, e.g. parallel scanners). Choose a simpler serial design where the
   workload is inherently serial or small, or where concurrency would degrade performance
   (synchronization overhead, lock contention) or compromise Stability (Priority 1) — and
-  **document that trade-off**. Don't pre-optimise blindly: benchmark to decide. The skill
+  **document that trade-off**. Don't pre-optimize blindly: benchmark to decide. The skill
   can't tell which workload you're in — you make the call from its shape, not its label.
 
 ## Closing Directive
 The code you write must be the code you would trust on a spacecraft: robust,
-tunable to the metal, and transparently correct. When in doubt, favour clarity
-and safety over a speculated micro‑optimisation, but never leave performance on
-the table that a disciplined optimisation can reclaim. Aim for code that is
+tunable to the metal, and transparently correct. When in doubt, favor clarity
+and safety over a speculated micro‑optimization, but never leave performance on
+the table that a disciplined optimization can reclaim. Aim for code that is
 **blazing fast** because it is simple, not despite it.

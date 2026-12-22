@@ -22,7 +22,7 @@ Chez's `optimize-level` parameter (0–3) controls how much the compiler trusts 
   index or a type error raises a condition. **`(optimize-level 2)` is the Spacecraft default**
   — safe *and* well-optimized.
 - **Level 3 is *unsafe***: the compiler **omits** type and bounds checks and assumes your
-  code is correct. A wrong assumption is **undefined behaviour** — silent memory corruption,
+  code is correct. A wrong assumption is **undefined behavior** — silent memory corruption,
   not an exception. Level 3 is Chez's `unsafe`.
 
 **Rule (Steelbore §3.1, memory-safety priority):** treat `(optimize-level 3)` exactly as you
@@ -56,7 +56,7 @@ hot paths never need level 3; the precise GC and native backend are already fast
 
 Common types: `int`, `unsigned`, `integer-8/16/32/64`, `unsigned-8/…`, `size_t`,
 `iptr`/`uptr` (pointer-sized signed/unsigned), `float`, `double`, `boolean`, `void`,
-`string` (UTF-8 marshalled), `void*` and `u8*` (raw addresses / bytevector data), and
+`string` (UTF-8 marshaled), `void*` and `u8*` (raw addresses / bytevector data), and
 `(* ftype)` for typed pointers (below). Use `__collect_safe` on a `foreign-procedure` that
 may block, so the collector can run while the C call is in flight.
 
@@ -92,7 +92,7 @@ or the collector may move or reclaim it under C's feet.
 
 The same applies to a bytevector whose data pointer you pass to C and that C retains beyond
 the call: `lock-object` it, pass `(#%$object-address bv …)` per the manual, unlock when done.
-For call-and-return (C doesn't retain the pointer) the marshalling handles it — locking is
+For call-and-return (C doesn't retain the pointer) the marshaling handles it — locking is
 for addresses C keeps.
 
 ## Boundary memory-safety discipline

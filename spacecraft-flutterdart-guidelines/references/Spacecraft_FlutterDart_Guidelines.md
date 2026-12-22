@@ -340,8 +340,8 @@ class TelemetryPanel extends StatelessWidget {
         // Decoration is excluded so it is skipped rather than read as noise.
         const ExcludeSemantics(child: Divider(height: 1)),
 
-        // §11.0.2 — colour is never the sole carrier of meaning; the status
-        // carries a text tag as well as a themed colour.
+        // §11.0.2 — color is never the sole carrier of meaning; the status
+        // carries a text tag as well as a themed color.
         Text(
           busy ? '[INFO] Loading…' : '[OK] Idle',
           style: TextStyle(
@@ -377,7 +377,7 @@ class PacketGraphPainter extends CustomPainter {
     // …painting elided…
   }
 
-  // Without this, the whole graph is one unlabelled region to a screen reader.
+  // Without this, the whole graph is one unlabeled region to a screen reader.
   @override
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
         final width = size.width / series.length;
@@ -435,7 +435,7 @@ testWidgets('telemetry panel meets accessibility guidelines', (tester) async {
 | **Missing `const` keywords** | Frequent rebuilds, sluggish rendering | Configure `prefer_const_constructors` to throw errors in compiler. |
 | **Redrawing complex elements** | Slow layouts on canvas widgets | Wrap canvas painters inside `RepaintBoundary` boxes. |
 | **Icon-only button, no label** | Screen reader announces "button" and nothing else | Give it a `tooltip`, or wrap in `Semantics(label:)`. |
-| **`CustomPainter` without `semanticsBuilder`** | Whole canvas is one unlabelled region; controls are invisible to AT | Publish `CustomPainterSemantics` nodes per control. |
+| **`CustomPainter` without `semanticsBuilder`** | Whole canvas is one unlabeled region; controls are invisible to AT | Publish `CustomPainterSemantics` nodes per control. |
 | **Decoration inside `Semantics`** | Screen reader reads dividers and ornaments as content | Wrap decoration in `ExcludeSemantics`. |
 | **Spinner stops, nothing announced** | Sighted users see completion; AT users get silence | `SemanticsService.announce(…)` on meaningful state change. |
 | **Animating unconditionally** | Motion-sensitive users get animation they disabled system-wide | Gate on `MediaQuery.disableAnimationsOf(context)`. |

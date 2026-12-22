@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Fault-tolerant, concurrent Erlang/OTP"
 ---
 
@@ -22,16 +22,16 @@ metadata:
 - **Then Performance (Priority 2).** Concurrency is the default lever — cheap processes (millions, ~few hundred words each) scheduled across one scheduler per core. Throughput comes from share-nothing parallelism, never shared mutable memory.
 - **Immutable, functional core.** Variables are single-assignment; transform data with pattern matching and recursion. Keep side effects at the process boundary.
 - **Share nothing; pass messages.** State lives inside a process and changes only by message via `receive`. No locks, because nothing is shared.
-- **Build on OTP behaviours.** Do not hand-roll server loops — use `gen_server`, `gen_statem`, `supervisor`, `application`. They encode decades of correct restart/shutdown/edge-case handling.
+- **Build on OTP behaviors.** Do not hand-roll server loops — use `gen_server`, `gen_statem`, `supervisor`, `application`. They encode decades of correct restart/shutdown/edge-case handling.
 - **Measure, don't guess.** Observe with `observer`/`recon`, profile with `fprof`/`eprof`, instrument with `telemetry`.
 
 ## Mandatory Abstraction Choice
-Always match the OTP behaviour to the workload — and **prefer a plain module of pure functions when no state or isolation is needed** (don't put a process around pure logic):
+Always match the OTP behavior to the workload — and **prefer a plain module of pure functions when no state or isolation is needed** (don't put a process around pure logic):
 
 - **Serialized stateful service**: `gen_server` — the workhorse for state mutated one message at a time. Keep `handle_call/3` work short.
 - **Protocol / state machine**: `gen_statem` — for connection lifecycles, retries, and anything naturally expressed as states + events (replaces the legacy `gen_fsm`).
 - **Lifecycle & recovery**: `supervisor` with explicit child specs and a deliberate strategy (`one_for_one` / `rest_for_one` / `one_for_all`, or `simple_one_for_one` for dynamic, homogeneous children started on demand), plus tuned restart intensity.
-- **Application packaging**: an `application` behaviour with a top supervisor as the start root.
+- **Application packaging**: an `application` behavior with a top supervisor as the start root.
 - **Bounded worker concurrency / pooling**: a pool (e.g. `poolboy`-style) of supervised workers — never an unbounded `spawn` storm.
 - **Raw processes**: only via `proc_lib:spawn_link/3` *under a supervisor*; never a bare unsupervised `spawn`.
 - **Shared read-heavy data**: `ets` (`set`/`ordered_set`, `{read_concurrency, true}`); `dets` for disk-backed; `mnesia` only when you genuinely need transactions/distribution.
@@ -59,7 +59,7 @@ Never run an unsupervised, unbounded number of processes. Never block a `gen_ser
 - Ship with `relx` releases (`rebar3 release` / `rebar3 tar`), not raw `erl`.
 
 ## Anti-Patterns (Never Do These)
-- Hand-rolling a `receive`/loop server instead of using a `gen_server`/`gen_statem` behaviour.
+- Hand-rolling a `receive`/loop server instead of using a `gen_server`/`gen_statem` behavior.
 - Wrapping pure, stateless logic in a process "because OTP" — it just serializes and bottlenecks.
 - Unbounded `spawn` in a loop — use a supervised, bounded worker pool.
 - Blanket `try/catch` that swallows faults and defeats supervision ("let it crash", don't catch it all).
@@ -70,7 +70,7 @@ Never run an unsupervised, unbounded number of processes. Never block a `gen_ser
 
 ## Pre-Commit Checklist (Verify Every Time)
 - [ ] Every long-lived process is a supervised child with an explicit child spec + strategy
-- [ ] State lives in an OTP behaviour (`gen_server`/`gen_statem`), not a hand-written loop
+- [ ] State lives in an OTP behavior (`gen_server`/`gen_statem`), not a hand-written loop
 - [ ] Concurrency is bounded (supervised pool), never an unbounded `spawn` storm
 - [ ] Faults are allowed to crash & restart; `try/catch` only guards *expected* conditions
 - [ ] Exported functions carry `-spec`; `rebar3 dialyzer` and `rebar3 xref` are green

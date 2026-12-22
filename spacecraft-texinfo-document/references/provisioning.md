@@ -1,4 +1,4 @@
-<!-- distilled-from: spacecraft-missing-pkg sha256=f9f15b39a8c7214c390c5ad9925e574623c9f7ee677421bcc3a1f68ab4238fd0 -->
+<!-- distilled-from: spacecraft-missing-pkg sha256=53c5b5778f271880eeda6e46baa5a52133f7728f965e293d2ce54527be832a03 -->
 # Getting the Texinfo Toolchain on Any Host
 
 This file lets the skill stand alone. It is a short, Texinfo-only version of

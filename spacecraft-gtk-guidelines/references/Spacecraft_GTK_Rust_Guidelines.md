@@ -328,7 +328,7 @@ fn install_theme(display: &gdk::Display) {
 }
 ```
 
-Under accessible mode, swap in the `steelbore-high-contrast` variant, and honour the platform high-contrast and reduced-motion preferences **independently** of the §18.1 toggle — read `AdwStyleManager` / `GtkSettings::gtk-enable-animations` rather than requiring the user to state the preference twice.
+Under accessible mode, swap in the `steelbore-high-contrast` variant, and honor the platform high-contrast and reduced-motion preferences **independently** of the §18.1 toggle — read `AdwStyleManager` / `GtkSettings::gtk-enable-animations` rather than requiring the user to state the preference twice.
 
 ---
 

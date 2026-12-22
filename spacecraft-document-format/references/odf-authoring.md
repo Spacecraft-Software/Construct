@@ -2,7 +2,7 @@
 
 Reference for producing `.odt` (text), `.ods` (spreadsheet), and `.odp` (presentation) deliverables under the Spacecraft Software document-format skill. Load this **alongside** `markdown-companion.md` for any ODF task.
 
-The Steelbore Standard §11/§12 palette and typography rules are summarised in SKILL.md §4 / §5 / §7 — this file focuses on how to **apply** them in ODF.
+The Steelbore Standard §11/§12 palette and typography rules are summarized in SKILL.md §4 / §5 / §7 — this file focuses on how to **apply** them in ODF.
 
 ## §A — Why ODF first
 
@@ -20,7 +20,7 @@ Approximate fidelity expectations when an ODF file is opened in a non-LibreOffic
 |--------|-------------|-------------------------------|----------------------------------------|
 | `.odt` | 100%        | ~95%; font fallback for unhosted faces; embedded fonts ignored at view but preserved on download | ~90%; page background sometimes rendered as watermark frame in Word ≤ 2016 |
 | `.ods` | 100%        | ~85%; basic formulas survive, conditional formatting partial, chart styling resets | ~85%; `OFFSET`/`INDIRECT` round-trip cleanly, `IFERROR` semantics on legacy Excel can differ, named ranges preserved |
-| `.odp` | 100%        | ~80%; slide background colour survives, slide-master themes partially flatten, custom fonts substituted with Google Fonts copies | ~80%; transitions/animations rarely round-trip, static layout + text + images survive |
+| `.odp` | 100%        | ~80%; slide background color survives, slide-master themes partially flatten, custom fonts substituted with Google Fonts copies | ~80%; transitions/animations rarely round-trip, static layout + text + images survive |
 
 **If you know the target is Google Workspace specifically:** for spreadsheets and presentations, the MS-Office equivalents (`.xlsx` / `.pptx`) actually round-trip with higher fidelity than their ODF counterparts. The default rule "ODF primary" still applies, but a user with a known Google-only target may explicitly request the MS-Office form. See `ms-office-authoring.md` §D.
 
@@ -64,9 +64,9 @@ ODS has no per-page background by convention; the Void Navy mandate applies via 
 </office:automatic-styles>
 ```
 
-Reference `ce-void-navy` as the `table:style-name` on each `<table:table-cell>` (or apply via a default cell style for the sheet). For print, LibreOffice respects the cell fill; Excel honours the same on opening.
+Reference `ce-void-navy` as the `table:style-name` on each `<table:table-cell>` (or apply via a default cell style for the sheet). For print, LibreOffice respects the cell fill; Excel honors the same on opening.
 
-Optionally also set the sheet tab colour to a Spacecraft Software accent via `<table:table-properties tableooo:tab-color="Plasma Orange"/>` — purely cosmetic in LibreOffice's sheet-tab strip.
+Optionally also set the sheet tab color to a Spacecraft Software accent via `<table:table-properties tableooo:tab-color="Plasma Orange"/>` — purely cosmetic in LibreOffice's sheet-tab strip.
 
 ### §C.3 — `.odp` (presentation)
 

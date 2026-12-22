@@ -614,7 +614,7 @@ mod tests {
     }
 
     #[test]
-    fn cvd_wins_for_colour_and_combines_with_contrast() {
+    fn cvd_wins_for_color_and_combines_with_contrast() {
         let r = run(&Inputs {
             user: Some(decl(None, Some(true), None)),
             ..Inputs::default()

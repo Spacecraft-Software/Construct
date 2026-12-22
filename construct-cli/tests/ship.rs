@@ -132,7 +132,7 @@ fn ship_from_default_branch_plans_a_feature_branch_and_pr() {
 
 /// An explicit `--branch` wins over the generated name.
 #[test]
-fn ship_honours_explicit_branch() {
+fn ship_honors_explicit_branch() {
     let repo = fixture(REMOTE);
     let p = repo.path();
     write(p, "demo/SKILL.md", "---\nname: demo\n---\nv1\n");
@@ -312,7 +312,7 @@ const UNPARSEABLE_SKILL_MD: &str =
 
 /// A `SKILL.md` whose `description` is a `>-` folded scalar rendering to exactly
 /// `len` characters and carrying the same unquoted `: ` — the repair for
-/// [`UNPARSEABLE_SKILL_MD`], wrapped at 78 columns like the catalogue's files.
+/// [`UNPARSEABLE_SKILL_MD`], wrapped at 78 columns like the catalog's files.
 ///
 /// `>-` strips the final newline, so the rendered text is the folded words and
 /// nothing else; the filler is chosen so that they total `len`.

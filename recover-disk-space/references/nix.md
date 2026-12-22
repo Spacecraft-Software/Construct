@@ -2,7 +2,7 @@
 
 Read this when `nix` is on `PATH` or `/etc/NIXOS` exists. Everything here
 follows the approval rule in [`../SKILL.md`](../SKILL.md): read-only probes
-run after the survey pick; every collecting, deleting or optimising command
+run after the survey pick; every collecting, deleting or optimizing command
 is a multiple-choice question, and anything under `sudo` is handed to the
 user.
 
@@ -15,7 +15,7 @@ which is the bluntest option; this file is where the finer ones come from.
 ```sh
 df -h /nix/store                                           # quick: the filesystem holding the store
 du -sh /nix/store                                          # full survey only: slow on a big store
-nix config show auto-optimise-store                        # older Nix: nix show-config | grep auto-optimise
+nix config show auto-optimise-store                        # older Nix: nix show-config | grep auto-optimize
 nix-env --list-generations --profile /nix/var/nix/profiles/system
 nix-env --list-generations                                 # the user's default profile
 nix profile history                                        # if the user uses `nix profile`
@@ -27,7 +27,7 @@ findmnt -no TARGET,SIZE,USED,AVAIL -t vfat                 # NixOS: where the ES
 
 Also read, without changing them, what the host already does: `nix.gc`
 options and `boot.loader.*.configurationLimit` in the flake if the session
-can see it (`rg -n 'nix\.gc|configurationLimit|auto-optimise' <flake dir>`).
+can see it (`rg -n 'nix\.gc|configurationLimit|auto-optimize' <flake dir>`).
 A host with weekly automatic GC and a small `configurationLimit` has little
 to collect beyond very recent generations; say so instead of offering a
 cleanup that will free nothing.
@@ -118,17 +118,17 @@ only paths that no root references.
 - `nix store gc` (user; frees only what nothing references)
 - `nix store gc --max 10G` to stop after a set amount
 
-## Store optimise
+## Store optimize
 
-`nix store optimise` hardlinks identical files in the store. Skip it — and
+`nix store optimize` hardlinks identical files in the store. Skip it — and
 say so — when `auto-optimise-store` is already `true`: the store is already
-deduplicated as it is written, and a full optimise pass only costs time.
+deduplicated as it is written, and a full optimize pass only costs time.
 Otherwise offer it, with a note that it is CPU- and IO-heavy and takes
-minutes on a large store: `sudo nix store optimise` (handed to the user).
+minutes on a large store: `sudo nix store optimize` (handed to the user).
 
 ## Order of a combined hand-over
 
 Generations first, then boot entries, then a GC if the generations step did
-not already include one (`nix-collect-garbage` does), then optimise. Root
+not already include one (`nix-collect-garbage` does), then optimize. Root
 removal (`rm` of user links) the session runs itself before the hand-over,
 so the user's GC frees what those roots held.

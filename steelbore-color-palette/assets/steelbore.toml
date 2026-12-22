@@ -6,7 +6,7 @@
 # steelbore-classic, ten alternates (blue, magnetar, biolume, navywhite,
 # tokyonight, hanzosteel, blackpinkpanther, green, greenalt, umbra), and the two
 # §11.5 fidelity palettes (solarized-dark, solarized-light) which are registered
-# but non-conforming. v2.18 added four colour-vision-deficiency (CVD) siblings —
+# but non-conforming. v2.18 added four color-vision-deficiency (CVD) siblings —
 # steelbore-cvd, steelbore-navywhite-cvd and their -high-contrast readings —
 # siblings of existing palettes, not new palettes (§11.1.1). v2.19 adds
 # steelbore-umbra-cvd, the first CVD-native palette: its own tokens pass the CVD
@@ -25,7 +25,7 @@
 # steelbore-biolume-light, tokyonight-light, steelbore-hanzosteel-light,
 # steelbore-blackpinkpanther-light, steelbore-green-light,
 # steelbore-greenalt-light and steelbore-umbra-cvd-light (CVD-native), each
-# with a -high-contrast reading, a 16-colour `ansi` table and a WezTerm scheme,
+# with a -high-contrast reading, a 16-color `ansi` table and a WezTerm scheme,
 # plus CVD siblings for the nine that are not CVD-native (eighteen themes).
 # They are RECOMMENDED (`[meta] light-set`, SHOULD-register), not part of the
 # MUST set, and each dark palette now pairs to its own light palette in
@@ -35,7 +35,7 @@
 # v2.08 renamed two palettes and REUSED one slug. `steelbore-blackpinkpanther`
 # now names a hot-pink palette; the violet palette it used to name is
 # `steelbore-magnetar`. A consumer pinned to the old slug renders different
-# colours with no error — that is a deliberate, documented break (§11.3.2).
+# colors with no error — that is a deliberate, documented break (§11.3.2).
 # Every palette binds the same eleven §11.1 role tokens except Classic, which
 # keeps its legacy six-role contract (§11.2).
 # All contrast ratios computed with the WCAG 2.2 relative-luminance formula.
@@ -55,7 +55,7 @@ fidelity-palettes = ["solarized-dark", "solarized-light"]  # §11.5 — register
 # §11.6.1 — the twenty-three themes every application MUST register. Classic is
 # excluded: it binds the legacy six-role contract (§11.2), defines no surface
 # class, and carries an `info` token that is not one of §11.1's eleven roles.
-# §11.1.1 / §11.6.1 (v2.18, extended v2.20) — the colour-vision-deficiency siblings. SHOULD be
+# §11.1.1 / §11.6.1 (v2.18, extended v2.20) — the color-vision-deficiency siblings. SHOULD be
 # registered; an application that registers none still resolves, because a
 # CVD request with no registered sibling falls through (§11.6.3 stage 2).
 cvd-set = ["steelbore-cvd", "steelbore-cvd-high-contrast", "steelbore-navywhite-cvd", "steelbore-navywhite-cvd-high-contrast", "steelbore-blue-cvd", "steelbore-blue-cvd-high-contrast", "steelbore-magnetar-cvd", "steelbore-magnetar-cvd-high-contrast", "steelbore-biolume-cvd", "steelbore-biolume-cvd-high-contrast", "tokyonight-cvd", "tokyonight-cvd-high-contrast", "steelbore-hanzosteel-cvd", "steelbore-hanzosteel-cvd-high-contrast", "steelbore-blackpinkpanther-cvd", "steelbore-blackpinkpanther-cvd-high-contrast", "steelbore-green-cvd", "steelbore-green-cvd-high-contrast", "steelbore-greenalt-cvd", "steelbore-greenalt-cvd-high-contrast", "steelbore-dawn-cvd", "steelbore-dawn-cvd-high-contrast", "steelbore-blue-light-cvd", "steelbore-blue-light-cvd-high-contrast", "steelbore-magnetar-light-cvd", "steelbore-magnetar-light-cvd-high-contrast", "steelbore-biolume-light-cvd", "steelbore-biolume-light-cvd-high-contrast", "tokyonight-light-cvd", "tokyonight-light-cvd-high-contrast", "steelbore-blackpinkpanther-light-cvd", "steelbore-blackpinkpanther-light-cvd-high-contrast", "steelbore-green-light-cvd", "steelbore-green-light-cvd-high-contrast", "steelbore-greenalt-light-cvd", "steelbore-greenalt-light-cvd-high-contrast", "steelbore-hanzosteel-light-cvd", "steelbore-hanzosteel-light-cvd-high-contrast"]
@@ -272,7 +272,7 @@ focus        = "16.75:1"
 border       = "9.19:1"
 
 # -------------------------------------------------------------------------
-# Steelbore CVD siblings (§11.1.1, v2.18) — colour-vision-deficiency variants
+# Steelbore CVD siblings (§11.1.1, v2.18) — color-vision-deficiency variants
 # of steelbore (Modern). Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
@@ -283,7 +283,7 @@ border       = "9.19:1"
 # diff-*, the 16 terminal slots); only the CVD siblings bind them.
 # -------------------------------------------------------------------------
 
-[themes.steelbore-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore (v2.18)
+[themes.steelbore-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore (v2.18)
 background   = "#000027"
 surface      = "#0E2A47"
 surface-alt  = "#0B1A12"
@@ -332,7 +332,7 @@ diff-add     = "#1AFDC6"  # = success
 diff-remove  = "#F47B7A"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#0E2A47"
 color1   = "#F47B7A"  # = error
 color2   = "#1AFDC6"  # = success
@@ -356,7 +356,7 @@ display-name            = "Steelbore CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore (v2.18)
+[themes.steelbore-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore (v2.18)
 background   = "#000027"
 surface      = "#0E2A47"
 surface-alt  = "#0B1A12"
@@ -405,7 +405,7 @@ diff-add     = "#1AFDC6"  # = success
 diff-remove  = "#F08089"  # = error
 diff-change  = "#FAE471"  # = warning
 
-[themes.steelbore-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#0E2A47"
 color1   = "#F08089"  # = error
 color2   = "#1AFDC6"  # = success
@@ -527,14 +527,14 @@ focus        = "8.08:1"
 border       = "7.41:1"
 
 # -------------------------------------------------------------------------
-# Steelbore Blue CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore Blue CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-blue. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.steelbore-blue-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-blue (v2.20)
+[themes.steelbore-blue-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-blue (v2.20)
 background   = "#0A1024"
 surface      = "#0F1728"
 surface-alt  = "#1B2436"
@@ -583,7 +583,7 @@ diff-add     = "#28C796"  # = success
 diff-remove  = "#FF6B6B"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-blue-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-blue-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#0F1728"  # = surface
 color1   = "#FF6B6B"  # = error
 color2   = "#28C796"  # = success
@@ -607,7 +607,7 @@ display-name            = "Steelbore Blue CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-blue-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-blue (v2.20)
+[themes.steelbore-blue-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-blue (v2.20)
 background   = "#0A1024"
 surface      = "#0F1728"
 surface-alt  = "#1B2436"
@@ -656,7 +656,7 @@ diff-add     = "#70AE59"  # = success
 diff-remove  = "#FF99A3"  # = error
 diff-change  = "#FFCF5E"  # = warning
 
-[themes.steelbore-blue-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-blue-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#0F1728"  # = surface
 color1   = "#FF99A3"  # = error
 color2   = "#70AE59"  # = success
@@ -773,14 +773,14 @@ focus        = "12.01:1"
 border       = "8.94:1"
 
 # -------------------------------------------------------------------------
-# Steelbore Magnetar CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore Magnetar CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-magnetar. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.steelbore-magnetar-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-magnetar (v2.20)
+[themes.steelbore-magnetar-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-magnetar (v2.20)
 background   = "#141418"
 surface      = "#1E1E22"
 surface-alt  = "#28282D"
@@ -829,7 +829,7 @@ diff-add     = "#65E6A9"  # = success
 diff-remove  = "#FF6B6B"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-magnetar-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-magnetar-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#1E1E22"  # = surface
 color1   = "#FF6B6B"  # = error
 color2   = "#65E6A9"  # = success
@@ -853,7 +853,7 @@ display-name            = "Steelbore Magnetar CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-magnetar-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-magnetar (v2.20)
+[themes.steelbore-magnetar-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-magnetar (v2.20)
 background   = "#141418"
 surface      = "#1E1E22"
 surface-alt  = "#28282D"
@@ -902,7 +902,7 @@ diff-add     = "#6CF2B8"  # = success
 diff-remove  = "#FD7B7C"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-magnetar-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-magnetar-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#1E1E22"  # = surface
 color1   = "#FD7B7C"  # = error
 color2   = "#6CF2B8"  # = success
@@ -1022,14 +1022,14 @@ focus        = "14.48:1"
 border       = "12.44:1"
 
 # -------------------------------------------------------------------------
-# Steelbore Biolume CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore Biolume CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-biolume. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.steelbore-biolume-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-biolume (v2.20)
+[themes.steelbore-biolume-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-biolume (v2.20)
 background   = "#0C1A2B"
 surface      = "#1B2630"
 surface-alt  = "#05070A"
@@ -1078,7 +1078,7 @@ diff-add     = "#00B39A"  # = success
 diff-remove  = "#F46867"  # = error
 diff-change  = "#EDC88C"  # = warning
 
-[themes.steelbore-biolume-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-biolume-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#1B2630"  # = surface
 color1   = "#F46867"  # = error
 color2   = "#00B39A"  # = success
@@ -1102,7 +1102,7 @@ display-name            = "Steelbore Biolume CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-biolume-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-biolume (v2.20)
+[themes.steelbore-biolume-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-biolume (v2.20)
 background   = "#0C1A2B"
 surface      = "#1B2630"
 surface-alt  = "#05070A"
@@ -1151,7 +1151,7 @@ diff-add     = "#39BEB0"  # = success
 diff-remove  = "#F8817D"  # = error
 diff-change  = "#F9DAA6"  # = warning
 
-[themes.steelbore-biolume-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-biolume-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#1B2630"  # = surface
 color1   = "#F8817D"  # = error
 color2   = "#39BEB0"  # = success
@@ -1284,7 +1284,7 @@ focus        = "7.30:1"
 border       = "12.36:1"
 
 # -------------------------------------------------------------------------
-# Steelbore CVD siblings (§11.1.1, v2.18) — colour-vision-deficiency variants
+# Steelbore CVD siblings (§11.1.1, v2.18) — color-vision-deficiency variants
 # of steelbore-navywhite (light canvas). Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
@@ -1295,7 +1295,7 @@ border       = "12.36:1"
 # diff-*, the 16 terminal slots); only the CVD siblings bind them.
 # -------------------------------------------------------------------------
 
-[themes.steelbore-navywhite-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-navywhite (v2.18)
+[themes.steelbore-navywhite-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-navywhite (v2.18)
 background   = "#E7E5E0"
 surface      = "#F4F3F1"
 surface-alt  = "#D4D2CD"
@@ -1344,7 +1344,7 @@ diff-add     = "#075F63"  # = success
 diff-remove  = "#B11A3A"  # = error
 diff-change  = "#4F3A00"  # = warning
 
-[themes.steelbore-navywhite-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-navywhite-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#111827"
 color1   = "#B11A3A"  # = error
 color2   = "#075F63"  # = success
@@ -1369,7 +1369,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-navywhite-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-navywhite (v2.18)
+[themes.steelbore-navywhite-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-navywhite (v2.18)
 background   = "#E7E5E0"
 surface      = "#F4F3F1"
 surface-alt  = "#D4D2CD"
@@ -1418,7 +1418,7 @@ diff-add     = "#013630"  # = success
 diff-remove  = "#940051"  # = error
 diff-change  = "#4B3D1B"  # = warning
 
-[themes.steelbore-navywhite-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-navywhite-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#111827"
 color1   = "#940051"  # = error
 color2   = "#013630"  # = success
@@ -1598,14 +1598,14 @@ surface-tokens-as-text = "forbidden"
 surface-boundary-border = "structure"
 
 # -------------------------------------------------------------------------
-# Tokyo Night CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Tokyo Night CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of tokyonight. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.tokyonight-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of tokyonight (v2.20)
+[themes.tokyonight-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of tokyonight (v2.20)
 background   = "#1A1B26"
 surface      = "#24283B"
 surface-alt  = "#16161E"
@@ -1654,7 +1654,7 @@ diff-add     = "#B3E364"  # = success
 diff-remove  = "#E77998"  # = error
 diff-change  = "#C3A270"  # = warning
 
-[themes.tokyonight-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.tokyonight-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#24283B"  # = surface
 color1   = "#E77998"  # = error
 color2   = "#B3E364"  # = success
@@ -1678,7 +1678,7 @@ display-name            = "Tokyo Night CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.tokyonight-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of tokyonight (v2.20)
+[themes.tokyonight-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of tokyonight (v2.20)
 background   = "#1A1B26"
 surface      = "#24283B"
 surface-alt  = "#16161E"
@@ -1727,7 +1727,7 @@ diff-add     = "#BBEE64"  # = success
 diff-remove  = "#F998AA"  # = error
 diff-change  = "#C4AE71"  # = warning
 
-[themes.tokyonight-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.tokyonight-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#24283B"  # = surface
 color1   = "#F998AA"  # = error
 color2   = "#BBEE64"  # = success
@@ -1852,7 +1852,7 @@ focus        = "14.77:1"
 border       = "11.79:1"
 
 # -------------------------------------------------------------------------
-# Steelbore HanzoSteel CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore HanzoSteel CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-hanzosteel. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
@@ -1862,7 +1862,7 @@ border       = "11.79:1"
 # (Pale Gold #FFF68F, from Hanzo Gold #FCD612) and structure moves to citron.
 # -------------------------------------------------------------------------
 
-[themes.steelbore-hanzosteel-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-hanzosteel (v2.20)
+[themes.steelbore-hanzosteel-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-hanzosteel (v2.20)
 background   = "#000000"
 surface      = "#1C1811"
 surface-alt  = "#0C0A06"
@@ -1911,7 +1911,7 @@ diff-add     = "#79FBCB"  # = success
 diff-remove  = "#F0544A"  # = error
 diff-change  = "#D2BA87"  # = warning
 
-[themes.steelbore-hanzosteel-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-hanzosteel-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#1C1811"  # = surface
 color1   = "#F0544A"  # = error
 color2   = "#79FBCB"  # = success
@@ -1935,7 +1935,7 @@ display-name            = "Steelbore HanzoSteel CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-hanzosteel-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-hanzosteel (v2.20)
+[themes.steelbore-hanzosteel-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-hanzosteel (v2.20)
 background   = "#000000"
 surface      = "#1C1811"
 surface-alt  = "#0C0A06"
@@ -1984,7 +1984,7 @@ diff-add     = "#6AEEC0"  # = success
 diff-remove  = "#FD8986"  # = error
 diff-change  = "#ECC706"  # = warning
 
-[themes.steelbore-hanzosteel-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-hanzosteel-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#1C1811"  # = surface
 color1   = "#FD8986"  # = error
 color2   = "#6AEEC0"  # = success
@@ -2012,7 +2012,7 @@ surface-boundary-border = "structure"
 # Steelbore BlackPinkPanther (§11.3.7) — anchors: Runway Black #000000 / Hot Pink #F400A1
 # NEW AT v2.08, AND IT REUSES A SLUG. Until v2.07 this slug named the violet
 # palette now called steelbore-magnetar. A consumer pinned to it renders
-# different colours with no error; the break is deliberate and documented.
+# different colors with no error; the break is deliberate and documented.
 # Black / white / hot pink, after the Victoria's Secret main brand — neon and
 # cool rather than the softer sub-brand pink. Glowing Pink is the pressed state.
 # The surfaces are deliberately pink-tinted rather than neutral black: in the
@@ -2115,14 +2115,14 @@ focus        = "7.65:1"
 border       = "8.31:1"
 
 # -------------------------------------------------------------------------
-# Steelbore BlackPinkPanther CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore BlackPinkPanther CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-blackpinkpanther. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.steelbore-blackpinkpanther-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-blackpinkpanther (v2.20)
+[themes.steelbore-blackpinkpanther-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-blackpinkpanther (v2.20)
 background   = "#000000"
 surface      = "#2E0020"
 surface-alt  = "#18000E"
@@ -2171,7 +2171,7 @@ diff-add     = "#6CEFB5"  # = success
 diff-remove  = "#EE8C75"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-blackpinkpanther-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-blackpinkpanther-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#2E0020"  # = surface
 color1   = "#EE8C75"  # = error
 color2   = "#6CEFB5"  # = success
@@ -2195,7 +2195,7 @@ display-name            = "Steelbore BlackPinkPanther CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-blackpinkpanther-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-blackpinkpanther (v2.20)
+[themes.steelbore-blackpinkpanther-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-blackpinkpanther (v2.20)
 background   = "#000000"
 surface      = "#2E0020"
 surface-alt  = "#18000E"
@@ -2244,7 +2244,7 @@ diff-add     = "#5BE49B"  # = success
 diff-remove  = "#FF5F50"  # = error
 diff-change  = "#FFC43C"  # = warning
 
-[themes.steelbore-blackpinkpanther-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-blackpinkpanther-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#2E0020"  # = surface
 color1   = "#FF5F50"  # = error
 color2   = "#5BE49B"  # = success
@@ -2278,7 +2278,7 @@ surface-boundary-border = "structure"
 # deepened until it clears 4.5:1 on all three backgrounds, as §11.3.4 deepens
 # NavyWhite's status hues. Dark Green (Traditional), Australia Green and Islam
 # Green are carried as non-role fills — none reaches the text floor.
-# For a neutral-text reading of the same colours, see steelbore-greenalt.
+# For a neutral-text reading of the same colors, see steelbore-greenalt.
 # -------------------------------------------------------------------------
 [palettes.steelbore-green]
 reference = "green-color-palette"
@@ -2375,14 +2375,14 @@ focus        = "19.42:1"
 border       = "7.87:1"
 
 # -------------------------------------------------------------------------
-# Steelbore Green CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore Green CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-green. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.steelbore-green-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-green (v2.20)
+[themes.steelbore-green-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-green (v2.20)
 background   = "#0D0208"
 surface      = "#08180C"
 surface-alt  = "#030303"
@@ -2431,7 +2431,7 @@ diff-add     = "#76A519"  # = success
 diff-remove  = "#FB7081"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-green-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-green-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#08180C"  # = surface
 color1   = "#FB7081"  # = error
 color2   = "#76A519"  # = success
@@ -2455,7 +2455,7 @@ display-name            = "Steelbore Green CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-green-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-green (v2.20)
+[themes.steelbore-green-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-green (v2.20)
 background   = "#0D0208"
 surface      = "#08180C"
 surface-alt  = "#030303"
@@ -2504,7 +2504,7 @@ diff-add     = "#00B81C"  # = success
 diff-remove  = "#DB7A95"  # = error
 diff-change  = "#FFD86E"  # = warning
 
-[themes.steelbore-green-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-green-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#08180C"  # = surface
 color1   = "#DB7A95"  # = error
 color2   = "#00B81C"  # = success
@@ -2530,7 +2530,7 @@ surface-boundary-border = "structure"
 
 # -------------------------------------------------------------------------
 # Steelbore Green Alt (§11.3.9) — anchors: Vampire Black #0D0208 / Erin #00FF41
-# The same colours as steelbore-green with the two brightest roles swapped:
+# The same colors as steelbore-green with the two brightest roles swapped:
 # foreground is Rain Wash, a near-white with a green cast, and Erin becomes the
 # accent. Long prose reads in a neutral rather than in saturated green, so the
 # Matrix green draws the eye instead of carrying every paragraph. Identical
@@ -2635,14 +2635,14 @@ focus        = "14.94:1"
 border       = "7.87:1"
 
 # -------------------------------------------------------------------------
-# Steelbore Green Alt CVD siblings (§11.1.1, v2.20) — colour-vision-deficiency variants
+# Steelbore Green Alt CVD siblings (§11.1.1, v2.20) — color-vision-deficiency variants
 # of steelbore-greenalt. Selected by `cvd = true` in the §11.6.4 declaration or by a
 # pinned slug (§11.6.3 stage 2), never by default. Same canvas and surfaces as
 # the base; only the tokens that collapse under simulated CVD change. Gated by
 # .github/check-palette-cvd.py exactly as the v2.18 siblings are ([cvd] below).
 # -------------------------------------------------------------------------
 
-[themes.steelbore-greenalt-cvd]  # §11.1.1 — colour-vision-deficiency (CVD) sibling of steelbore-greenalt (v2.20)
+[themes.steelbore-greenalt-cvd]  # §11.1.1 — color-vision-deficiency (CVD) sibling of steelbore-greenalt (v2.20)
 background   = "#0D0208"
 surface      = "#08180C"
 surface-alt  = "#030303"
@@ -2691,7 +2691,7 @@ diff-add     = "#00AD15"  # = success
 diff-remove  = "#FC7881"  # = error
 diff-change  = "#F9D7A4"  # = warning
 
-[themes.steelbore-greenalt-cvd.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-greenalt-cvd.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#08180C"  # = surface
 color1   = "#FC7881"  # = error
 color2   = "#00AD15"  # = success
@@ -2715,7 +2715,7 @@ display-name            = "Steelbore Green Alt CVD"
 surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 
-[themes.steelbore-greenalt-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-greenalt (v2.20)
+[themes.steelbore-greenalt-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-greenalt (v2.20)
 background   = "#0D0208"
 surface      = "#08180C"
 surface-alt  = "#030303"
@@ -2764,7 +2764,7 @@ diff-add     = "#03B004"  # = success
 diff-remove  = "#FF7A7F"  # = error
 diff-change  = "#FFE3A8"  # = warning
 
-[themes.steelbore-greenalt-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/blue alias error/success/accent
+[themes.steelbore-greenalt-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/blue alias error/success/accent
 color0   = "#08180C"  # = surface
 color1   = "#FF7A7F"  # = error
 color2   = "#03B004"  # = success
@@ -2857,7 +2857,7 @@ diff-add     = "#09C086"  # = success
 diff-remove  = "#F66B4F"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-umbra-cvd.ansi]  # 16-colour terminal set; red/green/yellow/blue alias error/success/warning/accent
+[themes.steelbore-umbra-cvd.ansi]  # 16-color terminal set; red/green/yellow/blue alias error/success/warning/accent
 color0   = "#121A30"  # = surface
 color1   = "#F66B4F"  # = error
 color2   = "#09C086"  # = success
@@ -2930,7 +2930,7 @@ diff-add     = "#09C086"  # = success
 diff-remove  = "#F6754F"  # = error
 diff-change  = "#FFC857"  # = warning
 
-[themes.steelbore-umbra-cvd-high-contrast.ansi]  # 16-colour terminal set; red/green/yellow/blue alias error/success/warning/accent
+[themes.steelbore-umbra-cvd-high-contrast.ansi]  # 16-color terminal set; red/green/yellow/blue alias error/success/warning/accent
 color0   = "#121A30"  # = surface
 color1   = "#F6754F"  # = error
 color2   = "#09C086"  # = success
@@ -3042,7 +3042,7 @@ diff-add     = "#4B6D01"  # = success
 diff-remove  = "#C8081B"  # = error
 diff-change  = "#B21A93"  # = warning
 
-[themes.steelbore-dawn.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-dawn.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181F2E"
 color1   = "#C8081B"
 color2   = "#4B6D01"
@@ -3119,7 +3119,7 @@ diff-add     = "#3D5805"  # = success
 diff-remove  = "#A40413"  # = error
 diff-change  = "#8F007B"  # = warning
 
-[themes.steelbore-dawn-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-dawn-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181F2E"
 color1   = "#A40413"
 color2   = "#3D5805"
@@ -3143,7 +3143,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-dawn-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-dawn (v2.21)
+[themes.steelbore-dawn-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-dawn (v2.21)
 background   = "#ECF0F9"
 surface      = "#FBFCFD"
 surface-alt  = "#DBE0EA"
@@ -3192,7 +3192,7 @@ diff-add     = "#4B6D01"  # = success
 diff-remove  = "#4C0200"  # = error
 diff-change  = "#AF088C"  # = warning
 
-[themes.steelbore-dawn-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-dawn-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181F2E"
 color1   = "#4C0200"  # = error
 color2   = "#4B6D01"  # = success
@@ -3217,7 +3217,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-dawn-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-dawn (v2.21)
+[themes.steelbore-dawn-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-dawn (v2.21)
 background   = "#ECF0F9"
 surface      = "#FBFCFD"
 surface-alt  = "#DBE0EA"
@@ -3266,7 +3266,7 @@ diff-add     = "#003334"  # = success
 diff-remove  = "#6A316A"  # = error
 diff-change  = "#3F3724"  # = warning
 
-[themes.steelbore-dawn-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-dawn-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181F2E"
 color1   = "#6A316A"  # = error
 color2   = "#003334"  # = success
@@ -3374,7 +3374,7 @@ diff-add     = "#0A723C"  # = success
 diff-remove  = "#BB2A34"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-blue-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blue-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181E30"
 color1   = "#BB2A34"
 color2   = "#0A723C"
@@ -3447,7 +3447,7 @@ diff-add     = "#055D2F"  # = success
 diff-remove  = "#A40521"  # = error
 diff-change  = "#684C06"  # = warning
 
-[themes.steelbore-blue-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blue-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181E30"
 color1   = "#A40521"
 color2   = "#055D2F"
@@ -3471,7 +3471,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-blue-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-blue-light (v2.21)
+[themes.steelbore-blue-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-blue-light (v2.21)
 background   = "#ECF0FA"
 surface      = "#FBFCFE"
 surface-alt  = "#DBDFEB"
@@ -3520,7 +3520,7 @@ diff-add     = "#394B27"  # = success
 diff-remove  = "#A73F51"  # = error
 diff-change  = "#7B5F00"  # = warning
 
-[themes.steelbore-blue-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blue-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181E30"
 color1   = "#A73F51"  # = error
 color2   = "#394B27"  # = success
@@ -3545,7 +3545,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-blue-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-blue-light (v2.21)
+[themes.steelbore-blue-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-blue-light (v2.21)
 background   = "#ECF0FA"
 surface      = "#FBFCFE"
 surface-alt  = "#DBDFEB"
@@ -3594,7 +3594,7 @@ diff-add     = "#222F0B"  # = success
 diff-remove  = "#8F2845"  # = error
 diff-change  = "#674C05"  # = warning
 
-[themes.steelbore-blue-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blue-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#181E30"
 color1   = "#8F2845"  # = error
 color2   = "#222F0B"  # = success
@@ -3701,7 +3701,7 @@ diff-add     = "#047244"  # = success
 diff-remove  = "#BB2A34"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-magnetar-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-magnetar-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1E1D2D"
 color1   = "#BB2A34"
 color2   = "#047244"
@@ -3774,7 +3774,7 @@ diff-add     = "#045D36"  # = success
 diff-remove  = "#A40521"  # = error
 diff-change  = "#674B05"  # = warning
 
-[themes.steelbore-magnetar-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-magnetar-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1E1D2D"
 color1   = "#A40521"
 color2   = "#045D36"
@@ -3798,7 +3798,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-magnetar-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-magnetar-light (v2.21)
+[themes.steelbore-magnetar-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-magnetar-light (v2.21)
 background   = "#EFEFF8"
 surface      = "#FBFCFD"
 surface-alt  = "#DEDEE9"
@@ -3847,7 +3847,7 @@ diff-add     = "#0B5D42"  # = success
 diff-remove  = "#B52E54"  # = error
 diff-change  = "#805D02"  # = warning
 
-[themes.steelbore-magnetar-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-magnetar-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1E1D2D"
 color1   = "#B52E54"  # = error
 color2   = "#0B5D42"  # = success
@@ -3872,7 +3872,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-magnetar-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-magnetar-light (v2.21)
+[themes.steelbore-magnetar-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-magnetar-light (v2.21)
 background   = "#EFEFF8"
 surface      = "#FBFCFD"
 surface-alt  = "#DEDEE9"
@@ -3921,7 +3921,7 @@ diff-add     = "#055747"  # = success
 diff-remove  = "#A20144"  # = error
 diff-change  = "#4A3800"  # = warning
 
-[themes.steelbore-magnetar-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-magnetar-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1E1D2D"
 color1   = "#A20144"  # = error
 color2   = "#055747"  # = success
@@ -4033,7 +4033,7 @@ diff-add     = "#0E7060"  # = success
 diff-remove  = "#BB2A34"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-biolume-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-biolume-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#15202D"
 color1   = "#BB2A34"
 color2   = "#0E7060"
@@ -4110,7 +4110,7 @@ diff-add     = "#0B5B4E"  # = success
 diff-remove  = "#A40521"  # = error
 diff-change  = "#694C07"  # = warning
 
-[themes.steelbore-biolume-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-biolume-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#15202D"
 color1   = "#A40521"
 color2   = "#0B5B4E"
@@ -4134,7 +4134,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-biolume-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-biolume-light (v2.21)
+[themes.steelbore-biolume-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-biolume-light (v2.21)
 background   = "#EBF1F8"
 surface      = "#FBFCFD"
 surface-alt  = "#D9E0E9"
@@ -4183,7 +4183,7 @@ diff-add     = "#0E7060"  # = success
 diff-remove  = "#992742"  # = error
 diff-change  = "#805D02"  # = warning
 
-[themes.steelbore-biolume-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-biolume-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#15202D"
 color1   = "#992742"  # = error
 color2   = "#0E7060"  # = success
@@ -4208,7 +4208,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-biolume-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-biolume-light (v2.21)
+[themes.steelbore-biolume-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-biolume-light (v2.21)
 background   = "#EBF1F8"
 surface      = "#FBFCFD"
 surface-alt  = "#D9E0E9"
@@ -4257,7 +4257,7 @@ diff-add     = "#075B53"  # = success
 diff-remove  = "#84113E"  # = error
 diff-change  = "#302B00"  # = warning
 
-[themes.steelbore-biolume-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-biolume-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#15202D"
 color1   = "#84113E"  # = error
 color2   = "#075B53"  # = success
@@ -4363,7 +4363,7 @@ diff-add     = "#466E01"  # = success
 diff-remove  = "#B03553"  # = error
 diff-change  = "#875A01"  # = warning
 
-[themes.tokyonight-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.tokyonight-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1C1D30"
 color1   = "#B03553"
 color2   = "#466E01"
@@ -4436,7 +4436,7 @@ diff-add     = "#395905"  # = success
 diff-remove  = "#991D41"  # = error
 diff-change  = "#6E4904"  # = warning
 
-[themes.tokyonight-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.tokyonight-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1C1D30"
 color1   = "#991D41"
 color2   = "#395905"
@@ -4460,7 +4460,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.tokyonight-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of tokyonight-light (v2.21)
+[themes.tokyonight-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of tokyonight-light (v2.21)
 background   = "#EEEFFA"
 surface      = "#FBFCFE"
 surface-alt  = "#DDDFEB"
@@ -4509,7 +4509,7 @@ diff-add     = "#466E01"  # = success
 diff-remove  = "#AF3556"  # = error
 diff-change  = "#513706"  # = warning
 
-[themes.tokyonight-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.tokyonight-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1C1D30"
 color1   = "#AF3556"  # = error
 color2   = "#466E01"  # = success
@@ -4534,7 +4534,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.tokyonight-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of tokyonight-light (v2.21)
+[themes.tokyonight-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of tokyonight-light (v2.21)
 background   = "#EEEFFA"
 surface      = "#FBFCFE"
 surface-alt  = "#DDDFEB"
@@ -4583,7 +4583,7 @@ diff-add     = "#1B2F00"  # = success
 diff-remove  = "#962249"  # = error
 diff-change  = "#654D07"  # = warning
 
-[themes.tokyonight-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.tokyonight-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1C1D30"
 color1   = "#962249"  # = error
 color2   = "#1B2F00"  # = success
@@ -4691,7 +4691,7 @@ diff-add     = "#037143"  # = success
 diff-remove  = "#BB2933"  # = error
 diff-change  = "#7F5C00"  # = warning
 
-[themes.steelbore-blackpinkpanther-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blackpinkpanther-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#301423"
 color1   = "#BB2933"
 color2   = "#037143"
@@ -4764,7 +4764,7 @@ diff-add     = "#035C36"  # = success
 diff-remove  = "#A30220"  # = error
 diff-change  = "#674B05"  # = warning
 
-[themes.steelbore-blackpinkpanther-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blackpinkpanther-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#301423"
 color1   = "#A30220"
 color2   = "#035C36"
@@ -4788,7 +4788,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-blackpinkpanther-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-blackpinkpanther-light (v2.21)
+[themes.steelbore-blackpinkpanther-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-blackpinkpanther-light (v2.21)
 background   = "#FDEAF2"
 surface      = "#FDFBFC"
 surface-alt  = "#EED9E2"
@@ -4837,7 +4837,7 @@ diff-add     = "#1A721E"  # = success
 diff-remove  = "#865257"  # = error
 diff-change  = "#493500"  # = warning
 
-[themes.steelbore-blackpinkpanther-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blackpinkpanther-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#301423"
 color1   = "#865257"  # = error
 color2   = "#1A721E"  # = success
@@ -4862,7 +4862,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-blackpinkpanther-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-blackpinkpanther-light (v2.21)
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-blackpinkpanther-light (v2.21)
 background   = "#FDEAF2"
 surface      = "#FDFBFC"
 surface-alt  = "#EED9E2"
@@ -4911,7 +4911,7 @@ diff-add     = "#0E5A40"  # = success
 diff-remove  = "#5D0012"  # = error
 diff-change  = "#674B05"  # = warning
 
-[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-blackpinkpanther-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#301423"
 color1   = "#5D0012"  # = error
 color2   = "#0E5A40"  # = success
@@ -5022,7 +5022,7 @@ diff-add     = "#044700"  # = success
 diff-remove  = "#BC2A35"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-green-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-green-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#023608"
 color1   = "#BC2A35"
 color2   = "#044700"
@@ -5097,7 +5097,7 @@ diff-add     = "#50541A"  # = success
 diff-remove  = "#A40521"  # = error
 diff-change  = "#694C07"  # = warning
 
-[themes.steelbore-green-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-green-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#023608"
 color1   = "#A40521"
 color2   = "#50541A"
@@ -5121,7 +5121,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-green-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-green-light (v2.21)
+[themes.steelbore-green-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-green-light (v2.21)
 background   = "#E9F3EB"
 surface      = "#F8FDF9"
 surface-alt  = "#D7E3D9"
@@ -5170,7 +5170,7 @@ diff-add     = "#114000"  # = success
 diff-remove  = "#BE0C55"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-green-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-green-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#023608"
 color1   = "#BE0C55"  # = error
 color2   = "#114000"  # = success
@@ -5195,7 +5195,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-green-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-green-light (v2.21)
+[themes.steelbore-green-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-green-light (v2.21)
 background   = "#E9F3EB"
 surface      = "#F8FDF9"
 surface-alt  = "#D7E3D9"
@@ -5244,7 +5244,7 @@ diff-add     = "#2D2D00"  # = success
 diff-remove  = "#912361"  # = error
 diff-change  = "#674D05"  # = warning
 
-[themes.steelbore-green-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-green-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#023608"
 color1   = "#912361"  # = error
 color2   = "#2D2D00"  # = success
@@ -5354,7 +5354,7 @@ diff-add     = "#384700"  # = success
 diff-remove  = "#BC2A35"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-greenalt-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-greenalt-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#102515"
 color1   = "#BC2A35"
 color2   = "#384700"
@@ -5427,7 +5427,7 @@ diff-add     = "#174F48"  # = success
 diff-remove  = "#A40521"  # = error
 diff-change  = "#694C07"  # = warning
 
-[themes.steelbore-greenalt-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-greenalt-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#102515"
 color1   = "#A40521"
 color2   = "#174F48"
@@ -5451,7 +5451,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-greenalt-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-greenalt-light (v2.21)
+[themes.steelbore-greenalt-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-greenalt-light (v2.21)
 background   = "#E9F3EB"
 surface      = "#F8FDF9"
 surface-alt  = "#D7E3D9"
@@ -5500,7 +5500,7 @@ diff-add     = "#333F00"  # = success
 diff-remove  = "#AF3074"  # = error
 diff-change  = "#805D03"  # = warning
 
-[themes.steelbore-greenalt-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-greenalt-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#102515"
 color1   = "#AF3074"  # = error
 color2   = "#333F00"  # = success
@@ -5525,7 +5525,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-greenalt-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-greenalt-light (v2.21)
+[themes.steelbore-greenalt-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-greenalt-light (v2.21)
 background   = "#E9F3EB"
 surface      = "#F8FDF9"
 surface-alt  = "#D7E3D9"
@@ -5574,7 +5574,7 @@ diff-add     = "#125756"  # = success
 diff-remove  = "#4C0B2A"  # = error
 diff-change  = "#5F500C"  # = warning
 
-[themes.steelbore-greenalt-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-greenalt-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#102515"
 color1   = "#4C0B2A"  # = error
 color2   = "#125756"  # = success
@@ -5675,7 +5675,7 @@ diff-add     = "#0C714E"  # = success
 diff-remove  = "#782214"  # = error
 diff-change  = "#815D02"  # = warning
 
-[themes.steelbore-umbra-cvd-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-umbra-cvd-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1A1F2B"
 color1   = "#782214"
 color2   = "#0C714E"
@@ -5749,7 +5749,7 @@ diff-add     = "#003A20"  # = success
 diff-remove  = "#893145"  # = error
 diff-change  = "#654D0A"  # = warning
 
-[themes.steelbore-umbra-cvd-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-umbra-cvd-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#1A1F2B"
 color1   = "#893145"
 color2   = "#003A20"
@@ -5856,7 +5856,7 @@ diff-add     = "#006C2F"  # = success
 diff-remove  = "#BE010C"  # = error
 diff-change  = "#974603"  # = warning
 
-[themes.steelbore-hanzosteel-light.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-hanzosteel-light.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#101010"
 color1   = "#BE010C"
 color2   = "#006C2F"
@@ -5929,7 +5929,7 @@ diff-add     = "#004E20"  # = success
 diff-remove  = "#8A0207"  # = error
 diff-change  = "#6E3101"  # = warning
 
-[themes.steelbore-hanzosteel-light-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-hanzosteel-light-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#101010"
 color1   = "#8A0207"
 color2   = "#004E20"
@@ -5953,7 +5953,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-hanzosteel-light-cvd]  # §11.1.1 — colour-vision-deficiency sibling of steelbore-hanzosteel-light (v2.21)
+[themes.steelbore-hanzosteel-light-cvd]  # §11.1.1 — color-vision-deficiency sibling of steelbore-hanzosteel-light (v2.21)
 background   = "#FFF131"
 surface      = "#FFFAAA"
 surface-alt  = "#F2DA07"
@@ -6002,7 +6002,7 @@ diff-add     = "#14461E"  # = success
 diff-remove  = "#96404C"  # = error
 diff-change  = "#725C03"  # = warning
 
-[themes.steelbore-hanzosteel-light-cvd.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-hanzosteel-light-cvd.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#101010"
 color1   = "#96404C"  # = error
 color2   = "#14461E"  # = success
@@ -6027,7 +6027,7 @@ surface-tokens-as-text  = "forbidden"
 surface-boundary-border = "structure"
 high-contrast-direction = "darken"  # light canvas — variants darken foregrounds
 
-[themes.steelbore-hanzosteel-light-cvd-high-contrast]  # §11.1.1 — high-contrast colour-vision-deficiency sibling of steelbore-hanzosteel-light (v2.21)
+[themes.steelbore-hanzosteel-light-cvd-high-contrast]  # §11.1.1 — high-contrast color-vision-deficiency sibling of steelbore-hanzosteel-light (v2.21)
 background   = "#FFF131"
 surface      = "#FFFAAA"
 surface-alt  = "#F2DA07"
@@ -6076,7 +6076,7 @@ diff-add     = "#02362F"  # = success
 diff-remove  = "#8C0B8E"  # = error
 diff-change  = "#4B3D1B"  # = warning
 
-[themes.steelbore-hanzosteel-light-cvd-high-contrast.ansi]  # 16-colour terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
+[themes.steelbore-hanzosteel-light-cvd-high-contrast.ansi]  # 16-color terminal set; 1/2/3 alias error/success/warning, 4 is a blue; 7/15 are the light fills
 color0   = "#101010"
 color1   = "#8C0B8E"  # = error
 color2   = "#02362F"  # = success

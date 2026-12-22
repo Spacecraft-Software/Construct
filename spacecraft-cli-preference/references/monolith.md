@@ -21,7 +21,7 @@ Saves a complete web page as a single self-contained HTML file (CSS/JS/images/fo
 
 ## Examples
 1. Archive a page: `monolith https://example.com/article -o article.html`
-2. Sanitised (no scripts, no network): `monolith -F -j https://example.com/page -o safe.html`
+2. Sanitized (no scripts, no network): `monolith -F -j https://example.com/page -o safe.html`
 3. Text-only: `monolith -i -j -v -a https://example.com -o text.html`
 
 ## Gotchas

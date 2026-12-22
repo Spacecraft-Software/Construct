@@ -19,7 +19,7 @@
 //! classified before the first byte is written (all-or-nothing). The command
 //! never runs git in the consumer repository — it prints the `git add` /
 //! `git commit` step instead. Its only git call is the read-only
-//! `git ls-files -s -z` on the source catalogue that the shared bundle
+//! `git ls-files -s -z` on the source catalog that the shared bundle
 //! pipeline uses for host-independent file modes.
 
 use std::fs;
@@ -30,7 +30,7 @@ use serde_json::{json, Value};
 use crate::bundle::sink::{WriteError, Written};
 use crate::bundle::tree::{self, DirState};
 use crate::bundle::{self, frontmatter, palette, Members};
-use crate::catalogue;
+use crate::catalog;
 use crate::cli::VendorArgs;
 use crate::commands::build::{build_error, note_diagnostic};
 use crate::commands::shell_quote;
@@ -100,8 +100,8 @@ pub(crate) fn run(ctx: &Context, args: &VendorArgs) -> Result<CommandOutput, App
     let into = resolve_into(ctx, args.into.as_deref(), &names)?;
     let rerun = rerun_command(&names, &into, args.source.as_deref());
 
-    let all = catalogue::root_skills(&source);
-    let picked = catalogue::select(&all, &names).map_err(|unknown| {
+    let all = catalog::root_skills(&source);
+    let picked = catalog::select(&all, &names).map_err(|unknown| {
         AppError::not_found(
             ctx,
             format!("unknown skill(s): {}", unknown.join(", ")),
@@ -196,7 +196,7 @@ pub(crate) fn run(ctx: &Context, args: &VendorArgs) -> Result<CommandOutput, App
 
 /// Validate and deduplicate the requested names before any path is built from
 /// them. A name that is not a valid Agent Skills id (`../x`, `a/b`, `.hidden`)
-/// can never name a catalogue skill, and must never reach a `join`.
+/// can never name a catalog skill, and must never reach a `join`.
 fn requested_names(ctx: &Context, requested: &[String]) -> Result<Vec<String>, AppError> {
     let invalid: Vec<&String> = requested
         .iter()

@@ -20,7 +20,7 @@ the Guile Reference Manual, the relevant SRFIs, and R6RS/R7RS conventions.
   about C. The *spirit* of §5.4 carries over: English, descriptive, not terse; predicates end
   in `?`, mutators in `!`.
 - Organize code into `define-module` modules with a package-named namespace, e.g.
-  `(define-module (gnu pkg core))`. This is Guile's analogue of GNU's library name-prefix rule.
+  `(define-module (gnu pkg core))`. This is Guile's analog of GNU's library name-prefix rule.
 
 ## Robustness, realized in Guile
 

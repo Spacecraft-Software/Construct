@@ -16,7 +16,7 @@ Claude / Gemini / Codex format used at the repository root:
   `<skill-name>/` directory at the root of the bundle.
 
 The on-disk source layout inside this repo is the same as the rest of the
-catalogue (`grok-skills/<skill-name>/SKILL.md` …); only the bundle packaging
+catalog (`grok-skills/<skill-name>/SKILL.md` …); only the bundle packaging
 differs.
 
 <!-- §1 — Audience -->
@@ -25,7 +25,7 @@ differs.
 - **Grok agents** loading skills from `~/.grok/skills/`.
 - **Humans** reviewing or extending Spacecraft Software's Grok-targeted skills.
 
-<!-- §2 — Skill catalogue: keep alphabetical, one line per skill -->
+<!-- §2 — Skill catalog: keep alphabetical, one line per skill -->
 ## Skills in this section
 
 | Skill | Purpose |

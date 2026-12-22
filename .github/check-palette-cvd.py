@@ -6,7 +6,7 @@
 Why this exists
 ---------------
 Standard §11 states its contrast ratios as measured facts, and from v2.18
-§11.1.1 states colour-vision-deficiency (CVD) safety the same way: the
+§11.1.1 states color-vision-deficiency (CVD) safety the same way: the
 `-cvd` siblings keep every gated pair of role tokens at least a recorded
 CIEDE2000 distance apart under simulated CVD, and keep their text legible
 both before and after simulation. Neither claim had a gate. A hex edited in
@@ -101,13 +101,13 @@ Rgb = tuple[int, int, int]
 
 
 # ---------------------------------------------------------------------------
-# Colour math — kept arithmetically identical to tools/steelbore-cvd/src/color.rs
+# Color math — kept arithmetically identical to tools/steelbore-cvd/src/color.rs
 # ---------------------------------------------------------------------------
 
 def parse_hex(value: str) -> Rgb:
     h = value.strip().lstrip("#")
     if len(h) != 6:
-        raise ValueError(f"not a #RRGGBB colour: {value!r}")
+        raise ValueError(f"not a #RRGGBB color: {value!r}")
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
 
@@ -462,7 +462,7 @@ def render_wezterm(slug: str, theme: dict) -> str:
 
 def check_wezterm(root: pathlib.Path, data: dict, write: bool) -> list[str]:
     problems: list[str] = []
-    # Every gated theme, then (v2.21) every other theme that binds a 16-colour
+    # Every gated theme, then (v2.21) every other theme that binds a 16-color
     # `ansi` table — the light palettes ship terminal schemes too.
     slugs = gated_slugs(data)
     slugs += [s for s, t in data["themes"].items()

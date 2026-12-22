@@ -425,7 +425,7 @@ struct LogMonitorView: View {
         List(logs, id: \.self) { log in
             Text(log)
         }
-        // Runs when view appears, automatically cancelled when view disappears
+        // Runs when view appears, automatically canceled when view disappears
         .task {
             await fetchLogs()
         }

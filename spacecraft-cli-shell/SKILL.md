@@ -19,7 +19,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Check shell syntax against the shell that will run it: POSIX first, then Nu, Ion, PowerShell, ash"
 ---
 

@@ -1,11 +1,11 @@
 ---
 name: spacecraft-elixir-guidelines
-description: Use for writing fault-tolerant highly-concurrent Elixir/OTP code following Spacecraft Software standards. Triggers on any request involving Elixir, `.ex`/`.exs` files, mix projects, GenServer, Supervisor and supervision trees (max_restarts/max_seconds), Task, Task.async_stream/3, Task.Supervisor.start_child/2, `with` expressions, String.to_existing_atom/1, message passing, ExUnit testing, "let it crash" resilience, or BEAM concurrency. Trigger even when implicit, e.g. "supervise this worker", "parallelise this pipeline in Elixir", or "make this GenServer crash-safe". Do NOT trigger for Erlang (use `spacecraft-erlang-guidelines` — gen_server and gen_statem are different APIs) or Gleam (use `spacecraft-gleam-guidelines` — its typed OTP actors and supervisors differ sharply); generic BEAM advice gets all three wrong. By Mohamed Hammad and Spacecraft Software.
+description: Use for writing fault-tolerant highly-concurrent Elixir/OTP code following Spacecraft Software standards. Triggers on any request involving Elixir, `.ex`/`.exs` files, mix projects, GenServer, Supervisor and supervision trees (max_restarts/max_seconds), Task, Task.async_stream/3, Task.Supervisor.start_child/2, `with` expressions, String.to_existing_atom/1, message passing, ExUnit testing, "let it crash" resilience, or BEAM concurrency. Trigger even when implicit, e.g. "supervise this worker", "parallelize this pipeline in Elixir", or "make this GenServer crash-safe". Do NOT trigger for Erlang (use `spacecraft-erlang-guidelines` — gen_server and gen_statem are different APIs) or Gleam (use `spacecraft-gleam-guidelines` — its typed OTP actors and supervisors differ sharply); generic BEAM advice gets all three wrong. By Mohamed Hammad and Spacecraft Software.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Fault-tolerant, concurrent Elixir/OTP"
 ---
 
@@ -23,7 +23,7 @@ metadata:
 - **Immutable, functional core.** Data is immutable; transform with pure functions and pattern matching. Push side effects to the process boundary (the "functional core, imperative shell").
 - **Share nothing; pass messages.** State lives inside a process and changes only by message. No locks, because nothing is shared.
 - **Measure, don't guess.** Instrument with `:telemetry`, benchmark with `benchee`, observe with `:observer` / `:recon` before claiming "fast".
-- **Document the OTP contract.** State the supervision strategy, restart semantics, message protocol, and back-pressure behaviour of every process explicitly.
+- **Document the OTP contract.** State the supervision strategy, restart semantics, message protocol, and back-pressure behavior of every process explicitly.
 
 ## Mandatory Abstraction Choice
 Always match the OTP primitive to the workload — and **prefer a plain module of pure functions when no state or isolation is needed** (do not wrap pure logic in a process):

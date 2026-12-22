@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! The `--format explore` TUI: an interactive, Steelbore-themed browser of the
-//! skill catalogue and the agent registry, built on ratatui + crossterm. It
+//! skill catalog and the agent registry, built on ratatui + crossterm. It
 //! never runs for agents/CI/non-TTY (the [`crate::output::mode`] cascade guards
 //! that). On exit it returns a [`TuiAction`] the caller executes after the
 //! terminal is restored, so installs/syncs print their result normally.
@@ -310,7 +310,7 @@ fn event_loop(terminal: &mut DefaultTerminal, app: &mut App) -> std::io::Result<
     }
 }
 
-/// Decode legacy key bytes; anything not recognised is skipped.
+/// Decode legacy key bytes; anything not recognized is skipped.
 fn legacy_keys(bytes: &[u8]) -> Vec<KeyCode> {
     let mut keys = Vec::new();
     let mut i = 0;

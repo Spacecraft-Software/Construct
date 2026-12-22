@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! `construct skill ship` — the edit→branch→commit→PR loop for the Construct
-//! catalogue.
+//! catalog.
 //!
 //! It detects local skill edits in the construct clone, **enforces** the
 //! `.zip`/`.skill` bundling discipline (refusing to commit a skill-dir change
@@ -32,7 +32,7 @@ use std::process::Command as Proc;
 
 use serde_json::{json, Value};
 
-use crate::catalogue;
+use crate::catalog;
 use crate::cli::ShipArgs;
 use crate::context::Context;
 use crate::gate;
@@ -40,7 +40,7 @@ use crate::output::error::{AppError, ErrorCode};
 use crate::output::progress;
 use crate::output::{CommandOutput, HumanRender};
 
-/// Default catalogue clone to ship from.
+/// Default catalog clone to ship from.
 pub(crate) const DEFAULT_REPO: &str = "/spacecraft-software/construct";
 /// The remote a ship is allowed to push to (substring check). Standard §6.4:
 /// publication targets are limited to namespaces Spacecraft Software controls.
@@ -141,7 +141,7 @@ pub(crate) fn run(ctx: &Context, args: &ShipArgs) -> Result<CommandOutput, AppEr
     }
 
     // Build the explicit stage list: shipped skills' files + their bundles +
-    // catalogue-level root files (README.md, flake.lock). Never `git add -A`.
+    // catalog-level root files (README.md, flake.lock). Never `git add -A`.
     let mut stage: Vec<String> = Vec::new();
     for skill in &shipped {
         if let Some(paths) = changes.skills.get(skill) {
@@ -344,7 +344,7 @@ fn validate_repo(ctx: &Context, repo: &Path) -> Result<(), AppError> {
 
 /// Top-level directories that are root skills (contain `SKILL.md`).
 fn scan_skill_dirs(repo: &Path) -> BTreeSet<String> {
-    catalogue::root_skills(repo)
+    catalog::root_skills(repo)
         .into_iter()
         .map(|s| s.name)
         .collect()
@@ -561,7 +561,7 @@ fn resolve_branch(
 /// run adds a commit to the branch the PR is already tracking.
 fn generated_branch(shipped: &[String]) -> String {
     let slug = match shipped {
-        [] => "catalogue".to_owned(),
+        [] => "catalog".to_owned(),
         [only] => slugify(only),
         [first, rest @ ..] => format!("{}-plus-{}", slugify(first), rest.len()),
     };
@@ -582,7 +582,7 @@ fn slugify(name: &str) -> String {
         .collect();
     let trimmed = cleaned.trim_matches('-').to_owned();
     if trimmed.is_empty() {
-        "catalogue".to_owned()
+        "catalog".to_owned()
     } else {
         trimmed
     }
@@ -702,7 +702,7 @@ fn pr_body(shipped: &[String]) -> String {
         String::new(),
     ];
     if shipped.is_empty() {
-        lines.push("Ships pending catalogue commits.".to_owned());
+        lines.push("Ships pending catalog commits.".to_owned());
     } else {
         lines.push("Skills shipped:".to_owned());
         lines.push(String::new());

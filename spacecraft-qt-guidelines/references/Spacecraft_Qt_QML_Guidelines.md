@@ -66,7 +66,7 @@ ApplicationWindow {
 
 ## 2. QML ↔ C++ Ownership: The Double-Ownership Crash
 
-This is the QML-specific memory bug, and it has no analogue in the Widgets rules. The QML engine's JavaScript garbage collector and Qt's `QObject` parent tree are two independent owners. Qt decides between them by a rule that is easy to trip:
+This is the QML-specific memory bug, and it has no analog in the Widgets rules. The QML engine's JavaScript garbage collector and Qt's `QObject` parent tree are two independent owners. Qt decides between them by a rule that is easy to trip:
 
 | How the object reached QML | Owner |
 | :--- | :--- |
@@ -175,7 +175,7 @@ Connections {
 }
 ```
 
-Custom-drawn `Canvas` items must expose their contents as accessible children or a textual summary — a painted chart with no `Accessible` declaration is invisible to a screen reader, exactly as a `GtkDrawingArea` or a custom-painted `QWidget` would be (§18.3). Honour system reduced-motion independently of the §18.1 toggle before enabling any `Animation`.
+Custom-drawn `Canvas` items must expose their contents as accessible children or a textual summary — a painted chart with no `Accessible` declaration is invisible to a screen reader, exactly as a `GtkDrawingArea` or a custom-painted `QWidget` would be (§18.3). Honor system reduced-motion independently of the §18.1 toggle before enabling any `Animation`.
 
 **Known Qt 6.11 diagnostic — not your bug.** Rebuilding dynamic scene nodes (a `Repeater`
 or a model-driven `ListView` whose delegates are recreated) makes Qt 6.11 emit repeated
@@ -291,7 +291,7 @@ TestCase {
 | **Deep delegates without `reuseItems`** | Scrolling stutters on long lists | `reuseItems: true`; flatten the delegate. |
 | **Icon-only `Button`** | Screen reader announces "button" | Set `Accessible.role` and `Accessible.name`. |
 | **Custom `Canvas` control** | Invisible to assistive technology | Declare accessible children or a textual summary (§18.3). |
-| **Stale-accessible-path warnings (Qt 6.11)** | Repeated diagnostics while delegates are rebuilt | Known Qt behaviour with dynamic scene nodes; verify the tree with Orca (§18.4) rather than silencing the log. |
+| **Stale-accessible-path warnings (Qt 6.11)** | Repeated diagnostics while delegates are rebuilt | Known Qt behavior with dynamic scene nodes; verify the tree with Orca (§18.4) rather than silencing the log. |
 | **Hex literals in QML** | §11.1 violation; theme cannot be swapped | Reference the generated `Theme` singleton. |
 | **`qmllint` warnings ignored** | Type errors surface at run time, in front of a user | Make `all_qmllint` a failing CI gate. |
 
@@ -306,7 +306,7 @@ Before merging QML, verify:
 4. Delegates use `required property`, are shallow, and set `reuseItems: true` on long lists.
 5. Every interactive element declares `Accessible.role` and `Accessible.name`; decoration sets `Accessible.ignored`.
 6. Custom-drawn items publish accessible children or a textual summary (§18.3).
-7. State changes are announced, not merely repainted; reduced motion is honoured independently of the §18.1 toggle.
+7. State changes are announced, not merely repainted; reduced motion is honored independently of the §18.1 toggle.
 8. All colors come from the generated `Theme` singleton; no hex literal appears in QML (§11.1).
 9. Status is never color-only — it carries `[OK]` / `[WARN]` / `[ERROR]` / `[INFO]` text (§11.0.2).
 10. `all_qmllint` and `qmlformat --verify` pass; any lint suppression is narrow and justified in a comment.

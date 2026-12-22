@@ -18,7 +18,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Modern terminal protocols (kitty keyboard and graphics, OSC 52/9;4/22) with safe detection"
 ---
 
@@ -213,7 +213,7 @@ environment.
 - [ ] WezTerm (the reference terminal, [`references/wezterm.md`](references/wezterm.md))
       is tested both with and without `enable_kitty_keyboard = true`.
 - [ ] `--term-protocols=-all` turns every protocol off, `SPACECRAFT_TERM_PROTOCOLS`
-      is honoured, and the flag beats the variable.
+      is honored, and the flag beats the variable.
 - [ ] Accessible mode shows image descriptions and text progress, with no
       animation.
 

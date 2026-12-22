@@ -15,8 +15,8 @@ confirmed, except the last two, which work everywhere.
 | 1 | Kitty graphics | `a=q` query reply (`detection.md`) | kitty, Ghostty, WezTerm, Konsole (partial) |
 | 2 | Sixel | `4` in the DA1 reply | foot, WezTerm, xterm (VT340 mode), mlterm, Konsole, Windows Terminal, contour |
 | 3 | iTerm2 inline images (`OSC 1337 ; File=`) | Identity: `TERM_PROGRAM=iTerm.app` or `WezTerm` (no query in common use) | iTerm2, WezTerm |
-| 4 | Unicode half-blocks (`▀` with fg/bg colours) | Truecolor or 256-colour output | Any colour terminal |
-| 5 | Alt text | Always | Non-colour, `NO_COLOR`, accessible mode |
+| 4 | Unicode half-blocks (`▀` with fg/bg colors) | Truecolor or 256-color output | Any color terminal |
+| 5 | Alt text | Always | Non-color, `NO_COLOR`, accessible mode |
 
 In accessible mode, rung 5 text is printed *before* the image on every rung
 (SKILL.md §4). `ratatui-image` implements rungs 1 to 4 with probing; use it
@@ -44,7 +44,7 @@ Kitty graphics works in tmux only with `allow-passthrough on`, every
 sequence wrapped as `ESC P tmux; <sequence with each ESC doubled> ESC \`, and
 **Unicode placeholders**: create a virtual placement with `U=1`, then print
 the placeholder character `U+10EEEE` with row/column diacritics and the image
-id in the foreground colour. Without placeholders the image does not scroll
+id in the foreground color. Without placeholders the image does not scroll
 or move with its pane. If the program does not implement placeholders, use
 rung 4 in tmux.
 
@@ -62,7 +62,7 @@ Rules:
 2. The portable path is app-driven: re-place frames on a timer by replacing
    the image data under the same id (kitty, Ghostty) or redrawing sixel or
    half-block frames. Use native `a=f` only where `KITTY_WINDOW_ID` or
-   XTVERSION says kitty, as an optimisation.
+   XTVERSION says kitty, as an optimization.
 3. No animation in accessible mode, under reduced motion, or in agent mode;
    show the first frame and its alt text instead.
 4. Cap frame rate (≤ 15 fps for app-driven frames over SSH) and stop when the
@@ -70,8 +70,8 @@ Rules:
 
 ## Sixel and iTerm2 notes
 
-- Sixel is palette-based; quantise to 256 colours or fewer and expect banding.
-  Ask for colour registers with `CSI ? 1 ; 1 S` (XTSMGRAPHICS) where needed.
+- Sixel is palette-based; quantize to 256 colors or fewer and expect banding.
+  Ask for color registers with `CSI ? 1 ; 1 S` (XTSMGRAPHICS) where needed.
 - Sixel images are cleared by overwriting the cells, not by an id.
 - iTerm2: `OSC 1337 ; File=inline=1;size=<bytes>;width=<n>;height=<n>;preserveAspectRatio=1 : <base64> ST`.
   For large images, and always inside tmux, use the multipart form that

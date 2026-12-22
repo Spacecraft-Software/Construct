@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Idiomatic, functional, concurrent Chez Scheme"
 ---
 
@@ -37,7 +37,7 @@ Assume R6RS libraries are the unit of code and **Akku** is the package manager.
    two functions in a trenchcoat — split them. Chez's persistent-friendly values and precise
    GC make this cheap.
 2. **`optimize-level 2` is the law; `optimize-level 3` is Chez's `unsafe`.** At level 3 the
-   compiler omits type and bounds checks and a wrong assumption is undefined behaviour —
+   compiler omits type and bounds checks and a wrong assumption is undefined behavior —
    memory corruption, not an exception. Treat level 3 exactly like Rust `unsafe`: never the
    global default, opt-in per-module, justified, reviewed, confined, and recorded in the
    Standard §3.1 memory-safety exemption. Reach speed with safe code, type hints, and

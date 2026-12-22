@@ -3,7 +3,7 @@
 **Replaces:** `ps` | **Language:** 🦀 Rust | **Install:** via `spacecraft-missing-pkg` (upstream crate: `procs`)
 
 ## Purpose
-Modern `ps` with colour, tree view, additional columns (TCP/UDP ports, Docker, read/write throughput), and keyword filtering.
+Modern `ps` with color, tree view, additional columns (TCP/UDP ports, Docker, read/write throughput), and keyword filtering.
 
 ## Key flags
 | Flag | Meaning |
@@ -14,7 +14,7 @@ Modern `ps` with colour, tree view, additional columns (TCP/UDP ports, Docker, r
 | `--watch N` / `-W N` | Refresh every N seconds (like `top`) |
 | `--watch-interval N` | Seconds between refreshes |
 | `--insert COL` | Add column (e.g. `tcp`, `udp`, `docker`) |
-| `--color always` | Force colour when piping |
+| `--color always` | Force color when piping |
 | `--thread` / `-T` | Show threads |
 | `--pager disable` | Don't paginate |
 

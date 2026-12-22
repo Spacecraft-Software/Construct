@@ -17,7 +17,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Author, build and convert GNU Texinfo manuals in house style"
 ---
 
@@ -108,7 +108,7 @@ Standard; the full rationale and copy-paste templates are in
   Spacecraft theme via `assets/spacecraft.css` (Void Navy background,
   Share Tech Mono headings, Inconsolata body, palette links/code). **PDF** is
   produced through TeX; apply A4 (`@afourpaper`, per house ISO-A4 geometry) and
-  the documented font/colour caveats in `references/building.md`.
+  the documented font/color caveats in `references/building.md`.
 
 - **No `.md` companion required.** The GFM-companion rule that binds ODF/MS-Office
   deliverables does **not** apply here: the `.texi` *is* the reviewable plain-text
@@ -126,7 +126,7 @@ bottom:
 2. **Header block** between `@c %**start of header` / `@c %**end of header`:
    `@setfilename project.info`, `@documentencoding UTF-8`,
    `@documentlanguage en`, `@settitle Project Manual <version>`.
-3. **`@copying` … `@end copying`** — the permission/licence text (CC-BY-SA-4.0).
+3. **`@copying` … `@end copying`** — the permission/license text (CC-BY-SA-4.0).
 4. **`@dircategory` + `@direntry`** — the Info directory entry.
 5. **`@titlepage`** — `@title`, `@subtitle`, `@author`, then `@vskip 0pt plus
    1filll` + `@insertcopying`.
@@ -170,7 +170,7 @@ preference).
 
 - [ ] Inline SPDX `@c` header present with **both** tags and the full address.
 - [ ] `@copying` block present, `@insertcopying` used on the title page **and** in
-      the Top node; licence text matches the SPDX tag (CC-BY-SA-4.0 or GFDL).
+      the Top node; license text matches the SPDX tag (CC-BY-SA-4.0 or GFDL).
 - [ ] `@documentencoding UTF-8` and `@documentlanguage` declared.
 - [ ] Dates are ISO 8601; no `@today{}`.
 - [ ] Every `@node` has a matching sectioning command; menus mirror the node tree.

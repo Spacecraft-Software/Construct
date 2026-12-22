@@ -6,7 +6,7 @@
 //! A dual-mode (human + agent-native) command-line tool for installing,
 //! discovering, syncing, and shipping agent *skills* across the ~70 AI coding
 //! agents Construct knows about. It is the first executable artifact in the
-//! Construct catalogue repository and conforms to the Spacecraft Software
+//! Construct catalog repository and conforms to the Spacecraft Software
 //! Dual-Mode Self-Documenting CLI Standard (v1.1.0).
 //!
 //! The binary is intentionally thin: argument parsing lives in [`cli`], the
@@ -24,7 +24,7 @@
 )]
 
 mod bundle;
-mod catalogue;
+mod catalog;
 mod cli;
 mod commands;
 mod context;

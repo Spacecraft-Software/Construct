@@ -149,9 +149,9 @@ fn handle_message(
   supervised worker so the mailbox never blocks.
 - For setup that must run inside the actor process (opening a socket,
   subscribing), use `actor.new_with_initialiser(timeout, fn(subject) { ... })`
-  and build the result with `actor.initialised(state)`, chaining
+  and build the result with `actor.initialized(state)`, chaining
   `actor.returning(subject)` so the actor's `Subject` reaches the parent —
-  `initialised` alone returns `Nil` data, which won't type-check against
+  `initialized` alone returns `Nil` data, which won't type-check against
   `actor.StartResult(Subject(Message))`. If you install a custom selector
   with `actor.selecting`, remember it *replaces* the default one, so re-add
   the actor's own subject.
@@ -253,7 +253,7 @@ build small ones per type and reuse them.
 
 Gleam has no loops; iteration is recursion — but reach for `gleam/list`
 (`map`, `filter`, `fold`, `try_fold`…) before writing recursion by hand. When
-you do recurse, only **tail** calls are optimised. The house pattern is a
+you do recurse, only **tail** calls are optimized. The house pattern is a
 public wrapper around a private tail-recursive helper with an accumulator:
 
 ```gleam
@@ -274,8 +274,8 @@ the JavaScript target. Lists are singly-linked: prepend `[x, ..rest]` is O(1),
 append and `list.length` are O(n) — build backwards then `list.reverse`. Build
 accumulated strings with `gleam/string_tree` (constant-time append) rather
 than repeated `<>` inside a loop — naive concatenation risks O(n²) copying,
-though the BEAM's binary-append optimisation often mitigates it, so benchmark
-hot paths before hand-optimising (Standard §3.2). Remember the arithmetic
+though the BEAM's binary-append optimization often mitigates it, so benchmark
+hot paths before hand-optimizing (Standard §3.2). Remember the arithmetic
 footguns: `Int` and
 `Float` have separate operators (`+` vs `+.`), and `/` on zero silently yields
 `0` — use `int.divide`/`float.divide` (→ `Result`) when the divisor may be zero.

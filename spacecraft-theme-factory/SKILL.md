@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Generate Spacecraft-compliant themes for editors and terminals"
 ---
 
@@ -15,7 +15,7 @@ metadata:
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
-> **Source of truth:** The Steelbore Standard — §11 (Colour Palettes) and §12
+> **Source of truth:** The Steelbore Standard — §11 (Color Palettes) and §12
 > (Typography), tracked as sections rather than pinned to a document version,
 > which would go stale on any unrelated release —
 > and the `spacecraft-brand-guidelines` skill. Themes may not introduce
@@ -165,7 +165,7 @@ Never use proprietary fonts. Outfit, Inter, Roboto, and similar non-OFL fonts ar
   accessible mode is a provider swap. See `spacecraft-gtk-guidelines`.
 - **Qt 6 desktop applications** — emit two coupled artifacts: a `steelbore.qss`
   stylesheet with the palette substituted into token placeholders, and a
-  `QPalette` builder mapping tokens onto Qt's colour roles (`Window` ←
+  `QPalette` builder mapping tokens onto Qt's color roles (`Window` ←
   `background`, `Base` ← `surface-alt`, `AlternateBase` ← `surface`,
   `WindowText`/`Text` ← `foreground`, `Highlight` ← `accent`, `Link` ←
   `structure`, `Mid` ← `border`). QML targets take a generated `Theme.qml`
@@ -190,7 +190,7 @@ Before shipping any generated theme:
   AA. (Scope the claim precisely — only that palette's measured matrix is
   covered; other token-on-token pairings mostly fail.)
 - No generated theme places palette-colored text on a palette-colored fill
-  without a measured ≥4.5:1 ratio for that specific pair. Honour each
+  without a measured ≥4.5:1 ratio for that specific pair. Honor each
   palette's restricted pairings: in Modern, no normal-size Mars Red or Pulse
   Violet text on Quantum Blue; in Blue, no normal-size Electric Blue text anywhere (3.91:1 — large text, icons, and non-text UI only).
 - Surface tokens are mapped only to background/fill keys — never to any text

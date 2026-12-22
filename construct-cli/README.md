@@ -4,11 +4,11 @@
 dual-mode (human + agent-native) CLI/TUI for installing, discovering, syncing,
 and shipping agent *skills* across the ~70 AI coding agents Construct knows
 about. It is the first executable in the [Construct](https://github.com/Spacecraft-Software/Construct)
-catalogue repository.
+catalog repository.
 
 It is modeled on [`vercel-labs/skills`](https://github.com/vercel-labs/skills)
 (an imperative installer driven by a broad agent registry) and adds a
-Construct-catalogue *ship-loop* (commit + push local skill edits, then refresh
+Construct-catalog *ship-loop* (commit + push local skill edits, then refresh
 the flake input that NixOS consumes).
 
 ## Status

@@ -17,7 +17,7 @@ The default is always ODF (see `odf-authoring.md`). This reference exists for th
 
 - No constraint forces it. Default to ODF.
 - The target is Google Docs specifically — Google's DOCX importer drops `w:background` more often than it preserves it (see §D); ODT is more reliable for Google Docs.
-- The deliverable is archival — ODF's ISO-standardised stability is preferable.
+- The deliverable is archival — ODF's ISO-standardized stability is preferable.
 
 Every MS Office deliverable still requires its GFM companion `.md` (see SKILL.md §2 and `markdown-companion.md`).
 
@@ -46,7 +46,7 @@ Verify by saving the file, closing Word, reopening in Print Layout — Void Navy
 
 ### §B.2 — `.xlsx` (Excel)
 
-XLSX has no native "sheet background colour" property the way HTML does. Two paths exist; use **path 1** for Spacecraft Software work:
+XLSX has no native "sheet background color" property the way HTML does. Two paths exist; use **path 1** for Spacecraft Software work:
 
 **Path 1 (preferred):** Apply `<fill>` to every used cell range via a named style. In `xl/styles.xml`:
 
@@ -66,12 +66,12 @@ XLSX has no native "sheet background colour" property the way HTML does. Two pat
 
 Then reference fill index `1` in your cell `<xf>` styles. Every used cell gets the Void Navy fill applied. This survives:
 - Print/export to PDF.
-- CSV round-trip (the colour is lost in CSV but the structural data is preserved; on re-import to Excel, you re-apply the Spacecraft Software template).
+- CSV round-trip (the color is lost in CSV but the structural data is preserved; on re-import to Excel, you re-apply the Spacecraft Software template).
 - Google Sheets import (Google Sheets reads `<fill patternType="solid">` correctly).
 
-**Path 2 (legacy, don't use):** Set a 1×1 PNG of Void Navy as the sheet background image via `<sheetView>` → `<picture>`. This is the only way to colour the area *outside* the used cell range, but it doesn't print, isn't displayed in print preview, and Google Sheets ignores it. Skip.
+**Path 2 (legacy, don't use):** Set a 1×1 PNG of Void Navy as the sheet background image via `<sheetView>` → `<picture>`. This is the only way to color the area *outside* the used cell range, but it doesn't print, isn't displayed in print preview, and Google Sheets ignores it. Skip.
 
-Also set the sheet tab colour to a Spacecraft Software accent (Plasma Orange  is the default choice) via `<sheetPr><tabColor rgb="FFFF5E00"/></sheetPr>` in each sheet's XML — cosmetic but matches the brand.
+Also set the sheet tab color to a Spacecraft Software accent (Plasma Orange  is the default choice) via `<sheetPr><tabColor rgb="FFFF5E00"/></sheetPr>` in each sheet's XML — cosmetic but matches the brand.
 
 ### §B.3 — `.pptx` (PowerPoint)
 

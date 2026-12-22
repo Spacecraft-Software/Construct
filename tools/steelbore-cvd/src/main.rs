@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! steelbore-cvd — validate (and search) colour-vision-deficiency-safe
+//! steelbore-cvd — validate (and search) color-vision-deficiency-safe
 //! Steelbore themes.
 //!
 //! Commands:
 //!   check   <themes.toml> [--json] [--min-de N]     gate every theme
 //!   search  <themes.toml> <theme> <tok,tok..> [--iters N] [--seed N] [--min-cr N] [--target ΔE]
-//!   wezterm <themes.toml> <theme>                   emit a WezTerm colour scheme
+//!   wezterm <themes.toml> <theme>                   emit a WezTerm color scheme
 //!   sim     <themes.toml>                           JSON: every token under every simulation
 //!   matrix  <themes.toml>                           WCAG contrast of every role on every background
 //!
@@ -341,10 +341,10 @@ impl XorShift {
 /// `max_dh` degrees of hue from its starting value (faithfulness leash).
 ///
 /// With `target > 0` the objective is `min(score, target) * 100` minus the
-/// summed CIEDE2000 drift of the free tokens from their starting colours:
+/// summed CIEDE2000 drift of the free tokens from their starting colors:
 /// separation past the target earns nothing, so the search settles on the
 /// candidate that reaches the gate with the smallest change to the palette's
-/// identity. `target <= 0` maximises the raw score, as before.
+/// identity. `target <= 0` maximizes the raw score, as before.
 #[allow(clippy::too_many_arguments)]
 fn cmd_search(
     themes: &mut [(String, Theme)],

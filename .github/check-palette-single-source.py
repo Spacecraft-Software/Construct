@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Keep colour values in exactly one place.
+"""Keep color values in exactly one place.
 
 Standard §11.4 already says it — "values are read, never retyped" — and names
 `steelbore-color-palette/assets/steelbore.toml` as the canonical machine-readable
@@ -11,7 +11,7 @@ of them a copy of a value the TOML already owned.
 
 Nothing had gone wrong yet: at the time of writing every restated value still
 matched. That is exactly the state worth locking in, because the failure mode is
-silent — a hex edited in the TOML and missed in a consumer ships a wrong colour
+silent — a hex edited in the TOML and missed in a consumer ships a wrong color
 with no error anywhere, and a contrast ratio quoted beside it becomes a false
 accessibility claim.
 
@@ -81,7 +81,7 @@ ALLOWED_PREFIXES = (
 # arrival quotes the canvas that version introduced, and that quotation is a
 # statement about what was true then. Editing it to name a token instead would
 # falsify the record — the entry would claim a wording the release never had.
-# Those values are also inert: nothing reads a changelog to resolve a colour, so
+# Those values are also inert: nothing reads a changelog to resolve a color, so
 # a stale one misleads no implementation. Live prose is what this gate is for.
 EXEMPT_BASENAMES = {"CHANGELOG.md"}
 
@@ -133,7 +133,7 @@ def main(argv):
                             f"steelbore-color-palette/assets/steelbore.toml")
 
     if problems:
-        print("Colour values found outside the single source:", file=sys.stderr)
+        print("Color values found outside the single source:", file=sys.stderr)
         for p in problems[:60]:
             print(f"  {p}", file=sys.stderr)
         if len(problems) > 60:
@@ -146,7 +146,7 @@ def main(argv):
             file=sys.stderr)
         return 1
 
-    print(f"palette single-source OK ({scanned} markdown files carry no colour values)")
+    print(f"palette single-source OK ({scanned} markdown files carry no color values)")
     return 0
 
 

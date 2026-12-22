@@ -200,7 +200,7 @@ alias ..  = 'cd ..'
 - `source FILE` works (same as POSIX `.`).
 - Config: `~/.config/ion/initrc`.
 - No `set -e`, `set -u`, `set -o pipefail` equivalents. Check exit statuses explicitly with `&&`/`||` or `if`.
-- Community is smaller than Nushell's; feature stabilisation is ongoing — pin versions in CI.
+- Community is smaller than Nushell's; feature stabilization is ongoing — pin versions in CI.
 - Shebang: `#!/usr/bin/env ion` for scripts.
 
 ## Quick translation targets

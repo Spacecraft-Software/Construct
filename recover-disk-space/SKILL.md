@@ -7,7 +7,7 @@ description: >
   only what the user picked. Uses Vacuum (the Spacecraft disk-recovery CLI)
   whenever it is installed, and covers Nix and NixOS cleanup that Vacuum
   leaves out: old system, user and Home Manager generations, stray GC roots,
-  store optimise and stale boot entries. Run it when the user calls
+  store optimize and stale boot entries. Run it when the user calls
   /recover-disk-space or asks to free disk space. If a command fails with "No
   space left on device" during other work, only mention in one line that
   /recover-disk-space can help; never start it unasked. Nothing is deleted,
@@ -18,7 +18,7 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Guided, approval-gated disk cleanup with Vacuum plus Nix and NixOS generations"
 ---
 
@@ -200,7 +200,7 @@ asked again, never assumed.
 
 - Deletes anything under `/nix/store` by hand. The store is changed only by
   Nix's own commands (`nix-collect-garbage`, `nix store gc`, `nix store
-  optimise`). `rm` there corrupts the store.
+  optimize`). `rm` there corrupts the store.
 - Deletes source code, version-control directories, or anything outside
   `$HOME`, the surveyed roots, and paths the user named.
 - Follows symlinks when deleting, or removes a GC root without naming its

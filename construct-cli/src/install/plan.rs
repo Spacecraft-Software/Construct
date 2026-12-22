@@ -11,10 +11,10 @@ use crate::context::Context;
 use crate::output::error::{AppError, ErrorCode};
 use crate::registry::{self, detect, Agent};
 
-/// Default catalogue source — the local Construct clone.
+/// Default catalog source — the local Construct clone.
 pub(crate) const DEFAULT_SOURCE: &str = "/spacecraft-software/construct";
 
-/// Top-level directories in a catalogue source that are never skills.
+/// Top-level directories in a catalog source that are never skills.
 pub(crate) const NON_SKILL_DIRS: &[&str] = &[
     "grok-skills",
     "Excluded",

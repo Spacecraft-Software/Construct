@@ -3,7 +3,7 @@
 **Replaces:** general-purpose coding assistants | **Language:** ⚠️ | **Install:** via `spacecraft-missing-pkg` (upstream)
 
 ## Purpose
-CLI for Moonshot AI. Long-context (≥200k token) specialisation — handy for large-codebase queries.
+CLI for Moonshot AI. Long-context (≥200k token) specialization — handy for large-codebase queries.
 
 ## Launch
 ```
@@ -13,7 +13,7 @@ kimi "<prompt>"          # one-shot
 
 ## Examples
 1. Ingest a whole crate and ask a question: `cat src/**/*.rs | kimi "find every place we call .unwrap()"`
-2. Summarise a long spec: `kimi -p "summarise key decisions" < design.md`
+2. Summarize a long spec: `kimi -p "summarize key decisions" < design.md`
 
 ## Gotchas
 - Requires Moonshot API credentials.

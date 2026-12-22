@@ -33,7 +33,7 @@ Universal LLM REPL + CLI. One tool for OpenAI, Claude, Gemini, local Ollama, lla
 1. Ask a one-off: `aichat "explain AV1 encoding tradeoffs"`
 2. Generate a shell command safely: `aichat -e "find all files larger than 100MB modified today"`
 3. Code-only output: `aichat -c "rust function that returns CPU count"`
-4. Multi-provider switching: `aichat -m ollama:llama3.1 "summarise this diff" -f patch.diff`
+4. Multi-provider switching: `aichat -m ollama:llama3.1 "summarize this diff" -f patch.diff`
 5. RAG over docs: build a collection with `aichat --rag spacecraft-docs build PATH`, then `aichat --rag spacecraft-docs "question"`.
 
 ## Gotchas

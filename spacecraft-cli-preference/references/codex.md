@@ -17,7 +17,7 @@ codex --resume          # resume session
 |------|---------|
 | `--model NAME` | Model override |
 | `--mcp-config FILE` | MCP servers |
-| `--approval-policy MODE` | Edit / exec approval behaviour |
+| `--approval-policy MODE` | Edit / exec approval behavior |
 | `--cwd PATH` | Working directory |
 | `-p` / `--print` | Non-interactive |
 

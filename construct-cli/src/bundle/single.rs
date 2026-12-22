@@ -30,7 +30,7 @@
 //!   root-relative (`` `references/x.md` ``) wherever it sits;
 //! - a link back to the skill's own `SKILL.md` (`../SKILL.md` from a
 //!   reference) points at the body's `<a id="ref-skill-md">` anchor;
-//! - a link to a sibling catalogue skill (`../<skill>/SKILL.md`,
+//! - a link to a sibling catalog skill (`../<skill>/SKILL.md`,
 //!   `../<skill>/`) becomes plain text naming it: the link text alone when it
 //!   already is the skill's name, otherwise `text (the `<skill>` skill)`;
 //! - every other relative link — a binary asset, an upstream path such as
@@ -363,7 +363,7 @@ impl Fence {
 enum Dest<'a> {
     /// An inlined member, or the body itself: link to its anchor.
     Anchor(&'a str),
-    /// A sibling skill in the catalogue: name it in plain text.
+    /// A sibling skill in the catalog: name it in plain text.
     Sibling(String),
     /// Nothing in the document: keep the link text, drop the link.
     Gone,
@@ -375,7 +375,7 @@ struct Rewriter<'a> {
     skill: &'a str,
     /// Inlined path → anchor id (`SKILL.md` maps to the body's anchor).
     anchors: &'a BTreeMap<String, String>,
-    /// Every root skill in the catalogue.
+    /// Every root skill in the catalog.
     siblings: &'a BTreeSet<String>,
     /// Fragments dropped from links retargeted at an anchor.
     dropped: usize,
@@ -406,7 +406,7 @@ impl<'a> Rewriter<'a> {
         }
     }
 
-    /// The catalogue skill `rel` names when it climbs exactly one level out
+    /// The catalog skill `rel` names when it climbs exactly one level out
     /// of the skill root: `../<skill>`, `../<skill>/`, or
     /// `../<skill>/SKILL.md` (from `references/`, one more `../`).
     fn sibling<'p>(&self, base: &str, rel: &'p str) -> Option<&'p str> {
@@ -630,7 +630,7 @@ fn inlined(members: &Members) -> Inlined<'_> {
 
 /// Render one skill. `projected` is the `SKILL.md` already projected to the
 /// header profile; `members` are the collected (and palette-vendored) files;
-/// `siblings` names every root skill in the catalogue, so a link to one can
+/// `siblings` names every root skill in the catalog, so a link to one can
 /// be told apart from any other link that leaves the skill.
 ///
 /// # Errors

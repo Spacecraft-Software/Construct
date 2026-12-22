@@ -20,7 +20,7 @@ description: >
   name: only the orchestrator's model family works) and "orchestrator on".
 compatibility: "Needs the user's machine (a shell there, or a remote-control or folder bridge to it) to drive backends. In a hosted sandbox only what is installed there is reachable; in a chat surface with no shell (claude.ai, ChatGPT, Gemini, Grok, Perplexity) it plans only or hands off. Check first per Where this runs."
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Plan and review while other models (Codex, Grok, Muse, Qwen, others) write the code"
 ---
 

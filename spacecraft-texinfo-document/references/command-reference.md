@@ -41,7 +41,7 @@ see the sibling references.
 
 | Command | Purpose |
 |---------|---------|
-| `@copying … @end copying` | Declare copying/licence permissions once. |
+| `@copying … @end copying` | Declare copying/license permissions once. |
 | `@insertcopying` | Insert the `@copying` text (use on title page + Top node). |
 | `@dircategory cat` / `@direntry … @end direntry` | Info directory menu entry. |
 | `@titlepage … @end titlepage` | Title-page block (printed output). |
@@ -114,7 +114,7 @@ Full args: `@xref{node, [entry], [node-title], [info-file], [manual]}`.
 
 | Command | Purpose |
 |---------|---------|
-| `@quotation [leader]` / `@smallquotation` | Indented quote (used for licence text). |
+| `@quotation [leader]` / `@smallquotation` | Indented quote (used for license text). |
 | `@indentedblock` / `@smallindentedblock` | Left-indent block. |
 | `@example [lang]` / `@smallexample` | Fixed-width, unfilled example (give language). |
 | `@verbatim … @end verbatim` | Output exactly as-is, no `@`-processing. |

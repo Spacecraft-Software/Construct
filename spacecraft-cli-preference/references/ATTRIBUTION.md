@@ -1,7 +1,7 @@
 # Attribution
 
 The reference files in this directory are original writing by the
-`spacecraft-cli-preference` skill authors. Command flags, default behaviour,
+`spacecraft-cli-preference` skill authors. Command flags, default behavior,
 and example patterns were cross-checked against the following upstream
 sources, in decreasing order of reliance:
 
@@ -13,7 +13,7 @@ sources, in decreasing order of reliance:
    form.
 
 2. **Each tool's official README and `--help` output** — for flags and
-   behaviour not covered by tldr.
+   behavior not covered by tldr.
 
 3. **Manual pages (`man`, `info`)** — for standards-track tools like
    `curl`, `ffmpeg`, `sudo`, `flatpak`, `nix`.
@@ -43,6 +43,6 @@ adguardvpn-cli.
 
 Reference file text: © 2026 Mohamed Hammad — GPL-3.0-or-later.
 
-Upstream tool names, flags, and behaviours are the property of their
+Upstream tool names, flags, and behaviors are the property of their
 respective authors and projects. Referring to them under fair-use /
 interoperability norms for documentation purposes.

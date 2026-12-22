@@ -160,7 +160,7 @@ end
 ```
 
 - `start_supervised!/1` ties process lifetime to the test, preventing leaks.
-- One behaviour per test; assert `expected == actual` (the formatter/Credo will
+- One behavior per test; assert `expected == actual` (the formatter/Credo will
   flag ordering); use `ExUnit.CaptureLog` for log assertions.
 - Property tests with `StreamData` for invariants:
   ```elixir

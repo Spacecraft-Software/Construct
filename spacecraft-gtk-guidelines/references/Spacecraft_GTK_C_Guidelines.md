@@ -372,6 +372,6 @@ Before merging C GTK code, verify:
 8. The §3.2 concurrency trade-off is documented where work was moved off the main loop.
 9. Every interactive widget has an accessible name and role; custom-drawn surfaces publish nodes (§18.3).
 10. Colors resolve through `steelbore` CSS tokens; no hex literal appears in C or CSS (§11.1).
-11. Applied and disabled compiler flags are both documented, with the §3.2.1 NixOS LTO caveat honoured.
+11. Applied and disabled compiler flags are both documented, with the §3.2.1 NixOS LTO caveat honored.
 12. Tests run with `G_DEBUG=fatal-warnings` and the sanitizers enabled, and pass.
 13. Everything in the `spacecraft-clang-guidelines` compliance gate also passes — it governs the C, this list governs the GObject layer.

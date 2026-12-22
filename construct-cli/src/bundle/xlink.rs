@@ -3,7 +3,7 @@
 
 //! Cross-skill links in an uploaded bundle.
 //!
-//! In the catalogue, skills sit side by side, so one links to another with a
+//! In the catalog, skills sit side by side, so one links to another with a
 //! relative path: `../spacecraft-steelbore-standard/SKILL.md`. A web upload
 //! carries one skill alone, where that path points at nothing. For every
 //! archive target, such a link is rewritten so the installed skill stays the
@@ -34,7 +34,7 @@ use crate::sources::skillmd;
 /// Where a sibling skill's source lives.
 pub(crate) const SOURCE_BASE: &str = "https://github.com/Spacecraft-Software/Construct";
 
-/// The catalogue skill `rel` names, resolved against `base` (the linking
+/// The catalog skill `rel` names, resolved against `base` (the linking
 /// file's directory inside the skill), when it climbs exactly one level out
 /// of the skill root: `../<skill>`, `../<skill>/`, or `../<skill>/SKILL.md`
 /// (from `references/`, one more `../`). The second value is true when the

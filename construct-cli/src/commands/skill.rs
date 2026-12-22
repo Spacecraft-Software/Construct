@@ -26,7 +26,7 @@ fn scope_of(global: bool) -> Scope {
     }
 }
 
-/// Resolve the source spec, defaulting to the local Construct catalogue.
+/// Resolve the source spec, defaulting to the local Construct catalog.
 fn source_spec(explicit: Option<&String>) -> String {
     explicit
         .cloned()
@@ -124,7 +124,7 @@ fn confirm_delete(ctx: &Context, count: usize) -> Result<(), AppError> {
     }
 }
 
-/// `construct skill find` — browse a source's catalogue (name + description).
+/// `construct skill find` — browse a source's catalog (name + description).
 pub(crate) fn find(ctx: &Context, args: &FindArgs) -> Result<CommandOutput, AppError> {
     let root = sources::resolve_source(ctx, &source_spec(args.source.as_ref()), false)?;
     let query = args.query.as_deref().map(str::to_lowercase);
