@@ -5,16 +5,15 @@ description: >
   license, organize, analyze, canceled, catalog, while (not whilst). This rule
   is ALWAYS on, for every model and agent, in everything you write or say in
   English: chat replies, questions, summaries, speech, documents, code
-  identifiers, comments, log and error messages, UI text, commit messages, pull
-  requests, issues, and reviews. Only an explicit user instruction lifts it; a
-  user who merely writes in British English has not lifted it. Leave text you
-  do not own unchanged: licenses and other legal texts, quotations, third-party
-  or vendored files, names of people, organizations, products and works, and
-  identifiers fixed by an existing API or file format. Load the full skill
-  before writing or reviewing a document, a pull request, or user-facing text;
-  when converting British spelling to American; when unsure of a word or an
-  exception; or when the user mentions American, British, US or UK English or
-  spelling.
+  identifiers, comments, log and error messages, UI text, commit messages,
+  pull requests, issues, and reviews. Only an explicit user instruction lifts
+  it; a user merely writing British English does not. Leave text you do not
+  own unchanged: licenses and other legal texts, quotations, third-party or
+  vendored files, proper names, and identifiers fixed by an existing API or
+  file format. Load the full skill before writing or reviewing a document, a
+  pull request, or user-facing text; when unsure of a word or an exception; or
+  when the user mentions American, British, US or UK English or spelling. Also
+  called use-american-spelling, no-british-spelling, or no-british-english.
 license: GPL-3.0-or-later
 compatibility: >-
   Any model and any agent that reads SKILL.md, local or cloud. Plain
