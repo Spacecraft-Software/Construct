@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Mohamed Hammad & Spacecraft Software
 # https://Construct.SpacecraftSoftware.org/
 {
-  description = "Spacecraft Software Construct — agent skill catalogue";
+  description = "Spacecraft Software Construct — agent skill catalog";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -50,7 +50,7 @@
       # `skill-package-link` on any file with `nlink !== 1`; the catch turns
       # that into status `unrecognized`, which is the "The copy here doesn't
       # match the official version" row in Settings → Update skills. Store
-      # files are hardlinked by store optimisation (ours sat at nlink 5–7), and
+      # files are hardlinked by store optimization (ours sat at nlink 5–7), and
       # they are mode 444 besides, so `classifyHomeSkillTopology` would mark
       # them `read-only` even if the byte check passed. No pin of the vendored
       # revision can clear it — the copies were byte-identical to the official
@@ -217,7 +217,7 @@
           };
         }
         // {
-          # First executable in the catalogue: the `construct` skills CLI.
+          # First executable in the catalog: the `construct` skills CLI.
           # Its source lives in construct-cli/ (excluded from skill detection
           # above). Built from the in-tree Cargo.lock for reproducibility.
           construct = pkgs.rustPlatform.buildRustPackage {
@@ -282,7 +282,7 @@
           ownLeafLink = ''"${builtins.storeDir}"/* | "${stateDir}/current"/*'';
 
           # THE per-skill link renderer, shared by every tree this module
-          # materialises. One implementation on purpose: the ~/.agents and
+          # materializes. One implementation on purpose: the ~/.agents and
           # ~/.grok trees differ only in their source and destination, and two
           # copies of a loop that decides what to clobber and what to prune is
           # how one of them quietly grows a different answer.
@@ -350,7 +350,7 @@
 
           # The agent directories populated when the consumer sets nothing.
           # Bare strings, which coerce to `mode = "dir-symlink"` — the
-          # historical behaviour — so an existing consumer sees no change.
+          # historical behavior — so an existing consumer sees no change.
           # Add more (`.copilot/skills`, `.cursor/skills`, …), and pick a mode
           # per agent, via `agentPaths`.
           defaultAgentPaths = [
@@ -364,10 +364,10 @@
           # A home-relative path with any trailing `/` removed. The slash is
           # not cosmetic: `[ -L "$target/" ]` is FALSE for a symlink (the
           # trailing slash makes the kernel resolve it first), so an
-          # un-normalised `.kiro/skills/` sitting on a hub link would not be
-          # recognised as a link at all, and per-skill would render THROUGH
+          # un-normalized `.kiro/skills/` sitting on a hub link would not be
+          # recognized as a link at all, and per-skill would render THROUGH
           # it — into the shared hub, the very leak the mode exists to stop.
-          normalisePath = p:
+          normalizePath = p:
             let m = builtins.match "(.*[^/])/+" p;
             in if m == null then p else builtins.head m;
 
@@ -379,7 +379,7 @@
               options = {
                 path = lib.mkOption {
                   type = lib.types.str;
-                  apply = normalisePath;
+                  apply = normalizePath;
                   description = ''
                     Home-relative path of the agent's skills directory,
                     e.g. `.claude/skills`. A trailing `/` is stripped; an
@@ -514,7 +514,7 @@
               and updates its own copies, and it refuses to touch a copy it
               cannot verify: its scanner throws `skill-package-link` on a file
               with `nlink != 1`, which every Nix-store file eventually is once
-              store optimisation hardlinks it, and reports the skill as
+              store optimization hardlinks it, and reports the skill as
               `Unrecognized` in Settings → Update skills. Matching the vendored
               bytes to the official revision does not help — a byte-identical
               copy is flagged just the same, and the store's 444 modes make the
@@ -815,7 +815,7 @@
             })
 
             (lib.mkIf cfg.enable {
-              # Every path is checked AFTER `normalisePath`, so `.kiro/skills`
+              # Every path is checked AFTER `normalizePath`, so `.kiro/skills`
               # and `.kiro/skills/` count as the same entry. An absolute path
               # would render as `"$HOME"/'/home/…'`; an empty one as `$HOME`
               # itself — and per-skill would then draw the whole hub into it.

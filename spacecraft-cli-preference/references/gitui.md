@@ -36,4 +36,4 @@ gitui -t THEME     # preset theme
 ## Gotchas
 - Config/theme path: `$XDG_CONFIG_HOME/gitui/` (key_bindings.ron, theme.ron).
 - No interactive rebase editor yet — drop to `git rebase -i` for that.
-- Terminal must support Unicode + 256 colours for icons/theme.
+- Terminal must support Unicode + 256 colors for icons/theme.

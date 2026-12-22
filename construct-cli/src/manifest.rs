@@ -379,7 +379,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 "properties": {
                     "skills": { "type": "array", "items": { "type": "string" }, "description": "Skills to build (default: every root skill, plus Grok-native skills for the grok target)" },
                     "target": { "type": "array", "items": { "type": "string", "enum": ["claude", "chatgpt", "grok", "perplexity", "gemini", "single-file", "minimax", "all"] }, "default": ["all"], "description": "Targets to build" },
-                    "repo": { "type": "string", "format": "uri-reference", "description": "Construct catalogue clone to build from" },
+                    "repo": { "type": "string", "format": "uri-reference", "description": "Construct catalog clone to build from" },
                     "out": { "type": "string", "format": "uri-reference", "description": "Output root; each target writes <out>/<target>/ (default: <repo>/dist)" }
                 }
             }),
@@ -444,7 +444,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 ("2", "USAGE_ERROR — bad --target value or other argument error"),
                 (
                     "3",
-                    "NOT_FOUND — catalogue, skill name, palette source, or the categories map (Perplexity, Gemini) missing",
+                    "NOT_FOUND — catalog, skill name, palette source, or the categories map (Perplexity, Gemini) missing",
                 ),
                 (
                     "5",
@@ -480,7 +480,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 "properties": {
                     "skills": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 }, "description": "Skills to vendor" },
                     "into": { "type": "string", "format": "uri-reference", "description": "Consumer repository; writes <into>/.claude/skills/<name>/ (default: the enclosing git work tree)" },
-                    "source": { "type": "string", "description": "Catalogue source: a local path, git URL, or owner/repo (default: the local Construct clone)" }
+                    "source": { "type": "string", "description": "Catalog source: a local path, git URL, or owner/repo (default: the local Construct clone)" }
                 }
             }),
             output_data: json!({
@@ -553,7 +553,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             name: "construct skill find".to_owned(),
             noun: "skill".to_owned(),
             verb: "find".to_owned(),
-            description: "Browse a source's catalogue (name + description)".to_owned(),
+            description: "Browse a source's catalog (name + description)".to_owned(),
             parameters: json!({
                 "type": "object",
                 "additionalProperties": false,
@@ -584,7 +584,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 ),
             ]),
             examples: pairs(&[
-                ("construct skill find", "List the local Construct catalogue"),
+                ("construct skill find", "List the local Construct catalog"),
                 (
                     "construct skill find --source vercel-labs/skills --json",
                     "Browse a remote source",
@@ -682,13 +682,13 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             name: "construct skill add".to_owned(),
             noun: "skill".to_owned(),
             verb: "add".to_owned(),
-            description: "Install skills from a catalogue source into one or more agents"
+            description: "Install skills from a catalog source into one or more agents"
                 .to_owned(),
             parameters: json!({
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                    "source": { "type": "string", "description": "Catalogue source path (default: the local Construct clone)" },
+                    "source": { "type": "string", "description": "Catalog source path (default: the local Construct clone)" },
                     "agents": { "type": "array", "items": { "type": "string" }, "description": "Target agent ids (default: detected-installed)" },
                     "skills": { "type": "array", "items": { "type": "string" }, "description": "Skills to install (default: all in source)" },
                     "global": { "type": "boolean", "default": false, "description": "Install into each agent's home skills dir" },
@@ -720,7 +720,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
             examples: pairs(&[
                 (
                     "construct skill add --agents claude-code,cursor",
-                    "Install all catalogue skills into two agents (project-local)",
+                    "Install all catalog skills into two agents (project-local)",
                 ),
                 (
                     "construct skill add --skills spacecraft-rust-guidelines --all --json",
@@ -812,7 +812,7 @@ pub(crate) fn commands() -> Vec<CommandSpec> {
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                    "source": { "type": "string", "description": "Catalogue source path (default: the local Construct clone)" },
+                    "source": { "type": "string", "description": "Catalog source path (default: the local Construct clone)" },
                     "agents": { "type": "array", "items": { "type": "string" }, "description": "Agent ids to refresh (default: detected-installed)" },
                     "skills": { "type": "array", "items": { "type": "string" }, "description": "Skills to refresh (default: all in source)" },
                     "global": { "type": "boolean", "default": false, "description": "Refresh each agent's home skills dir" },

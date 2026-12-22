@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Provably correct Ada and SPARK with contracts and gnatprove"
 ---
 
@@ -50,9 +50,9 @@ All cross-cutting Standard invariants still apply: `GPL-3.0-or-later` + two-tag 
 
 **Silver is the floor for any safety-critical unit.** Gold for security/integrity-critical units (crypto, auth, bounds). Reserve Platinum for the small kernel of properties that truly warrant it — proof effort climbs steeply.
 
-## Rule Catalogue & Compliance Levels (AdaCore Safe & Secure)
+## Rule Catalog & Compliance Levels (AdaCore Safe & Secure)
 
-For coding-standard decisions, work from the **41-rule catalogue** in
+For coding-standard decisions, work from the **41-rule catalog** in
 `references/AdaCore_Safe_Secure_Rules.md` (AdaCore's *Guidelines for Safe and Secure
 Ada/SPARK*). It gives a controlled vocabulary across seven families — **DYN** (storage),
 **RCL** (reclamation), **CON** (concurrency), **RPP** (robust practice), **EXU**
@@ -152,7 +152,7 @@ Ada catches at compile/proof time what other languages catch at runtime — *if*
 
 ## References
 
-- **Rule catalogue (cite IDs from here):** `references/AdaCore_Safe_Secure_Rules.md` — all 41 DYN/RCL/CON/RPP/EXU/OOP/SWE rules with Levels and standards mappings.
+- **Rule catalog (cite IDs from here):** `references/AdaCore_Safe_Secure_Rules.md` — all 41 DYN/RCL/CON/RPP/EXU/OOP/SWE rules with Levels and standards mappings.
 - Extended patterns, full worked examples, and a proof-debugging guide: `references/Spacecraft_Ada_SPARK_Guidelines.md`
 - Conceptual sources, the source PDF, and the SPARK Reference Manual: `CREDITS.md` and `references/ATTRIBUTION.md`
 - Related skills: `spacecraft-rust-guidelines` (the Rust side of the same high-assurance posture), `spacecraft-steelbore-standard` (cross-cutting compliance); cross-apply the NASA/JPL *Power of Ten* rules (loop/recursion/scope budgets).

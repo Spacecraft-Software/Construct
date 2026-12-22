@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Safe, concurrent modern Java on the JVM"
 ---
 
@@ -33,7 +33,7 @@ metadata:
 - **When Concurrency Helps (Do Thread Safety):**
   - **High-throughput I/O:** Using Virtual Threads to execute I/O-bound tasks concurrently without blocking platform threads.
   - **Thread-Per-Task Execution:** Creating short-lived Virtual Threads per task instead of pooling them.
-  - **Structured Subtasks:** Utilizing `StructuredTaskScope` (JEP 462+) to coordinate subtasks, guaranteeing that when a task is cancelled, all sibling subtasks are cleanly aborted.
+  - **Structured Subtasks:** Utilizing `StructuredTaskScope` (JEP 462+) to coordinate subtasks, guaranteeing that when a task is canceled, all sibling subtasks are cleanly aborted.
   - **Scoped Data Sharing:** Using `ScopedValue` (JEP 464+) instead of `ThreadLocal` for safe, immutable data propagation down execution scopes.
 - **When Concurrency Hurts (Do NOT Block / Pin):**
   - **Virtual Thread Pinning:** Do NOT execute blocking calls (I/O, locks) inside a `synchronized` block or method. This pins the virtual thread to the carrier platform thread, causing starvation. Replace `synchronized` with `ReentrantLock` in I/O paths.

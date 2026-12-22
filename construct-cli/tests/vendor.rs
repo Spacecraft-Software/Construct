@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Black-box tests for `construct skill vendor`, all offline. The catalogue
+//! Black-box tests for `construct skill vendor`, all offline. The catalog
 //! and the consumer repository are generated in temp directories, and every
 //! invocation passes `--into` except the one that checks the default — the
 //! crate's own work tree must never receive a vendored skill.
@@ -31,10 +31,10 @@ fn typical(name: &str, body: &str) -> String {
     )
 }
 
-/// A small catalogue: a typical skill, a user-invocable one, a palette
+/// A small catalog: a typical skill, a user-invocable one, a palette
 /// consumer, and the palette source.
-fn catalogue() -> TempDir {
-    let t = TempDir::new().expect("temp catalogue");
+fn catalog() -> TempDir {
+    let t = TempDir::new().expect("temp catalog");
     let p = t.path();
     write(
         p,
@@ -132,7 +132,7 @@ fn actions(d: &Value) -> Vec<String> {
 
 #[test]
 fn vendor_creates_claude_tree_and_marker() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     let git_before = snapshot(&repo.path().join(".git"));
 
@@ -191,7 +191,7 @@ fn vendor_creates_claude_tree_and_marker() {
 
 #[test]
 fn vendor_rerun_is_unchanged() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     vendor(cat.path(), repo.path(), &["alpha"]).success();
     let before = snapshot(repo.path());
@@ -204,7 +204,7 @@ fn vendor_rerun_is_unchanged() {
 
 #[test]
 fn vendor_updates_and_prunes_owned_files() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     vendor(cat.path(), repo.path(), &["alpha"]).success();
     fs::remove_file(cat.path().join("alpha/references/other.md")).unwrap();
@@ -223,7 +223,7 @@ fn vendor_updates_and_prunes_owned_files() {
 
 #[test]
 fn vendor_refuses_unmarked_dir_unless_force() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     write(repo.path(), ".claude/skills/alpha/mine.md", "user file\n");
 
@@ -252,7 +252,7 @@ fn vendor_refuses_unmarked_dir_unless_force() {
 
 #[test]
 fn vendor_refuses_user_added_files() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     vendor(cat.path(), repo.path(), &["alpha"]).success();
     write(repo.path(), ".claude/skills/alpha/notes.md", "mine\n");
@@ -266,7 +266,7 @@ fn vendor_refuses_user_added_files() {
 
 #[test]
 fn vendor_palette_consumer_gets_verified_toml() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     let d = data(&vendor(cat.path(), repo.path(), &["spacecraft-brand-guidelines"]).success());
     assert_eq!(d["palette_vendored"][0]["verified"], true);
@@ -280,7 +280,7 @@ fn vendor_palette_consumer_gets_verified_toml() {
 
 #[test]
 fn vendor_dry_run_writes_nothing() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     let before = snapshot(repo.path());
     let d = data(&vendor(cat.path(), repo.path(), &["alpha", "--dry-run"]).success());
@@ -294,7 +294,7 @@ fn vendor_dry_run_writes_nothing() {
 
 #[test]
 fn vendor_requires_git_root_when_into_defaulted() {
-    let cat = catalogue();
+    let cat = catalog();
     let bare = TempDir::new().unwrap();
     // --dry-run: should an ancestor of the temp dir ever be a git work tree,
     // the test fails on the exit code instead of writing into it.
@@ -318,7 +318,7 @@ fn vendor_requires_git_root_when_into_defaulted() {
 
 #[test]
 fn vendor_gate_refuses_oversized() {
-    let cat = catalogue();
+    let cat = catalog();
     let long = "x".repeat(1001);
     write(
         cat.path(),
@@ -333,7 +333,7 @@ fn vendor_gate_refuses_oversized() {
 
 #[test]
 fn vendor_rejects_traversal_names() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     for bad in ["../alpha", "alpha/../../x", ".claude", "Alpha"] {
         let e = error(&vendor(cat.path(), repo.path(), &[bad]).code(2));
@@ -344,7 +344,7 @@ fn vendor_rejects_traversal_names() {
 
 #[test]
 fn vendor_unknown_skill_is_not_found() {
-    let cat = catalogue();
+    let cat = catalog();
     let repo = consumer();
     let e = error(&vendor(cat.path(), repo.path(), &["alpha", "nope"]).code(3));
     assert_eq!(e["unknown_skills"], serde_json::json!(["nope"]));
@@ -365,7 +365,7 @@ fn vendor_requires_a_skill() {
 fn vendor_never_writes_through_symlinks() {
     use std::os::unix::fs::symlink;
 
-    let cat = catalogue();
+    let cat = catalog();
     let outside = TempDir::new().unwrap();
 
     // A symlinked skill directory: refused even under --force.

@@ -28,7 +28,7 @@ pub(crate) fn run(ctx: &Context) -> Result<Option<CommandOutput>, AppError> {
         TuiAction::Sync => {
             // The TUI's sync stays the plain flake update. Moving the pointer
             // is a deliberate, separately-invoked step — not what a keypress in
-            // a catalogue browser should do.
+            // a catalog browser should do.
             let output = sync::run(
                 &hctx,
                 &SyncArgs {

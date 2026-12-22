@@ -23,7 +23,7 @@ and §15.3 (third-party attribution), the upstream MIT notice is preserved verba
   from Chapter 3), and smart pointers / thread-safety guidelines (adapted from Chapter 9).
   The 2026-10-06 re-sync additionally adapted: Ch. 1 §1.5 (never `Copy` + `Iterator` on
   one type) and §1.8 (when to extract a function); Ch. 2 (`[lints.rust]` beside
-  `[lints.clippy]`, `--all-features` caveat); Ch. 3 (ownership as modelling, clone-late,
+  `[lints.clippy]`, `--all-features` caveat); Ch. 3 (ownership as modeling, clone-late,
   `Cow`, stack-vs-heap traps, `clippy::perf` pass, `impl Iterator` to callees); Ch. 4
   §4.4 (`anyhow` for binaries and test helpers only), §4.6 (tests exercise errors) and
   §4.7 (async error bounds) — both §4.4 and §4.7 placed in `SKILL.md`, not `idioms.md`;

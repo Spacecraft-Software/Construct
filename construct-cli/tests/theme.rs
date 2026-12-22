@@ -3,7 +3,7 @@
 
 //! Standard §11.6 theme resolution, black-box: the `--verbose` report, the
 //! per-user declaration, skipped slugs and ignored files, and the palette
-//! copy staying byte-identical to the catalogue's.
+//! copy staying byte-identical to the catalog's.
 
 use std::path::Path;
 
@@ -126,10 +126,10 @@ fn no_report_without_verbose_in_machine_mode() {
 }
 
 /// §11.4: construct reads values from its own copy, which must match the
-/// palette skill's. Skipped where the catalogue is not alongside (the Nix
+/// palette skill's. Skipped where the catalog is not alongside (the Nix
 /// build sees only `construct-cli/`).
 #[test]
-fn palette_copy_matches_the_catalogue() {
+fn palette_copy_matches_the_catalog() {
     let ours = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/steelbore.toml");
     let canonical = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../steelbore-color-palette/assets/steelbore.toml");

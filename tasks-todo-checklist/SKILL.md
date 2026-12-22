@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "One evidence-backed task checklist shown at the top of each response"
 ---
 
@@ -61,7 +61,7 @@ work back. A checklist on a one-line answer is noise.
    tasks — one line each, phrased as an outcome ("README lists the new skill"),
    not an activity ("look at README").
 2. **Include the implicit tasks** the request depends on: tests to run, files
-   that must change together, a context file or catalogue to update.
+   that must change together, a context file or catalog to update.
 3. **Add tasks as you discover them.** New work found mid-way goes on the list
    with a note on where it came from. Never remove a task silently — if one
    turns out to be unnecessary, mark it `[-]` and say why.

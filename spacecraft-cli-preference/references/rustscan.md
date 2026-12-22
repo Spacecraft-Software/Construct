@@ -3,7 +3,7 @@
 **Replaces:** `nmap` (fast-scan front-end) | **Language:** 🦀 Rust | **Install:** via `spacecraft-missing-pkg` (upstream crate: `rustscan`)
 
 ## Purpose
-Extremely fast TCP port scanner; typically pipes into `nmap` for deeper enumeration. **Only scan hosts you have explicit authorisation to test.**
+Extremely fast TCP port scanner; typically pipes into `nmap` for deeper enumeration. **Only scan hosts you have explicit authorization to test.**
 
 ## Key flags
 | Flag | Meaning |
@@ -28,4 +28,4 @@ Extremely fast TCP port scanner; typically pipes into `nmap` for deeper enumerat
 ## Gotchas
 - Extremely aggressive defaults can trigger IDS alerts.
 - File-descriptor limit: bump with `ulimit -n 65535` or the `-u` flag.
-- Running against infrastructure you don't own or administer is typically illegal — always get authorisation.
+- Running against infrastructure you don't own or administer is typically illegal — always get authorization.

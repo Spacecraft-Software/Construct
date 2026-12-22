@@ -1017,7 +1017,7 @@ pub(crate) fn install_signal_handlers(quiesce: fn(), teardown: fn()) {
     // The gate verdict, not `caps()`: resolving here would run the probe
     // before the TUI could ask for the keyboard protocol.
     if !SETTINGS.get().is_some_and(|&(attended, _)| attended) {
-        // Nothing of ours to undo, and default signal behaviour is unchanged.
+        // Nothing of ours to undo, and default signal behavior is unchanged.
         return;
     }
     let Ok(mut signals) = signal_hook::iterator::Signals::new([SIGINT, SIGTERM, SIGHUP]) else {
@@ -1190,7 +1190,7 @@ mod tests {
     }
 
     #[test]
-    fn uninitialised_caps_send_nothing() {
+    fn uninitialized_caps_send_nothing() {
         // `caps()` before `configure` is all-off, so these must be no-ops; under
         // `cargo test` stderr may be a TTY, which is exactly why this matters.
         assert_eq!(copy("x"), Copied::Unavailable);

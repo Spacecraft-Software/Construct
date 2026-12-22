@@ -18,7 +18,7 @@ Command-line client for Google Gemini. Mohamed uses it within the Antigravity ID
 ## Examples
 1. One-shot: `gemini "explain this flake.nix" < flake.nix`
 2. Code review: `git diff | gemini -m gemini-2.5-pro "review"`
-3. With file attachment: `gemini -f design.pdf "summarise the architecture"`
+3. With file attachment: `gemini -f design.pdf "summarize the architecture"`
 
 ## Gotchas
 - Two distinct clients share the `gemini` name; check `gemini --version` to know which is installed.

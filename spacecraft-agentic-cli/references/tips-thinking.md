@@ -127,7 +127,7 @@ an agent has no TTY to answer the password prompt — it stalls, exactly the
 hallucination-loop this discipline exists to prevent. The runnable answer is a
 **non-privileged path** the agent owns (`$XDG_CONFIG_HOME`, `--config <path>`,
 a project-local file). If the operation genuinely requires root, don't dress it
-up as the agent's next command — surface it as a separate, explicitly labelled
+up as the agent's next command — surface it as a separate, explicitly labeled
 human-escalation step (`requires_human: true` in the envelope, or prose that
 names the privileged action). Never emit `sudo` inside `hint`. See
 [local-host-authoring.md](local-host-authoring.md).

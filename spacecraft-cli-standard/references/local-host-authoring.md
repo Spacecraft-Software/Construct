@@ -41,7 +41,7 @@ The canonical Rust — `is_agent_env` in
 correctly. It is presence-based on purpose; do not "simplify" it to a value
 comparison, and keep §5, `output-modes.md`, and the compliance tests aligned to
 it. A `== "1"` check misses `AI_AGENT=claude-code_2-1-218_agent` entirely — the
-agent driving the tool goes unrecognised, and the CLI silently skips its agent
+agent driving the tool goes unrecognized, and the CLI silently skips its agent
 profile. (See `spacecraft-agentic-cli`'s §7, where this same bug lived in code.)
 
 ---

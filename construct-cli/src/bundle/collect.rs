@@ -14,7 +14,7 @@
 //!
 //! A member's permission bits never come from the working tree, whose exec
 //! bits depend on the host (`core.fileMode = false`, a Windows checkout, a
-//! `chmod` nobody committed). When the catalogue is a git work tree, a file
+//! `chmod` nobody committed). When the catalog is a git work tree, a file
 //! is `0o755` exactly when the index records it as `100755`, read with one
 //! `git ls-files -s -z` per build; every other file, and every file outside
 //! a git work tree or without a usable `git`, is `0o644`. See [`Modes`].
@@ -27,7 +27,7 @@ use std::process::{Command, Stdio};
 use serde_json::json;
 
 use super::{Member, Members, Note, NoteLevel, Problem, SKILL_MD};
-use crate::catalogue::SkillRef;
+use crate::catalog::SkillRef;
 
 /// Root-level file names that ship (besides `LICENSE.*`).
 const ROOT_FILES: &[&str] = &[SKILL_MD, "CREDITS.md", "LICENSE"];
@@ -39,7 +39,7 @@ const TREES: &[&str] = &["references", "assets"];
 /// set of the git index, or nothing (every file `0o644`).
 #[derive(Debug, Default)]
 pub(crate) struct Modes {
-    /// The catalogue root the index paths are relative to.
+    /// The catalog root the index paths are relative to.
     root: PathBuf,
     /// `/`-separated paths the index records as `100755`.
     executable: BTreeSet<String>,
@@ -49,7 +49,7 @@ impl Modes {
     /// Read the index of the git work tree at `repo` with one
     /// `git ls-files -s -z`. Outside a work tree, or when `git` cannot run,
     /// the set is empty and every file is `0o644`. This only reads the
-    /// catalogue's index; it never writes to any repository.
+    /// catalog's index; it never writes to any repository.
     pub(crate) fn from_index(repo: &Path) -> Self {
         let output = Command::new("git")
             .arg("-C")
@@ -68,7 +68,7 @@ impl Modes {
         }
     }
 
-    /// The mode for the file at `path` (under the catalogue root).
+    /// The mode for the file at `path` (under the catalog root).
     fn mode(&self, path: &Path) -> u32 {
         let rel = path.strip_prefix(&self.root).ok().map(|rel| {
             rel.components()
@@ -291,7 +291,7 @@ mod tests {
     use std::path::Path;
 
     use super::{collect, parse_ls_files, Modes};
-    use crate::catalogue::{Origin, SkillRef};
+    use crate::catalog::{Origin, SkillRef};
 
     fn skill_ref(dir: &std::path::Path) -> SkillRef {
         SkillRef {

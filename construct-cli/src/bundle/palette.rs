@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Steelbore palette vendoring for bundles that leave the catalogue.
+//! Steelbore palette vendoring for bundles that leave the catalog.
 //!
 //! `spacecraft-brand-guidelines` and `spacecraft-accessibility-support` read
 //! every palette value from the sibling `steelbore-color-palette` skill. A
@@ -21,7 +21,7 @@ pub(crate) const PALETTE_CONSUMERS: &[&str] = &[
     "spacecraft-brand-guidelines",
 ];
 
-/// The palette source, relative to the catalogue root.
+/// The palette source, relative to the catalog root.
 pub(crate) const PALETTE_SOURCE: &str = "steelbore-color-palette/assets/steelbore.toml";
 
 /// Where the vendored copy lands inside a consumer bundle.

@@ -19,7 +19,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Dual-Mode Self-Documenting CLI Standard: commands, JSON output, exit codes, TUI"
 ---
 
@@ -141,7 +141,7 @@ First matching condition wins:
 `AI_AGENT` / `AGENT` is *set to a non-empty value* — **not** that it equals
 `1`. Real harnesses export descriptive strings: a live Claude Code session sets
 `AI_AGENT=claude-code_2-1-218_agent`. A detector that matches `AI_AGENT == "1"`
-fails to recognise the agent it runs under. `CI` is the lone exception — it
+fails to recognize the agent it runs under. `CI` is the lone exception — it
 carries a truthy/falsy value, so it triggers when set and not `false`/`0`. The
 reference implementation (`references/rust-implementation.md`, `is_agent_env`)
 is already presence-based and is authoritative; keep prose and tests aligned

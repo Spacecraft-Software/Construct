@@ -375,12 +375,12 @@ fn resolve_explore(cli: &Cli) -> OutputMode {
     OutputMode::Explore
 }
 
-// Presence-based on purpose: an agent is signalled by AI_AGENT/AGENT being
-// SET to any non-empty (non-"0"/"false") value, NOT by it equalling "1".
+// Presence-based on purpose: an agent is signaled by AI_AGENT/AGENT being
+// SET to any non-empty (non-"0"/"false") value, NOT by it equaling "1".
 // Real harnesses export descriptive strings — Claude Code sets
 // AI_AGENT=claude-code_2-1-218_agent. Matching `== "1"` would miss every such
 // session. Do not "simplify" this to a value comparison; the spec prose and
-// the compliance tests are aligned to this behaviour. See
+// the compliance tests are aligned to this behavior. See
 // local-host-authoring.md and spacecraft-agentic-cli's §7 anti-pattern.
 fn is_agent_env() -> bool {
     for v in ["AI_AGENT", "AGENT"] {

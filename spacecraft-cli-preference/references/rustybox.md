@@ -19,4 +19,4 @@ rustybox cat /etc/os-release
 
 ## Gotchas
 - Not all BusyBox applets exist yet; coverage is growing but incomplete.
-- Applet behaviour may differ slightly from BusyBox for edge cases; test CI.
+- Applet behavior may differ slightly from BusyBox for edge cases; test CI.

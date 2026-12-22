@@ -20,7 +20,7 @@ use crate::bundle::sink::{self, OutFile, Ownership, WriteError, Written};
 use crate::bundle::{
     self, palette, Artifact, BuildError, BuildInput, NoteLevel, Plan, Problem, Target,
 };
-use crate::catalogue::{self, Origin, SkillRef};
+use crate::catalog::{self, Origin, SkillRef};
 use crate::cli::{BuildArgs, TargetArg};
 use crate::commands::shell_quote;
 use crate::commands::ship::DEFAULT_REPO;
@@ -35,7 +35,7 @@ use crate::output::{CommandOutput, HumanRender};
 ///
 /// # Errors
 ///
-/// Exit 3 for a missing catalogue, unknown skill, or missing required input;
+/// Exit 3 for a missing catalog, unknown skill, or missing required input;
 /// exit 5 for every gate refusal and for an output directory the build does
 /// not own; exit 1 for an I/O failure or a written file that fails its
 /// byte-identity re-read.
@@ -47,7 +47,7 @@ pub(crate) fn run(ctx: &Context, args: &BuildArgs) -> Result<CommandOutput, AppE
     if !repo.is_dir() {
         return Err(AppError::not_found(
             ctx,
-            format!("catalogue '{}' does not exist", repo.display()),
+            format!("catalog '{}' does not exist", repo.display()),
             format!("construct skill build --repo {DEFAULT_REPO}"),
         ));
     }
@@ -201,7 +201,7 @@ fn resolve_targets(args: &[TargetArg]) -> Vec<Target> {
         .collect()
 }
 
-/// Resolve the requested skill names against the catalogue. A Grok-native
+/// Resolve the requested skill names against the catalog. A Grok-native
 /// skill is known only when the `grok` target is selected, since no other
 /// target builds it.
 fn select(
@@ -210,14 +210,14 @@ fn select(
     requested: &[String],
     targets: &[Target],
 ) -> Result<(Vec<SkillRef>, Vec<SkillRef>), AppError> {
-    let all_root = catalogue::root_skills(repo);
+    let all_root = catalog::root_skills(repo);
     let all_grok = if targets.contains(&Target::Grok) {
-        catalogue::grok_skills(repo)
+        catalog::grok_skills(repo)
     } else {
         Vec::new()
     };
     let combined: Vec<SkillRef> = all_root.into_iter().chain(all_grok).collect();
-    match catalogue::select(&combined, requested) {
+    match catalog::select(&combined, requested) {
         Ok(picked) => Ok(picked.into_iter().partition(|s| s.origin == Origin::Root)),
         Err(unknown) => Err(AppError::not_found(
             ctx,

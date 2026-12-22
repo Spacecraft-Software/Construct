@@ -56,7 +56,7 @@ HTML is the format that carries the full Spacecraft theme. Two ways to attach
   HTML and pass `--css-ref=spacecraft.css`).
 
 The theme paints Void Navy background, Share Tech Mono headings,
-Inconsolata body, and palette colours for links, code blocks, tables, and
+Inconsolata body, and palette colors for links, code blocks, tables, and
 definition headers (Standard §11/§12). Fonts load from Google Fonts with a
 system-monospace fallback for offline viewing.
 

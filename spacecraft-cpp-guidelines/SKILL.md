@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Memory-safe, hardened modern C++"
 ---
 
@@ -34,7 +34,7 @@ metadata:
 ## Concurrency vs. Performance Tradeoffs
 - **When Concurrency Helps (Do Thread Safety):**
   - **Cooperative Threading:** Using `std::jthread` (C++20+) to run concurrent background tasks safely. Schedulers handle automatic destruction joining and support interruption via `std::stop_token`.
-  - **Lock-free Synchronisation:** Managing lightweight state updates via `std::atomic` values.
+  - **Lock-free Synchronization:** Managing lightweight state updates via `std::atomic` values.
   - **Parallel Algorithms:** Executing sorted calculations using Parallel STL executors (e.g. `std::execution::par`).
 - **When Concurrency Hurts (Do NOT Block / Race):**
   - **Dynamic Shared Mutation:** Modifying standard containers (e.g., `std::vector`, `std::unordered_map`) across threads without explicit synchronization.

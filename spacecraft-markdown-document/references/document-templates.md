@@ -133,7 +133,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
-- <Change to existing behaviour>
+- <Change to existing behavior>
 
 ### Fixed
 
@@ -190,7 +190,7 @@ with:
 
 - A clear title.
 - Steps to reproduce (for bugs).
-- Expected vs. actual behaviour.
+- Expected vs. actual behavior.
 - Environment details (OS, compiler version, relevant config).
 
 ### Submitting Changes
@@ -368,7 +368,7 @@ the current state without this solution?>
 
 ## Highlights
 
-<Two to three sentences summarising the most important changes in this release.>
+<Two to three sentences summarizing the most important changes in this release.>
 
 ## What's New
 
@@ -424,7 +424,7 @@ the current state without this solution?>
 <Mirror the full document content here in plain GFM.
 Heading levels must match the source file: H1 = document title,
 H2 = sections, H3 = subsections.
-Do not add colour, font hints, or page-geometry cues — those are visual-only.>
+Do not add color, font hints, or page-geometry cues — those are visual-only.>
 
 ---
 

@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "GTK 4 desktop apps, preferring Rust gtk-rs over C"
 ---
 
@@ -40,7 +40,7 @@ metadata:
   - **Main-context async tasks:** `glib::MainContext::spawn_local` for futures that must touch widgets on completion — it runs on the main thread, so the widget update is legal.
   - **Long computations on a worker:** `std::thread` or a Rayon pool owning plain data (never widgets), reporting progress by channel so the UI stays responsive.
 - **When Concurrency Hurts (Do NOT Touch / Block):**
-  - **Widgets from a worker thread:** undefined behaviour in C, a compile error in `gtk-rs` because GTK types are `!Send`. Never work around it with `unsafe`.
+  - **Widgets from a worker thread:** undefined behavior in C, a compile error in `gtk-rs` because GTK types are `!Send`. Never work around it with `unsafe`.
   - **`glib::idle_add` where `idle_add_local` is required:** the `Send` variant may only be used for work that carries no main-thread-only data; the `_local` variants may only be called from the main thread. Mixing them is a latent crash.
   - **Blocking the main loop:** any synchronous call over ~5 ms on the main thread drops frames. `.await`-ing a blocking future on the main context blocks it just as hard as a sleep.
   - **Per-item thread spawning:** creating a thread per row, per file, or per frame costs more than the work. Use a pool.

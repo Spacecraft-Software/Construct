@@ -61,7 +61,7 @@ pub(crate) struct RemoveOptions {
 
 // ── add ─────────────────────────────────────────────────────────────────────
 
-/// Install skills from a catalogue source into the selected agents.
+/// Install skills from a catalog source into the selected agents.
 pub(crate) fn add(ctx: &Context, opts: &AddOptions) -> Result<InstallReport, AppError> {
     // Resolve the source (local path, git URL, or owner/repo — cloned to cache).
     let source = sources::resolve_source(ctx, &opts.source, opts.refresh)?;

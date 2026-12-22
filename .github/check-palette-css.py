@@ -10,7 +10,7 @@ no gate at all, in either of the two repositories that carry it.
 
 That asymmetry is not cosmetic. The CSS is what actually renders the Standard's
 own HTML output: `texi2any --css-include=spacecraft.css` embeds it verbatim, so
-a hex that drifts here is a wrong colour in the published document, silently and
+a hex that drifts here is a wrong color in the published document, silently and
 with the document still building cleanly.
 
 WHY THIS CHECKS RATHER THAN GENERATES, unlike the .scm mirror. The `.scm` file
@@ -96,7 +96,7 @@ def check_file(path, values, problems):
             problems.append(
                 f"{path}:{line_no}: `--{prop}` matches no palette token. Either "
                 f"the token was renamed and this property was left behind, or "
-                f"the property is not a palette colour and should not hold a "
+                f"the property is not a palette color and should not hold a "
                 f"literal.")
         elif canonical != hexval:
             problems.append(
@@ -163,7 +163,7 @@ def main(argv):
             print(f"  {p}", file=sys.stderr)
         print(
             "\nspacecraft.css is embedded verbatim into the Standard's HTML "
-            "output, so a drifted value is a wrong colour in the published "
+            "output, so a drifted value is a wrong color in the published "
             "document with the build still passing. Values come from "
             "steelbore.toml.", file=sys.stderr)
         return 1

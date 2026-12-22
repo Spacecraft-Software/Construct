@@ -21,7 +21,7 @@ description: >
   On the user's host, never run sudo, never use system-distro managers, never
   leave durable state without asking first.
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Provide missing tools ephemerally (nix run, guix shell, uvx), never mutating the host"
 ---
 
@@ -43,7 +43,7 @@ Before any other probe, classify the session once and cache the answer, per
 | **no-execution** | No shell or code tool at all | *No execution* below |
 
 A container signal (`/.dockerenv`, a container cgroup, a non-init PID 1) says
-*containerised*, not *disposable* — it **never qualifies on its own**, even
+*containerized*, not *disposable* — it **never qualifies on its own**, even
 running as root. A
 container that persists on the user's own machine — distrobox, toolbox, a
 local devcontainer, GitHub Codespaces, anything whose `$HOME` is under

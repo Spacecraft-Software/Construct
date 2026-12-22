@@ -22,7 +22,7 @@ the rules re-attached to every prompt.
   skills from `~/.claude/skills/`, `~/.gemini/skills/`, `~/.codex/skills/`.
 - **Humans** reviewing, extending, or auditing Spacecraft Software's conventions.
 
-<!-- §2 — Skill catalogue: keep alphabetical, one line per skill -->
+<!-- §2 — Skill catalog: keep alphabetical, one line per skill -->
 ## Skills in this repository
 
 | Skill | Purpose |
@@ -31,9 +31,9 @@ the rules re-attached to every prompt.
 | [`gnu-free-software`](gnu-free-software/) | Self-sufficient, distributable skill to produce and enforce **free software** in the FSF/GNU tradition — free license + `COPYING`, GNU Coding Standards (`--version`/`--help`, Texinfo, ChangeLog) across C/Guile/Rust/Go/Python, the JavaScript Trap, and GNU vocabulary. FSF-default; stands alone (no other skill required). |
 | [`spacecraft-guile-guidelines`](spacecraft-guile-guidelines/) | Write idiomatic, functional, concurrent GNU Guile (Guile Scheme 3.x) — fibers/CSP, SRFI-1, tail calls, hygienic macros. |
 | [`microsoft-rust-guidelines`](microsoft-rust-guidelines/) | Enforces Microsoft Pragmatic Rust Guidelines before any `.rs` edit. |
-| [`recover-disk-space`](recover-disk-space/) | Approval-gated disk-space recovery: invoked as `/recover-disk-space` (the model only *suggests* it on a "No space left on device" error, never starts it). Surveys usage, then asks one multiple-choice question per cleanup — recommended option first, always a Skip — and runs only what the user picked; root commands are handed over as a list plus one combined line, never run with `sudo`. Uses Vacuum when installed (dry-run, trash, `cargo-prune`), with `dust`/`dua`/`kondo` fallbacks, and covers the Nix and NixOS cleanup Vacuum leaves out: generations by age, `nh clean`, stray GC roots, stale boot entries, store optimise. |
+| [`recover-disk-space`](recover-disk-space/) | Approval-gated disk-space recovery: invoked as `/recover-disk-space` (the model only *suggests* it on a "No space left on device" error, never starts it). Surveys usage, then asks one multiple-choice question per cleanup — recommended option first, always a Skip — and runs only what the user picked; root commands are handed over as a list plus one combined line, never run with `sudo`. Uses Vacuum when installed (dry-run, trash, `cargo-prune`), with `dust`/`dua`/`kondo` fallbacks, and covers the Nix and NixOS cleanup Vacuum leaves out: generations by age, `nh clean`, stray GC roots, stale boot entries, store optimize. |
 | [`spacecraft-accessibility-support`](spacecraft-accessibility-support/) | Implements and audits Standard §18 accessibility across CLI, TUI, and GUI — the `--accessible` / `SPACECRAFT_A11Y` activation contract, always-on status tags, TUI linear (non-redraw) mode, screen-reader bridges (AccessKit, `GtkAccessible`, Flutter `Semantics`, `QAccessible`), the `steelbore-high-contrast` / `steelbore-mono` variants, and a run-it-don't-read-it audit checklist (WCAG 2.2 AA, EN 301 549 clause 11). |
-| [`spacecraft-ada-guidelines`](spacecraft-ada-guidelines/) | Provably-correct safety-critical Ada/SPARK guidance — the `gnatprove` assurance ladder (Stone→Platinum), design-by-contract (`Pre`/`Post`/`Global`/`Depends`), strong typing, SPARK ownership, Ravenscar/Jorvik tasking, the AdaCore Safe & Secure 41-rule catalogue (adapted, in `references/`), and the Alire/GNAT toolchain. |
+| [`spacecraft-ada-guidelines`](spacecraft-ada-guidelines/) | Provably-correct safety-critical Ada/SPARK guidance — the `gnatprove` assurance ladder (Stone→Platinum), design-by-contract (`Pre`/`Post`/`Global`/`Depends`), strong typing, SPARK ownership, Ravenscar/Jorvik tasking, the AdaCore Safe & Secure 41-rule catalog (adapted, in `references/`), and the Alire/GNAT toolchain. |
 | [`spacecraft-agentic-cli`](spacecraft-agentic-cli/) | Agent-facing UX layer for Spacecraft Software CLIs — pairs with `spacecraft-cli-standard`. Presence-based agent-env detection (harnesses set descriptive strings, not `=1`), run-to-verify auditing, and no-clobber scaffolding on the user's own machine. |
 | [`spacecraft-brand-guidelines`](spacecraft-brand-guidelines/) | Applies Spacecraft Software's official colors and typography to artifacts. |
 | [`spacecraft-carbon-guidelines`](spacecraft-carbon-guidelines/) | Type-safe highly-interoperable Carbon guidance — introducers (`let`/`var`), null safety (`Optional(T)`), bidirectional C++ interoperability (`import Cpp`), safety build profiles (debug/hardened), and C++ thread/atomic integrations. |
@@ -48,7 +48,7 @@ the rules re-attached to every prompt.
 | [`spacecraft-cpp-guidelines`](spacecraft-cpp-guidelines/) | Memory-safe highly-hardened C++ guidance — Safe C++ compile-time borrow checking (`safe` context blocks and `std2` library), compiler hardening flags for bounds-trapping assertions in Clang & GCC (`-fhardened`, `_LIBCPP_HARDENING_MODE_EXTENSIVE`), Fil-C runtime safety compilation, and C++20 `std::jthread` concurrent loops. |
 | [`spacecraft-document-format`](spacecraft-document-format/) | Texinfo-first document authoring: `.texi` is canonical for prose (one source → Info/text, HTML, PDF, and GFM; Standard §8), ODF (`.odt`/`.ods`/`.odp`) is secondary for prose and primary for spreadsheets/presentations, MS Office (`.docx`/`.xlsx`/`.pptx`) is the last-resort fallback; GFM Markdown companion paired with every binary deliverable; PDF always an export; CC-BY-SA-4.0 document license; Void Navy + Standard §11 palette. |
 | [`spacecraft-elixir-guidelines`](spacecraft-elixir-guidelines/) | Fault-tolerant concurrent Elixir/OTP guidance — supervision trees, `GenServer`/`Task.async_stream`, "let it crash" resilience, share-nothing message passing, pattern matching & `with` flow, ExUnit/StreamData testing, and `mix format`/Credo/Dialyzer gates. |
-| [`spacecraft-erlang-guidelines`](spacecraft-erlang-guidelines/) | Fault-tolerant concurrent Erlang/OTP guidance — `gen_server`/`gen_statem`/`supervisor` behaviours, restart strategies, links & monitors, "let it crash", ETS/Mnesia state, `-spec` + Dialyzer, and the rebar3 (eunit/Common Test/xref/dialyzer) toolchain. |
+| [`spacecraft-erlang-guidelines`](spacecraft-erlang-guidelines/) | Fault-tolerant concurrent Erlang/OTP guidance — `gen_server`/`gen_statem`/`supervisor` behaviors, restart strategies, links & monitors, "let it crash", ETS/Mnesia state, `-spec` + Dialyzer, and the rebar3 (eunit/Common Test/xref/dialyzer) toolchain. |
 | [`spacecraft-flutterdart-guidelines`](spacecraft-flutterdart-guidelines/) | Type-safe highly-concurrent Flutter & Dart guidance — Sound Null Safety (avoiding `!`), multithreaded isolate task loops (`Isolate.run`), event-loop concurrency, Flutter rendering checks (`const` caching and `RepaintBoundary`), widget testing, and explicit controller disposal. |
 | [`spacecraft-gleam-guidelines`](spacecraft-gleam-guidelines/) | Type-safe fault-tolerant Gleam-on-the-BEAM guidance — gleam_otp 1.x typed actors and static/factory supervision, `Subject` message passing, `Result`/`use` error flow, exhaustive `case`, `@external` FFI discipline, gleeunit/qcheck/birdie testing, and the `gleam format --check` / `build --warnings-as-errors` gates. |
 | [`spacecraft-golang-guidelines`](spacecraft-golang-guidelines/) | High-performance concurrent Go guidance — goroutines, channels, errgroup, context cancellation, atomics, `sync.Pool`, pprof / race-detector workflow, and memory-safe parallelism patterns. |
@@ -65,7 +65,7 @@ the rules re-attached to every prompt.
 | [`spacecraft-ocamel-guidelines`](spacecraft-ocamel-guidelines/) | Type-safe highly-concurrent OCaml guidance — direct-style I/O fibers via `Eio` and Domainslib task parallelism pools, Saturn lock-free structures, Software Transactional Memory with Kcas, C FFI memory safety (`CAMLparam`/`CAMLlocal`/`CAMLreturn`), and warning-as-errors compilation flags. |
 | [`spacecraft-python-guidelines`](spacecraft-python-guidelines/) | Type-safe highly-concurrent Python guidance (targeting Python 3.12+) — strict static typing (`mypy`), boundary validation (`Pydantic v2`), non-blocking asynchronous event loops (`asyncio`), multiprocess CPU scaling (`ProcessPoolExecutor`), memory-optimized slots classes, and Ruff linting rules. |
 | [`spacecraft-qt-guidelines`](spacecraft-qt-guidelines/) | Memory-safe Qt 6 desktop guidance, Rust-first — CXX-Qt bridges for logic and QML models with an honest coverage boundary, `QObject` single-ownership discipline, `deleteLater` and context-object connect rules, worker-object threading (never a `QThread` subclass), named `QMutexLocker` guards, `QAccessibleInterface` for custom paint, `QPalette`/QSS theming, and QML↔C++ ownership. |
-| [`spacecraft-rust-guidelines`](spacecraft-rust-guidelines/) | High-performance concurrent Rust guidance — concurrency model selection, lock-free synchronisation, memory layout, tooling gates, and unsafe hygiene — plus a distilled idiom layer (`references/idioms.md`, adapted from Apollo's Rust Best Practices, MIT) covering borrowing, clippy discipline, testing, dispatch, and type-state. |
+| [`spacecraft-rust-guidelines`](spacecraft-rust-guidelines/) | High-performance concurrent Rust guidance — concurrency model selection, lock-free synchronization, memory layout, tooling gates, and unsafe hygiene — plus a distilled idiom layer (`references/idioms.md`, adapted from Apollo's Rust Best Practices, MIT) covering borrowing, clippy discipline, testing, dispatch, and type-state. |
 | [`spacecraft-steelbore-standard`](spacecraft-steelbore-standard/) | Authoritative compliance reference (The Steelbore Standard). |
 | [`spacecraft-swift-guidelines`](spacecraft-swift-guidelines/) | Type-safe highly-concurrent Swift guidance (targeting Swift 6.2+) — Swift 6.2 concurrency, explicit `@concurrent` background offloading, isolated conformances, `@MainActor` isolated ViewModels, Swift Testing `@Suite` and `@Test` parameterized checks, and ARC reference cycle safety. |
 | [`spacecraft-texinfo-document`](spacecraft-texinfo-document/) | How-to layer for authoring, building, linting, and converting GNU Texinfo — the canonical Spacecraft prose format (one `.texi` → Info/HTML/PDF/DocBook/text/EPUB); house-style header/licensing, node/menu discipline, `@def*` API docs, the `texi2any`/`texi2pdf` toolchain, and HTML/PDF brand theming. |
@@ -191,18 +191,18 @@ a `result/` directory with that skill's contents.
 ### Grok skills
 
 Skills authored for the Grok agent platform live in
-[`grok-skills/`](grok-skills/) with their own catalogue. The bundle layout
+[`grok-skills/`](grok-skills/) with their own catalog. The bundle layout
 differs (flat zip root); see the section's README for details.
 
 ### Android skills
 
 Google's official **[Android skills](https://github.com/android/skills)** are
 vendored verbatim (Apache-2.0, © Google LLC) under
-[`android-skills/`](android-skills/) with their own catalogue. They use the same
+[`android-skills/`](android-skills/) with their own catalog. They use the same
 open-standard `SKILL.md` format, so `spacecraft.construct.enableAndroid = true`
 merges them into the canonical `~/.agents/skills/` tree alongside the
 cross-platform skills. They are not first-party skills, so they are kept out of
-the §2 catalogue above and ship no `.zip`/`.skill` bundles (Google's `android`
+the §2 catalog above and ship no `.zip`/`.skill` bundles (Google's `android`
 CLI installs them from upstream). See the section's README for provenance and
 the upstream→vendored path mapping.
 
@@ -211,7 +211,7 @@ the upstream→vendored path mapping.
 Three skills from **[Orca](https://github.com/stablyai/orca)** — `computer-use`,
 `orca-cli`, `orchestration` — are vendored verbatim (MIT, © Lovecast Inc.) under
 [`orca-skills/`](orca-skills/). They are third-party, so they stay out of the §2
-catalogue above.
+catalog above.
 
 They are **opt-in** (`spacecraft.construct.enableOrca = true`) and should stay
 off wherever the Orca app is installed: Orca installs and updates its own
@@ -229,7 +229,7 @@ them. Turn `enableOrca` on where nothing else provides these skills;
 [`neo-skills/`](neo-skills/) keeps a version-controlled copy of the skills
 BrowserOS neo saves (`neo-<name>`, such as `neo-construct-skill-upload`).
 They drive neo's browser tools, so they are **local-only**: never built,
-released or uploaded to a web platform, and outside the §2 catalogue. They
+released or uploaded to a web platform, and outside the §2 catalog. They
 are **opt-in** for local agents (`spacecraft.construct.enableNeo = true`,
 `packages.skills-with-neo`); leave that off where neo saved them, since neo
 installs its own copies there.
@@ -244,7 +244,7 @@ handful of category files, same nested layout — produced by
 `construct skill build --target perplexity` from the canonical skill and the
 map in `perplexity-skills/categories.toml`. It is a format variant of
 an existing skill (like the Grok bundles), not a new first-party skill, so it is
-kept out of the §2 catalogue above. See the section's README for the
+kept out of the §2 catalog above. See the section's README for the
 regeneration contract.
 
 <!-- §5 — Contributing / standards -->

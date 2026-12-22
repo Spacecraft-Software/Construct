@@ -88,7 +88,7 @@ Emulators do not count. Use the real thing for the platform:
 | macOS | VoiceOver |
 
 - [ ] Every interactive element announces a **name** and a **role**.
-- [ ] No element announces as bare "button" / "unlabelled".
+- [ ] No element announces as bare "button" / "unlabeled".
 - [ ] Decorative elements are skipped, not read.
 - [ ] State changes are announced, not merely repainted.
 - [ ] Custom-drawn surfaces publish nodes (AccessKit / `QAccessibleInterface`).
@@ -187,7 +187,7 @@ def contrast(a: str, b: str) -> float:
 ## Gate 8b — Color-vision deficiency (§11.1.1, §18.6)
 
 - [ ] **Grayscale check:** render the interface with hue stripped; no
-      unlabelled state disappears. Status keeps its §18.2.1 tag, diffs keep
+      unlabeled state disappears. Status keeps its §18.2.1 tag, diffs keep
       `+`/`-`, chart series keep markers or line styles, links keep an
       underline or sigil.
 - [ ] If the application honors `cvd = true`, it resolves `<base>-cvd`, or

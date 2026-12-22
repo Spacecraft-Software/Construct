@@ -1,4 +1,4 @@
-# AdaCore "Safe and Secure Ada/SPARK" Rule Catalogue (Reference Index)
+# AdaCore "Safe and Secure Ada/SPARK" Rule Catalog (Reference Index)
 
 A compact, citable index of the 41 guideline rules from *Guidelines for Safe and
 Secure Ada/SPARK* (Patrick Rogers & Michael Frank, AdaCore, Release 2026-05). Use

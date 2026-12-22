@@ -314,7 +314,7 @@ jobs:
           gh attestation verify construct-bundles-<target>.zip --repo Spacecraft-Software/Construct --signer-workflow Spacecraft-Software/Construct/.github/workflows/release.yml --source-ref refs/heads/main
           \`\`\`
 
-          \`manifest.json\` records the source commit ($SHA7), build time, construct version, per-target counts, and for every skill its \`metadata.version\`, a fingerprint of its source files, the Standard version it was last revised under, and each bundle's sha256. Building the same commit with \`construct skill build --target all\` reproduces every file inside the archives byte for byte. The skills whose bundles changed since the previous release are listed, per platform, in an issue labelled \`skill-upload\`.
+          \`manifest.json\` records the source commit ($SHA7), build time, construct version, per-target counts, and for every skill its \`metadata.version\`, a fingerprint of its source files, the Standard version it was last revised under, and each bundle's sha256. Building the same commit with \`construct skill build --target all\` reproduces every file inside the archives byte for byte. The skills whose bundles changed since the previous release are listed, per platform, in an issue labeled \`skill-upload\`.
           EOF
 
       # Absent when no bundle changed; the upload-todo job then does nothing.

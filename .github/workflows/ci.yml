@@ -67,7 +67,7 @@ jobs:
       # BrowserOS neo skills (neo-<name>, saved by neo's save_skill) live only
       # under neo-skills/: version-controlled and opt-in for local agents
       # (flake `enableNeo`), never built, released or uploaded to a web
-      # platform. A neo-* directory anywhere else would join the catalogue.
+      # platform. A neo-* directory anywhere else would join the catalog.
       - name: BrowserOS neo skills stay in neo-skills/
         run: |
           bad="$(find . -path ./.git -prune -o -path ./neo-skills -prune \
@@ -130,12 +130,12 @@ jobs:
           fi
 
       # The gates above verify each skill in isolation. This one verifies that a
-      # skill still agrees with the catalogue around it: that every skill id it
+      # skill still agrees with the catalog around it: that every skill id it
       # names resolves to a real directory, and that it does not pin a Standard
       # *document* version (which rots on any unrelated release — cite the
       # section, or say when that section last changed).
       - name: Skill cross-references + version pins
-        run: python3 .github/check-skill-refs.py --catalogue . .
+        run: python3 .github/check-skill-refs.py --catalog . .
 
       # A bundle ships alone (§5.6), so guidance several skills need cannot be
       # a cross-skill link — it dangles for anyone who installed one .zip. The
@@ -170,7 +170,7 @@ jobs:
 
       # Standard §11.4 already says values are read, never retyped, and names
       # steelbore-color-palette/assets/steelbore.toml as canonical. Nothing
-      # enforced it, and 177 colour values had been restated across fourteen
+      # enforced it, and 177 color values had been restated across fourteen
       # files — every one a copy of a value the TOML already owned. Skills now
       # name the token ("Void Navy") and the role it plays; the value is read
       # from the TOML at authoring time.
@@ -188,7 +188,7 @@ jobs:
       # mirror — after steelbore.scm and the prose — and was the only one with
       # no gate, in either repository that carries it. It is not inert: the
       # Standard embeds it verbatim via `texi2any --css-include`, so a drifted
-      # hex is a wrong colour in the published HTML with the build still green.
+      # hex is a wrong color in the published HTML with the build still green.
       #
       # This checks rather than generates, unlike generate-steelbore-scm.py. The
       # .scm file is wholly derived; spacecraft.css is nine custom properties on
@@ -230,7 +230,7 @@ jobs:
       # `Signal Green` was exactly that from v1.39 until the v2.06 rename, and
       # never misfired only because no stylesheet declared it. Shared tones
       # (Ember Red, Solar Amber, Mint Signal, Ember Lift) are deliberate and
-      # pass — the gate gets stricter only about one name meaning two colours.
+      # pass — the gate gets stricter only about one name meaning two colors.
       - name: Palette token names are unambiguous
         run: python3 .github/check-token-names.py
 

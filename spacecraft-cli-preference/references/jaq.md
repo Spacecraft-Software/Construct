@@ -55,4 +55,4 @@ missing builtins, and reports what it cannot repair. Measured against jq 1.8.1:
   **codes** do match jq in every case tested.
 
 `jaq` has one flag `jq` lacks: **`-i`/`--in-place` rewrites the input file**.
-Never pass an unrecognised flag through to it blindly.
+Never pass an unrecognized flag through to it blindly.

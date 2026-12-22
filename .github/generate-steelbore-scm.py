@@ -6,7 +6,7 @@
 Why this exists
 ---------------
 `steelbore.toml` is the canonical machine-readable contract for Standard §11,
-and §11.4 says its values are *read, never retyped*. Nix honours that directly
+and §11.4 says its values are *read, never retyped*. Nix honors that directly
 — `builtins.fromTOML` is built in, so Bravais parses the file itself. Guile has
 no TOML reader in the standard distribution, and Guix evaluates system
 configuration with plain Guile, so the Ginx side of Standard §11.6.5 had two

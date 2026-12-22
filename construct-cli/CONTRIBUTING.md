@@ -1,7 +1,7 @@
 # Contributing to `construct` (the CLI)
 
 This covers the **`construct` binary** under `construct-cli/`. For the skill
-*catalogue* workflow (editing skills, rebuilding `.zip`/`.skill` bundles), see
+*catalog* workflow (editing skills, rebuilding `.zip`/`.skill` bundles), see
 the repository-root [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 Construct is a personal hobby project (Steelbore Standard §5, Personal

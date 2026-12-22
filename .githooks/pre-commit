@@ -7,7 +7,7 @@
 # Enforces the SKILL.md `description` cap (<= 1000 rendered chars) on every
 # staged skill, validating the *staged blob* (not the working tree) so a
 # fixup that is edited-but-not-re-staged cannot slip through. Tracked hooks in
-# .git/hooks are not honoured automatically — activate this once per clone:
+# .git/hooks are not honored automatically — activate this once per clone:
 #
 #     git config core.hooksPath .githooks
 #

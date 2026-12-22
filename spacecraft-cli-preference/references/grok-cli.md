@@ -19,7 +19,7 @@ grok "<prompt>"          # one-shot
 
 ## Examples
 1. Chat: `grok`
-2. One-shot: `grok -p "summarise this" < article.txt`
+2. One-shot: `grok -p "summarize this" < article.txt`
 
 ## Gotchas
 - Needs Bun runtime (or Node with polyfills).

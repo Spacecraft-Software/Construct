@@ -42,7 +42,7 @@ release version:
 ## Examples
 1. Run default recipe: `just`
 2. List recipes: `just -l`
-3. Run a parameterised recipe: `just release 1.2.0`
+3. Run a parameterized recipe: `just release 1.2.0`
 4. Pick interactively: `just --choose`
 5. Dry run: `just -n build`
 

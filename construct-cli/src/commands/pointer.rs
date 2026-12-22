@@ -118,7 +118,7 @@ pub(crate) fn status(ctx: &Context, args: &PointerArgs) -> Result<CommandOutput,
     // Tracking means the pointer resolves to the same tree the flake pins —
     // whether it gets there via `pinned` or by having been built from the same
     // locked revision. Comparing the resolved store paths, not the link text,
-    // is what makes `sync --build` followed by no catalogue change report
+    // is what makes `sync --build` followed by no catalog change report
     // "tracking" rather than a phantom move.
     let tracking = match (&pinned_store, &current_store) {
         (Some(a), Some(b)) => a == b,
@@ -249,14 +249,14 @@ fn symlink_error(ctx: &Context, link: &Path, err: &std::io::Error) -> AppError {
 ///
 /// 1. **The build target is the CONSUMING flake, not `github:…/Construct`.**
 ///    Standalone, Construct resolves its own locked nixpkgs, which the consumer
-///    almost certainly has not realised — a tarball fetch and a full nixpkgs
+///    almost certainly has not realized — a tarball fetch and a full nixpkgs
 ///    instantiation ahead of what is otherwise a few-megabyte copy. Through the
 ///    consumer, nixpkgs is already in the store and the build is sub-second.
 ///
 /// 2. **It builds the LOCKED revision**, because the consumer's `flake.lock` is
 ///    what selects it. That keeps `flake.lock` the source of truth: the pointer
 ///    is a fast path TO the lock, never a way around it. Anything else silently
-///    desynchronises the live tree from lock-derived copies elsewhere.
+///    desynchronizes the live tree from lock-derived copies elsewhere.
 pub(crate) fn build_and_point(
     ctx: &Context,
     flake_dir: &Path,

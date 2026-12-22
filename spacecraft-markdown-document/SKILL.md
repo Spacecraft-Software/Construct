@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Well-formed GitHub-Flavored Markdown in Spacecraft house style"
 ---
 
@@ -51,7 +51,7 @@ activates in three ways:
 
 2. **Router hand-off.** When `spacecraft-document-format` delegates GFM companion
    generation (or a Markdown rendering of a `.texi`) to this skill — load it and
-   apply the `companion` behaviour (§5, and the pairing policy in that skill's
+   apply the `companion` behavior (§5, and the pairing policy in that skill's
    `references/markdown-companion.md`).
 
 3. **Explicit GFM request.** When the user asks to create, convert, or audit a
@@ -208,7 +208,7 @@ Task list items are a GFM extension. They must appear inside an unordered list:
 ```
 
 The `x` must be lowercase. A space between `[` and `]` means unchecked.
-Do not place task lists inside ordered lists — behaviour is undefined in some
+Do not place task lists inside ordered lists — behavior is undefined in some
 renderers.
 
 ### §3.3 — Fenced Code Blocks
@@ -282,8 +282,8 @@ from the 100-character limit. Never wrap headings.
 Markdown is a plain-text format; it cannot carry visual theming. Nevertheless,
 these integration rules apply:
 
-- **Do not attempt to render Spacecraft Software palette colours in Markdown.**
-  No inline HTML colour spans, no CSS blocks. The visual layer belongs entirely
+- **Do not attempt to render Spacecraft Software palette colors in Markdown.**
+  No inline HTML color spans, no CSS blocks. The visual layer belongs entirely
   in the paired ODF/MS Office file (see `spacecraft-document-format` skill).
 - **Reference the palette by token name in prose** when describing UI elements
   (e.g., "the background uses Void Navy").
@@ -292,7 +292,7 @@ these integration rules apply:
   [`spacecraft-document-format`](../spacecraft-document-format/SKILL.md)
   (`references/markdown-companion.md` §B) — that skill owns the companion-pairing
   policy and the single authoritative comment format. It is the multi-line form
-  naming the source file, palette (Standard §11), typography, and GFM flavour:
+  naming the source file, palette (Standard §11), typography, and GFM flavor:
 
   ```markdown
   <!-- Spacecraft Software document — companion to <source-basename>.<ext>
@@ -303,7 +303,7 @@ these integration rules apply:
 
 - Every Spacecraft Software `.md` file lives beside a `LICENSE` or `COPYING` file
   at the repository root that carries the GPL-3.0-or-later text. Do not duplicate
-  the full licence inside the `.md`; reference it with:
+  the full license inside the `.md`; reference it with:
 
   ```markdown
   **License:** GPL-3.0-or-later — see [`LICENSE`](../LICENSE)
@@ -424,7 +424,7 @@ sibling spoke `spacecraft-texinfo-document`.
 |-------------------------------------------|--------------------------------|
 | Format choice / ODF / MS Office + GFM pair | `spacecraft-document-format`  |
 | Canonical prose (manuals, guides) in Texinfo | `spacecraft-texinfo-document`        |
-| Brand colours, typography, palette tokens | `spacecraft-brand-guidelines`  |
+| Brand colors, typography, palette tokens | `spacecraft-brand-guidelines`  |
 | Full Spacecraft Software compliance       | `spacecraft-steelbore-standard`          |
 | CLI output in Markdown or plain text      | `spacecraft-cli-standard`      |
 

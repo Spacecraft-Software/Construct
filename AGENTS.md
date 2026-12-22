@@ -1,4 +1,4 @@
-# AGENTS.md — Construct skill catalogue
+# AGENTS.md — Construct skill catalog
 
 The only agent context file (Standard §5.7). Every agent reads this file —
 Claude, Codex, Gemini, Grok, Cursor, opencode. There is no `CLAUDE.md`;
@@ -8,7 +8,7 @@ commands, drift sweep, branch/PR flow) lives in
 
 ## What this repo is
 
-A catalogue of agent skills loaded by Claude Code, Gemini CLI, and Codex from
+A catalog of agent skills loaded by Claude Code, Gemini CLI, and Codex from
 `~/.claude/skills/`, `~/.gemini/skills/`, `~/.codex/skills/`, plus Grok-specific
 skills in [`grok-skills/`](grok-skills/) loaded from `~/.grok/skills/` and
 vendored Android skills in [`android-skills/`](android-skills/). Skill content
@@ -66,7 +66,7 @@ changes flow skill → published standard, so this `SKILL.md` may lead it.
 
 Skill IDs (directory and frontmatter `name`) are **functional identifiers**,
 not codenames — Standard §2.2 reserves codenames for projects/modules/utilities/
-releases, not for skill identifiers. The README catalogue and the directory list
+releases, not for skill identifiers. The README catalog and the directory list
 must stay in sync.
 
 ## Bundling (.zip and .skill)
@@ -173,7 +173,7 @@ is mechanical — apply it after **any** edit inside a `<skill-name>/` directory
    carries the locally-made signed commit, so GitHub's "Verified" status is
    preserved.
 
-   There is **no auto-push pre-authorisation.** A prior note in this file
+   There is **no auto-push pre-authorization.** A prior note in this file
    claimed skill-directory changes could be pushed straight to `main` without a
    prompt; that contradicted the Standard repo's cross-repo rule and is
    withdrawn. Opening the PR is where the assistant stops — **merging is the
@@ -290,7 +290,7 @@ unchanged.
 `claude` target's tree for the named skills into
 `<repo>/.claude/skills/<name>/` — the only place Claude Code cloud sessions
 load skills from. It never runs git in that repository (only a read-only
-`git ls-files` on the source catalogue, for file modes): it prints the
+`git ls-files` on the source catalog, for file modes): it prints the
 `git add` / `git commit` step for the user. It replaces only directories carrying its
 `.construct-vendor.toml` marker (no timestamp, no source path), refuses
 anything else unless `--force`, and never writes through a symlinked
@@ -400,7 +400,7 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   not the attestation, names the source commit. The notes carry a
   per-platform install table.
 - **Upload todo.** The web platforms are updated by hand, so each release
-  opens one issue labelled `skill-upload` that lists, per platform, every
+  opens one issue labeled `skill-upload` that lists, per platform, every
   skill whose bundle bytes differ from the previous release's archive (a
   metadata-only change therefore skips Grok and Gemini, which strip
   `metadata:`). Tick an item only after that upload is verified on the
@@ -453,15 +453,15 @@ v2.19 CVD-native palettes in `[meta] cvd-native`,
   ```
   Both must agree; after any palette change run both. `search <theme>
   <tok,tok..> --target 13` stops rewarding separation past the given ΔE and
-  then minimises the summed CIEDE2000 drift of the free tokens from their
-  starting colours — use it to reach the gate with the least change to a
+  then minimizes the summed CIEDE2000 drift of the free tokens from their
+  starting colors — use it to reach the gate with the least change to a
   palette's identity. Perceived-contrast failures are hard constraints in
   `search`, like WCAG contrast failures.
 
 ## Vendored Android skills (`android-skills/`)
 
 `android-skills/` is Google's official [android/skills](https://github.com/android/skills)
-catalogue, vendored **verbatim and unmodified** (Apache-2.0, third-party —
+catalog, vendored **verbatim and unmodified** (Apache-2.0, third-party —
 Standard §4.2 upstream-preservation). Never hand-edit content inside it;
 upstream changes come in via re-vendoring, not local patches. It is flattened
 one level from upstream (`<category>/<skill>/SKILL.md` → `<skill>/SKILL.md`)
@@ -485,7 +485,7 @@ updates its own copies; a copy served from the Nix store makes its updater fail
 in a way no amount of re-vendoring fixes:
 
 - Orca's scanner (`observeSkillPackage`, in the app's `app.asar`) throws
-  `skill-package-link` on any file with `nlink != 1`. Store optimisation
+  `skill-package-link` on any file with `nlink != 1`. Store optimization
   hardlinks identical files, so every store-served `SKILL.md` eventually has
   nlink > 1 — ours sat at 5–7. The throw is caught and reported as status
   `unrecognized`: the "The copy here doesn't match the official version" row in
@@ -555,7 +555,7 @@ they are **local-only**:
 Grok uses a **flat** bundle format — `SKILL.md` and any `assets/` / `references/`
 live at the **root** of the `.zip`, not inside a `<skill-name>/` directory.
 Grok-specific skills therefore live under `grok-skills/` with their own
-catalogue (`grok-skills/README.md`) and their bundles ship **inside**
+catalog (`grok-skills/README.md`) and their bundles ship **inside**
 `grok-skills/`, not at the repo root.
 
 Source layout is the same as cross-platform skills:
@@ -598,7 +598,7 @@ the recipe above.
 The same workflow contract applies as for root skills: rebuild both bundles
 whenever any file inside a Grok skill changes, stage the directory and both
 bundles in the same commit, never use `git add -A`. The
-`grok-skills/README.md` catalogue table must stay in sync with the
+`grok-skills/README.md` catalog table must stay in sync with the
 subdirectory listing.
 
 **Installing a third-party Grok skill on a Home-Manager host.** `~/.grok/skills`
@@ -781,7 +781,7 @@ The assistant performs no `rsync`, no symlink setup, and no
      pre-pack gate §5.6 requires.
   3. **Pre-commit hook** — `.githooks/pre-commit` runs the same checker against
      the *staged* `SKILL.md` blobs (root + Grok, block *and* single-line forms).
-     Tracked hooks aren't auto-honoured; this host is already activated
+     Tracked hooks aren't auto-honored; this host is already activated
      (`git config core.hooksPath .githooks`), a fresh clone needs that once.
      Convenience, not the gate.
 
@@ -873,7 +873,7 @@ The assistant performs no `rsync`, no symlink setup, and no
   anything stale, update the hash (`python3 .github/check-shared-blocks.py
   --digest <summary>` prints it), and rebuild the Texinfo bundles in the same
   commit.
-- **README §2 catalogue is load-bearing.** When adding a skill directory, add a
+- **README §2 catalog is load-bearing.** When adding a skill directory, add a
   matching alphabetical row to the table in `README.md`. When removing one,
   delete the row.
 - **Dates are ISO 8601 UTC** anywhere they appear in SKILL.md, references, or
