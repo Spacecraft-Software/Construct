@@ -149,9 +149,9 @@ fn handle_message(
   supervised worker so the mailbox never blocks.
 - For setup that must run inside the actor process (opening a socket,
   subscribing), use `actor.new_with_initialiser(timeout, fn(subject) { ... })`
-  and build the result with `actor.initialized(state)`, chaining
+  and build the result with `actor.initialised(state)`, chaining
   `actor.returning(subject)` so the actor's `Subject` reaches the parent —
-  `initialized` alone returns `Nil` data, which won't type-check against
+  `initialised` alone returns `Nil` data, which won't type-check against
   `actor.StartResult(Subject(Message))`. If you install a custom selector
   with `actor.selecting`, remember it *replaces* the default one, so re-add
   the actor's own subject.
