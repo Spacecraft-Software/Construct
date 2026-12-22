@@ -200,7 +200,7 @@ asked again, never assumed.
 
 - Deletes anything under `/nix/store` by hand. The store is changed only by
   Nix's own commands (`nix-collect-garbage`, `nix store gc`, `nix store
-  optimize`). `rm` there corrupts the store.
+  optimise`). `rm` there corrupts the store.
 - Deletes source code, version-control directories, or anything outside
   `$HOME`, the surveyed roots, and paths the user named.
 - Follows symlinks when deleting, or removes a GC root without naming its
