@@ -11,7 +11,7 @@ use assert_cmd::Command;
 use serde_json::Value;
 use tempfile::TempDir;
 
-/// A catalogue source dir containing the named skills (each with a `SKILL.md`).
+/// A catalog source dir containing the named skills (each with a `SKILL.md`).
 fn make_source(skills: &[&str]) -> TempDir {
     let dir = TempDir::new().expect("temp source");
     for skill in skills {

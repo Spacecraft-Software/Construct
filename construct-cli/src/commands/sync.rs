@@ -22,7 +22,7 @@ use crate::output::{CommandOutput, HumanRender};
 
 /// Default consuming flake — the bravais NixOS configuration.
 pub(crate) const DEFAULT_FLAKE_DIR: &str = "/spacecraft-software/bravais";
-/// The flake input that carries the Construct skill catalogue.
+/// The flake input that carries the Construct skill catalog.
 pub(crate) const INPUT_NAME: &str = "construct";
 
 /// Run the sync (or, under `--dry-run`, report what it would do).

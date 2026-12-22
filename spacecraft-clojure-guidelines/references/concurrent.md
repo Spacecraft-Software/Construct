@@ -21,7 +21,7 @@ Platform note: atoms and `core.async` work on JVM, ClojureScript, and Babashka. 
 8. `volatile!`, transients, dynamic vars
 9. Worked example: bounded worker pool
 10. Worked example: pipeline with backpressure
-11. Pitfall catalogue
+11. Pitfall catalog
 
 ---
 
@@ -244,7 +244,7 @@ Compose stages as transducers over channels; bounded buffers mean a slow stage n
   (a/go (doseq [line (read-lines)] (a/>! raw line)) (a/close! raw)))
 ```
 
-## 11. Pitfall catalogue
+## 11. Pitfall catalog
 
 - **Effects inside `swap!`/`alter`/`commute`** → replayed on retry. Compute purely; effect afterward, or via an agent.
 - **Effects inside `dosync`** → replayed on transaction retry. `send` to an agent from inside the txn for exactly-once-on-commit.

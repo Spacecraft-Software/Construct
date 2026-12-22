@@ -4,7 +4,7 @@ description: >
   Reference for the `construct` command-line tool — the Spacecraft Software
   Construct skills package manager. Invoke `construct` to install, list, find,
   update, and delete skills across ~70 AI agents; to sync the Construct
-  catalogue into a consuming Nix flake; to build per-platform skill bundles;
+  catalog into a consuming Nix flake; to build per-platform skill bundles;
   to vendor skills into a repository; and to ship local skill edits as a pull
   request. Every data command supports `--json` and a stable
   `{ metadata, data }` envelope; `construct describe` and `construct schema`

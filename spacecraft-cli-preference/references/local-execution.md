@@ -118,7 +118,7 @@ will run, `gitui` is still the preferred answer to "show me git interactively".
 ## 3. Destructive and system-mutating tools
 
 Say what will change, then wait. Two entries deserve special care because their
-destructive behaviour is the *default*, not an opt-in:
+destructive behavior is the *default*, not an opt-in:
 
 | Tool | What it does | Safer form |
 |---|---|---|

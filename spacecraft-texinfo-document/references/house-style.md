@@ -24,11 +24,11 @@ Rules:
 - Use the **full** address `Mohamed.Hammad@SpacecraftSoftware.org` here. `reuse
   lint` parses this line; the `[at]` obfuscation form breaks it and is forbidden
   in SPDX headers (§15.2).
-- The `SPDX-License-Identifier` must match the licence declared in `@copying`
+- The `SPDX-License-Identifier` must match the license declared in `@copying`
   (CC-BY-SA-4.0 *or* GFDL-1.3-or-later — pick one, keep them in sync).
 - A `Makefile`, `build.sh`, or other **software** shipped beside the manual keeps
   its own header with `SPDX-License-Identifier: GPL-3.0-or-later`.
-- The licence's verbatim text lives in the project's `LICENSES/` directory
+- The license's verbatim text lives in the project's `LICENSES/` directory
   (`LICENSES/CC-BY-SA-4.0.txt` or `LICENSES/GFDL-1.3-or-later.txt`).
 
 ## 2. The `@copying` block — CC-BY-SA-4.0 (house default)
@@ -49,7 +49,7 @@ Copyright @copyright{} 2026 Mohamed Hammad & Spacecraft Software.
 @quotation
 This document is licensed under the Creative Commons
 Attribution-ShareAlike 4.0 International License (CC-BY-SA-4.0). To view a
-copy of this licence, visit
+copy of this license, visit
 @url{https://creativecommons.org/licenses/by-sa/4.0/}.
 @end quotation
 @end copying
@@ -79,7 +79,7 @@ Documentation License''.
 @end copying
 ```
 
-When GFDL is used, include the licence text as an appendix
+When GFDL is used, include the license text as an appendix
 (`@node GNU Free Documentation License` / `@appendix …`) — the standard
 `fdl.texi` include from the Texinfo distribution does this; `@include fdl.texi`.
 Default house choice (CC-BY-SA-4.0) needs no such appendix.
@@ -132,7 +132,7 @@ Texinfo source is format-agnostic; the brand is applied when rendering.
 | **Info** | Inherently plain text — no theming. This is correct; do not fight it. |
 | **plain text** (`--plaintext`) | Plain — no theming. |
 | **HTML** | Full theme via `assets/spacecraft.css` (`--css-include`). Void Navy background, Share Tech Mono headings, Inconsolata body, palette links/code. |
-| **PDF** (TeX) | A4 via `@afourpaper`; font/colour theming is limited in `texinfo.tex` — see `building.md` §PDF for the supported subset (paper size + body font note). Do not promise full palette parity in PDF. |
+| **PDF** (TeX) | A4 via `@afourpaper`; font/color theming is limited in `texinfo.tex` — see `building.md` §PDF for the supported subset (paper size + body font note). Do not promise full palette parity in PDF. |
 | **DocBook / EPUB** | Structural; downstream tools apply their own styling. |
 
 Palette tokens (Standard §11, Steelbore 2, cached): Void Navy
@@ -140,7 +140,7 @@ Palette tokens (Standard §11, Steelbore 2, cached): Void Navy
 (H1/accent/visited link), Acid Lime (H2/success), Pulse Violet
  (H3/structure/link), Mars Red (error), Plasma Magenta
  (warning), Deep Matrix (code-block fill), Quantum Blue
- (panel fill — surfaces are never text colours). Fonts (Standard
+ (panel fill — surfaces are never text colors). Fonts (Standard
 §12): Share Tech Mono (headings), Inconsolata (body/code) — both OFL.
 
 ## 7. File naming
@@ -154,6 +154,6 @@ Palette tokens (Standard §11, Steelbore 2, cached): Void Navy
 ## 8. Quick compliance gate
 
 Before shipping a `.texi`, confirm: inline SPDX header (full address, both tags) ·
-`@copying` matches the SPDX licence · `@documentencoding UTF-8` · ISO dates, no
+`@copying` matches the SPDX license · `@documentencoding UTF-8` · ISO dates, no
 `@today{}` · attribution block (maintainer, contact, subdomain, ISO year) · builds
 clean · HTML themed, PDF A4 · `LICENSES/<id>.txt` present.

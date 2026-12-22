@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Colour math: sRGB <-> linear, WCAG 2.2 contrast, CIELAB (D65), CIEDE2000,
-//! OKLab/OKLCH, and colour-vision-deficiency simulation (Machado, Oliveira &
+//! Color math: sRGB <-> linear, WCAG 2.2 contrast, CIELAB (D65), CIEDE2000,
+//! OKLab/OKLCH, and color-vision-deficiency simulation (Machado, Oliveira &
 //! Fernandes 2009, applied in linear RGB).
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -97,7 +97,7 @@ impl Sim {
         Sim::Achromatopsia,
     ];
     /// Simulations that gate a palette (achromatopsia is reported, not gated:
-    /// with no hue at all, only lightness and the non-colour cue can carry a
+    /// with no hue at all, only lightness and the non-color cue can carry a
     /// four-way status distinction — §18.2's text tags are what serve it).
     pub const GATED: [Sim; 7] = [
         Sim::Normal,
@@ -194,7 +194,7 @@ pub fn lab(c: Rgb) -> [f64; 3] {
     [116.0 * fy - 16.0, 500.0 * (fx - fy), 200.0 * (fy - fz)]
 }
 
-/// CIEDE2000 colour difference (Sharma, Wu & Dalal 2005 formulation).
+/// CIEDE2000 color difference (Sharma, Wu & Dalal 2005 formulation).
 pub fn de2000(a: Rgb, b: Rgb) -> f64 {
     let [l1, a1, b1] = lab(a);
     let [l2, a2, b2] = lab(b);
@@ -317,7 +317,7 @@ mod tests {
         assert_eq!(oklch(l, ch, h).unwrap(), c);
     }
     #[test]
-    fn sims_fix_greys() {
+    fn sims_fix_grays() {
         let g = Rgb::parse("#808080").unwrap();
         for s in Sim::ALL {
             let o = s.apply(g);

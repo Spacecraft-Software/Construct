@@ -41,7 +41,7 @@ claude --continue         # continue last session
 ## Examples
 1. Start in repo: `cd ~/code/ferrocast && claude`
 2. One-shot code review: `claude -p "review the last commit and flag any unsafe blocks"`
-3. Pipe into another tool: `claude -p "summarise this crate" < README.md`
+3. Pipe into another tool: `claude -p "summarize this crate" < README.md`
 4. With MCP config: `claude --mcp-config ~/.mcp.json`
 5. Plan mode (no edits): `claude --permission-mode plan`
 

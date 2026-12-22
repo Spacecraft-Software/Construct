@@ -23,7 +23,7 @@
 //! deflate — and serial order makes deterministic output ordering and
 //! all-or-nothing gating trivial to guarantee. Each `(skill, target)` is a pure
 //! function of its inputs, so a later `par_iter` would be a local change if
-//! the catalogue ever grows enough to measure a benefit.
+//! the catalog ever grows enough to measure a benefit.
 
 pub(crate) mod chatgpt;
 pub(crate) mod collect;
@@ -42,7 +42,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
-use crate::catalogue::{Origin, SkillRef};
+use crate::catalog::{Origin, SkillRef};
 use crate::gate::{self, Audit};
 
 /// A build target: one distribution layout.
@@ -273,7 +273,7 @@ pub(crate) enum BuildError {
 /// What to build.
 #[derive(Debug)]
 pub(crate) struct BuildInput<'a> {
-    /// The catalogue root.
+    /// The catalog root.
     pub(crate) repo: &'a Path,
     /// Selected root skills.
     pub(crate) root: Vec<SkillRef>,
@@ -341,7 +341,7 @@ pub(crate) fn plan(
     let prepared = prepare(input.repo, &everyone, &mut plan)?;
     // Every root skill, selected or not: single-file renders a link to any of
     // them as plain text naming it.
-    let siblings: BTreeSet<String> = crate::catalogue::root_skills(input.repo)
+    let siblings: BTreeSet<String> = crate::catalog::root_skills(input.repo)
         .into_iter()
         .map(|s| s.name)
         .collect();
@@ -474,7 +474,7 @@ fn prepare(
     let mut problems: Vec<Problem> = Vec::new();
 
     // ── Grok-native names must not shadow root skills ───────────────────────
-    let all_root = crate::catalogue::root_skills(repo);
+    let all_root = crate::catalog::root_skills(repo);
     for g in everyone.iter().filter(|s| s.origin == Origin::Grok) {
         if all_root.iter().any(|r| r.name == g.name) {
             problems.push(Problem::conflict(

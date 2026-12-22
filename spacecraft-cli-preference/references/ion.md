@@ -49,4 +49,4 @@ greet mohamed
 ## Gotchas
 - Syntax is NOT Bash-compatible — rewrite scripts, don't drop Bash ones into Ion directly.
 - Arrays expand with `@name`, strings with `$name` — mixing them is a common error.
-- Community is smaller than Nushell's; stabilisation work is ongoing.
+- Community is smaller than Nushell's; stabilization work is ongoing.

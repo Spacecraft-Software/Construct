@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, fault-tolerant Gleam on the BEAM"
 ---
 
@@ -59,15 +59,15 @@ Never spawn an unsupervised, unbounded number of processes. Never block an actor
 1. **`Result` first.** Every fallible function returns `Result(value, error)`; chain the happy path with `use x <- result.try(...)` and finish with a `Result` — `Ok(value)` or one last fallible call. Libraries define precise custom error types; applications may use `snag` for ad-hoc context-carrying errors. `Option` is for values that may legitimately be absent — not for fallibility.
 2. **Crash only on the impossible.** `let assert Ok(x) = ... as "why this cannot fail"` and `panic as "..."` are for states that are provably unreachable or unrecoverable — never for expected errors, and always with an `as` message. The bare `assert` statement is the test-assertion idiom (Gleam ≥ 1.11).
 3. **Exhaustive `case` + guards.** There is no `if`; branch with `case` (the compiler enforces totality) and `use <- bool.guard(when:, return:)` for early exits. When you add a variant, the compiler finds every site that must change — don't defeat that with catch-all `_` patterns on your own types.
-4. **Tail recursion with accumulators.** Iteration is recursion (or `gleam/list` functions — prefer them). Only tail calls are optimised: public wrapper + private tail-recursive helper with an accumulator. Build large or looped strings with `string_tree` (constant-time append); naive repeated `<>` risks O(n²) copying — the BEAM's append optimisation often mitigates it, so benchmark hot paths (Standard §3.2).
+4. **Tail recursion with accumulators.** Iteration is recursion (or `gleam/list` functions — prefer them). Only tail calls are optimized: public wrapper + private tail-recursive helper with an accumulator. Build large or looped strings with `string_tree` (constant-time append); naive repeated `<>` risks O(n²) copying — the BEAM's append optimization often mitigates it, so benchmark hot paths (Standard §3.2).
 5. **Checked arithmetic.** `Int` and `Float` never coerce (`+` vs `+.`), and **division by zero silently returns `0`/`0.0`** — use `int.divide`/`float.divide` (they return `Result`) wherever a zero divisor is possible.
 6. **Decode at the boundary.** External data (JSON, FFI, message payloads) enters as `Dynamic`; decode it immediately with `gleam/dynamic/decode` (`use x <- decode.field(...)` … `decode.success(...)`, run with `decode.run`). The old `dynamic.decodeN` API is gone.
-7. **FFI sparingly, typed exactly.** `@external(erlang, "mod", "fun")` / `@external(javascript, "./mod_ffi.mjs", "fun")` with a fully annotated head — the compiler trusts your annotation, so a wrong one is undefined behaviour. Foreign code can still throw: catch at the boundary (the `exception` package) and convert to `Result`. Use `@target(erlang)` / `@target(javascript)` for target-specific code paths.
+7. **FFI sparingly, typed exactly.** `@external(erlang, "mod", "fun")` / `@external(javascript, "./mod_ffi.mjs", "fun")` with a fully annotated head — the compiler trusts your annotation, so a wrong one is undefined behavior. Foreign code can still throw: catch at the boundary (the `exception` package) and convert to `Result`. Use `@target(erlang)` / `@target(javascript)` for target-specific code paths.
 
 ## Build, Tooling & CI (Non-Negotiable)
 - **Toolchain floor:** Gleam ≥ 1.17.0 (fixes CVE-2026-43965, CVE-2026-32685, CVE-2026-42795), Erlang/OTP ≥ 27 (required by gleam_erlang 1.x). Pin `gleam = ">= 1.17.0"` in `gleam.toml`.
 - `gleam format --check src test` must pass (canonical formatter, zero configuration — no style debates).
-- `gleam build --warnings-as-errors` per supported target — this flag exists on `build` only (`check`/`test` cannot gate warnings), so CI runs it as a dedicated step before `gleam test`. Compiler warnings **are** the linter; there is no clippy/credo analogue.
+- `gleam build --warnings-as-errors` per supported target — this flag exists on `build` only (`check`/`test` cannot gate warnings), so CI runs it as a dedicated step before `gleam test`. Compiler warnings **are** the linter; there is no clippy/credo analog.
 - `gleam test` green — gleeunit ≥ 1 discovers `pub fn *_test` in `test/`; assert with the `assert` keyword (`gleeunit/should` is deprecated). Property tests with `qcheck` for parsers, codecs, and invariants; snapshot tests with `birdie`.
 - Dependencies: semver ranges (`">= 1.0.0 and < 2.0.0"`) in `[dependencies]` / `[dev_dependencies]` (snake_case since 1.15); review `gleam deps outdated` regularly.
 - No `echo` in committed code — it is debug tooling and blocks `gleam publish`. Production logging goes through the `logging` package (Erlang logger) on the BEAM.

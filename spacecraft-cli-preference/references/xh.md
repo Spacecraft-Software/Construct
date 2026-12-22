@@ -43,4 +43,4 @@ Request items:
 ## Gotchas
 - `:=` vs `=`: use `:=` for non-string JSON values.
 - No `-X` method flag — method goes first positionally.
-- `xh` colourises output for TTYs; pipe via `--pretty=none` for scripts.
+- `xh` colorizes output for TTYs; pipe via `--pretty=none` for scripts.

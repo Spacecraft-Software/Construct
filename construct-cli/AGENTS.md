@@ -1,7 +1,7 @@
 # AGENTS.md — construct
 
 `construct` is the Spacecraft Software **Construct** skills package manager (Rust
-CLI + TUI) — the first executable in the Construct catalogue repository. It
+CLI + TUI) — the first executable in the Construct catalog repository. It
 conforms to the Spacecraft Software Dual-Mode Self-Documenting CLI Standard
 (v1.1.0). This is the only agent context file (Standard §5.7); there is no `CLAUDE.md`.
 
@@ -73,7 +73,7 @@ so run it locally before adding a dependency (Standard §3.3).
   command refuses.
 - `cli::command()` — the clap tree with the project footer appended to every
   command's help; parse and introspect through it, never `Cli::command()`.
-- `catalogue.rs` — root-skill discovery and `EXCLUDED_DIRS`, the one exclusion
+- `catalog.rs` — root-skill discovery and `EXCLUDED_DIRS`, the one exclusion
   set for `skill build` and `skill ship` (pinned by a unit test to
   `.github/check-skill-frontmatter.py`'s `NOT_ROOT_SKILLS` and `flake.nix`'s
   `excludedDirs`). `install::plan::NON_SKILL_DIRS` is different on purpose: it
@@ -146,14 +146,14 @@ so run it locally before adding a dependency (Standard §3.3).
   written (all-or-nothing) and replaces only directories carrying its
   `.construct-build` marker unless `--force`.
 - Bundle and vendored file modes are host-independent: `0755` exactly when
-  the catalogue's git index records `100755` (one read-only
+  the catalog's git index records `100755` (one read-only
   `git ls-files -s -z` per run), else `0644` — never the working-tree exec
   bit, which `core.fileMode = false` makes unreliable.
 - A partial `skill build` (named skills) never writes the `.construct-build`
   marker into a foreign directory, even under `--force`; only a directory it
   created, an empty one, or a full `--force` replacement is adopted.
 - `skill vendor` never runs git in the consumer repository (its one git call
-  is that read-only `ls-files` on the source catalogue) and never writes
+  is that read-only `ls-files` on the source catalog) and never writes
   through a symlink (not even under `--force`); skill names are validated as
   Agent Skills ids before any path is built from them. Tests always pass `--into <tempdir>` — a defaulted
   `--into` from `construct-cli/` resolves to the Construct work tree itself.

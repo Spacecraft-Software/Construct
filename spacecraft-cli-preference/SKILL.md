@@ -20,7 +20,7 @@ compatibility: "Written for the user's own host (Nix/Guix, Nushell). Also runs i
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Prefer modern CLI tools (eza, bat, rg, fd, jaq, xh) when installed"
 ---
 
@@ -71,7 +71,7 @@ mode, it says so.
 
 ### §1.0 — Substitution depends on the target
 
-The same mapping table serves three audiences that need different behaviour:
+The same mapping table serves three audiences that need different behavior:
 
 | Target | Rule |
 |---|---|
@@ -111,7 +111,7 @@ Per mode (`references/execution-context.md` §2):
 ### §1.2 — Execution classes
 
 Every tool in §3 falls into one of four classes. Detail, per-tool headless
-alternatives, and the destructive-flag catalogue are in
+alternatives, and the destructive-flag catalog are in
 **[references/local-execution.md](references/local-execution.md)**.
 
 **Headless-safe — the agent may run these directly.**
@@ -167,7 +167,7 @@ to the user, or written to a file — and those three answers routinely differ.
 
 **`spacecraft-cli-shell` owns this routing** (its Step 0 host probe and Step 0.5
 executor table). Consult it rather than guessing at `^`-prefixes, `$(…)`, or
-`&&` behaviour per shell; this skill does not restate the rules.
+`&&` behavior per shell; this skill does not restate the rules.
 
 ---
 
@@ -190,7 +190,7 @@ This cascade governs what the agent *writes*, not what it *runs* — see §1.3.
    hard-requires it (CI runner defaults, portability to unknown systems).
 
 A script **committed to a repo** inverts this: portability wins, so POSIX `sh`
-is the default there unless the repo already standardises on another shell.
+is the default there unless the repo already standardizes on another shell.
 
 ### GNU utilities (when substituting a legacy coreutils binary)
 1. **Specific Rust alternative from §3** — `rg`, `fd`, `eza`, `bat`, `sd`,
@@ -199,7 +199,7 @@ is the default there unless the repo already standardises on another shell.
    binary (`cp`, `mv`, `rm`, `mkdir`, `sort`, `uniq`, `head`, `tail`, `wc`,
    `tr`, …) that has no named Rust alternative above.
 3. **Plain GNU coreutils** — only when `uutils` hasn't implemented the
-   specific flag or behaviour required.
+   specific flag or behavior required.
 
 ---
 
@@ -511,7 +511,7 @@ Each file in `references/` follows this structure:
 2. …
 
 ## Gotchas
-- <edge cases, non-POSIX behaviour, config requirements, etc.>
+- <edge cases, non-POSIX behavior, config requirements, etc.>
 ```
 
 The `**Install:**` field names *what* the tool is published as — a crate, an

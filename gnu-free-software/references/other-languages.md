@@ -61,7 +61,7 @@ print(f"{PROG}: cannot open {path}: {err.strerror}", file=sys.stderr)  # PROG is
 - **i18n:** `gettext-rs` (bindings to GNU gettext), sharing the `.po`/`.mo`
   toolchain and `localedir`.
 - **Conditional compilation:** prefer runtime `if cfg!(feature = "foo")` over
-  `#[cfg(...)]` when both paths should be type-checked (the analogue of GNU's
+  `#[cfg(...)]` when both paths should be type-checked (the analog of GNU's
   "prefer `if (HAS_FOO)` over `#ifdef`").
 
 ### Go

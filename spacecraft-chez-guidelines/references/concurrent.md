@@ -38,8 +38,8 @@ Thread-local context · Pitfalls.
 (mutex-release m)
 
 (define cv (make-condition))
-(condition-wait cv m)      ; atomically release m + sleep until signalled, then re-acquire m
-(condition-wait cv m 0.5)  ; …with a 0.5s timeout; #t if signalled, #f if timed out
+(condition-wait cv m)      ; atomically release m + sleep until signaled, then re-acquire m
+(condition-wait cv m 0.5)  ; …with a 0.5s timeout; #t if signaled, #f if timed out
 (condition-signal cv)      ; wake one waiter
 (condition-broadcast cv)   ; wake all waiters
 ```
@@ -96,7 +96,7 @@ confined inside the mailbox; callers only ever see `put!`/`take!`.)
 ## Bounded channel (backpressure)
 
 When a fast producer must not outrun a slow consumer, bound the queue and add a
-**not-full** condition. This is the backpressure analogue of a Guile bounded channel.
+**not-full** condition. This is the backpressure analog of a Guile bounded channel.
 
 ```scheme
 ;; sketch: same structure as mailbox, plus a capacity and a `non-full` condition.
@@ -166,7 +166,7 @@ mailbox. Nothing is locked because nothing shared is mutated.
 
 ## Thread-local context
 
-`make-thread-parameter` gives each thread its own value — the threaded analogue of a
+`make-thread-parameter` gives each thread its own value — the threaded analog of a
 parameter, and the right tool for per-connection / per-request context without globals.
 
 ```scheme

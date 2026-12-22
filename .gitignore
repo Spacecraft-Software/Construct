@@ -1,10 +1,10 @@
 # Local conversation/session exports — never commit
 Chat*.txt
 
-# Per-host Claude Code config and per-session worktrees (local dev state, not for the catalogue)
+# Per-host Claude Code config and per-session worktrees (local dev state, not for the catalog)
 .claude/
 
-# Local agent guidance — not shipped with the catalogue
+# Local agent guidance — not shipped with the catalog
 
 # Upstream inputs and build tooling — not shipped with any skill bundle
 # (includes elixir-erlang/ — cloned Elixir/Erlang reference repos + a copyrighted

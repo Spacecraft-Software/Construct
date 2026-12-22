@@ -4,7 +4,7 @@ description: >-
   Applies the Spacecraft Software brand — the Steelbore palette family
   (Standard §11) and the §12 FOSS-licensed typography — to any artifact that
   should carry the house look: slide decks, diagrams, SVGs, dashboards,
-  marketing pages, READMEs, or UI mockups. Triggers on brand colours, house
+  marketing pages, READMEs, or UI mockups. Triggers on brand colors, house
   style, visual formatting, "make this on-brand", token roles (canvas,
   surface, foreground, accent, structure, status), or the Share Tech Mono /
   Inconsolata pairing. This skill names tokens and their roles; it never
@@ -18,7 +18,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Apply the Spacecraft brand: Steelbore palettes and FOSS typography"
 ---
 
@@ -28,7 +28,7 @@ metadata:
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
 
-> **Source of truth:** The Steelbore Standard — **§11** (Colour Palettes) and
+> **Source of truth:** The Steelbore Standard — **§11** (Color Palettes) and
 > **§12** (Typography). This skill tracks those two sections, not the document
 > version: a release that touches neither leaves this skill current, so no
 > version is pinned here to go stale. When §11 or §12 changes, this skill

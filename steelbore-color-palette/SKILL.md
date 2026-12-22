@@ -19,7 +19,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Steelbore palette tokens, contrast matrices, CVD and high-contrast variants"
 ---
 
@@ -58,7 +58,7 @@ guarantee is computed per-palette.
 | `steelbore-hanzosteel` | Steelbore Hanzo Steel | Sumi Black | Alternate (§11.3.6) — pure-black canvas, no restricted pairings |
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | Runway Black | Alternate (§11.3.7) — **slug reused at v2.08**; was the violet palette now called Magnetar |
 | `steelbore-green` | Steelbore Green | Vampire Black | Alternate (§11.3.8) — Erin is the *foreground* |
-| `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Alternate (§11.3.9) — same colours, neutral foreground |
+| `steelbore-greenalt` | Steelbore Green Alt | Vampire Black | Alternate (§11.3.9) — same colors, neutral foreground |
 | `steelbore-umbra-cvd` | Steelbore Umbra | Umbral Black | Alternate (§11.3.10) — **CVD-native** (v2.19): passes the §11.1.1 CVD gate on its own tokens |
 | `steelbore-dawn` | Steelbore Dawn | Dawn Haze | **Light** (§11.3.11, v2.21) — light Modern; accent †restricted |
 | `steelbore-blue-light` | Steelbore Blue Light | Arctic Haze | **Light** (§11.3.11) |
@@ -215,7 +215,7 @@ to the user's terminal palette.
 
 Each dark §11.1 palette has a **light counterpart** — `steelbore-dawn` for
 Modern, `<palette>-light` for the rest — with its own `-high-contrast`
-reading, a 16-colour `ansi` table and a WezTerm scheme. They keep the dark
+reading, a 16-color `ansi` table and a WezTerm scheme. They keep the dark
 palette's hues, deepened to read on a light canvas; Hanzo Steel Light is the
 deliberate exception (a yellow canvas, Hanzo Ink on Hanzo Yellow, with a
 crimson accent). They are **RECOMMENDED** — listed in `[meta] light-set`,
@@ -390,7 +390,7 @@ characteristics:
 | Hanzo Steel | Sumi Black | Hanzo Gold | **Pure-black canvas** — the family's only one. No restricted pairings; high contrast lifts `error` alone. Crimson Edge is the source red deepened for AA |
 | BlackPinkPanther | Runway Black | Hot Pink | **Slug reused at v2.08** — it named the violet palette now called Magnetar. Black/white/hot pink after the Victoria's Secret main brand. Surfaces are pink-tinted (Backlit Rose), not neutral black: backlit pink is the dominant field and glossy black the frame. Glowing Pink is the pressed state |
 | Green | Vampire Black | Erin | **Erin is the `foreground`**, not the accent — body text is the green, as in the films' terminals (Classic sets the precedent). Rain Head carries `accent`/`focus`. Three source greens are non-role fills; none reaches the text floor |
-| Green Alt | Vampire Black | Erin | Same colours as Green with the two brightest roles swapped: neutral Rain Wash foreground, Erin as accent. A project picks one, never both |
+| Green Alt | Vampire Black | Erin | Same colors as Green with the two brightest roles swapped: neutral Rain Wash foreground, Erin as accent. A project picks one, never both |
 | Umbra | Umbral Black | Corona Sky | **CVD-native** (v2.19) — its own tokens pass the §11.1.1 CVD gate, so it has no `-cvd` sibling and `cvd = true` keeps it. Retuned from the GLM Umbra proposal. No restricted pairings; high contrast lifts `structure`/`border` and `error` |
 
 ## Typography companion (§12)

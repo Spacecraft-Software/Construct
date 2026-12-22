@@ -1,18 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Root-skill discovery in the Construct catalogue, and the single exclusion
+//! Root-skill discovery in the Construct catalog, and the single exclusion
 //! set shared by `skill ship` and `skill build`.
 //!
 //! [`EXCLUDED_DIRS`] is the exact `NOT_ROOT_SKILLS` set of
 //! `.github/check-skill-frontmatter.py`, which is itself a superset of
 //! `flake.nix`'s `excludedDirs`. A unit test pins all three together whenever
-//! the catalogue files are present. `install::plan::NON_SKILL_DIRS` is a
+//! the catalog files are present. `install::plan::NON_SKILL_DIRS` is a
 //! different list on purpose: it serves arbitrary third-party sources.
 
 use std::path::{Path, PathBuf};
 
-/// Top-level catalogue directories that never hold a root skill, even when
+/// Top-level catalog directories that never hold a root skill, even when
 /// one of them carries its own `SKILL.md`. Vendored trees (`android-skills`,
 /// `orca-skills`) are never read, let alone rewritten, and the local-only
 /// skills of the neo browser agent (`neo-skills`) never reach a build or a release.
@@ -31,13 +31,13 @@ pub(crate) const EXCLUDED_DIRS: &[&str] = &[
     ".claude",
 ];
 
-/// The Grok-native skill tree, relative to the catalogue root.
+/// The Grok-native skill tree, relative to the catalog root.
 pub(crate) const GROK_DIR: &str = "grok-skills";
 
 /// Where a discovered skill lives.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Origin {
-    /// A top-level catalogue skill.
+    /// A top-level catalog skill.
     Root,
     /// A Grok-native skill under `grok-skills/`.
     Grok,
@@ -78,7 +78,7 @@ fn scan(parent: &Path, excluded: &[&str], origin: Origin) -> Vec<SkillRef> {
     out
 }
 
-/// Every root skill in the catalogue at `repo`.
+/// Every root skill in the catalog at `repo`.
 pub(crate) fn root_skills(repo: &Path) -> Vec<SkillRef> {
     scan(repo, EXCLUDED_DIRS, Origin::Root)
 }
@@ -162,7 +162,7 @@ mod tests {
     }
 
     /// `EXCLUDED_DIRS` == `NOT_ROOT_SKILLS` ⊇ flake `excludedDirs`. Skips when
-    /// the catalogue files are absent (the Nix build sandbox sees only
+    /// the catalog files are absent (the Nix build sandbox sees only
     /// `construct-cli/`).
     #[test]
     fn exclusion_set_matches_flake_and_frontmatter_checker() {

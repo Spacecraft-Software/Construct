@@ -124,7 +124,7 @@ fn record(
 
 /// The refusal for an audit with offenders, or `None` for a clean one.
 ///
-/// `repo` is the catalogue root named in the invalid-frontmatter hint. The
+/// `repo` is the catalog root named in the invalid-frontmatter hint. The
 /// messages, hints, and extension keys are the ones `skill ship` has always
 /// produced; `tests/ship.rs` pins them.
 pub(crate) fn into_error(ctx: &Context, repo: &Path, a: &Audit) -> Option<AppError> {

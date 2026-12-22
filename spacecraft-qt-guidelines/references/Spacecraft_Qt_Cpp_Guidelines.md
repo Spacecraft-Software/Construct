@@ -172,7 +172,7 @@ public:
     ~TelemetryWindow() override
     {
         // Always quit and join. A running QThread destroyed here terminates
-        // the process, the Qt analogue of the std::thread trap in
+        // the process, the Qt analog of the std::thread trap in
         // spacecraft-cpp-guidelines.
         m_workerThread.quit();
         m_workerThread.wait();
@@ -242,7 +242,7 @@ target_compile_definitions(telemetry-dashboard PRIVATE
     QT_NO_CAST_FROM_ASCII
     QT_NO_CAST_TO_ASCII
     # Keep Q_ASSERT live in release builds — a failed invariant should abort
-    # loudly rather than continue into undefined behaviour (§3.1).
+    # loudly rather than continue into undefined behavior (§3.1).
     QT_FORCE_ASSERTS
 )
 
@@ -369,7 +369,7 @@ QFrame#panel         { background: @STEELBORE_SURFACE@;
 QLabel#statusError   { color: @STEELBORE_ERROR@; }   /* paired with an "[ERROR] " text tag */
 ```
 
-Under accessible mode apply the `steelbore-high-contrast` variant, and honour the platform high-contrast and reduced-motion preferences **independently** of the §18.1 toggle.
+Under accessible mode apply the `steelbore-high-contrast` variant, and honor the platform high-contrast and reduced-motion preferences **independently** of the §18.1 toggle.
 
 ---
 

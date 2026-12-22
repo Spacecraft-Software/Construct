@@ -13,7 +13,7 @@
 //! Blocks are split with the rule `.github/check-skill-frontmatter.py` uses: a
 //! block starts at a line whose first byte is not a space, tab, or `#` and that
 //! contains `:`; indented and blank lines continue it. Top-level `#` comment
-//! lines belong to no block and are dropped (none exist in the catalogue).
+//! lines belong to no block and are dropped (none exist in the catalog).
 //!
 //! Every projection ends in a round-trip check: the emitted frontmatter is
 //! re-parsed and each kept value must equal its source value, `metadata` must
@@ -520,7 +520,7 @@ mod tests {
 
     #[test]
     fn unknown_key_conflict_and_non_string_metadata_are_refused() {
-        let unknown = validate("u", "---\nname: u\ndescription: d\nlicence: x\n---\n");
+        let unknown = validate("u", "---\nname: u\ndescription: d\ncopyright: x\n---\n");
         assert_eq!(unknown[0].key, "unknown_frontmatter_keys");
         let conflict = validate(
             "c",

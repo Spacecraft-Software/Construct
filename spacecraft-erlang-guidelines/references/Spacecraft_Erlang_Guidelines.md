@@ -14,7 +14,7 @@ idioms.
 
 ```erlang
 -module(myapp_sup).
--behaviour(supervisor).
+-behavior(supervisor).
 -export([start_link/0, init/1]).
 
 start_link() ->
@@ -43,7 +43,7 @@ init([]) ->
 
 ```erlang
 -module(myapp_cache).
--behaviour(gen_server).
+-behavior(gen_server).
 
 %% API
 -export([start_link/0, fetch/1, put/2]).
@@ -77,7 +77,7 @@ so the mailbox never blocks.
 
 ```erlang
 -module(conn_fsm).
--behaviour(gen_statem).
+-behavior(gen_statem).
 -export([start_link/0, callback_mode/0, init/1]).
 -export([disconnected/3, connected/3]).
 

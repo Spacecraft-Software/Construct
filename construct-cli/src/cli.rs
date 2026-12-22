@@ -303,7 +303,7 @@ pub(crate) enum AgentCommand {
 /// Verbs under the `skill` noun.
 #[derive(Debug, Subcommand)]
 pub(crate) enum SkillCommand {
-    /// Install skills from a catalogue source into one or more agents.
+    /// Install skills from a catalog source into one or more agents.
     #[command(
         after_help = "Examples:\n  construct skill add --agents claude-code,cursor\n  construct skill add --skills spacecraft-rust-guidelines --all --json\n  construct skill add --global --copy --agents gemini-cli"
     )]
@@ -333,7 +333,7 @@ pub(crate) enum SkillCommand {
     )]
     Update(AddArgs),
 
-    /// Browse a source's catalogue (name + description from SKILL.md).
+    /// Browse a source's catalog (name + description from SKILL.md).
     #[command(
         visible_alias = "search",
         after_help = "Examples:\n  construct skill find\n  construct skill find rust\n  construct skill find --source vercel-labs/skills --json"
@@ -392,7 +392,7 @@ grok (flat zips),\nperplexity (consolidated under 100 files), gemini (Gemini app
 /// Arguments for `construct skill add` / `construct skill update`.
 #[derive(Debug, Args)]
 pub(crate) struct AddArgs {
-    /// Catalogue source path (default: the local Construct clone).
+    /// Catalog source path (default: the local Construct clone).
     pub(crate) source: Option<String>,
 
     /// Target agents (comma-separated ids); defaults to detected-installed.
@@ -547,7 +547,7 @@ pub(crate) struct InitArgs {
 /// Arguments for `construct skill ship`.
 #[derive(Debug, Args)]
 pub(crate) struct ShipArgs {
-    /// The Construct clone to ship from (default: the local catalogue clone).
+    /// The Construct clone to ship from (default: the local catalog clone).
     #[arg(long, value_name = "DIR")]
     pub(crate) repo: Option<PathBuf>,
 
@@ -617,7 +617,7 @@ pub(crate) struct BuildArgs {
     )]
     pub(crate) targets: Vec<TargetArg>,
 
-    /// The Construct catalogue clone to build from.
+    /// The Construct catalog clone to build from.
     #[arg(long, value_name = "DIR")]
     pub(crate) repo: Option<PathBuf>,
 
@@ -638,7 +638,7 @@ pub(crate) struct VendorArgs {
     #[arg(long, value_name = "DIR")]
     pub(crate) into: Option<PathBuf>,
 
-    /// Catalogue source: a local path, git URL, or owner/repo.
+    /// Catalog source: a local path, git URL, or owner/repo.
     #[arg(long, value_name = "SRC")]
     pub(crate) source: Option<String>,
 }

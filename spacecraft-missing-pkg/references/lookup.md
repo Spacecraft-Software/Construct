@@ -89,7 +89,7 @@ host is offline from the registry but you still need the canonical name.
 - **Authoritative:** the upstream project's own releases (GitHub Releases or the
   project download page) — that is where the correct `*.AppImage` asset URL
   lives.
-- **Catalogue:** <https://appimage.github.io/> (AppImageHub) — searchable index
+- **Catalog:** <https://appimage.github.io/> (AppImageHub) — searchable index
   of apps that ship an AppImage.
 - Prefer an asset with a published checksum/signature and verify it when offered.
 

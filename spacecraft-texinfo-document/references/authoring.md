@@ -64,7 +64,7 @@ See `linting.md` for the full warning catalog.
 
 ## Cross-references
 
-Three flavours, distinguished by how they read in a sentence:
+Three flavors, distinguished by how they read in a sentence:
 
 - `@xref{Node}.` → "See Node." Use at the **start** of a sentence; **must** be
   followed by a punctuation mark (the `.` is required).

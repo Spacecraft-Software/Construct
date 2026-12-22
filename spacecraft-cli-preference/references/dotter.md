@@ -22,7 +22,7 @@ dotfiles/
 |---------|---------|
 | `dotter deploy` | Apply configs |
 | `dotter undeploy` | Remove deployed files |
-| `dotter init` | Initialise `.dotter/` |
+| `dotter init` | Initialize `.dotter/` |
 | `dotter -p` / `--patch` | Generate diffs instead of applying |
 | `dotter -d` / `--dry-run` | Dry run |
 | `-c FILE` / `--config FILE` | Alt config file |

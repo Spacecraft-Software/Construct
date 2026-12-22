@@ -1,6 +1,6 @@
 # Contributing to Construct
 
-Construct is the **skill catalogue** for the Spacecraft Software ecosystem — a
+Construct is the **skill catalog** for the Spacecraft Software ecosystem — a
 collection of agent skills (markdown plus a few templates/JSON) loaded by Claude
 Code, Gemini CLI, Codex, and Grok. There is no build system, runtime, or test
 suite: every artifact is content, and "shipping" is rebuilding the bundle.
@@ -179,7 +179,7 @@ stays the single source of truth and is unchanged.
 
 **Regeneration contract.** After any edit to `spacecraft-cli-preference/SKILL.md`
 or its `references/`, rebuild and commit the regenerated zip in the **same
-commit** — the Perplexity analogue of the "bundles are the install surface"
+commit** — the Perplexity analog of the "bundles are the install surface"
 rule:
 
 ```sh
@@ -317,9 +317,9 @@ what is missing and fails if any existing asset differs from the rebuild.
   before any Rust and `spacecraft-rust-guidelines` defers to it as "load first," so
   it fires automatically and is hidden from the `/` menu on purpose. Do **not**
   remove the field to "fix" a perceived load failure — that is by design.
-- **`README.md` §2 catalogue is load-bearing.** Adding a skill directory means
+- **`README.md` §2 catalog is load-bearing.** Adding a skill directory means
   adding a matching **alphabetical** row to the table; removing one means deleting
-  the row. The README catalogue and the directory list must always agree.
+  the row. The README catalog and the directory list must always agree.
 - **Dates are ISO 8601 UTC** wherever they appear (SKILL.md, references,
   changelogs) — `YYYY-MM-DD`, no AM/PM or local-time strings (Standard §14).
 - **Licensing / REUSE.** Skills are software-class → `GPL-3.0-or-later` by default
@@ -339,7 +339,7 @@ what is missing and fails if any existing asset differs from the rebuild.
 A tracked hook catches an over-long description before it reaches a commit — the
 fastest of the three enforcement points, though not the authoritative one (CI and
 `construct skill ship` are; see the cap rule under [Editing rules](#editing-rules)).
-Git does **not** honour tracked hooks automatically, so activate it **once per
+Git does **not** honor tracked hooks automatically, so activate it **once per
 clone**:
 
 ```sh
@@ -353,7 +353,7 @@ rendered description exceeds **1000** characters. It validates the *staged blob*
 not the working tree, so a fixup you forgot to re-stage is still caught. The
 only dependency is `python3`.
 
-Run the same checker by hand over the whole catalogue any time — this is the
+Run the same checker by hand over the whole catalog any time — this is the
 command CI runs, so it covers `android-skills/` and any future nesting too:
 
 ```sh

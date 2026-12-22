@@ -5,7 +5,7 @@ MiMo Code or a MiMo model for this request. MiMo Code is Xiaomi's coding
 agent CLI, `mimo`, a fork of OpenCode (MIT): it reads the tree, edits files
 and runs commands, so every run goes through the whole of §4. It signs in to
 the Xiaomi MiMo Platform by OAuth, and can also drive other providers
-(ChatGPT through Codex OAuth, catalogue providers by key); this backend is the
+(ChatGPT through Codex OAuth, catalog providers by key); this backend is the
 MiMo Platform route. A MiMo model reached another way is that route's backend.
 
 This reference was written from the project's README on 2026-12-19, without a

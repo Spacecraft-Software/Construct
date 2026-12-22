@@ -8,7 +8,7 @@ contract.
 Unlike a terminal, a GUI toolkit *can* publish an accessibility tree: a
 parallel structure describing each element's **role** (what kind of thing it
 is), **name** (what to call it), **state** (checked, expanded, disabled), and
-**relations** (labelled-by, controls). Assistive technology reads that tree
+**relations** (labeled-by, controls). Assistive technology reads that tree
 through the platform API — UI Automation on Windows, NSAccessibility on macOS,
 AT-SPI on Linux.
 

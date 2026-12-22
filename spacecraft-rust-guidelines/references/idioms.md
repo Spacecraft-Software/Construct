@@ -51,7 +51,7 @@ scales across cores*, stay in `SKILL.md`.
   they *can* be. A
   `Copy` type that needs iteration implements `IntoIterator` and hands back a separate
   iterator struct.
-- **Ownership is a modelling tool.** Take a value by move when the move *says*
+- **Ownership is a modeling tool.** Take a value by move when the move *says*
   something: `Validated::try_from(untrusted)` consuming the untrusted input makes "no
   going back" explicit even where a borrow would have compiled. Internal/private
   builders can use `fn x(&mut self, x: X) -> &mut Self`; public library builders follow
@@ -67,7 +67,7 @@ scales across cores*, stay in `SKILL.md`.
 - **`Cow<'_, str>` / `Cow<'_, [T]>` for maybe-owned parameters** when the API cannot
   say up front whether it needs ownership: the borrowed case stays allocation-free and
   the owned case is still accepted, without two signatures.
-- **Stack vs heap traps.** `Box::new([0u8; 65536])` materialises the array on the
+- **Stack vs heap traps.** `Box::new([0u8; 65536])` materializes the array on the
   stack *first* and then moves it to the heap — write `vec![0u8; N].into_boxed_slice()`
   (a `Box<[u8]>`) instead. Types above ~512 bytes travel by `&T`/`&mut T`, not by
   value; recursive data is boxed (`enum Octree<T> { Leaf(T), Children(Box<[Self; 8]>) }`);
@@ -98,7 +98,7 @@ scales across cores*, stay in `SKILL.md`.
 - Iterators are **lazy** — nothing runs until a consumer (`.collect`, `.sum`,
   `.for_each`). Prefer `.iter()` over `.into_iter()` unless you need ownership (and for
   `Copy` element types). Prefer `.sum()` over `.fold()` for summation (the compiler
-  specialises it). Don't `.collect()` just to throw the collection away.
+  specializes it). Don't `.collect()` just to throw the collection away.
 - When a callee only *iterates*, hand it an `impl Iterator<Item = T>` (or
   `impl IntoIterator`) rather than collecting into an intermediate `Vec` it will walk
   once and drop: `process(items.iter().map(|x| x * 2))`, not
@@ -140,10 +140,10 @@ not a competing policy.
 
 ## 5. Testing
 
-- **One behaviour per test**, ideally **one assertion**; a failing test should name
+- **One behavior per test**, ideally **one assertion**; a failing test should name
   exactly what broke.
 - Name tests like sentences: `process_should_return_error_when_input_empty`, or group
-  under `mod process { fn should_… }`. Organise with `#[cfg(test)] mod` submodules.
+  under `mod process { fn should_… }`. Organize with `#[cfg(test)] mod` submodules.
 - For matrices of inputs use `rstest` cases with descriptive `#[case::…]` labels rather
   than many asserts in one `fn`. On `assert!`/`assert_eq!`, pass a formatted message
   showing actual vs expected; `Ok`-path tests should print the `Err` on failure.
@@ -154,16 +154,16 @@ not a competing policy.
   (`///` examples that run under `cargo test` — note: not under `cargo nextest`, use
   `cargo test --doc`). Doc-test attributes: `no_run`, `should_panic`, `compile_fail`.
 - **Snapshot testing with `cargo insta`** when output is structural/visual (generated
-  code, serialised data, rendered HTML, CLI output). Prefer YAML snapshots; name them;
+  code, serialized data, rendered HTML, CLI output). Prefer YAML snapshots; name them;
   keep them **small and scoped** (`assert_yaml_snapshot!("app_config/http", cfg.http)`,
   not the whole object); **redact** unstable fields (timestamps, UUIDs); commit
   snapshots and review diffs. Don't snapshot primitives/flat structs — use `assert_eq!`.
 - **`assert_matches!` / `debug_assert_matches!`** (`std`, stable since Rust 1.96) over
   `assert!(matches!(x, Pat), "…{x:?}")` — it prints the actual value on failure for
   free, so the hand-written message goes away. `pretty_assertions` swaps in
-  `assert_eq!`/`assert_ne!` with coloured diffs for large values. Not in the prelude —
+  `assert_eq!`/`assert_ne!` with colored diffs for large values. Not in the prelude —
   `use std::assert_matches;` (or `std::assert_matches!(…)`); upstream's
-  `std::assert_matches::assert_matches` module path predates stabilisation and no
+  `std::assert_matches::assert_matches` module path predates stabilization and no
   longer resolves: `use std::assert_matches; assert_matches!(err, MyError::BadInput(_));`.
 - **Pool the setup, not the test body.** Fixtures, `rstest` cases and a `setup()` helper
   are fine; each test's action and assertion stay inline, repetition included. A test
@@ -176,7 +176,7 @@ not a competing policy.
 
 ## 6. Generics & dispatch — "static where you can, dynamic where you must"
 
-- **Static dispatch** (`<T: Trait>` / `impl Trait`) is the default: monomorphised,
+- **Static dispatch** (`<T: Trait>` / `impl Trait`) is the default: monomorphized,
   inlined, zero runtime cost — best for hot loops and call sites you control.
 - **Dynamic dispatch** (`Box<dyn Trait>`, `Arc<dyn Trait>`, `&dyn Trait`) only when you
   genuinely need runtime polymorphism: heterogeneous collections, plugin/hot-swap

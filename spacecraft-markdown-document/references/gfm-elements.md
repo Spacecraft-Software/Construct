@@ -280,7 +280,7 @@ A literal backtick: `` ` ``.
 
 **Canonical forms for this skill:** `*italic*` and `**bold**`.
 Underscore forms are avoided to prevent accidental triggering inside
-identifiers like `MY_CONSTANT` (GFM does not emphasise underscore-delimited
+identifiers like `MY_CONSTANT` (GFM does not emphasize underscore-delimited
 spans inside words, but asterisk forms are unambiguous everywhere).
 
 ---

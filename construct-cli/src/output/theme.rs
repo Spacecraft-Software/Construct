@@ -7,7 +7,7 @@
 //! Colors are referenced through named role tokens, never inline hex, so the
 //! whole set swaps at once (§11.6.2: atomic and whole-surface). The values
 //! come from construct's own copy of the palette skill's `steelbore.toml`
-//! (`assets/steelbore.toml`, drift-tested against the catalogue's), parsed
+//! (`assets/steelbore.toml`, drift-tested against the catalog's), parsed
 //! by [`crate::output::theme_resolve`]. Until a theme is installed — early
 //! errors, before the context exists — the built-in Steelbore Modern set is
 //! used, which is what §11.6.3 resolves to when nothing is declared.

@@ -72,7 +72,7 @@ For the richer combinators, pull in **SRFI-1** (Akku: `(srfi :1)`):
 (import (rnrs) (srfi :1))
 (fold-left + 0 (iota 100))                 ; iterative (tail) — preferred on big lists
 (filter-map (lambda (x) (and (odd? x) (* x x))) xs)
-(delete-duplicates (append-map neighbours nodes) =)
+(delete-duplicates (append-map neighbors nodes) =)
 ```
 
 Prefer a combinator to a hand-rolled loop; prefer `fold-left` (tail/iterative) to

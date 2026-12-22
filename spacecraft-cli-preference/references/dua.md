@@ -34,7 +34,7 @@ Parallel disk-usage analyser with an interactive TUI mode for navigating and del
 ## Examples
 1. Fast size of home: `dua ~`
 2. Interactive cleanup: `dua i ~`
-3. Multiple paths totalled: `dua a ~/Downloads ~/Documents`
+3. Multiple paths totaled: `dua a ~/Downloads ~/Documents`
 4. Binary units: `dua -f binary /var`
 
 ## Gotchas

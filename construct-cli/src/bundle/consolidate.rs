@@ -12,7 +12,7 @@
 //! Line handling: `build.py` splits with Python's `splitlines()`; this port
 //! uses `str::lines()`. They agree on `\n` and `\r\n` and on the trailing-line
 //! case, and differ only on exotic separators (`\x0b`, `\x0c`, `\x1c`–`\x1e`,
-//! `\x85`, U+2028/9) that the catalogue does not contain.
+//! `\x85`, U+2028/9) that the catalog does not contain.
 //!
 //! Two deliberate divergences from `build.py`'s member set: the bundle also
 //! carries `LICENSE` (Standard §5.6), and it ships every other Claude-tree
@@ -32,7 +32,7 @@ use super::{Member, Members, Problem, SKILL_MD};
 /// Perplexity's per-zip file limit.
 pub(crate) const PERPLEXITY_MAX_FILES: usize = 100;
 
-/// The consolidation map, relative to the catalogue root.
+/// The consolidation map, relative to the catalog root.
 pub(crate) const CATEGORIES_PATH: &str = "perplexity-skills/categories.toml";
 
 /// The only schema version this reader understands.

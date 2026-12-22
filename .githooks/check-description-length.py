@@ -123,7 +123,7 @@ def rendered_description(path):
 
     # Plain multi-line scalar: a bare `description:` whose value is the indented
     # block beneath it. Folds like `>` but, as a plain scalar, gains no trailing
-    # newline. Returning None here (the behaviour before 2026-09-14) let an
+    # newline. Returning None here (the behavior before 2026-09-14) let an
     # arbitrarily long description through every gate unmeasured.
     return _fold(fm, di, trailing=False)
 

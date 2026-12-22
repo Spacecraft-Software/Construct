@@ -4,7 +4,7 @@ Back to [`SKILL.md`](../SKILL.md) §1.
 
 **Checked:** 2026-11-06. **Status:** indicative, not normative. Programs
 detect support at runtime (SKILL.md §2.2); this table exists to choose tiers
-and plan tests, never to hard-code behaviour by terminal name. Re-check a row
+and plan tests, never to hard-code behavior by terminal name. Re-check a row
 against the terminal's own documentation before relying on it, and update
 the date when you do.
 

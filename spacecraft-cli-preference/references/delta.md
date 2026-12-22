@@ -28,7 +28,7 @@ Syntax-highlighted diffs for `git`, `diff`, `grep`. Side-by-side or unified view
 | `--line-numbers` | Gutter line numbers |
 | `--navigate` | `n`/`N` between files in pager |
 | `--syntax-theme THEME` | e.g. `Dracula`, `GitHub`, `OneHalfDark` |
-| `--plus-style`, `--minus-style` | Colour overrides |
+| `--plus-style`, `--minus-style` | Color overrides |
 | `--features PROFILE` | Named config profile from `.gitconfig` |
 | `--light` / `--dark` | Light/dark background hints |
 

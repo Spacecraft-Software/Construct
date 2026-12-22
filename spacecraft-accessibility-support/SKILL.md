@@ -19,7 +19,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Standard §18 accessibility for CLIs, TUIs and GUIs: accessible mode, screen readers, contrast"
 ---
 
@@ -300,7 +300,7 @@ justification:
 - **Leave screen-reader chords alone** — `Insert`, `CapsLock`, `KP_Insert`,
   `Ctrl`+`Option` belong to NVDA, Orca, and VoiceOver. Capturing them collides
   with a screen reader the player may be running.
-- **Colorblind-safe signalling** — pair hue with shape, icon, or text.
+- **Colorblind-safe signaling** — pair hue with shape, icon, or text.
 - **Subtitles and captions** for spoken or plot-critical audio.
 - **Honor the system reduced-motion preference** where the engine exposes it.
 

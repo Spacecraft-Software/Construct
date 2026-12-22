@@ -29,6 +29,6 @@ Modern `ls` replacement with git status, tree view, icons, and hyperlinks. Maint
 5. Respect `.gitignore`: `eza --git-ignore`
 
 ## Gotchas
-- Colour output is disabled when piped; force with `--color=always`.
+- Color output is disabled when piped; force with `--color=always`.
 - `--icons` requires a Nerd Font terminal.
 - Not 100% flag-compatible with GNU `ls`; script authors depending on exact `ls -l` columns should use `ls` directly.

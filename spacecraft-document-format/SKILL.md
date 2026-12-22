@@ -16,7 +16,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Pick the right document format: Texinfo for prose, GFM, office files downstream"
 ---
 
@@ -75,7 +75,7 @@ Why: the `.md` represents the document's content in **GitHub-Flavored Markdown (
 
 **Texinfo is exempt from the pairing rule.** A `.texi` source is already plain text — diffable, greppable, and agent-readable — so it needs no separate `.md` companion. GFM is instead an **optional generated output** of Texinfo (via `pandoc -f texinfo -t gfm`); produce it only when a consumer wants a Markdown rendering. See the `spacecraft-texinfo-document` skill (`references/converting.md`).
 
-Markdown cannot carry page colour, fonts, or page geometry. Do **not** try to render visual styling in `.md` (no inline HTML, no colour markup); the visual layer lives only in the source file. The companion `.md` carries an informational HTML comment at the top noting the source format and palette reference — see `markdown-companion.md`.
+Markdown cannot carry page color, fonts, or page geometry. Do **not** try to render visual styling in `.md` (no inline HTML, no color markup); the visual layer lives only in the source file. The companion `.md` carries an informational HTML comment at the top noting the source format and palette reference — see `markdown-companion.md`.
 
 If both an ODF and an MS Office version of the same content are produced (rare), they share a single companion `.md`.
 
@@ -83,9 +83,9 @@ If both an ODF and an MS Office version of the same content are produced (rare),
 
 These bind every format you produce. Violations are blockers, not preferences.
 
-- **Page/slide/HTML background: the palette's canvas — Void Navy under Steelbore Modern, the default.** Standard §11 mandate, and non-negotiable *within a palette*: the canvas travels with the palette and is never substituted or tinted. It is Void Navy unless the project declared an alternate in its `README.md` (§11.4) — most alternates are also dark, but `steelbore-navywhite` is a **light** canvas (Pearl Silver), which inverts every foreground in §4 below. Read the declared palette before setting a page colour; read its values from `steelbore-color-palette`. The per-format recipes (the `spacecraft-texinfo-document` skill for HTML/PDF, `odf-authoring.md` §C, `ms-office-authoring.md` §B) are not optional shortcuts; the colour silently drops in major readers if the layers aren't all applied.
+- **Page/slide/HTML background: the palette's canvas — Void Navy under Steelbore Modern, the default.** Standard §11 mandate, and non-negotiable *within a palette*: the canvas travels with the palette and is never substituted or tinted. It is Void Navy unless the project declared an alternate in its `README.md` (§11.4) — most alternates are also dark, but `steelbore-navywhite` is a **light** canvas (Pearl Silver), which inverts every foreground in §4 below. Read the declared palette before setting a page color; read its values from `steelbore-color-palette`. The per-format recipes (the `spacecraft-texinfo-document` skill for HTML/PDF, `odf-authoring.md` §C, `ms-office-authoring.md` §B) are not optional shortcuts; the color silently drops in major readers if the layers aren't all applied.
 - **Typography:** Share Tech Mono for all headings (and sheet headers, slide titles, chart titles). Inconsolata for body, cell content, code, slide bullets, captions. Standard §12.
-- **Texinfo brand output.** Carry the palette and typography into Texinfo **HTML** via a bundled CSS (`makeinfo --css-include`); apply Void Navy as the **PDF** page colour where the TeX toolchain allows; `.info`/plain-text output inherits the reader/terminal theme (which already follows the palette on Steelbore OS). Details in the `spacecraft-texinfo-document` skill (`references/building.md`).
+- **Texinfo brand output.** Carry the palette and typography into Texinfo **HTML** via a bundled CSS (`makeinfo --css-include`); apply Void Navy as the **PDF** page color where the TeX toolchain allows; `.info`/plain-text output inherits the reader/terminal theme (which already follows the palette on Steelbore OS). Details in the `spacecraft-texinfo-document` skill (`references/building.md`).
 - **Page geometry:**
   - Texinfo PDF / ODT / DOCX — ISO A4 portrait (210 × 297 mm). Never Letter, Legal, or any non-A4 size.
   - Spreadsheets (`.ods`/`.xlsx`) — A4 portrait print area; portrait orientation in print settings.
@@ -93,8 +93,8 @@ These bind every format you produce. Violations are blockers, not preferences.
 - **GFM companion is mandatory for binary deliverables.** Never ship a tier-1 ODF/MS-Office file without its `.md` sibling. (Texinfo is exempt — §2.) If you only have scope for one, ship the markdown alone — never the binary alone.
 - **Licensing & REUSE coverage.** Document deliverables are **document-class** artifacts: they default to **`CC-BY-SA-4.0`** (use `CC-BY-4.0` only when maximal reuse is intended), per Standard §4.1.1. A **Texinfo manual distributed alongside GPL-licensed software MAY instead use `GFDL-1.3-or-later`** for compatibility with GNU documentation collections (Standard §8.5). Documents are **no longer SPDX-exempt** — §4.3 retired that carve-out:
   - A binary office file (`.odt`/`.ods`/`.odp`/`.docx`/`.xlsx`/`.pptx`/`.pdf`) cannot carry an inline header → cover it with a `.license` sidecar **or** a `REUSE.toml` entry.
-  - A plain-text `.texi` or `.md` companion **can and should** carry the two-tag SPDX header inline (`SPDX-FileCopyrightText` + `SPDX-License-Identifier`). A Texinfo manual also states its licence in its `@copying` block.
-  - Ship the chosen licence text in `LICENSES/`; `reuse lint` must pass.
+  - A plain-text `.texi` or `.md` companion **can and should** carry the two-tag SPDX header inline (`SPDX-FileCopyrightText` + `SPDX-License-Identifier`). A Texinfo manual also states its license in its `@copying` block.
+  - Ship the chosen license text in `LICENSES/`; `reuse lint` must pass.
 
 ## §4 — Palette cheatsheet (cited from Standard §11)
 
@@ -106,8 +106,8 @@ This is a local cache for fast lookup. **The canonical definition is The Steelbo
 | Token          | Role                                               |
 |----------------|----------------------------------------------------|
 | Void Navy      | **Page / slide / HTML background**                 |
-| Quantum Blue   | Callout-panel fill (surface — never a text colour) |
-| Deep Matrix    | Code-block fill (surface — never a text colour)    |
+| Quantum Blue   | Callout-panel fill (surface — never a text color) |
+| Deep Matrix    | Code-block fill (surface — never a text color)    |
 | Platinum Mist  | Body text, cells, active readout                   |
 | Plasma Orange  | Heading 1, accents, chart titles, visited links    |
 | Acid Lime      | Heading 2, success/safe status                     |
@@ -163,14 +163,14 @@ Heading levels lock-step across formats: a Texinfo `@chapter` / a `# H1` in a ma
 
 Run through this before declaring a document done:
 
-- [ ] **Void Navy background** present: Texinfo HTML (CSS applied), Texinfo PDF page colour where supported, or the ODF/MS-Office page/slide background in its reference viewer.
+- [ ] **Void Navy background** present: Texinfo HTML (CSS applied), Texinfo PDF page color where supported, or the ODF/MS-Office page/slide background in its reference viewer.
 - [ ] **Share Tech Mono** on every heading / chapter / section / sheet name / slide title.
 - [ ] **Inconsolata** on body / cells / bullets.
 - [ ] **Page geometry** correct (A4 portrait for text/PDF; 16:9 slides).
 - [ ] Texinfo: `.texi` includes the §8.3 structural elements (`@dircategory`/`@direntry`, `@copying`, `@titlepage`, `@node Top`/`@top`, per-chapter `@menu`) and builds cleanly to `.info`, `.html`, and `.pdf`.
 - [ ] Binary ODF/MS-Office deliverable: **GFM companion `.md`** exists with the same base name in the same directory (Texinfo exempt).
 - [ ] Heading levels mirror across the source and any companion.
-- [ ] Licence declared: `CC-BY-SA-4.0` (or `GFDL-1.3-or-later` for a Texinfo manual); SPDX header inline on `.texi`/`.md`, `.license`/`REUSE.toml` coverage for binaries; licence text in `LICENSES/`; `reuse lint` clean.
+- [ ] License declared: `CC-BY-SA-4.0` (or `GFDL-1.3-or-later` for a Texinfo manual); SPDX header inline on `.texi`/`.md`, `.license`/`REUSE.toml` coverage for binaries; license text in `LICENSES/`; `reuse lint` clean.
 - [ ] No tracked changes, comments, revisions, or embedded macros left behind (office formats).
 - [ ] If PDF was requested: `pdffonts <file.pdf>` shows both font families embedded.
 
@@ -196,7 +196,7 @@ execution-layer spokes. Keep the policy here; keep the mechanics in the spokes.
 - **`spacecraft-markdown-document`** — the GFM execution layer. Load it for the mandatory `.md`
   companions (§2) and any house-style GFM authoring/audit. This router delegates companion generation
   to it; it also responds to its own `/spacecraft-markdown-document` slash command.
-- The Steelbore Standard §8 (Documentation / Texinfo), §11 (Colour Palette), §12 (Typography), §4 (Licensing: §4.1.1 artifact classes, §4.3 SPDX/REUSE), §15 (Attribution surfaces).
+- The Steelbore Standard §8 (Documentation / Texinfo), §11 (Color Palette), §12 (Typography), §4 (Licensing: §4.1.1 artifact classes, §4.3 SPDX/REUSE), §15 (Attribution surfaces).
 - `spacecraft-steelbore-standard` — the full Standard, including §8 Texinfo requirements for user-facing programs.
 - `gnu-coding-standards` — deeper GNU Texinfo conventions (for GNU-targeted work; Spacecraft projects follow Standard §8 and this skill).
 - `spacecraft-theme-factory` — for IDE and terminal themes (separate concern; shares the §11 palette).

@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Clean, reproducible Nix: flakes, derivations, NixOS and Home Manager modules"
 ---
 
@@ -214,6 +214,6 @@ inputs = {
 - [ ] All list elements are separated by spaces or newlines (no commas in lists).
 - [ ] Modules do not traverse external `inputs` structures.
 - [ ] Every module option defined via `mkOption` has an explicit `type` and `description`.
-- [ ] Path variables are not interpolated as strings unless store copy behaviour is explicitly intended.
+- [ ] Path variables are not interpolated as strings unless store copy behavior is explicitly intended.
 - [ ] Flake inputs use `follows` to consolidate dependency duplicates.
 - [ ] Checked for non-reproducible lookup paths (`<nixpkgs>`).

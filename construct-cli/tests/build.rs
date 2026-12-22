@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! Black-box tests for `construct skill build`, all offline, against a small
-//! catalogue generated in a temp directory. No fixture is committed: a
+//! catalog generated in a temp directory. No fixture is committed: a
 //! `SKILL.md` or `LICENSE` stub in the tree would sit in the path of the
 //! repository's own description, frontmatter, license, and REUSE gates.
 
@@ -49,9 +49,9 @@ fn typical(name: &str, body: &str) -> String {
     )
 }
 
-/// The generated fixture catalogue (see the design's §13.1).
-fn catalogue() -> TempDir {
-    let t = TempDir::new().expect("temp catalogue");
+/// The generated fixture catalog (see the design's §13.1).
+fn catalog() -> TempDir {
+    let t = TempDir::new().expect("temp catalog");
     let p = t.path();
 
     write(
@@ -275,7 +275,7 @@ fn tree(dir: &Path) -> BTreeSet<String> {
 
 #[test]
 fn build_all_targets_writes_expected_layout() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     let d = data(&build(p, &[]).success());
     assert_eq!(d["written"], true);
@@ -348,7 +348,7 @@ fn build_all_targets_writes_expected_layout() {
 
 #[test]
 fn build_is_byte_reproducible() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &[]).success();
     let first: Vec<(String, Vec<u8>)> = tree(&p.join("dist"))
@@ -402,7 +402,7 @@ fn run_sh_mode(repo: &Path) -> Option<u32> {
 #[test]
 fn exec_bit_comes_from_the_git_index() {
     use std::os::unix::fs::PermissionsExt as _;
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     // Disk 0644, index 100755: only the index can make it 0755.
     fs::set_permissions(
@@ -419,7 +419,7 @@ fn exec_bit_comes_from_the_git_index() {
 /// it never reaches an archive: disk 0755 with index 100644 ships 0644.
 #[test]
 fn working_tree_exec_bit_is_not_shipped() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     make_executable(&p.join("alpha/assets/run.sh"));
     index_with_run_sh(p, "--chmod=-x");
@@ -434,7 +434,7 @@ fn working_tree_exec_bit_is_not_shipped() {
 
 #[test]
 fn claude_frontmatter_is_spec_clean() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "claude,perplexity"]).success();
 
@@ -476,7 +476,7 @@ fn claude_frontmatter_is_spec_clean() {
 /// with the frontmatter Perplexity gets: the Agent Skills fields only.
 #[test]
 fn chatgpt_is_the_claude_layout_without_invocation_controls() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "claude,chatgpt"]).success();
 
@@ -501,7 +501,7 @@ fn chatgpt_is_the_claude_layout_without_invocation_controls() {
 /// one-`SKILL.md` rule holds.
 #[test]
 fn minimax_is_byte_identical_to_chatgpt() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "chatgpt,minimax"]).success();
     for skill in ["alpha", "dual", "spacecraft-brand-guidelines"] {
@@ -520,7 +520,7 @@ fn minimax_is_byte_identical_to_chatgpt() {
 /// every offender; the ChatGPT target, which has no such rule, still builds.
 #[test]
 fn minimax_refuses_a_nested_skill_md() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(p, "alpha/references/SKILL.md", "nested\n");
     let e = error(&build(p, &["--target", "minimax"]).code(5));
@@ -537,7 +537,7 @@ fn minimax_refuses_a_nested_skill_md() {
 /// A member over ChatGPT's 25 MB per-file limit refuses the whole build.
 #[test]
 fn chatgpt_refuses_a_file_over_25_mb() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(p, "alpha/references/huge.md", &"x".repeat(25_000_001));
     let e = error(&build(p, &["--target", "chatgpt"]).code(5));
@@ -549,7 +549,7 @@ fn chatgpt_refuses_a_file_over_25_mb() {
 
 #[test]
 fn grok_frontmatter_is_name_and_description_only() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "grok"]).success();
     for skill in ["alpha", "dual", "grokky"] {
@@ -567,7 +567,7 @@ fn grok_frontmatter_is_name_and_description_only() {
 
 #[test]
 fn palette_vendored_and_identical() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     let d = data(&build(p, &[]).success());
     let brand = "spacecraft-brand-guidelines";
@@ -635,7 +635,7 @@ fn palette_vendored_and_identical() {
 
 #[test]
 fn palette_source_missing_is_not_found() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     fs::remove_file(p.join("steelbore-color-palette/assets/steelbore.toml")).unwrap();
     let a = build(p, &[]).code(3);
@@ -647,7 +647,7 @@ fn palette_source_missing_is_not_found() {
 /// EISDIR) is an I/O error, never a `git checkout` hint.
 #[test]
 fn palette_source_unreadable_is_io_error() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     let src = p.join("steelbore-color-palette/assets/steelbore.toml");
     fs::remove_file(&src).unwrap();
@@ -660,7 +660,7 @@ fn palette_source_unreadable_is_io_error() {
 
 #[test]
 fn perplexity_consolidates_over_100() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     let d = data(&build(p, &["--target", "perplexity"]).success());
@@ -702,7 +702,7 @@ fn perplexity_consolidates_over_100() {
 
 #[test]
 fn perplexity_refuses_oversized_without_map() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     write(p, "perplexity-skills/categories.toml", "schema = 1\n");
@@ -715,7 +715,7 @@ fn perplexity_refuses_oversized_without_map() {
 
 #[test]
 fn perplexity_categories_file_missing_is_not_found() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     fs::remove_file(p.join("perplexity-skills/categories.toml")).unwrap();
@@ -728,7 +728,7 @@ fn perplexity_categories_file_missing_is_not_found() {
 
 #[test]
 fn perplexity_categories_file_unreadable_is_io_error() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     let map = p.join("perplexity-skills/categories.toml");
@@ -740,7 +740,7 @@ fn perplexity_categories_file_unreadable_is_io_error() {
 
 #[test]
 fn perplexity_refuses_map_out_of_sync() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     fs::remove_file(p.join("big/references/t000.md")).unwrap();
@@ -754,7 +754,7 @@ fn perplexity_refuses_map_out_of_sync() {
 
 #[test]
 fn single_file_inlines_references_and_assets() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "single-file"]).success();
     let doc = fs::read_to_string(p.join("dist/single-file/alpha.md")).unwrap();
@@ -797,7 +797,7 @@ fn single_file_inlines_references_and_assets() {
 
 #[test]
 fn description_cap_refuses_everything() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(
         p,
@@ -817,7 +817,7 @@ fn description_cap_refuses_everything() {
 
 #[test]
 fn invalid_frontmatter_refused() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(
         p,
@@ -830,7 +830,7 @@ fn invalid_frontmatter_refused() {
 
 #[test]
 fn compatibility_cap_refused() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(
         p,
@@ -847,7 +847,7 @@ fn compatibility_cap_refused() {
 
 #[test]
 fn compatibility_and_allowed_tools_are_kept_for_claude() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(
         p,
@@ -870,21 +870,21 @@ fn compatibility_and_allowed_tools_are_kept_for_claude() {
 
 #[test]
 fn unknown_key_refused() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(
         p,
         "alpha/SKILL.md",
-        "---\nname: alpha\ndescription: d\nlicence: GPL\n---\nbody\n",
+        "---\nname: alpha\ndescription: d\ncopyright: GPL\n---\nbody\n",
     );
     let e = error(&build(p, &[]).code(5));
-    assert_eq!(e["unknown_frontmatter_keys"][0]["key"], "licence");
+    assert_eq!(e["unknown_frontmatter_keys"][0]["key"], "copyright");
 }
 
 #[cfg(unix)]
 #[test]
 fn symlink_refused() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     std::os::unix::fs::symlink("x.json", p.join("alpha/assets/link.json")).unwrap();
     let e = error(&build(p, &[]).code(5));
@@ -893,7 +893,7 @@ fn symlink_refused() {
 
 #[test]
 fn missing_license_refused() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     fs::remove_file(p.join("alpha/LICENSE")).unwrap();
     let e = error(&build(p, &[]).code(5));
@@ -902,7 +902,7 @@ fn missing_license_refused() {
 
 #[test]
 fn dry_run_writes_nothing_but_validates() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     let d = data(&build(p, &["--dry-run"]).success());
     assert_eq!(d["written"], false);
@@ -923,7 +923,7 @@ fn dry_run_writes_nothing_but_validates() {
 
 #[test]
 fn out_dir_not_owned_refused_unless_force() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(p, "dist/claude/stray.txt", "not ours");
     let e = error(&build(p, &["alpha", "--target", "claude"]).code(5));
@@ -947,7 +947,7 @@ fn out_dir_not_owned_refused_unless_force() {
 /// otherwise the next plain full build would delete the foreign files.
 #[test]
 fn partial_force_build_never_adopts_a_foreign_dir() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(p, "dist/claude/mine.txt", "not ours");
     build(p, &["alpha", "--target", "claude", "--force"]).success();
@@ -974,7 +974,7 @@ fn partial_force_build_never_adopts_a_foreign_dir() {
 
 #[test]
 fn full_build_removes_stale_bundles() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "claude"]).success();
     assert!(p.join("dist/claude/late-desc.zip").exists());
@@ -986,7 +986,7 @@ fn full_build_removes_stale_bundles() {
 
 #[test]
 fn partial_build_leaves_other_skills() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "claude"]).success();
     let before = fs::read(p.join("dist/claude/dual.zip")).unwrap();
@@ -999,7 +999,7 @@ fn partial_build_leaves_other_skills() {
 
 #[test]
 fn unknown_skill_is_not_found() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     let e = error(&build(p, &["nope", "alpha", "gone"]).code(3));
     assert_eq!(e["code"], "NOT_FOUND");
@@ -1011,21 +1011,21 @@ fn unknown_skill_is_not_found() {
 
 #[test]
 fn bad_target_is_usage_error() {
-    let cat = catalogue();
+    let cat = catalog();
     build(cat.path(), &["--target", "bogus"]).code(2);
 }
 
 #[test]
 fn missing_repo_is_not_found() {
     bin()
-        .args(["skill", "build", "--repo", "/no/such/catalogue", "--json"])
+        .args(["skill", "build", "--repo", "/no/such/catalog", "--json"])
         .assert()
         .code(3);
 }
 
 #[test]
 fn machine_error_is_single_line_json() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     fs::remove_file(p.join("alpha/LICENSE")).unwrap();
     let a = build(p, &[]).code(5);
@@ -1128,11 +1128,11 @@ fn relative_links(doc: &str) -> Vec<String> {
     found
 }
 
-/// The real catalogue's single-file render leaves no relative link behind.
-/// Ignored by default for the same reason as `real_catalogue_builds_clean`.
+/// The real catalog's single-file render leaves no relative link behind.
+/// Ignored by default for the same reason as `real_catalog_builds_clean`.
 #[test]
-#[ignore = "reads the real catalogue; set CONSTRUCT_REPO"]
-fn real_catalogue_single_file_has_no_relative_links() {
+#[ignore = "reads the real catalog; set CONSTRUCT_REPO"]
+fn real_catalog_single_file_has_no_relative_links() {
     let Ok(repo) = std::env::var("CONSTRUCT_REPO") else {
         return;
     };
@@ -1178,13 +1178,13 @@ fn real_catalogue_single_file_has_no_relative_links() {
     );
 }
 
-/// The real catalogue passes every gate for every target. Reads files outside
+/// The real catalog passes every gate for every target. Reads files outside
 /// the crate, so it is ignored by default (the Nix sandbox sees only
 /// `construct-cli/`). Run by hand:
 /// `CONSTRUCT_REPO=/spacecraft-software/construct cargo test -- --ignored`.
 #[test]
-#[ignore = "reads the real catalogue; set CONSTRUCT_REPO"]
-fn real_catalogue_builds_clean() {
+#[ignore = "reads the real catalog; set CONSTRUCT_REPO"]
+fn real_catalog_builds_clean() {
     let Ok(repo) = std::env::var("CONSTRUCT_REPO") else {
         return;
     };
@@ -1212,7 +1212,7 @@ fn description(text: &str) -> String {
 
 #[test]
 fn gemini_flat_allowed_extensions_and_rewritten_links() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "gemini"]).success();
     let zip = p.join("dist/gemini/alpha.zip");
@@ -1282,7 +1282,7 @@ fn gemini_flat_allowed_extensions_and_rewritten_links() {
 
 #[test]
 fn gemini_consolidates_like_perplexity() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     let d = data(&build(p, &["--target", "gemini"]).success());
@@ -1307,7 +1307,7 @@ fn gemini_consolidates_like_perplexity() {
 
 #[test]
 fn gemini_refuses_over_100_files() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     big(p);
     write(p, "perplexity-skills/categories.toml", "schema = 1\n");
@@ -1320,7 +1320,7 @@ fn gemini_refuses_over_100_files() {
 
 #[test]
 fn gemini_refuses_non_kebab_name() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     write(
         p,
@@ -1333,14 +1333,14 @@ fn gemini_refuses_non_kebab_name() {
     assert!(!p.join("dist").exists());
 }
 
-/// Every Gemini bundle built from the real catalogue satisfies the app's
+/// Every Gemini bundle built from the real catalog satisfies the app's
 /// upload rules: `SKILL.md` at the root, only allowed extensions, at most 100
 /// files, a kebab-case name, and name + description frontmatter with the
 /// source description. Ignored for the same reason as
-/// `real_catalogue_builds_clean`.
+/// `real_catalog_builds_clean`.
 #[test]
-#[ignore = "reads the real catalogue; set CONSTRUCT_REPO"]
-fn real_catalogue_gemini_bundles_upload_clean() {
+#[ignore = "reads the real catalog; set CONSTRUCT_REPO"]
+fn real_catalog_gemini_bundles_upload_clean() {
     let Ok(repo) = std::env::var("CONSTRUCT_REPO") else {
         return;
     };
@@ -1435,7 +1435,7 @@ fn assert_no_progress(assert: &assert_cmd::assert::Assert) {
 /// with a capable `TERM` and no agent env.
 #[test]
 fn progress_never_reaches_json_or_piped_output() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     let repo = p.to_str().unwrap();
     let run = |extra: &[&str], a11y: Option<&str>| {
@@ -1481,7 +1481,7 @@ fn progress_never_reaches_json_or_piped_output() {
 
 #[test]
 fn sibling_links_get_github_fallback_on_archive_targets() {
-    let cat = catalogue();
+    let cat = catalog();
     let p = cat.path();
     build(p, &["--target", "claude,chatgpt"]).success();
     let fallback = "the palette (the `steelbore-color-palette` skill; use it if installed, \

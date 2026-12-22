@@ -23,4 +23,4 @@ Ping with a live graph. Multiple hosts plotted concurrently; can even graph exit
 
 ## Gotchas
 - ICMP may require raw sockets → needs root or CAP_NET_RAW on Linux.
-- Terminal must support 256 colours + UTF-8 for the graph.
+- Terminal must support 256 colors + UTF-8 for the graph.

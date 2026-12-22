@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Catch cross-reference drift between the catalogue and the Standard.
+"""Catch cross-reference drift between the catalog and the Standard.
 
 Two checks, both for failures that no existing gate sees. The description cap
 and `reuse lint` verify a skill in isolation; nothing verified that a skill
-still *agrees* with the catalogue and the Standard around it.
+still *agrees* with the catalog and the Standard around it.
 
 1. **Skill references resolve.** A skill id named in prose (`` `spacecraft-foo` ``
    in Markdown, `@code{spacecraft-foo}` in Texinfo) must exist as a skill
@@ -24,9 +24,9 @@ still *agrees* with the catalogue and the Standard around it.
    ("§11 — last amended in v1.39"), which only moves when the section moves.
 
 Usage:
-    check-skill-refs.py --catalogue <dir> [--no-version-check] <path>...
+    check-skill-refs.py --catalog <dir> [--no-version-check] <path>...
 
-`--catalogue` is the directory holding skill directories (the Construct clone).
+`--catalog` is the directory holding skill directories (the Construct clone).
 `--no-version-check` runs only check 1, for the Standard, whose own masthead
 version is legitimate.
 """
@@ -87,7 +87,7 @@ VERSION_EXEMPT_NAMES = ("CHANGELOG.md",)
 REF_EXEMPT_NAMES = ("CHANGELOG.md",)
 
 
-def catalogue_skills(root: pathlib.Path) -> set[str]:
+def catalog_skills(root: pathlib.Path) -> set[str]:
     """Every directory that is a skill, i.e. contains a SKILL.md.
 
     Covers top-level skills and the flat Grok variants one level down, which is
@@ -161,7 +161,7 @@ def check(path: pathlib.Path, skills: set[str], check_versions: bool) -> list[st
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--catalogue", default=".", help="directory holding skill dirs")
+    ap.add_argument("--catalog", default=".", help="directory holding skill dirs")
     ap.add_argument(
         "--no-version-check",
         action="store_true",
@@ -170,11 +170,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("paths", nargs="+")
     args = ap.parse_args(argv)
 
-    root = pathlib.Path(args.catalogue)
-    skills = catalogue_skills(root)
+    root = pathlib.Path(args.catalog)
+    skills = catalog_skills(root)
     if not skills:
         print(
-            f"error: no skills found under {root} — is --catalogue pointing at "
+            f"error: no skills found under {root} — is --catalog pointing at "
             f"the Construct clone?",
             file=sys.stderr,
         )
@@ -189,12 +189,12 @@ def main(argv: list[str]) -> int:
             print(p, file=sys.stderr)
         print(
             f"\n{len(problems)} cross-reference problem(s). "
-            f"Catalogue has {len(skills)} skills.",
+            f"Catalog has {len(skills)} skills.",
             file=sys.stderr,
         )
         return 1
 
-    print(f"skill references OK ({len(skills)} skills in catalogue)")
+    print(f"skill references OK ({len(skills)} skills in catalog)")
     return 0
 
 

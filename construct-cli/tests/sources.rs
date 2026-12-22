@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Black-box tests for general sources: catalogue browsing (`find`), container
+//! Black-box tests for general sources: catalog browsing (`find`), container
 //! directory discovery, `use`, `init`, and installing from a container-layout
 //! source. All use local temp directories — no network.
 

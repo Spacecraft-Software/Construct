@@ -25,7 +25,7 @@ Copyright @copyright{} 2026 Mohamed Hammad & Spacecraft Software.
 
 @quotation
 This document is licensed under the Creative Commons Attribution-ShareAlike
-4.0 International License (CC-BY-SA-4.0).  To view a copy of this licence,
+4.0 International License (CC-BY-SA-4.0).  To view a copy of this license,
 visit @url{https://creativecommons.org/licenses/by-sa/4.0/}.
 @end quotation
 @end copying

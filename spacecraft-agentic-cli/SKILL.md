@@ -20,7 +20,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Agent-facing UX for Spacecraft CLIs: AGENTS.md, agent detection, schemas, MCP"
 ---
 
@@ -190,7 +190,7 @@ simultaneously:
 **Detection is presence-based.** "Set" means *set to any non-empty value* —
 **not** `=1`. Real harnesses export descriptive strings (a live Claude Code
 session sets `AI_AGENT=claude-code_2-1-218_agent`), so a detector that matches
-`AI_AGENT == "1"` fails to recognise the agent it runs under. `CI` is the lone
+`AI_AGENT == "1"` fails to recognize the agent it runs under. `CI` is the lone
 value-carrying exception (truthy = set and not `false`/`0`). Full predicates
 and the grounding probe: `references/agent-env-detection.md` and
 `references/local-host-authoring.md`.

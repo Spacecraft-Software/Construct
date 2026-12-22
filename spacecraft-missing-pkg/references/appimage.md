@@ -79,7 +79,7 @@ working tree.
 
 - Upstream project releases (GitHub Releases / the project's download page) are
   the authoritative source for the correct `*.AppImage` asset URL.
-- Catalogue: <https://appimage.github.io/> (AppImageHub) — searchable index of
+- Catalog: <https://appimage.github.io/> (AppImageHub) — searchable index of
   apps that ship an AppImage.
 
 Confirm an `*.AppImage` asset actually exists for the tool before choosing this

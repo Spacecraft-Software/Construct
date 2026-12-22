@@ -46,7 +46,7 @@ echo "pid1=$(cat /proc/1/comm 2>/dev/null || echo unknown)"
 A **container signal** is any one of: `virt=` other than `none`; a `signal`
 line; PID 1 that is not an init system (`systemd`, `init`, `shepherd`,
 `runit`, `s6-svscan`, `openrc-init`, `dinit`, `launchd`). A container signal
-says *containerised*, not *disposable*: a devcontainer running as root on the
+says *containerized*, not *disposable*: a devcontainer running as root on the
 user's laptop looks exactly like a hosted one, and no probe can tell them
 apart. That is why **disposable-sandbox** needs a positive hosted marker. A
 `local-container` line (devcontainer, Codespaces, toolbox, distrobox) is
@@ -82,7 +82,7 @@ Rules:
 
 ---
 
-## 2. Per-mode behaviour
+## 2. Per-mode behavior
 
 | Concern | **local-host** (unchanged) | **disposable-sandbox** | **no-execution** |
 |---|---|---|---|

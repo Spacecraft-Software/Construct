@@ -13,7 +13,7 @@
 | `-A` / `--show-all` | Show non-printable characters |
 | `--paging=never` | Disable pager |
 | `-l LANG` / `--language LANG` | Force syntax (e.g. `yaml`, `rust`) |
-| `--theme THEME` | Pick colour theme (`bat --list-themes`) |
+| `--theme THEME` | Pick color theme (`bat --list-themes`) |
 | `--diff` | Highlight only modified lines |
 | `-r N:M` / `--line-range N:M` | Print only lines N to M |
 | `--style STYLES` | Comma list: `numbers,changes,header,grid,snip,rule` or `plain`/`full` |
@@ -29,4 +29,4 @@
 ## Gotchas
 - Default output includes escape codes — if the consumer isn't a terminal, always `--plain`.
 - `bat` is sometimes installed as `batcat` on Debian/Ubuntu; alias or symlink: `ln -s "$(which batcat)" ~/.local/bin/bat`.
-- Replace the pager with `less -R` to keep colours: `export BAT_PAGER='less -R'`.
+- Replace the pager with `less -R` to keep colors: `export BAT_PAGER='less -R'`.
