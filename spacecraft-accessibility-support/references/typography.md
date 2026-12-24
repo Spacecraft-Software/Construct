@@ -11,9 +11,23 @@ non-compliant.
 
 ## Why this family
 
-The Braille Institute commissioned it for readers with low vision. It
-exaggerates the differences between characters that are easily confused
-(`I` `l` `1`, `O` `0`, `B` `8`) instead of making every letterform uniform.
+It was developed specifically to make text more legible for readers with low
+vision and to improve reading comprehension. At its core it is a traditional
+grotesque sans-serif, but it departs from that tradition where doing so helps:
+distinctive, sometimes unexpected letterforms keep easily confused characters
+apart (`I` `l` `1`, `O` `0`, `B` `8`).
+
+**Background.** The Braille Institute hired Applied Design Works to create a
+new brand identity for its 2019 centennial. The designers found no existing
+typeface that met their legibility, readability and branding goals, so they
+drew one. They were wary of fonts in which every character looks dramatically
+different, since those can be harder for some people to read; the aim is to be
+distinct and still read smoothly. The name honors the institute's founder,
+J. Robert Atkinson, and the circular shapes in the design refer to Braille dots.
+
+**Later versions.** Next refines the original with new weights, improved
+kerning, refined curves, added symbols and wider language support. Mono is the
+monospaced version, aimed at developers with low vision.
 
 It is a legibility aid, not a conformance claim: no WCAG success criterion is
 met by choosing a font. Contrast, text resizing and spacing still have to pass
@@ -33,7 +47,9 @@ Prefer Next and Mono for new work. All three are on Google Fonts, and OFL is on
 
 Sources: [Next](https://github.com/googlefonts/atkinson-hyperlegible-next),
 [Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono),
-[original](https://github.com/googlefonts/atkinson-hyperlegible).
+[original](https://github.com/googlefonts/atkinson-hyperlegible). Design
+background:
+[Google Fonts](https://fonts.google.com/specimen/Atkinson+Hyperlegible/about).
 
 ## Coverage: always declare a fallback
 
@@ -92,8 +108,9 @@ see this font.
   font-weight: 700;
 }
 
-/* Set by the application when §18.1 resolves to enabled. */
-:root[data-accessible="true"] body {
+/* The application sets data-accessible when §18.1 resolves to enabled, and
+   data-user-font when the user has chosen a font, which must win. */
+:root[data-accessible="true"]:not([data-user-font]) body {
   font-family: "A11y Sans", sans-serif;
 }
 ```
@@ -111,7 +128,8 @@ user's behalf.
 ## Bundling the files
 
 - Ship upstream's `OFL.txt` text as `LICENSES/OFL-1.1.txt` and record the font
-  files' copyright and license in `REUSE.toml` (§4.3).
+  files' copyright and license in `REUSE.toml` or a `.license` sidecar per file
+  (§4.3).
 - Keep the files unmodified. If you subset or convert them, first read the
   copyright lines of that release's `OFL.txt` for a Reserved Font Name, which a
   modified version may not use.

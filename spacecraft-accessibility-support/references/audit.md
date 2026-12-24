@@ -220,7 +220,8 @@ Using Atkinson Hyperlegible is recommended, never a pass condition. See
       language renders without empty boxes.
 - [ ] No font is fetched from a third-party host (§9.1).
 - [ ] No text is clipped or truncated after the font changes.
-- [ ] Bundled font files carry their license text and `REUSE.toml` entry.
+- [ ] Bundled fonts ship their license text, and each file is covered by
+      `REUSE.toml` or a `.license` sidecar (§4.3).
 
 ## Gate 9 — Remediation record (§18.4)
 
