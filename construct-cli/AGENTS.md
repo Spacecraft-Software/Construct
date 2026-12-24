@@ -179,5 +179,127 @@ so run it locally before adding a dependency (Standard §3.3).
 4. Wire it in `commands::dispatch`.
 5. Add black-box tests in `tests/cli.rs`.
 
+<!-- Moved from the repository-root AGENTS.md; paths below are relative to the repository root unless they start with src/. -->
+
+## Distribution targets
+
+`construct skill build` writes one directory per target under `dist/` at the
+repo root (`--out <dir>` moves it). `dist/` is gitignored — release artifacts,
+never committed. Zips are deterministic (fixed member mtimes, sorted entries),
+so two builds of the same tree are byte-identical and CI release artifacts
+reproduce. The source `SKILL.md` is never edited; frontmatter is rewritten per
+target.
+
+| Target | Output | Platform / purpose |
+|--------|--------|--------------------|
+| `claude` | `dist/claude/<name>.zip` + `.skill`, nested `<name>/` layout | Claude Code (local and web), claude.ai, Gemini CLI, Codex. Spec-clean frontmatter: `name`, `description`, `license`, `compatibility` / `allowed-tools` when present, `maintainer` / `website` moved under `metadata:`; Claude Code's invocation controls `user-invocable` and `disable-model-invocation` kept (this target only). |
+| `chatgpt` | `dist/chatgpt/<name>.zip` + `.skill`, nested `<name>/` layout | ChatGPT web (Skills → Create → Upload from your computer). The open Agent Skills layout ChatGPT validates against: the `claude` tree and frontmatter minus `user-invocable` and `disable-model-invocation`, never consolidated. Refused when over ChatGPT's published limits — 25 MB per uncompressed file, 50 MB per archive, 500 files (`src/bundle/chatgpt.rs`). A manual-only skill (`disable-model-invocation: true`) loses that control here, as on Perplexity. |
+| `grok` | `dist/grok/<name>.zip` + `.skill`, **flat** (`SKILL.md`, `LICENSE`, `references/`, `assets/` at the zip root) | Grok. Every root skill plus the Grok-native `grok-skills/*`; frontmatter `name` + `description` only. |
+| `perplexity` | `dist/perplexity/<name>.zip`, nested layout | Perplexity. Claude frontmatter minus `user-invocable` and `disable-model-invocation`; any skill over 100 files is consolidated from `perplexity-skills/categories.toml`. |
+| `gemini` | `dist/gemini/<name>.zip` only (no `.skill`), **flat**, files only (no directory entries) | The Gemini app's skill upload. Every root skill (no Grok-native skills); frontmatter `name` + `description` only, the description byte-identical to the source. The app accepts only `.csv`, `.py`, `.txt`, and `.md` members, so any other file gets `.txt` appended — `LICENSE` → `LICENSE.txt`, `LICENSE.MIT` → `LICENSE.MIT.txt` (§5.6 license carriage; §4.3's no-extension rule governs repository files, not this platform bundle), `assets/steelbore.toml` → `assets/steelbore.toml.txt` — and every markdown link inside the skill that points at a renamed file is rewritten to follow it (links only, outside fenced code). Skills over 100 files are consolidated exactly as for `perplexity`; a bundle still over 100 files, a rename that collides with an existing file, or a `name` that is not kebab-case is refused. |
+| `minimax` | `dist/minimax/<name>.zip` + `.skill`, nested `<name>/` layout | MiniMax Agent (web): Create → Upload a skill → "Saved to My skills" (personal; never press **Publish skill** — that is a public listing, gated by Standard §6.4). Byte-identical to `chatgpt`, which the uploader was verified to accept on 2026-10-06. Gated on the uploader's one stated rule, exactly one `SKILL.md` per `.zip` / `.skill`: a second one anywhere under `references/` or `assets/` is refused. MiniMax publishes no size limits for this uploader, so none is enforced. Not a MiniMax marketplace plugin (`.minimax-plugin/plugin.json`) — that route is a public submission. |
+| `single-file` | `dist/single-file/<name>.md` | Platforms with no skill loader: a short frontmatter header, the `SKILL.md` body, every `references/` file inlined under its own heading with links rewritten to in-document anchors, text assets in fenced blocks, `CREDITS.md`, then a closing `## License` section carrying every `LICENSE` / `LICENSE.<TAG>` verbatim in fenced `text` blocks (§5.6 license carriage — `microsoft-rust-guidelines.md` ships both the GPL text and the MIT permission notice). No relative link survives outside a fenced block: a reference's `../SKILL.md` back-link points at the body's anchor, a link to a license file (`LICENSE.MIT`, a reference's `../LICENSE`) points at its subsection, a sibling-skill link becomes plain text naming that skill, and any other link that leaves the skill (upstream paths in `microsoft-rust-guidelines`) keeps its text and loses the link. Fenced content is verbatim. |
+
+Every archive target (all but `single-file`) rewrites a relative link to a
+sibling skill (`../<skill>/SKILL.md`, `../<skill>/`), which would dangle in a
+one-skill upload, to name the skill with a GitHub fallback: `text (the
+`<skill>` skill; use it if installed, otherwise read [its source](…/blob/main/<skill>/SKILL.md))`
+(`src/bundle/xlink.rs`). The link targets `main`, so a fetch can
+be newer than the upload; the maintainer accepted that over pinning.
+`construct skill vendor` keeps the relative links, because it writes sibling
+skills side by side.
+
+Every non-source target vendors `steelbore-color-palette/assets/steelbore.toml`
+into `spacecraft-brand-guidelines` and `spacecraft-accessibility-support` as
+`assets/steelbore.toml` (`assets/steelbore.toml.txt` for `gemini`) and
+verifies it byte-identical to the source. The build
+enforces the §5.6 description cap (the same check `ship` uses) and the spec's
+500-character `compatibility` cap, emitting nothing for an offending skill.
+Scope is root skills (the `excludedDirs` set; `android-skills/` and
+`orca-skills/` are never rewritten, and `neo-skills/` is never built) plus `grok-skills/*` for the `grok` target.
+The committed root `<name>.zip` / `<name>.skill` and `grok-skills/*.zip`
+bundles are separate and untouched by `build`.
+
+**Claude Code cloud sessions** load only a repository's committed
+`.claude/skills/`, not `~/.claude/skills`. To give a cloud session a skill, run
+`construct skill vendor <skill>... --into <repo>` and commit what it prints.
+
+## Releases
+
+`.github/workflows/release.yml` publishes the `construct skill build` output as
+a GitHub release. Nobody runs it by hand in the normal flow:
+
+- **Trigger.** `workflow_run` on CI completing — it proceeds only when CI
+  succeeded on a `push` to `main` of `Spacecraft-Software/Construct`, so a
+  release never ships a tree the gates refused and a fork never cuts one
+  (§6.4). `workflow_dispatch` (input `ref`, default `main`) is the manual
+  backfill for a run that never fired; it is accepted only when dispatched
+  from `main`, refuses any commit not on `main`, and does not re-check CI:
+  `gh workflow run release.yml --ref main -f ref=<full-40-char-sha>` (a
+  7-character sha fails checkout).
+- **Three jobs, split on the token.** `build` (`contents: read`) compiles
+  `construct` from a clean `cargo build --release --locked` — no rust-cache,
+  so no restored artifact can reach the shipped binary — builds every target
+  twice and fails on any byte difference, then packages. `publish`
+  (`contents: write`, plus `id-token`/`attestations` for provenance) runs no
+  repository code: it takes `build`'s artifact and talks to the Releases API
+  with `gh`. `upload-todo` (`issues: write` only, no repository code) opens
+  the upload issue described below. Every action is pinned to a full commit
+  sha.
+- **Tag.** `bundles-YYYY-MM-DD-<sha7>`, dated by the commit's UTC committer
+  date, not the build — the tag is a function of the sha, so a re-run lands on
+  the same tag. A tag on another commit, or any tag lookup failure other than a
+  clean 404, fails the run. `--latest` is set unless the current latest
+  release's commit already descends from this one.
+- **Never rewrites a published byte.** On a re-run, every asset the release
+  already holds is checked against this build by digest; any difference fails
+  the run. Only missing or cut-off assets are uploaded (`manifest.json` is
+  refreshed only alongside them), and a draft left by a killed job is
+  completed and published.
+- **Assets.** `construct-bundles-<target>.zip` per target — `claude`, `chatgpt`,
+  `grok`, `perplexity`, `gemini`, `single-file`, `minimax` (the per-skill `.zip` /
+  `.skill` / `.md` files; `claude`, `chatgpt`, `grok`, and `minimax` carry a `.zip` and a
+  `.skill` per skill, the
+  others one file per skill; the outer archives are themselves
+  byte-stable), `SHA256SUMS` over those archives, and `manifest.json` (commit,
+  UTC commit and build times, construct version, per-target skill counts,
+  and a `skills` map: per skill its `metadata.version`, a `fingerprint` —
+  sha256 over its shipped source files, the vendored palette included — its
+  `standard_version` (the Standard version `spacecraft-steelbore-standard`
+  carried at the last commit touching the skill, derived from history, never
+  written by hand), and each target's bundle sha256).
+  Each archive also carries a Sigstore build-provenance attestation binding it
+  to `release.yml` on `main`; verify with `gh attestation verify <archive>
+  --repo Spacecraft-Software/Construct --signer-workflow
+  Spacecraft-Software/Construct/.github/workflows/release.yml --source-ref
+  refs/heads/main` (`--repo` alone accepts any workflow on any branch). The
+  attestation is minted only after the digest checks pass; `manifest.json`,
+  not the attestation, names the source commit. The notes carry a
+  per-platform install table.
+- **Upload todo.** The web platforms are updated by hand, so each release
+  opens one issue labeled `skill-upload` that lists, per platform, every
+  skill whose bundle bytes differ from the previous release's archive (a
+  metadata-only change therefore skips Grok and Gemini, which strip
+  `metadata:`). Tick an item only after that upload is verified on the
+  platform. Unticked items of older open upload issues are carried into the
+  new one, which closes them, so one open issue holds everything still owed;
+  a release whose bundles did not change opens none. On claude.ai always
+  update with **Upload new version**, never delete and re-upload: deleting
+  resets its counter to v1 and breaks the `metadata.version` match. On Grok,
+  `spacecraft-markdown-document` stays **disabled** (its page → More options
+  → Disable), because Grok's own `gfm-markdown` handles Markdown there: after
+  every Grok upload of it, disable it again and tick the item only once its
+  menu offers Enable. The todo item says so (`AFTER_UPLOAD` in the script),
+  and the step is in the `neo-construct-skill-upload` BrowserOS neo skill
+  that drives these uploads. When in doubt about
+  what a platform holds, compare the skill's `metadata.version` there (where
+  the target keeps it) with `manifest.json`, or run
+  `python3 .github/skill-release-manifest.py check . manifest.json` to
+  compare a checkout with a release. The same script computes the manifest
+  map (`skills`) and the todo (`todo`) in CI.
+- **No new commits.** The tag is created by Actions through the Releases API
+  on the squash commit already on `main`, which is signed and Verified under
+  Standard §6.3.
+
 Maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org> ·
 Project: https://Construct.SpacecraftSoftware.org/
