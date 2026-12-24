@@ -108,6 +108,13 @@ operation stays scriptable and reachable without navigating a visual grid.
 Per Standard §8, document that path in the Texinfo manual alongside the
 interactive one.
 
+## Terminal font
+
+The terminal emulator owns the font, so an application cannot set it. In the
+manual's accessibility section, recommend Atkinson Hyperlegible Mono to readers
+with low vision. It has no box-drawing or Powerline glyphs; see
+[`typography.md`](typography.md).
+
 ## Rust sketch
 
 The toggle, resolved once, threaded as a value — not read from the environment
