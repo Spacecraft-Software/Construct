@@ -209,6 +209,20 @@ def contrast(a: str, b: str) -> float:
       record whether it was tested with people who have CVD, and whether tritan
       results were cross-checked with Brettel, Viénot & Mollon (1997).
 
+## Gate 8c — Typeface (only if the project ships or selects a font)
+
+Using Atkinson Hyperlegible is recommended, never a pass condition. See
+[`typography.md`](typography.md).
+
+- [ ] The default experience still uses the §12 fonts.
+- [ ] A font the user chose is kept in accessible mode.
+- [ ] Every font stack ends in a generic family, and text in each shipped
+      language renders without empty boxes.
+- [ ] No font is fetched from a third-party host (§9.1).
+- [ ] No text is clipped or truncated after the font changes.
+- [ ] Bundled fonts ship their license text, and each file is covered by
+      `REUSE.toml` or a `.license` sidecar (§4.3).
+
 ## Gate 9 — Remediation record (§18.4)
 
 Registered games (Gate 0) are excluded — they owe no remediation entry,

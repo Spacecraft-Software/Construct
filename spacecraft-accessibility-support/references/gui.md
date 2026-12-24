@@ -113,6 +113,12 @@ button->setAccessibleDescription(QStringLiteral("Re-scans the source tree"));
 Custom-painted widgets need a `QAccessibleInterface` subclass — setting a name
 on a `QWidget` that paints its own children does not describe those children.
 
+## Typeface
+
+In accessible mode, prefer Atkinson Hyperlegible Next for text and Atkinson
+Hyperlegible Mono for code, unless the user has chosen a font. Fallbacks,
+bundling and licensing are in [`typography.md`](typography.md).
+
 ## Theming
 
 Apply `steelbore-high-contrast` when accessible mode is on, and honor the

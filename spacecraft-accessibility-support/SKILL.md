@@ -7,19 +7,20 @@ description: >
   toggle; when a TUI needs a linear (non-redraw) mode; when choosing a
   screen-reader bridge (AccessKit, GtkAccessible, Flutter Semantics,
   QAccessible); when emitting or checking the `steelbore-high-contrast`,
-  `steelbore-mono` or `-cvd` (color-vision deficiency) variants; or when
+  `steelbore-mono` or `-cvd` variants; when choosing a low-vision font
+  (Atkinson Hyperlegible); or when
   verifying WCAG 2.2 AA / EN 301 549 clause 11 conformance. Triggers include
   "accessibility", "a11y", "screen reader", "NVDA", "Orca", "VoiceOver",
   "AccessKit", "AT-SPI", "high contrast", "reduced motion", "keyboard nav",
   "NO_COLOR", "color blind", "CVD", "linear mode", "WCAG", "EN 301 549", and
   "EAA". Every Spacecraft Software application except a registered game must
   ship a working accessible mode (§18). Also consult for a game (§18.5 exempts
-  games from §18 and §10).
+  it).
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Standard §18 accessibility for CLIs, TUIs and GUIs: accessible mode, screen readers, contrast"
 ---
 
@@ -69,6 +70,7 @@ experience. Stop and reconsider.
 |----------|------|
 | Wiring the toggle, or working on CLI/TUI output | [`references/cli-tui.md`](references/cli-tui.md) |
 | Working on a GUI, or picking a screen-reader bridge | [`references/gui.md`](references/gui.md) |
+| Choosing or bundling a low-vision font (Atkinson Hyperlegible) | [`references/typography.md`](references/typography.md) |
 | Auditing, verifying, or signing off a release | [`references/audit.md`](references/audit.md) |
 
 ## §18.1 — The activation contract
@@ -247,6 +249,16 @@ serves. The two compose; they are never merged into one switch.
   CIEDE2000 ≥12 — the maintainer's threshold, not a WCAG number — and contrast
   before and after simulation). Recommend testing with people who have CVD, and
   cross-checking tritan results with Brettel, Viénot & Mollon (1997).
+
+## Typeface
+
+The recommended accessible-mode typeface is **Atkinson Hyperlegible** (OFL-1.1,
+Braille Institute): **Next** for text and UI, **Mono** for code and terminals.
+It is a recommendation, since §18 sets no typeface rule, and the §12 fonts stay
+the default. A font the user chose always wins. The family covers Latin only,
+so always declare a fallback. A CLI or TUI cannot set the terminal's font;
+recommend Mono in the manual instead. Details:
+[`references/typography.md`](references/typography.md).
 
 ## Key bindings (§10)
 
