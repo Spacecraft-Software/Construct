@@ -1,6 +1,6 @@
 ---
 name: ohmygo
-description: Autonomous Go engineering skill and CLI toolkit for AI coding agents. Scaffolds clean Go projects (CLI, library, HTTP service, workspace, MyGo desktop GUI), audits code for Go anti-patterns (ignored errors, production panics, context.Background in request paths, leaked goroutines), keeps GOCACHE and build output bounded, enforces golangci-lint v2 and govulncheck gates, and guides piece-by-piece porting with parity tests. Tooling only: spacecraft-golang-guidelines and the Steelbore Standard win over this skill. Do not use for non-Go projects with no Go migration goal.
+description: Autonomous Go engineering skill and CLI toolkit for AI coding agents. Scaffolds clean Go projects (CLI, library, HTTP service, workspace, MyGo desktop GUI), audits code for Go anti-patterns (ignored errors, production panics, context.Background in request paths, leaked goroutines), keeps GOCACHE and build output bounded, enforces golangci-lint v2 and govulncheck gates, and guides piece-by-piece porting with parity tests. Tooling only, so spacecraft-golang-guidelines and the Steelbore Standard win over this skill. Do not use for non-Go projects with no Go migration goal.
 license: MIT
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
