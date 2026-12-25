@@ -35,7 +35,7 @@ A lint or audit finding that contradicts a higher source gets a waiver with a re
 
 This skill ships no binary. Check `command -v ohmyrust`, then take the first line that applies:
 
-- **The user's machine:** get it with `spacecraft-missing-pkg`; with Nix, `nix run github:Spacecraft-Software/Construct#ohmyrust-cli`.
+- **The user's machine:** get it with `spacecraft-missing-pkg`; with Nix, `nix run github:Spacecraft-Software/Construct#ohmyrust-cli -- audit` (`nix run` adds nothing to `PATH`, so prefix every command this way).
 - **A disposable sandbox with network access and Rust:** `cargo install --locked ohmyrust@0.5.0`.
 - **No way to run it:** apply the references and `assets/` by hand, run the `cargo` commands that are available, and say the `ohmyrust` audit and gate were not run.
 

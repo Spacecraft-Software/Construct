@@ -11,31 +11,31 @@ fmt:
 
 # Read-only format check; used by gate and CI.
 fmt-check:
-  @test -z "$(gofmt -l .)" || { echo "gofmt needed for:"; gofmt -l .; exit 1; }
+  @out="$(gofmt -l .)" && { test -z "$out" || { echo "gofmt needed for:"; echo "$out"; exit 1; }; }
 
 vet:
-  go vet ./...
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go vet ./...); done
 
 lint:
-  golangci-lint run ./...
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && golangci-lint run ./...); done
 
 test:
-  go test -race -shuffle=on ./...
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go test -race -shuffle=on ./...); done
 
 vuln:
-  govulncheck ./...
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && govulncheck ./...); done
 
 # Fails when go.mod / go.sum are not tidy (go mod tidy -diff needs Go 1.23+).
 tidy-check:
-  go mod tidy -diff
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go mod tidy -diff); done
 
 cover:
   go test -race -covermode=atomic -coverprofile=coverage.out ./...
   go tool cover -func=coverage.out
 
-# Adjust ./cmd/ohmygo to the actual main package path.
+# Compile every package in every module. Use `go build -o` for a release binary.
 build:
-  go build -trimpath -o dist/ohmygo ./cmd/ohmygo
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go build -trimpath ./...); done
 
 # Everything CI runs, in order. Read-only: nothing is rewritten here.
 gate: fmt-check vet lint test vuln tidy-check build

@@ -287,6 +287,7 @@ for _, j := range jobs {
 g, ctx := errgroup.WithContext(ctx)
 g.SetLimit(8)
 for _, j := range jobs {
+    j := j // needed when go.mod declares a version below 1.22
     g.Go(func() error { return handle(ctx, j) })
 }
 if err := g.Wait(); err != nil {

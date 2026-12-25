@@ -4,7 +4,7 @@ The skill is third-party work under the MIT license (Standard §4.2, §15.3).
 
 - **Upstream:** <https://github.com/boracomet/ohmyGO>
 - **Taken from:** <https://github.com/UnbreakableMJ/ohmyGO> at `da37be8e19d9a715259c2c26d3ee485f0db5c95f`, `skills/ohmygo/`
-- **Changed here:** added an order of authority, CLI fallback and CI notes, and the matching description sentence.
+- **Changed here:** fixed review findings in the templates and references; added an order of authority, CLI fallback and CI notes, and the matching description sentence.
 - **Changes:** frontmatter gained `license`, `maintainer`, `website` and `metadata`.
   `references/` and `assets/` are unmodified. `agents/` is not carried.
 

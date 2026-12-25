@@ -1,3 +1,5 @@
+# The GPL/AGPL entries below are for projects under those licenses (Spacecraft
+# Software defaults). Remove them if this project's license policy forbids them.
 # Starter cargo-deny configuration for AI-assisted Rust projects
 # Run: cargo deny check
 

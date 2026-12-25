@@ -237,6 +237,16 @@
               (builtins.readFile "${ohmyrust-src}/Cargo.toml")).package.version;
             src = ohmyrust-src;
             cargoLock.lockFile = "${ohmyrust-src}/Cargo.lock";
+            # Build in Construct's copy of the skill, so `init`, `new` and
+            # `install` write the adapted templates.
+            postPatch = ''
+              cp -r ${./ohmyrust}/{SKILL.md,references,assets} skills/ohmyrust/
+            '';
+            # Tests run in the release profile; keep both checks on (§3.2.2).
+            preCheck = ''
+              export CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true
+              export CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true
+            '';
             # The integration tests run `cargo fmt` and `cargo clippy`.
             nativeCheckInputs = [ pkgs.git pkgs.rustfmt pkgs.clippy ];
             meta = {
@@ -252,6 +262,11 @@
             version = "0-unstable-${ohmygo-src.shortRev or "dirty"}";
             src = ohmygo-src;
             vendorHash = null; # no module dependencies
+            # Build in Construct's copy of the skill (see ohmyrust-cli).
+            postPatch = ''
+              chmod -R u+w skills/ohmygo
+              cp -r --no-preserve=mode ${./ohmygo}/{SKILL.md,references,assets} skills/ohmygo/
+            '';
             # buildGoModule forces -mod=vendor, which breaks the tests that
             # build a scaffolded `go.work` workspace.
             preCheck = ''

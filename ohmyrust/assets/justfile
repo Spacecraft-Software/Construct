@@ -8,11 +8,12 @@ fmt:
 
 check:
   cargo fmt --check
+  @test -f Cargo.lock || cargo generate-lockfile
   cargo clippy --all-targets --all-features --locked -- -D warnings
 
 test:
-  cargo nextest run || cargo test
-  @if [ -f src/lib.rs ] || grep -qE '^\[workspace\]|^\[lib\]' Cargo.toml; then cargo test --doc; fi
+  @if cargo nextest --version >/dev/null 2>&1; then cargo nextest run --no-tests=pass; else cargo test; fi
+  @if cargo metadata --no-deps --format-version 1 | grep -qE '"kind":\["(lib|rlib|dylib|proc-macro)"'; then cargo test --doc; fi
 
 cov:
   cargo llvm-cov --all-features --workspace

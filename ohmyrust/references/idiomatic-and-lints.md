@@ -28,7 +28,7 @@ AI agents often produce Rust that compiles but hides panics (`.unwrap()`), unrea
   ```bash
   cargo deny check
   ```
-  Prevents agents from adding unvetted crates, duplicate versions, or incompatible licenses.
+  Fails on disallowed licenses and unknown registries. With the supplied `deny.toml`, duplicate versions and unknown Git sources only warn.
 - **Vulnerability check (`cargo-audit`):**
   ```bash
   cargo audit

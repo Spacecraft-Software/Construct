@@ -46,4 +46,4 @@ Supported source languages include Python, JS/TS, Go, Ruby, Java, Kotlin, C/C++,
 - **Workflow:**
   1. **Record:** Capture inputs, exceptions/throws, and stdout/prints from original units.
   2. **Port:** Implement the Rust equivalent.
-  3. **Verify:** Run `rust-anything diff` and `rust-anything gate` to prove behavioral parity on edge cases before toggling callers.
+  3. **Verify:** Run `rust-anything diff` and `rust-anything gate` to compare behavior on the recorded cases. A passing gate is not proof of parity: review skipped checks and accepted differences before toggling callers.

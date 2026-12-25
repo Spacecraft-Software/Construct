@@ -24,7 +24,7 @@ Defaults:
 
 Go trims unused GOCACHE entries automatically (entries untouched for about five days are removed). Do not run `go clean -cache` in a loop. It only makes the next build slow.
 
-Prefer `ohmygo clean --apply` over ad hoc deletes. It reports sizes first.
+Prefer `ohmygo clean` over ad hoc deletes: run it bare to preview sizes, then `ohmygo clean --apply` to delete.
 
 ## Flags That Matter
 
@@ -56,7 +56,7 @@ Go has no `./target` directory. Growth comes from three places:
 2. **GOMODCACHE**: grows with every new dependency version. Prune it occasionally with `go clean -modcache` when disk is tight.
 3. **Build outputs**: keep them in a gitignored `bin/` directory. Do not leave stray binaries in the repo root.
 
-In long agent loops, check `du -sh "$(go env GOCACHE)"` after each milestone. If it exceeds your disk budget, run `ohmygo clean`.
+In long agent loops, check `du -sh "$(go env GOCACHE)"` after each milestone. If it exceeds your disk budget, run `ohmygo clean` to preview, then `ohmygo clean --apply`.
 
 ## CI Caching
 

@@ -54,16 +54,14 @@ Tighten the edit -> compile -> test feedback loop so the agent does not burn con
 
 Experimental Rust JIT compiler and live-patching runtime from the Makepad ecosystem. Compiles Cargo packages straight from source without `rustc`/LLVM/external linker in the loop, optimizing hot paths and patching edits into the running process.
 
-- **Setup (from source):**
+- **Setup (from source), then run from the package's folder:**
   ```bash
-  git clone https://github.com/makepad/relax.git
-  cd relax
-  # On Linux, install Makepad system deps if needed: ./tools/linux_deps.sh
+  git clone https://github.com/makepad/relax
+  cargo build --release --manifest-path relax/Cargo.toml -p relax-runner --bin relax
+  cd my-package
+  ../relax/target/release/relax test --live my-package
   ```
-- **Live Test Loop:**
-  ```bash
-  relax test <package-name> --test <test-name> --live
-  ```
+  On Linux, Makepad system dependencies may be needed (`relax/tools/linux_deps.sh`). Relax is not rustc: build releases with `cargo build --release`.
 - **When to use:** Interactive/UI/Makepad inner loops where hot-patching a running process saves repeated restarts.
 
 ---
@@ -88,7 +86,8 @@ CARGO_PROFILE_DEV_CODEGEN_BACKEND=cranelift cargo +nightly build -Zcodegen-backe
   Feed uncovered lines back to the agent instead of guessing what to test.
 - **Mutation testing (`cargo-mutants`):**
   ```bash
-  cargo mutants --in-diff <git-diff-or-crate>
+  git diff origin/main > changes.diff
+  cargo mutants --in-diff changes.diff    # add --package <crate> to limit the run
   ```
   Verifies agent-written tests actually fail when logic is mutated.
 - **Monorepo feature unification (`cargo-hakari`):**

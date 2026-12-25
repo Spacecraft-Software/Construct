@@ -25,7 +25,7 @@ This skill supplies tooling and everyday Go idiom. When two sources disagree, th
 A lint or audit finding that contradicts a higher source gets a suppression with a reason, not a code change. Also:
 
 - **Lint configuration.** `assets/golangci.yml` is the one to use; the shorter listing in `references/idiomatic-and-lints.md` explains the linters.
-- **Tests.** `ohmygo gate` runs `-race -shuffle=on` once. For concurrent packages also run `go test -race -count=10`.
+- **Tests.** `ohmygo gate` runs `-race -shuffle=on` once. For concurrent packages also run `go test -race -count=10 ./...`.
 - **Scaffolds.** `ohmygo new` and `init` write no SPDX headers or posture files. In a Spacecraft Software project add them (§4.3, §5.2) before the first commit.
 - **GUIs.** The MyGo preference holds only if the app can declare one component system (§13), take its colors from the `steelbore` theme (§11) and publish accessible names and roles (§18). Check that before choosing it.
 - **Installing tools.** Follow `spacecraft-missing-pkg`.
@@ -34,7 +34,7 @@ A lint or audit finding that contradicts a higher source gets a suppression with
 
 This skill ships no binary. Check `command -v ohmygo`, then take the first line that applies:
 
-- **The user's machine:** get it with `spacecraft-missing-pkg`; with Nix, `nix run github:Spacecraft-Software/Construct#ohmygo-cli`.
+- **The user's machine:** get it with `spacecraft-missing-pkg`; with Nix, `nix run github:Spacecraft-Software/Construct#ohmygo-cli -- audit` (`nix run` adds nothing to `PATH`, so prefix every command this way).
 - **A disposable sandbox with network access and Go:** `go install github.com/boracomet/ohmyGO/cmd/ohmygo@da37be8e19d9`.
 - **No way to run it:** apply *Hard Invariants*, the references and `assets/golangci.yml` by hand, run the `go` commands that are available, and say the `ohmygo` audit and gate were not run.
 
@@ -55,7 +55,7 @@ steps:
       sarif: "true"
 ```
 
-The action installs the `ohmygo` version matching the ref. Set `sarif: "false"` where code scanning is unavailable. `command: gate` also needs `golangci-lint` and `govulncheck` installed in earlier steps.
+The action installs the `ohmygo` version matching the ref. Set `sarif: "false"` where code scanning is unavailable. With `command: gate`, set `strict: "true"`; it also needs `golangci-lint` and `govulncheck` installed in earlier steps.
 
 ## Commands
 
@@ -86,7 +86,7 @@ Exit codes: `0` clean. `2` blocking findings or a failed gate. Any other non-zer
 1. **Audit.** `ohmygo audit --json --cwd <root>`. Run `ohmygo fix --apply` for the mechanical ones, then fix the remaining blocking findings by hand before adding features.
 2. **Scaffold** only when no project exists. Prefer `ohmygo new` to hand-built layouts. Read `.ohmygo/project.json` and honor its locked decisions (`kind`, `ci`, `lints`) instead of asking again.
 3. **Build and test.** Run `go build ./...` and `go test ./...`, or the faster loops in [fast-iteration](references/fast-iteration.md).
-4. **Gate.** `ohmygo gate --json --cwd <root>`. Exit `0` means done. Exit `2` means go back to step 1 with the findings.
+4. **Gate.** `ohmygo gate --strict --json --cwd <root>`. Exit `0` means done (without `--strict`, a `degraded` gate also exits `0`). Exit `2` means go back to step 1 with the findings.
 
 Verify honestly. Never report a gate as passed if it was skipped or degraded (for example, govulncheck not installed).
 

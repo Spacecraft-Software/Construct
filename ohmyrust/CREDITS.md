@@ -4,7 +4,7 @@ The skill is third-party work under the MIT license (Standard §4.2, §15.3).
 
 - **Upstream:** <https://github.com/agnogad/ohmyrust>
 - **Taken from:** <https://github.com/UnbreakableMJ/ohmyrust> at `78782d4efc517cc932921fc3313a1239f5812d09`, `skills/ohmyrust/`
-- **Changed here:** added an order of authority, CLI fallback and CI notes; aligned the panic, error and lint wording; allowed GPL/AGPL in `deny.toml`; added `--locked` to clippy.
+- **Changed here:** fixed review findings in the templates and references; added an order of authority, CLI fallback and CI notes; aligned the panic, error and lint wording; allowed GPL/AGPL in `deny.toml`; added `--locked` to clippy.
 - **Changes:** frontmatter gained `license`, `maintainer`, `website` and `metadata`.
   `references/` and `assets/` are unmodified. `agents/` is not carried.
 

@@ -86,7 +86,7 @@ When you edit a library and its consumer side by side:
 ```bash
 go work init ./apps/api ./libs/core
 go work use ./apps/api ./libs/core   # add more later
-go test ./...                         # resolves core from the local source
+go test ./apps/api/... ./libs/core/...   # ./... fails at a root with no go.mod
 ```
 
 Rules:

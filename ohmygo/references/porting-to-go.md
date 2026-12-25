@@ -41,6 +41,8 @@ Prove the new code behaves like the old code before you switch.
 
 Record the old output once, then compare.
 
+Record the goldens from the old implementation: run `-update` while `Render` still calls it, then switch `Render` to the port. Goldens written by the port only prove it agrees with itself.
+
 ```go
 package render
 

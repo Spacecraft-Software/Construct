@@ -18,11 +18,13 @@ jobs:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
+      - name: Lockfile for --locked
+        run: test -f Cargo.lock || cargo generate-lockfile
       - run: cargo clippy --all-targets --all-features --locked -- -D warnings
       - run: cargo test --all-targets
-      - name: Doc tests (when lib or workspace exists)
+      - name: Doc tests (when a library target exists)
         shell: bash
         run: |
-          if [ -f src/lib.rs ] || grep -qE '^\[workspace\]|^\[lib\]' Cargo.toml; then
+          if cargo metadata --no-deps --format-version 1 | grep -qE '"kind":\["(lib|rlib|dylib|proc-macro)"'; then
             cargo test --doc
           fi
