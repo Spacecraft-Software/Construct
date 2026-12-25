@@ -31,6 +31,8 @@ the rules re-attached to every prompt.
 | [`gnu-free-software`](gnu-free-software/) | Self-sufficient, distributable skill to produce and enforce **free software** in the FSF/GNU tradition — free license + `COPYING`, GNU Coding Standards (`--version`/`--help`, Texinfo, ChangeLog) across C/Guile/Rust/Go/Python, the JavaScript Trap, and GNU vocabulary. FSF-default; stands alone (no other skill required). |
 | [`spacecraft-guile-guidelines`](spacecraft-guile-guidelines/) | Write idiomatic, functional, concurrent GNU Guile (Guile Scheme 3.x) — fibers/CSP, SRFI-1, tail calls, hygienic macros. |
 | [`microsoft-rust-guidelines`](microsoft-rust-guidelines/) | Enforces Microsoft Pragmatic Rust Guidelines before any `.rs` edit. |
+| [`ohmygo`](ohmygo/) | Go build caching, fast iteration, scaffolding, anti-pattern audit, `golangci-lint` / `govulncheck` gates and parity-tested porting, driven by the `ohmygo` CLI (`packages.ohmygo-cli`). Third-party, MIT. |
+| [`ohmyrust`](ohmyrust/) | Rust scaffolding, build-cache and `./target` hygiene, static audit, verification receipts and porting, driven by the `ohmyrust` CLI (`packages.ohmyrust-cli`). Third-party, MIT. |
 | [`recover-disk-space`](recover-disk-space/) | Approval-gated disk-space recovery: invoked as `/recover-disk-space` (the model only *suggests* it on a "No space left on device" error, never starts it). Surveys usage, then asks one multiple-choice question per cleanup — recommended option first, always a Skip — and runs only what the user picked; root commands are handed over as a list plus one combined line, never run with `sudo`. Uses Vacuum when installed (dry-run, trash, `cargo-prune`), with `dust`/`dua`/`kondo` fallbacks, and covers the Nix and NixOS cleanup Vacuum leaves out: generations by age, `nh clean`, stray GC roots, stale boot entries, store optimize. |
 | [`spacecraft-accessibility-support`](spacecraft-accessibility-support/) | Implements and audits Standard §18 accessibility across CLI, TUI, and GUI — the `--accessible` / `SPACECRAFT_A11Y` activation contract, always-on status tags, TUI linear (non-redraw) mode, screen-reader bridges (AccessKit, `GtkAccessible`, Flutter `Semantics`, `QAccessible`), the `steelbore-high-contrast` / `steelbore-mono` variants, the recommended low-vision typeface (Atkinson Hyperlegible), and a run-it-don't-read-it audit checklist (WCAG 2.2 AA, EN 301 549 clause 11). |
 | [`spacecraft-ada-guidelines`](spacecraft-ada-guidelines/) | Provably-correct safety-critical Ada/SPARK guidance — the `gnatprove` assurance ladder (Stone→Platinum), design-by-contract (`Pre`/`Post`/`Global`/`Depends`), strong typing, SPARK ownership, Ravenscar/Jorvik tasking, the AdaCore Safe & Secure 41-rule catalog (adapted, in `references/`), and the Alire/GNAT toolchain. |
@@ -188,6 +190,11 @@ flake and rebuild.
 Individual skills are also exposed as packages — e.g.
 `nix build github:Spacecraft-Software/Construct#spacecraft-steelbore-standard` produces
 a `result/` directory with that skill's contents.
+
+The `ohmyrust` and `ohmygo` skills each drive their own command-line tool,
+packaged here from the pinned upstream forks:
+`nix profile install github:Spacecraft-Software/Construct#ohmyrust-cli` (or
+`#ohmygo-cli`). The Home Manager module does not install them.
 
 ### Grok skills
 
