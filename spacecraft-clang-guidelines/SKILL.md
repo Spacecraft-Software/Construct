@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Memory-safe, hardened C with GCC or Clang"
 ---
 
@@ -85,5 +85,3 @@ Always choose the safety abstraction corresponding to the compiling environment:
 ## References & Further Reading
 - Load `references/Spacecraft_Clang_Guidelines.md` for full skeletons (Bounded loop, Clang bounds safety pointer, CMake hardening config, Fil-C commands, and C11 atomics) when deeper patterns are needed.
 - *Further reading* (consulted for background only): JPL Rules for Software Development (Gerard J. Holzmann), MISRA C Rules, CERT C Coding Standard, and LLVM bounds safety manual.
-
-When the user requests C code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

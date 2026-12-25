@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Safe, high-performance concurrent Zig"
 ---
 
@@ -131,4 +131,4 @@ Never fall back to raw `std.Thread.spawn` in hot paths — always go through a p
 - Key external thinking: adapt Mara Bos "Rust Atomics and Locks" mental model to Zig's `@atomic*` builtins; read Zig language reference sections on atomics, threads, and undefined behavior.
 - For Zig 0.16+: official `std.Io` documentation — Threaded backend is the recommended high-performance multi-core primitive.
 
-When the user provides Zig code for review or asks to write concurrent logic, immediately rewrite using the above rules and checklist. Output only production-grade code that passes all checks. Cite the exact rules violated in any feedback. Prioritize memory safety and verifiable linear scaling above all else.
+When reviewing Zig code, report each finding against the rule it breaks; rewrite the code only when the user asks for changes.

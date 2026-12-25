@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Fault-tolerant, concurrent Elixir/OTP"
 ---
 
@@ -91,5 +91,3 @@ Never `spawn` an unsupervised, unbounded number of processes. Never block a `Gen
 ## References & Further Reading
 - Load `references/Spacecraft_Elixir_Guidelines.md` for full skeletons (supervision tree, GenServer, `Task.async_stream`, ETS cache, `@spec`+Dialyzer, ExUnit) when deeper patterns are needed.
 - *Further reading* (consulted for background only; no text reproduced here): the official Elixir docs and "Getting Started" guide (`elixir-lang.org`); Elixir School (Apache-2.0, © Sean Callan); the Elixir community style guide (CC-BY-3.0, © Christopher Adams); elixir-architect (MIT, © maxim-ist).
-
-When the user requests Elixir/OTP code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft BEAM engineer would ship.

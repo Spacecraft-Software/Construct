@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, optimized TypeScript 7+ in strict mode"
 ---
 
@@ -104,5 +104,3 @@ Always choose the concurrency model corresponding to the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_TypeScript_Guidelines.md` for full skeletons (monorepo configurations, Piscina threadpool worker, Zod parser boundary, never-exhaustiveness check, Vitest suite) when deeper patterns are needed.
 - *Further reading* (consulted for background only): Microsoft TypeScript 7.0 Release Notes, Project References Guide, V8 Hidden Classes documentation, and Piscina API docs.
-
-When the user requests TypeScript code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.
