@@ -15,7 +15,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "3.0.0"
+  version: "4.0.0"
   short-description: "Rust concurrency and performance doctrine, on top of the Microsoft base"
 ---
 
@@ -178,13 +178,16 @@ idiom layer sits **under** this doctrine — it never overrides a concurrency/pe
 decision made here.
 
 ## Relationship to Other Rust Skills (Precedence & Conflict Resolution)
-Three Rust skills coexist; they occupy different planes and must not compete to be the
-"front door." Resolve their tensions by these rules, not by whichever skill spoke last:
+Order of authority when sources disagree: what the user asks for now; then the Steelbore
+Standard (in Spacecraft Software projects); then `microsoft-rust-guidelines`; then this
+skill (with its idiom layer); then `ohmyrust`, which supplies tooling and sets no policy.
+Resolve tensions by these rules, not by whichever skill spoke last:
 
 - **Planes.** `microsoft-rust-guidelines` = the mandatory rules + API/library-design
   gateway (load first for any Rust work). **This skill** = concurrency/performance
   doctrine, pulled in conditionally for multi-core / latency-sensitive / parallel work.
-  The **idiom layer** above = a borrowed readability reference. They stack additively.
+  The **idiom layer** above = a borrowed readability reference. `ohmyrust` = scaffolding,
+  audit and gate tooling. They stack additively.
 - **Canonical clippy policy.** One command wins: the one stated under "Tooling &
   Quality Gates" above (`-D warnings`, warnings-as-errors in CI) is the Steelbore
   baseline. Apollo's named-lint list in `idioms.md` §4 is the *surgical detail under*

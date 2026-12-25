@@ -21,7 +21,7 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 thiserror = "2"
 ```
 
-- Expose a single `Error` enum with `#[derive(Debug, thiserror::Error)]`.
+- Design errors per M-ERRORS-CANONICAL-STRUCTS (`microsoft-rust-guidelines`); `thiserror` may derive the impls.
 - Avoid `features = ["full"]` on `tokio` or `serde` in library crates—enable only what the library uses.
 
 ## 3. Async HTTP Service (`axum` + `tokio` + `tracing`)

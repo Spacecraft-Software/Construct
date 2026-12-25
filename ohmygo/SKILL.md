@@ -1,6 +1,6 @@
 ---
 name: ohmygo
-description: Autonomous Go engineering skill and CLI toolkit for AI coding agents. Scaffolds clean Go projects (CLI, library, HTTP service, workspace, MyGo desktop GUI), audits code for Go anti-patterns (ignored errors, production panics, context.Background in request paths, leaked goroutines), keeps GOCACHE and build output bounded, enforces golangci-lint v2 and govulncheck gates, and guides piece-by-piece porting with parity tests. Do not use for non-Go projects with no Go migration goal.
+description: Autonomous Go engineering skill and CLI toolkit for AI coding agents. Scaffolds clean Go projects (CLI, library, HTTP service, workspace, MyGo desktop GUI), audits code for Go anti-patterns (ignored errors, production panics, context.Background in request paths, leaked goroutines), keeps GOCACHE and build output bounded, enforces golangci-lint v2 and govulncheck gates, and guides piece-by-piece porting with parity tests. Tooling only: spacecraft-golang-guidelines and the Steelbore Standard win over this skill. Do not use for non-Go projects with no Go migration goal.
 license: MIT
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
@@ -12,6 +12,50 @@ metadata:
 # ohmygo
 
 Actionable Go engineering workflow for AI coding agents: **audit -> scaffold -> build -> gate**, backed by deterministic scripts and project memory in `.ohmygo/project.json`.
+
+## Order of authority
+
+This skill supplies tooling and everyday Go idiom. When two sources disagree, the higher one wins:
+
+1. What the user asks for now.
+2. The Steelbore Standard (`spacecraft-steelbore-standard`), in Spacecraft Software projects.
+3. `spacecraft-golang-guidelines`: concurrency and performance. Load it for concurrent or latency-sensitive Go.
+4. This skill, its references and assets, and what the `ohmygo` CLI reports.
+
+A lint or audit finding that contradicts a higher source gets a suppression with a reason, not a code change. Also:
+
+- **Lint configuration.** `assets/golangci.yml` is the one to use; the shorter listing in `references/idiomatic-and-lints.md` explains the linters.
+- **Tests.** `ohmygo gate` runs `-race -shuffle=on` once. For concurrent packages also run `go test -race -count=10`.
+- **Scaffolds.** `ohmygo new` and `init` write no SPDX headers or posture files. In a Spacecraft Software project add them (§4.3, §5.2) before the first commit.
+- **GUIs.** The MyGo preference holds only if the app can declare one component system (§13), take its colors from the `steelbore` theme (§11) and publish accessible names and roles (§18). Check that before choosing it.
+- **Installing tools.** Follow `spacecraft-missing-pkg`.
+
+## When the CLI is not installed
+
+This skill ships no binary. Check `command -v ohmygo`, then take the first line that applies:
+
+- **The user's machine:** get it with `spacecraft-missing-pkg`; with Nix, `nix run github:Spacecraft-Software/Construct#ohmygo-cli`.
+- **A disposable sandbox with network access and Go:** `go install github.com/boracomet/ohmyGO/cmd/ohmygo@da37be8e19d9`.
+- **No way to run it:** apply *Hard Invariants*, the references and `assets/golangci.yml` by hand, run the `go` commands that are available, and say the `ohmygo` audit and gate were not run.
+
+## CI on GitHub Actions
+
+```yaml
+permissions:
+  contents: read
+  security-events: write   # only for the SARIF upload
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-go@v5
+    with:
+      go-version-file: go.mod
+  - uses: boracomet/ohmyGO@v0.3.1   # published as "ohmyGO audit and gate"
+    with:
+      command: audit
+      sarif: "true"
+```
+
+The action installs the `ohmygo` version matching the ref. Set `sarif: "false"` where code scanning is unavailable. `command: gate` also needs `golangci-lint` and `govulncheck` installed in earlier steps.
 
 ## Commands
 

@@ -4,7 +4,7 @@ Prefer well-maintained, idiomatic crates over hand-rolling utilities or pulling 
 
 | Domain | Recommended Crate(s) | Notes |
 | :--- | :--- | :--- |
-| **Error Handling (Libs)** | `thiserror` | Typed, structured enums implementing `std::error::Error` |
+| **Error Handling (Libs)** | `thiserror` | Derives the impls for M-ERRORS-CANONICAL-STRUCTS error types |
 | **Error Handling (Apps/CLIs)** | `anyhow` (or `eyre`) | Ergonomic context-rich error propagation |
 | **CLI Parsing** | `clap` (with `derive` feature) | Standard declarative argument parser |
 | **Async Runtime** | `tokio` | Industry default for network/IO services |

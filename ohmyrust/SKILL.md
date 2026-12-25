@@ -1,6 +1,6 @@
 ---
 name: ohmyrust
-description: "Autonomous Rust engineering skill and CLI toolkit for AI coding agents. Scaffolds clean Rust projects (CLI, library, Axum service, workspace, GPU GUIs: anomalyco/rune, GPUI, Iced, egui), audits environments and RUSTC_WRAPPER conflicts (kache, cargo-steward, cargo-gc, rust-cache), accelerates inner loops (blaze, relax, cranelift, bacon, nextest), enforces BeautifulRust lints and 29 static anti-pattern & anti-cheat checks, emits taint-tracked verification receipts, manages ./target disk bloat, and guides parity-verified porting (fast-anything, rust-anything). Do not use for non-Rust projects with no Rust migration goal."
+description: "Autonomous Rust engineering skill and CLI toolkit for AI coding agents. Scaffolds clean Rust projects (CLI, library, Axum service, workspace, GPU GUIs: anomalyco/rune, GPUI, Iced, egui), audits environments and RUSTC_WRAPPER conflicts (kache, cargo-steward, cargo-gc, rust-cache), accelerates inner loops (blaze, relax, cranelift, bacon, nextest), enforces BeautifulRust lints and 29 static anti-pattern & anti-cheat checks, emits taint-tracked verification receipts, manages ./target disk bloat, and guides parity-verified porting (fast-anything, rust-anything). Tooling only: load microsoft-rust-guidelines first; it, spacecraft-rust-guidelines and the Steelbore Standard win over this skill. Do not use for non-Rust projects with no Rust migration goal."
 license: MIT
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
@@ -12,6 +12,36 @@ metadata:
 # ohmyrust
 
 Actionable Rust engineering workflow for AI coding agents: **bootstrap -> audit -> iterate -> clean -> gate**, backed by a zero-dependency pure-Rust `ohmyrust` CLI and persistent project memory (`.ohmyrust/project.json`).
+
+## Order of authority
+
+This skill supplies tooling: scaffolding, audit, gates, build caching. It does not set Rust policy. When two sources disagree, the higher one wins:
+
+1. What the user asks for now.
+2. The Steelbore Standard (`spacecraft-steelbore-standard`), in Spacecraft Software projects.
+3. `microsoft-rust-guidelines`: style, API design, errors, panics, `unsafe`. Load it before writing Rust.
+4. `spacecraft-rust-guidelines`: concurrency and performance.
+5. This skill, its references and assets, and what the `ohmyrust` CLI reports.
+
+A lint or audit finding that contradicts a higher source gets a waiver with a reason, not a code change. The cases that come up:
+
+- **Panics.** The strict lints stay. Where M-PANIC-IS-STOP permits a panic (a detected programming error such as a static regex that fails to compile, a const context, a poisoned lock), keep `.expect("why")` under `#[expect(clippy::expect_used, reason = "...")]` and add `// ohmyrust:allow PROD_UNWRAP reason="..."`. Lint overrides use `#[expect]`, not `#[allow]` (M-LINT-OVERRIDE-EXPECT).
+- **Errors.** Libraries follow M-ERRORS-CANONICAL-STRUCTS; `thiserror` may derive the impls. Applications use `anyhow` or `eyre` (M-APP-ERROR).
+- **Scaffolds.** `ohmyrust new` and `init` write no SPDX headers or posture files. In a Spacecraft Software project add them (§4.3, §5.2) before the first commit.
+- **GUIs.** A toolkit is usable only if the app can declare one component system (§13), take its colors from the `steelbore` theme (§11) and publish accessible names and roles through AccessKit (§18). `egui` integrates AccessKit; check any other toolkit before choosing it.
+- **Installing tools.** Follow `spacecraft-missing-pkg` instead of the `curl | sh`, `mise` or `npm -g` lines in the references.
+
+## When the CLI is not installed
+
+This skill ships no binary. Check `command -v ohmyrust`, then take the first line that applies:
+
+- **The user's machine:** get it with `spacecraft-missing-pkg`; with Nix, `nix run github:Spacecraft-Software/Construct#ohmyrust-cli`.
+- **A disposable sandbox with network access and Rust:** `cargo install --locked ohmyrust@0.5.0`.
+- **No way to run it:** apply the references and `assets/` by hand, run the `cargo` commands that are available, and say the `ohmyrust` audit and gate were not run.
+
+## CI on GitHub Actions
+
+Gate on `cargo fmt`, `clippy` and tests first (`assets/ci.yml`). The `agnogad/ohmyrust@v0.5.0` action adds the audit, but it installs the newest `ohmyrust` from crates.io whatever ref you pin and fails on warnings by default. Install the pinned version in an earlier step (the action then uses it), and set `strict: "false"` until the findings are triaged.
 
 ## MCP-First Execution & Commands
 
@@ -62,7 +92,7 @@ Run `audit`, then `investigate --save` to anchor the selected cases before editi
 
 1. **One `RUSTC_WRAPPER` only:** Never configure `kache`, `sccache`, and `cargo-steward` simultaneously.
 2. **Bounded `./target`:** Run `ohmyrust clean` or wrap Cargo with `cargo gc` / `cargo steward` in long autonomous loops.
-3. **Zero production panics or silent drops:** `.unwrap()`, `.expect()`, and `let _ = <fallible_io>` are banned outside `#[cfg(test)]`.
-4. **Explicit `unsafe` & lint suppressions:** Every `unsafe` block requires `// SAFETY:`; every `#[allow(...)]` requires `reason = "..."`.
+3. **No silent drops or unexplained panics:** `let _ = <fallible_io>` and `.unwrap()` / `.expect()` on fallible or untrusted input are banned outside `#[cfg(test)]`; see *Order of authority* for the permitted panics.
+4. **Explicit `unsafe` & lint suppressions:** Every `unsafe` block requires `// SAFETY:`; every `#[expect(...)]` or `#[allow(...)]` requires `reason = "..."`.
 5. **No lazy `.clone()` / async blocking:** Fix ownership with borrowing (`&str`, `&[T]`) first; never hold `std::sync::MutexGuard` across `.await` or call `std::fs` inside `async fn`.
 6. **Honest verification:** Never claim a gate passed if `ohmyrust gate` or `ohmyrust doctor` marked it `degraded` or failed.

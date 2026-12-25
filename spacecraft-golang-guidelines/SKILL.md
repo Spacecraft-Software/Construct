@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Safe, high-performance concurrent Go"
 ---
 
@@ -104,6 +104,11 @@ Never use raw `go func() { ... }()` without a `sync.WaitGroup` or `errgroup` in 
 - [ ] Documentation comments explain concurrency contract, ownership, and cancellation behavior
 - [ ] Benchmarks show improvement or no regression; allocations minimized in hot paths
 - [ ] `golangci-lint` and `staticcheck` clean; no `//nolint` for concurrency issues
+
+## Order of authority
+When sources disagree: what the user asks for now; then the Steelbore Standard (in Spacecraft
+Software projects); then this skill; then `ohmygo`, which supplies tooling and everyday idiom
+and sets no concurrency or performance policy.
 
 ## References
 - Load and apply the full detailed guidelines from `references/Spacecraft_Golang_Guidelines.md` when the user asks for the complete document or when deeper patterns (advanced pipelines, custom schedulers, NUMA awareness) are required.
