@@ -16,9 +16,43 @@
         "type": "github"
       }
     },
+    "ohmygo-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796771811,
+        "narHash": "sha256-f+dAqkiIS4fm7U7mh/9UUKcspyq6jfH0xCRBX09ZfCY=",
+        "owner": "UnbreakableMJ",
+        "repo": "ohmyGO",
+        "rev": "da37be8e19d9a715259c2c26d3ee485f0db5c95f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "UnbreakableMJ",
+        "repo": "ohmyGO",
+        "type": "github"
+      }
+    },
+    "ohmyrust-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797636543,
+        "narHash": "sha256-JWEwIv0dz5eeNnRQwaTUNwaRd9shk0Sv6O6AQ8uuggo=",
+        "owner": "UnbreakableMJ",
+        "repo": "ohmyrust",
+        "rev": "78782d4efc517cc932921fc3313a1239f5812d09",
+        "type": "github"
+      },
+      "original": {
+        "owner": "UnbreakableMJ",
+        "repo": "ohmyrust",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "ohmygo-src": "ohmygo-src",
+        "ohmyrust-src": "ohmyrust-src"
       }
     }
   },

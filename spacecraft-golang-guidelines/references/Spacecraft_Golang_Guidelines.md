@@ -100,7 +100,7 @@ On >32 cores or multi-socket:
 
 Any concurrent change must pass:
 1. `go test -race -count=5 ./...`
-2. `golangci-lint run --enable-all`
+2. `golangci-lint run ./...` with the project's `.golangci.yml`
 3. Manual review of ownership and cancellation contracts
 4. Benchmark comparison showing no regression
 

@@ -1,0 +1,53 @@
+name: Go CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GOFLAGS: -mod=readonly
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          # go.work in a workspace, otherwise go.mod.
+          go-version-file: ${{ hashFiles('go.work') != '' && 'go.work' || 'go.mod' }}
+          cache: true
+          cache-dependency-path: '**/go.sum'
+
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted files:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      # Built from source so it supports the Go version this project declares.
+      - name: Install linters
+        run: |
+          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+
+      # `go list -m` names the one module, or every module of a workspace.
+      - name: vet, lint, test, vulncheck
+        run: |
+          for d in $(go list -f '{{.Dir}}' -m); do
+            (
+              cd "$d"
+              go vet ./...
+              golangci-lint run --timeout=5m ./...
+              go test -race -shuffle=on ./...
+              govulncheck ./...
+            )
+          done

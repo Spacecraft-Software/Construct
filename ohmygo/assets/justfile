@@ -1,0 +1,41 @@
+# Canonical task entrypoint for AI coding agents (ohmygo)
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+default:
+  @just --list
+
+# Format in place (gofmt + goimports via golangci-lint v2 formatters).
+fmt:
+  golangci-lint fmt ./...
+
+# Read-only format check; used by gate and CI.
+fmt-check:
+  @out="$(gofmt -l .)" && { test -z "$out" || { echo "gofmt needed for:"; echo "$out"; exit 1; }; }
+
+vet:
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go vet ./...); done
+
+lint:
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && golangci-lint run ./...); done
+
+test:
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go test -race -shuffle=on ./...); done
+
+vuln:
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && govulncheck ./...); done
+
+# Fails when go.mod / go.sum are not tidy (go mod tidy -diff needs Go 1.23+).
+tidy-check:
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go mod tidy -diff); done
+
+cover:
+  go test -race -covermode=atomic -coverprofile=coverage.out ./...
+  go tool cover -func=coverage.out
+
+# Compile every package in every module. Use `go build -o` for a release binary.
+build:
+  for d in $(go list -f '{{{{.Dir}}' -m); do (cd "$d" && go build -trimpath ./...); done
+
+# Everything CI runs, in order. Read-only: nothing is rewritten here.
+gate: fmt-check vet lint test vuln tidy-check build
