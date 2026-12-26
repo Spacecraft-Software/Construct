@@ -40,7 +40,7 @@ This skill ships no binary. Check `command -v ohmygo`, then take the first line 
 
 ## CI on GitHub Actions
 
-For public repositories only. A private repository has no workflow and runs the same checks locally (Standard §6.6).
+For public repositories only. A private repository runs no workflow on GitHub-hosted runners: run the same checks locally or on a self-hosted runner (Standard §6.6).
 
 ```yaml
 permissions:

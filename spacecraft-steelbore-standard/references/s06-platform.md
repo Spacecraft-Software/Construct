@@ -97,14 +97,16 @@ at a time.
 ### §6.6 — Local Checks for Private Repositories (Non-Negotiable)
 
 GitHub charges for hosted automation in private repositories. A private
-repository therefore runs its checks locally, on a machine Spacecraft Software
-controls, and never on GitHub.
+repository therefore runs its checks on machines Spacecraft Software controls,
+and never on GitHub-hosted runners.
 
 **Mandatory rules — violation blocks shipping:**
 
 | Rule | Detail |
 |------|--------|
-| No automation on GitHub | A private repository MUST NOT have a GitHub Actions workflow that can run, whether on a GitHub-hosted or a self-hosted runner, and MUST NOT use any other billed GitHub service to check, build, or release it. |
+| No GitHub-hosted runs | A private repository MUST NOT run a GitHub Actions workflow on a GitHub-hosted runner, and MUST NOT use any other billed GitHub service to check, build, or release it. |
+| Self-hosted runners | A private repository MAY run workflows on self-hosted runners that Spacecraft Software controls. Every workflow that can run MUST then name only such runners. A repository with no self-hosted runner MUST have GitHub Actions turned off in its settings. |
+| Documented workflows | A private repository MAY keep workflow files that are turned off, and document what they would do if the repository became public. |
 | One command | The repository MUST provide one command that runs every check this Standard requires of it, and its `AGENTS.md` MUST name that command. |
 | Pass before it ships | The command MUST pass on a commit before that commit is merged or released. The pull request records that it passed, and on which commit. A tracked Git hook MAY call the command, but does not replace the record: hooks are opt-in per clone. |
 | Reading "CI" | Wherever this Standard says that CI runs, gates, or fails on something, a private repository meets that requirement with this command. This includes §4.3, §5.6, and §6.5. |
