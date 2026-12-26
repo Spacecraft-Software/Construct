@@ -79,7 +79,7 @@ Never fall back to raw `std.Thread.spawn` in hot paths — always go through a p
    - Leverage `std.meta` for type-safe concurrent generic containers.
 
 7. **Measurement & Verification**:
-   - Always benchmark single-threaded vs N-threaded; compute efficiency = (T1 / TN) / N.
+   - For parallel hot paths, benchmark single-threaded vs N-threaded; compute efficiency = (T1 / TN) / N.
    - Profile contention with external tools (perf, dtrace) + Zig's built-in trace points.
    - Run full test suite in ReleaseSafe before any ReleaseFast deployment.
 
