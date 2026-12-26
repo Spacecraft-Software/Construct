@@ -41,6 +41,8 @@ This skill ships no binary. Check `command -v ohmyrust`, then take the first lin
 
 ## CI on GitHub Actions
 
+For public repositories only. A private repository has no workflow and runs the same checks locally (Standard §6.6).
+
 Gate on `cargo fmt`, `clippy` and tests first (`assets/ci.yml`). The `agnogad/ohmyrust@v0.5.0` action adds the audit, but it installs the newest `ohmyrust` from crates.io whatever ref you pin and fails on warnings by default. Install the pinned version in an earlier step (the action then uses it), and set `strict: "false"` until the findings are triaged.
 
 ## MCP-First Execution & Commands

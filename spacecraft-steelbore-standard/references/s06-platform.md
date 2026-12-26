@@ -94,5 +94,22 @@ already carry the three `.editorconfig` keys. What §6.5 adds is that the
 convention is now uniform and enforced rather than rediscovered one repository
 at a time.
 
----
+### §6.6 — Local Checks for Private Repositories (Non-Negotiable)
 
+GitHub charges for hosted automation in private repositories. A private
+repository therefore runs its checks locally, on a machine Spacecraft Software
+controls, and never on GitHub.
+
+**Mandatory rules — violation blocks shipping:**
+
+| Rule | Detail |
+|------|--------|
+| No automation on GitHub | A private repository MUST NOT have a GitHub Actions workflow that can run, whether on a GitHub-hosted or a self-hosted runner, and MUST NOT use any other billed GitHub service to check, build, or release it. |
+| One command | The repository MUST provide one command that runs every check this Standard requires of it, and its `AGENTS.md` MUST name that command. |
+| Pass before it ships | The command MUST pass on a commit before that commit is merged or released. The pull request records that it passed, and on which commit. A tracked Git hook MAY call the command, but does not replace the record: hooks are opt-in per clone. |
+| Reading "CI" | Wherever this Standard says that CI runs, gates, or fails on something, a private repository meets that requirement with this command. This includes §4.3, §5.6, and §6.5. |
+
+Public repositories are not affected. A repository that becomes private MUST
+meet this section when it does.
+
+---
