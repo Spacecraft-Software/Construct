@@ -34,7 +34,7 @@ public class VirtualThreadProcessor {
     }
 
     public List<Double> fetchAllTelemetry(List<String> sensorIds) throws InterruptedException {
-        // CRITICAL: Banish thread pools for virtual threads. Spawn on-demand.
+        // Virtual threads are cheap: start one per task instead of pooling them.
         // Use try-with-resources to automatically close the executor (which awaits task completion).
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             List<TelemetryTask> tasks = sensorIds.stream()
@@ -77,8 +77,7 @@ public class PinFreeTelemetryLogger {
     private final List<String> logs = new ArrayList<>();
 
     public void logEvent(String event) {
-        // CRITICAL: Replace synchronized(this) { ... } with explicit ReentrantLock
-        // to prevent pinning the carrier thread during downstream blocking calls.
+        // Before JDK 24, blocking inside synchronized pins the carrier thread; ReentrantLock does not.
         lock.lock();
         try {
             logs.add(event);
@@ -172,7 +171,7 @@ import java.nio.file.Path;
 public class TelemetryFileReader {
 
     public String readFirstTelemetryLine(Path filePath) throws IOException {
-        // CRITICAL: Banish resource leaks by ensuring try-with-resources handles autoclosing
+        // try-with-resources closes both readers, even when an exception is thrown.
         try (var fileReader = new FileReader(filePath.toFile());
              var bufferedReader = new BufferedReader(fileReader)) {
             

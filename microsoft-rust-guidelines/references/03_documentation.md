@@ -68,7 +68,11 @@ fn copy(src: File, dst: File) {}
 When publicly re-exporting crate items via `pub use foo::Foo` or `pub use foo::*`, they show up in an opaque re-export block. In most cases, this is not
 helpful to the reader:
 
-![TEXT](M-DOC-INLINE_BAD.png)
+```text
+Re-exports
+
+pub use view::*;
+```
 
 Instead, you should annotate them with `#[doc(inline)]` at the `use` site, for them to be inlined organically:
 
@@ -83,7 +87,9 @@ pub use foo::*;
 pub use foo::Foo;
 ```
 
-![TEXT](M-DOC-INLINE_GOOD.png)
+```text
+View    A view over a configuration of type T, containing data for a specific context.
+```
 
 This does not apply to `std` or 3rd party types; these should always be re-exported without inlining to make it clear they are external.
 
@@ -115,11 +121,22 @@ exceed to keep things tidy on most screens.
 
 If you keep things in a line, your docs will become easily skimmable. Compare, for example, the standard library:
 
-![TEXT](M-FIRST-DOC-SENTENCE_GOOD.png)
+```text
+alloc     Memory allocation APIs.
+any       Utilities for dynamic typing or type reflection.
+arch      SIMD and vendor intrinsics module.
+array     Utilities for the array primitive type.
+```
 
 Otherwise, you might end up with _widows_ and a generally unpleasant reading flow:
 
-![TEXT](M-FIRST-DOC-SENTENCE_BAD.png)
+```text
+DuplicateKeysError   If you try to merge two Contexts together which have duplicate keys, this is the error you
+                     get.
+Fragment             Contains a single layer of configuration data (from one source) which can be merged with
+                     data from other sources to yield a merged fragment to be deserialized into a concrete
+                     configuration type.
+```
 
 As a rule of thumb, the first sentence should not exceed **15 words**.
 
