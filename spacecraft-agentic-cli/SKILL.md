@@ -20,7 +20,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Agent-facing UX for Spacecraft CLIs: AGENTS.md, agent detection, schemas, MCP"
 ---
 
@@ -29,7 +29,7 @@ metadata:
 **Version:** 1.1.0 | **Spec Date:** 2026-12-18 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
-**Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/) | **Source Spec:** Spacecraft Software Dual-Mode Self-Documenting CLI Standard (v1.0.0)
+**Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/) | **Source Spec:** Spacecraft Software Dual-Mode Self-Documenting CLI Standard (v1.1.0)
 
 This skill is the **agent-facing UX specialist** for Spacecraft Software CLIs. The
 companion skill `spacecraft-cli-standard` already encodes the structural
@@ -439,7 +439,7 @@ machine, not in a throwaway sandbox. Five rules follow; detail lives in
 
 ---
 
-*End of SKILL.md. Full normative spec: Spacecraft Software Dual-Mode Self-Documenting CLI Standard (v1.0.0) "Dual-Mode
+*End of SKILL.md. Full normative spec: Spacecraft Software Dual-Mode Self-Documenting CLI Standard (v1.1.0) "Dual-Mode
 Self-Documenting CLI Framework", §3 (Eight Rules), §6 (Schema
 Introspection), §7 (Input Hardening), §9 (Agent Environment Detection),
 §10 (MCP Surface). Companion skill: `spacecraft-cli-standard`.*

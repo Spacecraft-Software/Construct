@@ -24,7 +24,7 @@ metadata:
 - **Match concurrency to the workload (Standard §3.2):** adopt it where it advances performance (data-parallel, CPU-bound, high-throughput I/O); where the workload is inherently serial or small, or concurrency would add synchronization overhead/contention or compromise Stability (Priority 1), keep it serial and **document the trade-off**. Benchmark to decide.
 - Prefer zero-overhead abstractions, manual memory control, lock-free atomics, and data-parallel designs.
 - Use ReleaseSafe/Debug during development and verification; switch to ReleaseFast only after proving correctness and measuring.
-- Measure scaling efficiency, cache behavior, and contention before and after every change.
+- For parallel hot paths, measure scaling efficiency, cache behavior, and contention before and after a change.
 - Document ownership, lifetimes, and memory orders explicitly — the next reader (or you in 6 months) must understand thread safety at a glance.
 
 ## Mandatory Abstraction Choice
@@ -118,7 +118,7 @@ Never fall back to raw `std.Thread.spawn` in hot paths — always go through a p
 - [ ] All allocations have matching `free` / `deinit` via `defer` or `errdefer`
 - [ ] Safety checks pass: ReleaseSafe build + `testing.allocator` runs with zero leaks/double-frees
 - [ ] Hot shared data structures are 64-byte cache-line aligned; profiles show no false sharing
-- [ ] Scaling efficiency documented and ≥80% on target hardware
+- [ ] For parallel hot paths, scaling measured by benchmark and compared with the project's budget
 - [ ] Ownership/lifetime/memory-order invariants are explicitly commented
 - [ ] No raw `std.Thread.spawn` or stack pointers escaping to other threads
 - [ ] Code compiles and tests clean in both safe and fast modes
