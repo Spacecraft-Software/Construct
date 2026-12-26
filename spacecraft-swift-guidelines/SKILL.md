@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Type-safe, concurrent Swift with structured concurrency"
 ---
 
@@ -92,5 +92,3 @@ Always choose the concurrency model corresponding to the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_Swift_Guidelines.md` for full skeletons (Swift 6.2 concurrent offloader, MainActor ViewModel, Zipped parameterized test, optional binding, SwiftUI state composition, list performance, lifecycle tasking, and API migration charts) when deeper patterns are needed.
 - *Further reading* (consulted for background only): Swift Concurrency Proposals (SE-0461, SE-0470), SwiftUI Performance Audits, Swift Testing Guide, and Apple Security Guidelines.
-
-When the user requests Swift code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

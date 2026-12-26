@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, concurrent Common Lisp on SBCL"
 ---
 
@@ -84,5 +84,3 @@ Always match the concurrency library to the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_CommonLisp_Guidelines.md` for full skeletons (lparallel array sum, safe CFFI pointer wrapper, TCO loop, and FiveAM test setup) when deeper patterns are needed.
 - *Further reading* (consulted for background only): the SBCL User Manual, Common Lisp HyperSpec (CLHS), Bordeaux-Threads documentation, and Quicklisp/ASDF manuals.
-
-When the user requests Common Lisp code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

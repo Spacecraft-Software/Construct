@@ -112,7 +112,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView>
 
   @override
   void dispose() {
-    // Critical: Dispose of controllers to prevent memory leaks
+    // Controllers hold resources until disposed.
     _textController.dispose();
     _animationController.dispose();
     super.dispose();

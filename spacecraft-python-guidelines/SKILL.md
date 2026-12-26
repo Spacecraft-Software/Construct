@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, concurrent Python with strict mypy, ruff and asyncio"
 ---
 
@@ -84,5 +84,3 @@ Always choose the concurrency model corresponding to the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_Python_Guidelines.md` for full skeletons (ProcessPoolExecutor parallel math, asyncio session fetcher, Pydantic v2 boundaries, slots class, pytest-asyncio suite, and pyproject.toml) when deeper patterns are needed.
 - *Further reading* (consulted for background only): Python Concurrency Proposals, PEP 484 (Typing Specification), Ruff Linter manual, and Pydantic v2 Documentation.
-
-When the user requests Python code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

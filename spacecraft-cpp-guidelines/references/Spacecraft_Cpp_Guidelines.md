@@ -122,8 +122,7 @@ private:
 
             // Lock context safely using a NAMED RAII guard
             {
-                // CRITICAL: Always name the lock variable (here: 'lock'). 
-                // DO NOT write: std::lock_guard<std::mutex>(mtx_); which creates a temporary that is immediately destroyed!
+                // Name the guard: `std::lock_guard<std::mutex>{mtx_};` is a temporary that unlocks at once.
                 std::lock_guard<std::mutex> lock(mtx_);
                 readings_.push_back(mock_reading);
             }
@@ -156,7 +155,7 @@ public:
     double await_next_reading() {
         std::unique_lock<std::mutex> lock(mtx_);
         
-        // CRITICAL: Always pass a predicate lambda to cv.wait to prevent spurious wakeup bugs
+        // wait() can wake without a notification, so pass a predicate.
         cv_.wait(lock, [this] { return !readings_.empty(); });
         
         double val = readings_.back();
@@ -172,7 +171,7 @@ struct Account {
 };
 
 void transfer_funds(Account& from, Account& to, double amount) {
-    // CRITICAL: Use std::scoped_lock to acquire multiple mutexes atomically and deadlock-free
+    // std::scoped_lock takes both mutexes together, so two transfers cannot deadlock.
     std::scoped_lock lock(from.mtx_, to.mtx_);
     
     from.balance_ -= amount;
@@ -261,7 +260,7 @@ Do not use legacy C-style features. Enforce type safety at the API boundary.
 #include <string_view>
 #include <iostream>
 
-// CRITICAL: Prefer scoped enum class to prevent global scope contamination and implicit casting
+// A scoped enum keeps its names out of the outer scope and never converts to int implicitly.
 enum class TelemetryChannel {
     velocity,
     altitude,
@@ -269,7 +268,7 @@ enum class TelemetryChannel {
     pressure
 };
 
-// CRITICAL: Prefer std::array over raw C arrays to maintain bounds safety information
+// std::array keeps its size in the type, unlike a raw C array.
 struct SensorCalibration {
     TelemetryChannel channel;
     std::array<double, 4> coefficients; // Safe bounds

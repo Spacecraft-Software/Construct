@@ -103,7 +103,7 @@ so run it locally before adding a dependency (Standard §3.3).
   map them to exit codes.
   The seven targets (`claude`, `chatgpt`, `grok`, `perplexity`, `gemini`, `single-file`, `minimax`), what each
   platform is for, and the `dist/<target>/` layout are described under
-  *Distribution targets* in the repository-root `AGENTS.md`.
+  *Distribution targets* below.
 - `manifest.rs` — the single source of truth for `schema` and `describe`; the
   `tests::manifest_in_sync_with_cli` test fails if it drifts from the clap tree.
 

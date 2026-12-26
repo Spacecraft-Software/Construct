@@ -98,7 +98,7 @@ Never use raw `go func() { ... }()` without a `sync.WaitGroup` or `errgroup` in 
 - [ ] All concurrent sections use `errgroup`, bounded worker pool, or explicit `WaitGroup` + context
 - [ ] `go test -race` passes with no data races reported
 - [ ] Flamegraph / pprof shows no unexpected lock contention or GC spikes
-- [ ] ≥85% scaling efficiency on target core count (measure with `runtime.NumCPU()`)
+- [ ] For parallel hot paths, scaling measured by benchmark and compared with the project's budget
 - [ ] No goroutine leaks (use `pprof` goroutine profile or ` goleak` in tests)
 - [ ] Error handling: every goroutine path returns errors via channel/group; no silent failures
 - [ ] Documentation comments explain concurrency contract, ownership, and cancellation behavior
@@ -113,6 +113,4 @@ and sets no concurrency or performance policy.
 ## References
 - Load and apply the full detailed guidelines from `references/Spacecraft_Golang_Guidelines.md` when the user asks for the complete document or when deeper patterns (advanced pipelines, custom schedulers, NUMA awareness) are required.
 - Study official sources: Go blog posts on concurrency, `sync` package source, `errgroup` and `semaphore` in `golang.org/x/sync`, `pprof` and `trace` tooling, and "Concurrency in Go" by Katherine Cox-Buday.
-- When user provides Go code for review or asks to write concurrent logic, immediately rewrite using the above rules and checklist. Output only production-grade code that passes all checks. Cite specific rules violated in feedback.
-
-When the user requests concurrent Go code or review, activate this skill, apply the checklist, and produce code that a senior Spacecraft performance engineer would ship.
+- When reviewing Go code, report each finding against the rule it breaks; rewrite the code only when the user asks for changes.

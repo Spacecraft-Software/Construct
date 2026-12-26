@@ -552,8 +552,7 @@ The assistant performs no `rsync`, no symlink setup, and no
   YAML folded scalars (`description: >`) join lines with spaces, turn blank lines
   into newlines, and add one trailing newline — so the rendered length is what
   counts, not the raw line count. Re-check after any description edit; every
-  skill is currently ≤1000 (closest: `gnu-coding-standards` and
-  `spacecraft-guile-guidelines`, just under).
+  skill is currently ≤1000; the checker below lists those within 40 of the cap.
   Folded-aware check before committing:
   ```sh
   python3 - "$skill/SKILL.md" <<'PY'

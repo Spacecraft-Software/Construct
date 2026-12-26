@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, interoperable Carbon code to Spacecraft standards"
 ---
 
@@ -77,5 +77,3 @@ Always choose the safety abstraction corresponding to the compiling target:
 ## References & Further Reading
 - Load `references/Spacecraft_Carbon_Guidelines.md` for full skeletons (Carbon class, C++ interop import, safety compilation setup, and concurrent task) when deeper patterns are needed.
 - *Further reading* (consulted for background only): Carbon Language Design Documents, Carbon Successor specifications, and C++ interoperability guidelines.
-
-When the user requests Carbon code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Memory-safe, hardened modern C++"
 ---
 
@@ -100,5 +100,3 @@ Always choose the safety abstraction corresponding to the compiling environment:
 ## References & Further Reading
 - Load `references/Spacecraft_Cpp_Guidelines.md` for full skeletons (Safe C++ syntax, CMake hardened flags, Fil-C target, std::jthread worker, and GoogleTest suite) when deeper patterns are needed.
 - *Further reading* (consulted for background only): Safe C++ Language Specification (safecpp.org), P3471R4 Standard Library Hardening, Fil-C architecture document, and C++ Core Guidelines.
-
-When the user requests C++ code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

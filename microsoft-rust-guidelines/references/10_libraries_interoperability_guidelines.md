@@ -157,11 +157,9 @@ async fn foo() {
 >
 > The good news is, in most cases atomics and uncontended locks only have a measurable impact if accessed more frequently than every 64 words or so.
 >
-> <div style="background-color:white;">
->
-> ![TEXT](M-TYPES-SEND.png)
->
-> </div>
+> Upstream shows a benchmark plot here (`mutex_vs_refcel_with_base`, average time in cycles, inputs 1 to 16383). At input 1, the atomic
+> version takes about 370k cycles and the non-atomic one about 108k. At 3, about 235k and 141k. At 15, about 205k and 193k. From 63 up,
+> both take about 175k.
 >
 > Working with a large `Vec<AtomicUsize>` in a hot loop is a bad idea, but doing the occasional uncontended atomic operation from otherwise thread-per-core
 > async code has no performance impact, but gives you widespread ecosystem compatibility.

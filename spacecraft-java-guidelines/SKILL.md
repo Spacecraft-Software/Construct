@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Safe, concurrent modern Java on the JVM"
 ---
 
@@ -84,5 +84,3 @@ Always choose the correct concurrent and structural abstraction:
 ## References & Further Reading
 - Load `references/Spacecraft_Java_Guidelines.md` for full code skeletons (Virtual thread worker, Structured Concurrency ShutdownOnFailure scope, try-with-resources client, and JUnit 5 suite).
 - *Further reading* (consulted for background only): JEP 444 (Virtual Threads), JEP 462 (Structured Concurrency), JEP 439 (Generational ZGC), Java Core Guidelines.
-
-When the user requests Java code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

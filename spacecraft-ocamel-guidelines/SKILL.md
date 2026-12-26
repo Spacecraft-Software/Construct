@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, concurrent OCaml 5"
 ---
 
@@ -81,5 +81,3 @@ Always select the concurrency paradigm matching the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_OCaml_Guidelines.md` for full skeletons (Eio TCP server, Domainslib pool, safe C FFI binding, Alcotest/QCheck test suite) when deeper patterns are needed.
 - *Further reading* (consulted for background only): the official OCaml manual, Dune build system documentation, Eio and Domainslib API docs on ocaml.org.
-
-When the user requests OCaml code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

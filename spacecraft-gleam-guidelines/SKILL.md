@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Type-safe, fault-tolerant Gleam on the BEAM"
 ---
 
@@ -100,5 +100,3 @@ Never spawn an unsupervised, unbounded number of processes. Never block an actor
 ## References & Further Reading
 - Load `references/Spacecraft_Gleam_Guidelines.md` for full skeletons (root supervision tree, typed actor, `factory_supervisor`, `use`/`result.try` pipelines, dynamic decoding, FFI boundary, gleeunit/qcheck/birdie, CI recipe) when deeper patterns are needed.
 - *Further reading* (consulted for background only; no text reproduced here): the official Gleam docs, language tour, and release notes (`gleam.run`, `tour.gleam.run`); the `gleam_otp`, `gleam_erlang`, and `gleam_stdlib` documentation on HexDocs. APIs herein verified 2026-07-04 against Gleam 1.17.0, gleam_otp 1.2.0, gleam_erlang 1.3.0, gleam_stdlib 1.0.3.
-
-When the user requests Gleam code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft BEAM engineer would ship.

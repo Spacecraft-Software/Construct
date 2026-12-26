@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, concurrent Nim"
 ---
 
@@ -82,5 +82,3 @@ Always choose the concurrency model corresponding to the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_Nim_Guidelines.md` for full skeletons (Malebolgia task loop, Chronos TCP server, safe C FFI wrapper, and unittest suite) when deeper patterns are needed.
 - *Further reading* (consulted for background only): the Nim Manual, Malebolgia GitHub guide, Chronos documentation, and Nimble User Guide.
-
-When the user requests Nim code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

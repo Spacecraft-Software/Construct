@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Qt 6 desktop apps, preferring Rust CXX-Qt over C++"
 ---
 
@@ -114,5 +114,3 @@ Always choose the abstraction corresponding to the task:
 - Cross-reference `steelbore-color-palette` for palette values and `spacecraft-theme-factory` for emitting `steelbore.qss`. Never retype hex values from memory.
 - **Licensing (§4.2).** Open-source Qt 6 is `LGPL-3.0` for most modules, with **fourteen modules available only under `GPL-3.0`** — Qt Canvas Painter, Qt CoAP, Qt Graphs, Qt GRPC, Qt HTTP Server, Qt Lottie Animation, Qt MQTT, Qt Network Authorization, Qt Qml Compiler, Qt Quick 3D, Qt Quick 3D Physics, Qt Quick Timeline, Qt Virtual Keyboard, Qt Wayland Compositor. All are compatible with a `GPL-3.0-or-later` project; a GPL-only module forecloses any future relicensing, so record which modules are linked. CXX-Qt is `MIT OR Apache-2.0`. Preserve upstream notices and ship each distinct license text in `LICENSES/` (§4.3).
 - *Further reading* (consulted for background only): the Qt 6 API reference, the Qt threading and accessibility documentation, the CXX-Qt book, and the KDE Human Interface Guidelines.
-
-When the user requests Qt code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft desktop engineer would ship.

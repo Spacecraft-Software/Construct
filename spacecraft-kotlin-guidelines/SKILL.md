@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   short-description: "Type-safe, concurrent Kotlin with coroutines"
 ---
 
@@ -85,5 +85,3 @@ Always choose the concurrency model corresponding to the workload:
 ## References & Further Reading
 - Load `references/Spacecraft_Kotlin_Guidelines.md` for full skeletons (dispatcher injected service, supervisorScope task runner, Exposed ORM transaction, Arrow Either error handler, and JUnit 5 test) when deeper patterns are needed.
 - *Further reading* (consulted for background only): Kotlin Coroutines Design Document, Jetbrains Kotlin Documentation, detekt handbook, and Arrow-Kt documentation.
-
-When the user requests Kotlin code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft systems engineer would ship.

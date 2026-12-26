@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "GTK 4 desktop apps, preferring Rust gtk-rs over C"
 ---
 
@@ -102,5 +102,3 @@ Always choose the abstraction corresponding to the task:
 - Cross-reference `steelbore-color-palette` for palette values and `spacecraft-theme-factory` for emitting `steelbore.css`. Never retype hex values from memory.
 - **Licensing (§4.2):** GTK 4 and libadwaita are `LGPL-2.1-or-later`; the `gtk4`, `glib`, and `libadwaita` Rust bindings are `MIT`. All are compatible with a `GPL-3.0-or-later` project. Preserve upstream notices and ship each distinct license text in `LICENSES/` (§4.3).
 - *Further reading* (consulted for background only): the GTK 4 API reference, the gtk4-rs book, the GObject reference manual, and the GNOME Human Interface Guidelines.
-
-When the user requests GTK code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft desktop engineer would ship.

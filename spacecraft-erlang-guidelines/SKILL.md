@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
   short-description: "Fault-tolerant, concurrent Erlang/OTP"
 ---
 
@@ -83,5 +83,3 @@ Never run an unsupervised, unbounded number of processes. Never block a `gen_ser
 ## References & Further Reading
 - Load `references/Spacecraft_Erlang_Guidelines.md` for full skeletons (supervisor, `gen_server`, `gen_statem`, ETS, `-spec`+Dialyzer, Common Test) when deeper patterns are needed.
 - *Further reading* (consulted for background only; no text reproduced here): the official Erlang/OTP documentation and design principles (`erlang.org/doc`); the Erlang-Guide resource index (CC-BY-4.0, © mikeroyal). The bundled `erlang-book-part1.pdf` is third-party copyrighted material and is **not** reproduced or adapted here.
-
-When the user requests Erlang/OTP code or review, activate this skill, apply the checklist, and produce code a senior Spacecraft BEAM engineer would ship.
