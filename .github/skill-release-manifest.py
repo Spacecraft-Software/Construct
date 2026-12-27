@@ -33,8 +33,9 @@ Usage:
         JSON object {skill: {version, fingerprint, bundles: {target: sha}}}.
     skill-release-manifest.py todo ROOT BUILD_JSON PREVIOUS_DIR TAG PREV_TAG OUT_MD
         Checklist of uploads that differ from the archives extracted under
-        PREVIOUS_DIR (construct-bundles-<target>/<file>). Writes nothing and
-        exits 0 when no upload is needed. PREV_TAG may be empty.
+        PREVIOUS_DIR (construct-bundles-<target>/<file>), leaving out the
+        skills in NOT_ON_PLATFORM. Writes nothing and exits 0 when no upload is
+        needed. PREV_TAG may be empty.
     skill-release-manifest.py check ROOT MANIFEST_JSON
         Compare the checkout's fingerprints with a release's manifest.json.
         Exits 1 when any skill differs.
@@ -84,6 +85,21 @@ AFTER_UPLOAD = {
         "then disable it (its page → More options → Disable): Grok's own "
         "gfm-markdown handles Markdown there; tick only once its menu offers Enable"
     ),
+}
+
+# Skills deliberately kept off one platform, so the todo never asks for them
+# there. Their bundles are still built and released for every target. Grok
+# caps a user at 50 skills.
+NOT_ON_PLATFORM = {
+    "grok": {
+        "spacecraft-carbon-guidelines",
+        "spacecraft-erlang-guidelines",
+        "spacecraft-flutterdart-guidelines",
+        "spacecraft-java-guidelines",
+        "spacecraft-lua-guidelines",
+        "spacecraft-ocamel-guidelines",
+        "spacecraft-swift-guidelines",
+    },
 }
 
 MARKER = "<!-- construct-upload-todo"
@@ -259,8 +275,9 @@ def cmd_todo(root, build_json, previous_dir, tag, prev_tag, out_md):
                 stem, ext = os.path.splitext(fn)
                 if ext in (".zip", ".md"):
                     prev[stem] = os.path.join(prev_root, fn)
+        skipped = NOT_ON_PLATFORM.get(target, set())
         items = []
-        for name in sorted(current):
+        for name in sorted(set(current) - skipped):
             old = prev.get(name)
             if old and sha256_file(old) == sha256_file(current[name]):
                 continue
@@ -274,7 +291,7 @@ def cmd_todo(root, build_json, previous_dir, tag, prev_tag, out_md):
                 f"- [ ] {name} · {why} · v{ver or '-'} · Standard {std or '-'} · `{short(fp)}`"
                 + (f" · **{note}**" if note else "")
             )
-        for name in sorted(set(prev) - set(current)) if have_previous else []:
+        for name in sorted(set(prev) - set(current) - skipped) if have_previous else []:
             items.append(f"- [ ] {name} · removed: delete it from this platform")
         if items:
             total += len(items)
