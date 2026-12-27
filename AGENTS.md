@@ -44,7 +44,7 @@ changes flow skill → published standard, so this `SKILL.md` may lead it.
 <skill-name>/
 ├── SKILL.md           # frontmatter (name, description, license, maintainer, website) + body
 ├── LICENSE            # REQUIRED (Standard §5.6 license carriage). Verbatim license text, byte-identical to the matching `LICENSES/` file, a regular file, no extension (§4.3). Almost always GPL-3.0-or-later; `gnu-coding-standards` carries the GFDL-1.3-or-later text instead. Multi-licensed skills carry `LICENSE.<TAG>` in its place — `microsoft-rust-guidelines` ships `LICENSE.GPL` + `LICENSE.MIT`.
-├── CREDITS.md         # required when the skill builds on third-party work (Standard §15.3); currently microsoft-rust-guidelines, gnu-coding-standards, gnu-free-software, spacecraft-cli-preference, spacecraft-rust-guidelines, spacecraft-ada-guidelines, spacecraft-steelbore-standard, spacecraft-tui-protocols, ohmyrust, ohmygo
+├── CREDITS.md         # required when the skill builds on third-party work (Standard §15.3); currently microsoft-rust-guidelines, gnu-coding-standards, gnu-free-software, spacecraft-cli-preference, spacecraft-rust-guidelines, spacecraft-ada-guidelines, spacecraft-simplified-english, spacecraft-steelbore-standard, spacecraft-tui-protocols, ohmyrust, ohmygo
 ├── references/        # optional; loaded on demand by the agent
 └── assets/            # optional; currently spacecraft-agentic-cli, spacecraft-texinfo-document, steelbore-color-palette, ohmyrust, ohmygo
 ```
@@ -79,8 +79,9 @@ in place of a single `LICENSE`. Include the other arguments only when they
 exist. `CREDITS.md` appears only where §15.3 triggers fire (currently
 `microsoft-rust-guidelines`, `gnu-coding-standards`, `gnu-free-software`,
 `spacecraft-cli-preference`, `spacecraft-rust-guidelines`,
-`spacecraft-ada-guidelines`, `spacecraft-steelbore-standard`,
-`spacecraft-tui-protocols`, `ohmyrust`, `ohmygo`). `references/`
+`spacecraft-ada-guidelines`, `spacecraft-simplified-english`,
+`spacecraft-steelbore-standard`, `spacecraft-tui-protocols`, `ohmyrust`,
+`ohmygo`). `references/`
 and `assets/` are optional. Run `ls <name>/` first whenever you're unsure.
 
 The `.skill` bundle uses `-D` to drop directory entries; the `.zip` keeps them.
@@ -111,8 +112,8 @@ is mechanical — apply it after **any** edit inside a `<skill-name>/` directory
    `CREDITS.md` exists only where §15.3 applies (`microsoft-rust-guidelines`,
    `gnu-coding-standards`, `gnu-free-software`, `spacecraft-cli-preference`,
    `spacecraft-rust-guidelines`, `spacecraft-ada-guidelines`,
-   `spacecraft-steelbore-standard`, `spacecraft-tui-protocols`, `ohmyrust`,
-   `ohmygo`).
+   `spacecraft-simplified-english`, `spacecraft-steelbore-standard`,
+   `spacecraft-tui-protocols`, `ohmyrust`, `ohmygo`).
 
    **Run `ls <name>/` and pass every file you see — do not rebuild from the
    lists above.** They are a map, not ground truth, and an omission here is
@@ -325,6 +326,28 @@ v2.19 CVD-native palettes in `[meta] cvd-native`,
   starting colors — use it to reach the gate with the least change to a
   palette's identity. Perceived-contrast failures are hard constraints in
   `search`, like WCAG contrast failures.
+
+## Simplified English tooling (`tools/simple-english-lint/`)
+
+`tools/simple-english-lint/` is a dependency-free Rust binary
+(GPL-3.0-or-later) that checks Markdown against the
+`spacecraft-simplified-english` skill. It is not a skill and ships in no bundle.
+
+```sh
+cargo run --release --manifest-path tools/simple-english-lint/Cargo.toml -- \
+  --terms tools/simple-english-lint/construct-terms.toml FILE.md
+```
+
+- **It is advisory.** CI gates the tool's own format, clippy, and tests. Its
+  findings on changed `SKILL.md` and `AGENTS.md` files go to the job log and
+  never fail a pull request. Most existing skills have findings. Do not rewrite
+  one only to clear them.
+- **Terms** live in `construct-terms.toml`. The format is in
+  `spacecraft-simplified-english/references/term-file.md`.
+- **Never commit ASD-STE100 content.** The standard is copyrighted, and its
+  owner forbids copies without written permission. Keep a personal copy in
+  `Excluded/`, which is gitignored. Do not put its text, examples, or
+  dictionary entries in the skill, the tool, or a test.
 
 ## Vendored Android skills (`android-skills/`)
 

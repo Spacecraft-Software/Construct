@@ -304,3 +304,46 @@ jobs:
       # crate advertises to consumers.
       - name: Check against the declared MSRV
         run: cargo check --locked --all-features
+
+  # tools/simple-english-lint/ checks prose against the
+  # spacecraft-simplified-english skill. The tool itself is gated here like
+  # construct-cli. Its findings are not: most skills predate the rules, and the
+  # skill is on trial, so the last step reports and always passes.
+  simple-english:
+    name: simple-english-lint — fmt + clippy + test, advisory prose report
+    runs-on: ubuntu-latest
+    env:
+      MANIFEST: tools/simple-english-lint/Cargo.toml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so the report can diff against the base.
+          fetch-depth: 0
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/simple-english-lint
+
+      - name: Format
+        run: cargo fmt --manifest-path "$MANIFEST" --check
+
+      - name: Clippy
+        run: cargo clippy --manifest-path "$MANIFEST" --locked --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --manifest-path "$MANIFEST" --locked
+
+      - name: Simplified English in changed skills (advisory)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          cargo build --manifest-path "$MANIFEST" --locked --release
+          git diff -z --name-only --diff-filter=ACMR "$BASE...HEAD" -- \
+              ':(glob)*/SKILL.md' AGENTS.md construct-cli/AGENTS.md \
+            | xargs -0 -r tools/simple-english-lint/target/release/simple-english-lint \
+                --advisory --terms tools/simple-english-lint/construct-terms.toml --

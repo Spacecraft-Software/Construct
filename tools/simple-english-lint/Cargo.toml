@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "simple-english-lint"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+description = "Check Markdown prose against the spacecraft-simplified-english skill"
+repository = "https://github.com/Spacecraft-Software/Construct"
+readme = false
+keywords = ["lint", "markdown", "prose", "plain-english"]
+categories = ["command-line-utilities", "text-processing"]
+publish = false
+
+# No dependencies, on purpose: the tool runs in CI and on contributor machines
+# with nothing to audit or update.
+[dependencies]
+
+# Release flags: Cargo defaults. LTO and target-cpu=native are not set, because
+# a run over the whole catalog takes well under a second without them.
+
+[lints.rust]
+unsafe_code = "forbid"
+ambiguous_negative_literals = "warn"
+missing_debug_implementations = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unused_lifetimes = "warn"
+
+[lints.clippy]
+cargo = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+allow_attributes_without_reason = "warn"
+if_then_some_else_none = "warn"
+map_err_ignore = "warn"
+redundant_type_annotations = "warn"
+semicolon_outside_block = "warn"
+unused_result_ok = "warn"

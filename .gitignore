@@ -19,3 +19,6 @@ dist/
 
 # Build output of the steelbore-cvd palette validator
 tools/steelbore-cvd/target/
+
+# Build output of the Simplified English linter
+tools/simple-english-lint/target/

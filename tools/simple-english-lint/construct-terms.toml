@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Construct's approved terms, read by simple-english-lint. The format is in
+# spacecraft-simplified-english/references/term-file.md.
+
+[terms.bundle]
+part = "noun"
+meaning = "The .zip or .skill file that ships one skill"
+avoid = ["skill package", "skill archive", "zip package"]
+
+[terms.directory]
+part = "noun"
+meaning = "A directory in a file system"
+avoid = ["folder", "folders"]
+
+[terms.frontmatter]
+part = "noun"
+meaning = "The YAML block at the top of a SKILL.md"
+avoid = ["front matter", "front-matter"]
+
+[terms."pull request"]
+part = "noun"
+meaning = "A proposed change on GitHub"
+avoid = ["merge request", "merge requests"]
+
+[terms.subagent]
+part = "noun"
+meaning = "An agent that another agent starts"
+avoid = ["sub-agent", "sub-agents"]
+
+[terms.use]
+part = "verb"
+meaning = "Apply something for a purpose"
+avoid = ["utilize", "utilizes", "utilized", "utilizing", "make use of", "makes use of"]
