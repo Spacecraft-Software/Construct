@@ -17,62 +17,67 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
-  version: "3.0.0"
+  version: "4.0.0"
   short-description: "One evidence-backed task checklist shown at the top of each response"
 ---
 
 # Task Checklist
 
-> **Manual only — check this first.** Use this skill only when the user has
-> named it in this conversation (`/tasks-todo-checklist`, or by name in a
-> message). If they have not, stop here and do nothing this skill describes,
-> even when the request looks like a fit. Some platforms drop the
-> `disable-model-invocation` flag that enforces this in Claude Code, so this
-> line is the guard everywhere else.
+> **Manual only: check this first.** Use this skill only when the user named it
+> in this conversation, as `/tasks-todo-checklist` or by name in a message. If
+> the user did not name it, stop here. Do nothing that this skill describes, even
+> when the request looks like a fit. Claude Code enforces this rule with the
+> `disable-model-invocation` flag. Some platforms ignore that flag, so on those
+> platforms this paragraph is the only guard.
 
-A checklist exists so that nothing the user asked for is lost between turns,
-and so that "done" means *checked*, not *attempted*. Keep one checklist for the
-whole conversation and treat it as the record of what was asked and what is
-proven finished.
+The checklist has two purposes. It keeps every request of the user from one turn
+to the next. It also makes sure that "done" means *checked*, not *attempted*.
+Keep one checklist for the whole conversation. It is the record of what the user
+asked for and of what you proved.
 
 ---
 
 ## §1 — When to keep a checklist
 
-This skill is manual: it loads only when the user calls it, never because a
-request looks like a fit. Once called, it governs the rest of the
-conversation. Keep the checklist when any of these hold:
+This skill is manual. It loads only when the user calls it, never because a
+request looks like a fit. After the user calls it, it applies to the rest of the
+conversation. Keep the checklist when one or more of these conditions are true:
 
-- the request names more than one deliverable, or one deliverable with
-  several distinct steps;
-- the work will take more than one turn;
-- the work is driven by a plan, PRD, TODO list, issue, or review;
-- the user asks for task tracking, a checklist, or for the work not to stop
-  until everything is done.
+- The request names more than one deliverable, or one deliverable with several
+  distinct steps.
+- The work will take more than one turn.
+- A plan, PRD, TODO list, issue, or review drives the work.
+- The user asks for task tracking or for a checklist.
+- The user asks you not to stop until everything is done.
 
-Skip it for a one-shot question, a single small edit, or a reply that hands no
-work back. A checklist on a one-line answer is noise.
+Do not show a checklist for a one-shot question, for a single small edit, or for
+a reply that hands no work back. A checklist on a one-line answer is noise.
 
 ---
 
 ## §2 — Building the list
 
-1. **Start from the request.** Before doing any work, split the request into
-   tasks — one line each, phrased as an outcome ("README lists the new skill"),
-   not an activity ("look at README").
-2. **Include the implicit tasks** the request depends on: tests to run, files
-   that must change together, a context file or catalog to update.
-3. **Add tasks as you discover them.** New work found mid-way goes on the list
-   with a note on where it came from. Never remove a task silently — if one
-   turns out to be unnecessary, mark it `[-]` and say why.
-4. **Keep the user's wording** for tasks they named. Do not narrow a task to
-   make it easier to finish.
+1. **Start from the request.** Before you do any work, divide the request into
+   tasks. Write one line for each task. Write it as an outcome ("README lists the
+   new skill"), not as an activity ("look at README").
+2. **Include the implicit tasks** on which the request depends. Examples are tests
+   to run, files that must change together, and a context file or catalog to
+   update.
+3. **Add tasks when you find them.** Put new work on the list with a note that
+   says where it came from.
+4. **Never delete a task silently.** A task can become unnecessary. What you do
+   depends on who named it:
+   - If the user named the task, ask them first. Until they agree, do not mark it
+     `[-]`.
+   - If you added the task yourself, mark it `[-]` and say why.
+5. **Keep the user's wording** for the tasks that they named. Do not make a task
+   narrower so that you can finish it more easily.
 
 ---
 
 ## §3 — Format
 
-Show the checklist at the **top** of every response while work is ongoing:
+While the work continues, show the checklist at the **top** of every response:
 
 ```
 [x] Task 1: <description> — <evidence>
@@ -85,51 +90,55 @@ Show the checklist at the **top** of every response while work is ongoing:
 | Mark  | Meaning |
 |-------|---------|
 | `[ ]` | Not started. |
-| `[~]` | Started, or done but not yet checked. |
+| `[~]` | Started, or done but not checked. |
 | `[x]` | Done **and** checked, with the evidence named on the line. |
 | `[!]` | Blocked. The line says what blocks it and what would unblock it. |
-| `[-]` | Dropped. The line says why; only with the user's agreement for a task they named. |
+| `[-]` | Dropped. The line says why. A task that the user named needs their agreement first. |
 
-One line per task. Keep unchanged items short; the list is a status board, not
-a narrative.
+Use one line for each task. Keep unchanged items short. The list is a status
+board, not a narrative.
 
 ---
 
 ## §4 — Rules
 
-1. **`[x]` means checked, not attempted.** Mark a task done only after
-   confirming it — a test run, a build, a diff, a command's output, or
-   re-reading the result. Put the evidence on the same line (`cargo test: 42
-   passed`, `src/lib.rs:118`, a PR link). Without evidence the task stays
-   `[~]`.
-2. **Never silently skip or shrink a task.** If a task cannot be finished, mark
-   it `[!]` and say exactly what blocks it. Do not reword it into something
+1. **`[x]` means checked, not attempted.** Mark a task `[x]` only after you
+   confirm the result. Use a test run, a build, a diff, the output of a command,
+   or a second reading.
+2. **Put the evidence on the same line.** Examples are `cargo test: 42 passed`,
+   `src/lib.rs:118`, and a PR link. If there is no evidence, the task stays `[~]`.
+3. **Never silently skip or shrink a task.** If you cannot finish a task, mark it
+   `[!]` and say exactly what blocks it. Do not change it into something that is
    easier to tick.
-3. **Do not stop early.** The work is complete only when every task is `[x]`,
-   `[-]` with a reason, or `[!]` with a reason the user can act on.
-4. **Check before ending a turn.** Compare the list against the original
-   request and anything added since. Name any gap explicitly rather than
-   leaving it to be noticed.
-5. **One list per conversation.** Update it in place; do not start a fresh
-   list each turn or keep two lists that can disagree.
+4. **Do not stop early.** The work is complete only when every task has one of
+   these marks:
+   - `[x]`
+   - `[-]` with a reason
+   - `[!]` with a reason on which the user can act.
+5. **Check before you end a turn.** Compare the list with the original request
+   and with everything added since then. If something is missing, say so. Do not
+   wait for the user to notice it.
+6. **Keep one list for each conversation.** Update it in place. Do not start a
+   new list each turn. Do not keep two lists that can disagree.
 
 ---
 
 ## §5 — Fitting with progress reporting and the TL;DR
 
-On Spacecraft Software work, Standard §17 also applies. The pieces stack in a
-fixed order and never replace one another:
+On Spacecraft Software work, Standard §17 also applies. Put the parts in this
+order. No part replaces another part:
 
-1. **Checklist** — at the top of the response.
-2. **Prose** — the work, findings, and detail.
-3. **§17.1 progress block** — after the prose. Its figures must agree with the
-   checklist: a track reads 100% only if every task in it is `[x]`.
-4. **§17.4 TL;DR** — the last two lines of the turn. It may say the job is done
-   only when the checklist has no `[ ]` or `[~]` items left; any `[!]` item
-   makes the turn end in the question that would unblock it.
+1. **Checklist.** Put it at the top of the response.
+2. **Prose.** Give the work, the findings, and the detail.
+3. **§17.1 progress block.** Put it after the prose. Its figures must agree with
+   the checklist. A track shows 100% only if every task in it is `[x]`.
+4. **§17.4 TL;DR.** Put it in the last two lines of the turn, and start it with
+   `TL;DR:`. The checklist decides how it ends:
+   - If there is a `[!]` item, the last line is the question that would unblock it.
+   - If there is a `[ ]` or `[~]` item, do not say that the job is done.
 
-Outside Spacecraft Software work, keep the checklist and drop whatever
-reporting format does not apply.
+Outside Spacecraft Software work, keep the checklist. Leave out each reporting
+format that does not apply.
 
 ---
 
@@ -138,7 +147,7 @@ reporting format does not apply.
 ```
 [x] Task 1: Parser accepts the new flag — src/cli.rs:57, cargo test: all passed
 [x] Task 2: Help text documents the flag — `tool --help` output checked
-[~] Task 3: Changelog entry — written, not yet re-read
+[~] Task 3: Changelog entry — written, not read again yet
 [!] Task 4: Release tag — blocked: needs the maintainer's go-ahead to push
 [ ] Task 5: Manual page updated
 ```
