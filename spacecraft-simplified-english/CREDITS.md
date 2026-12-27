@@ -19,6 +19,14 @@ Neither set of terms fits a GPL-3.0-or-later work: CC BY-NC-ND 4.0 does not
 permit adapted versions or commercial use. For that reason the skill refers to
 the standard and copies nothing from it.
 
+## Related work
+
+| Name | Author | License | Source | Used for |
+|------|--------|---------|--------|----------|
+| `asd-ste100` skill, 0.4.1 (commit `d0840dc`) | Dustin Yuchen Teng (`danyuchn`) | MIT | <https://github.com/danyuchn/asd-ste100-skill> | Two ideas: keep the doubt that the source states, and return only the rewritten text by default |
+
+The skill takes the ideas only. It contains no text or code from that project.
+
 ## How to cite the standard
 
 > ASD Simplified Technical English Maintenance Group. (2025). *ASD-STE100

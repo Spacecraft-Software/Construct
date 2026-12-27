@@ -59,6 +59,8 @@ before all the others:
 - Keep each condition, number, limit, exception, and warning.
 - Keep the strength of each requirement. "Must," "should," and "can" are
   different.
+- Keep each doubt. "The write may have failed" must not become "the write
+  failed." Do not add a cause or a fact that the source does not give.
 - If the source is ambiguous, ask or flag it. Do not guess and then write the
   guess clearly.
 - If a rule makes a sentence wrong or unnatural, break the rule.
@@ -117,6 +119,14 @@ the length of the group separately.
 4. Put the steps in the order in which the reader does them.
 5. Put facts in notes and instructions in steps. Do not hide an instruction in a
    note.
+6. If the correct action depends on the situation, write one line for each case.
+   Do not put an exception in a later sentence, because an agent can miss it.
+
+For example, do not write "Close a stale ticket. Ask first if a customer opened
+it." Write the two cases:
+
+- If a customer opened the ticket, ask before you close it.
+- If your team opened the ticket, close it.
 
 ### Descriptive text
 
@@ -144,6 +154,32 @@ the length of the group separately.
    on the warnings.
 
 Do not think or plan in simplified English. The rules are for the final text.
+
+### What to return
+
+When the user or another agent asks you to rewrite text, return only the new
+text. Do not add an introduction, a list of changes, or a closing offer. There
+are two exceptions:
+
+- If you found an ambiguity or kept a long sentence on purpose, add one short
+  note after the text.
+- If the reader asks what you changed, explain the changes.
+
+### Test text that agents follow
+
+Shorter sentences do not always make an agent obey a rule more often. In a test
+on two skills, the rewrite alone gave no general gain, and agents followed two
+rules less often. Separate lines for each case corrected both rules.
+
+Before you replace important agent instructions, test them:
+
+1. Write some short scenarios, with one or more for each important rule.
+2. Run each scenario several times with the old text and with the new text. Use
+   the models that will read the text.
+3. If the new text does worse on a rule, rewrite that rule and test again. Use
+   some new scenarios in that test.
+
+If you cannot run a test, tell the user that the new text is not tested.
 
 When you revise text that somebody else owns, change only what the user asked
 you to change. When you review text, report an ambiguous instruction first and a
