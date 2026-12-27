@@ -106,7 +106,11 @@ struct Open {
 
 impl Open {
     fn token(&mut self, token: &str, line: usize) {
-        if token.contains(';') {
+        // A semicolon inside a word, as in "TL;DR", does not join two clauses.
+        if token
+            .trim_end_matches(['"', '\'', ')', ']', '\u{2019}', '\u{201D}'])
+            .ends_with(';')
+        {
             self.semicolons.push(line);
         }
         let core = token.trim_matches(|c: char| !is_word_char(c) && !matches!(c, '%' | '°'));
@@ -189,5 +193,9 @@ mod tests {
         assert_eq!(found[0].semicolons, [1]);
         assert_eq!(found[0].words.last().map(|w| w.line), Some(2));
         assert_eq!(found[1].words[1].line, 2);
+        assert_eq!(
+            sentences("Write the TL;DR last.")[0].semicolons,
+            [0_usize; 0]
+        );
     }
 }
