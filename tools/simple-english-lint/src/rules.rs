@@ -124,8 +124,10 @@ fn starts_with(words: &[Word], phrase: &[String]) -> bool {
 }
 
 fn is_contraction(word: &str) -> bool {
+    // Other words that end in "'s" are possessives.
     const IS: &[&str] = &[
-        "it's", "that's", "there's", "here's", "what's", "let's", "who's",
+        "it's", "that's", "there's", "here's", "where's", "what's", "how's", "let's", "who's",
+        "he's", "she's",
     ];
     let endings = ["n't", "'re", "'ve", "'ll", "'m", "'d"];
     // A bare "n't" or "'d" is a word under discussion, not a contraction.
@@ -149,13 +151,15 @@ fn verb_form(words: &[Word]) -> Option<(&'static str, String)> {
     const BE: &[&str] = &["is", "are", "was", "were", "be", "been", "being"];
     const HAVE: &[&str] = &["has", "have", "had"];
     let (first, rest) = words.split_first()?;
+    let have = HAVE.contains(&first.text.as_str());
+    if !have && !BE.contains(&first.text.as_str()) {
+        return None;
+    }
     let next = rest.iter().find(|w| !is_adverb(&w.text))?;
     let phrase = format!("\"{} {}\"", first.text, next.text);
-    if HAVE.contains(&first.text.as_str()) && (is_participle(&next.text) || next.text == "been") {
-        return Some(("complex-tense", format!("{phrase}: use a simple tense")));
-    }
-    if !BE.contains(&first.text.as_str()) {
-        return None;
+    if have {
+        let perfect = is_participle(&next.text) || next.text == "been";
+        return perfect.then(|| ("complex-tense", format!("{phrase}: use a simple tense")));
     }
     if is_participle(&next.text) {
         return Some((

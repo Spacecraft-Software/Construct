@@ -345,7 +345,7 @@ cargo run --release --manifest-path tools/simple-english-lint/Cargo.toml -- \
 - **Terms** live in `construct-terms.toml`. The format is in
   `spacecraft-simplified-english/references/term-file.md`.
 - **Never commit ASD-STE100 content.** The standard is copyrighted, and its
-  owner forbids copies without written permission. Keep a personal copy in
+  terms (CC BY-NC-ND 4.0 on Zenodo) do not fit a GPL work. Keep a personal copy in
   `Excluded/`, which is gitignored. Do not put its text, examples, or
   dictionary entries in the skill, the tool, or a test.
 

@@ -35,8 +35,9 @@ const ABBREVIATIONS: &[&str] = &[
 /// "a" for ampere is left out: "16 a minimum" is far more common.
 const UNITS: &[&str] = &[
     "%", "b", "kb", "mb", "gb", "tb", "kib", "mib", "gib", "tib", "bytes", "ns", "ms", "s", "h",
-    "seconds", "minutes", "hours", "days", "px", "mm", "cm", "m", "km", "g", "kg", "°c", "hz",
-    "khz", "mhz", "ghz", "v", "ma", "w", "a.m", "p.m",
+    "min", "sec", "second", "seconds", "minute", "hour", "day", "minutes", "hours", "days", "px",
+    "mm", "cm", "m", "km", "g", "kg", "°c", "hz", "khz", "mhz", "ghz", "v", "ma", "w", "a.m",
+    "p.m",
 ];
 
 /// Splits a block into sentences.
@@ -81,7 +82,7 @@ fn split(text: &str, base: usize, parenthetical: bool) -> Vec<Sentence> {
     let spaced = text.replace('\u{2014}', " \u{2014} ");
     for (offset, line) in spaced.split('\n').enumerate() {
         for token in line.split_whitespace() {
-            if open.ended && starts_sentence(token) {
+            if open.ended && (open.certain || starts_sentence(token)) {
                 out.extend(open.finish(parenthetical));
             }
             open.token(token, base + offset);
@@ -99,6 +100,8 @@ struct Open {
     after_number: bool,
     /// The last token can end the sentence.
     ended: bool,
+    /// The last token ends the sentence whatever follows: it has "?" or "!".
+    certain: bool,
 }
 
 impl Open {
@@ -109,8 +112,9 @@ impl Open {
         let core = token.trim_matches(|c: char| !is_word_char(c) && !matches!(c, '%' | '°'));
         let lower = core.to_lowercase().replace('\u{2019}', "'");
         let tail = token.trim_end_matches(['"', '\'', ')', ']', '\u{2019}', '\u{201D}']);
-        self.ended = tail.ends_with(['?', '!'])
-            || (tail.ends_with('.') && !ABBREVIATIONS.contains(&lower.as_str()));
+        self.certain = tail.ends_with(['?', '!']);
+        self.ended =
+            self.certain || (tail.ends_with('.') && !ABBREVIATIONS.contains(&lower.as_str()));
         if core.is_empty() {
             return;
         }
@@ -160,6 +164,8 @@ mod tests {
             [10]
         );
         assert_eq!(counts("Is it done? Yes!"), [3, 1]);
+        assert_eq!(counts("Go! eBPF works."), [1, 2]);
+        assert_eq!(counts("Wait 10 min."), [2]);
     }
 
     #[test]

@@ -204,8 +204,9 @@ To keep a bad example in a file, put `<!-- simple-english: off -->` before it an
 ## The official standard
 
 ASD-STE100 also has a controlled dictionary, which this skill does not contain.
-The standard is free, but its owner does not permit copies without written
-permission.
+The standard is free to read, but its license and its copyright notice do not
+let you put its text into other work. To cite it, use the DOI
+[10.5281/zenodo.23666006](https://doi.org/10.5281/zenodo.23666006).
 
 - If the user needs real STE, ask for the path to their own copy, and use its
   dictionary.

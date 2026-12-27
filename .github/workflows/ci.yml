@@ -337,6 +337,13 @@ jobs:
       - name: Test
         run: cargo test --manifest-path "$MANIFEST" --locked
 
+      # Standard §3.2.2 item 4: the tool parses pull-request text, so its suite
+      # also runs in the release profile with overflow checks forced on.
+      - name: Test (release profile, overflow checks on)
+        env:
+          CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS: "true"
+        run: cargo test --manifest-path "$MANIFEST" --locked --release
+
       - name: Simplified English in changed skills (advisory)
         if: github.event_name == 'pull_request'
         env:
@@ -344,6 +351,8 @@ jobs:
         run: |
           cargo build --manifest-path "$MANIFEST" --locked --release
           git diff -z --name-only --diff-filter=ACMR "$BASE...HEAD" -- \
-              ':(glob)*/SKILL.md' AGENTS.md construct-cli/AGENTS.md \
+              ':(glob)**/SKILL.md' ':(glob)**/AGENTS.md' \
+              ':!android-skills' ':!orca-skills' ':!neo-skills' \
             | xargs -0 -r tools/simple-english-lint/target/release/simple-english-lint \
-                --advisory --terms tools/simple-english-lint/construct-terms.toml --
+                --advisory --terms tools/simple-english-lint/construct-terms.toml -- \
+            || echo "::warning::the Simplified English report did not complete"

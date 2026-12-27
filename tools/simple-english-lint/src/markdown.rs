@@ -16,6 +16,9 @@ pub const OPAQUE: char = '\u{E000}';
 const DIRECTIVE_OFF: &str = "<!-- simple-english: off -->";
 const DIRECTIVE_ON: &str = "<!-- simple-english: on -->";
 
+/// Extra indentation that turns text into a code block, from `CommonMark`.
+const CODE_INDENT: usize = 4;
+
 /// The kind of text in a block, which decides its sentence limit.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
@@ -57,19 +60,25 @@ pub fn blocks(source: &str) -> Vec<Block> {
     parser.out
 }
 
+/// An open code fence.
+struct Fence {
+    mark: char,
+    len: usize,
+    /// Column where the content of the enclosing container starts.
+    container: usize,
+}
+
 #[derive(Default)]
 struct Parser {
     out: Vec<Block>,
     current: Option<Block>,
-    /// Open code fence: its character and length.
-    fence: Option<(char, usize)>,
+    fence: Option<Fence>,
     in_comment: bool,
     off: bool,
     /// Kind of the GitHub alert being read, if any.
     alert: Option<Kind>,
-    /// Column where the content of the innermost list item starts.
-    list_indent: usize,
-    after_blank: bool,
+    /// Open list items, outermost first: content column and kind.
+    items: Vec<(usize, Kind)>,
 }
 
 impl Parser {
@@ -84,9 +93,11 @@ impl Parser {
 
     fn line(&mut self, number: usize, raw: &str) {
         let trimmed = raw.trim();
-        if let Some((mark, len)) = self.fence {
-            let run = trimmed.chars().take_while(|&c| c == mark).count();
-            if run >= len && trimmed.chars().all(|c| c == mark) {
+        let indent = raw.len() - raw.trim_start().len();
+        if let Some(fence) = &self.fence {
+            let run = trimmed.chars().take_while(|&c| c == fence.mark).count();
+            let only_marks = trimmed.chars().all(|c| c == fence.mark);
+            if run >= fence.len && only_marks && indent < fence.container + CODE_INDENT {
                 self.fence = None;
             }
             return;
@@ -101,19 +112,33 @@ impl Parser {
         }
         if trimmed.is_empty() {
             self.flush();
-            self.after_blank = true;
+            self.alert = None;
             return;
         }
-        let after_blank = std::mem::take(&mut self.after_blank);
+        let marker = list_marker(trimmed);
+        if self.current.is_none() || marker.is_some() {
+            // Leave the list items that this line is not part of.
+            self.items.retain(|&(column, _)| column <= indent);
+        }
+        let (container, kind) = self.items.last().copied().unwrap_or((0, Kind::Prose));
+        let deep = indent >= container + CODE_INDENT;
+        if deep && self.current.is_none() {
+            // Indented code. It cannot interrupt a paragraph.
+            return;
+        }
         if trimmed.starts_with("<!--") {
             self.flush();
             self.off = trimmed == DIRECTIVE_OFF;
             self.in_comment = !trimmed.contains("-->");
             return;
         }
-        if let Some(fence) = fence_start(trimmed) {
+        if let Some((mark, len)) = fence_start(trimmed).filter(|_| !deep) {
             self.flush();
-            self.fence = Some(fence);
+            self.fence = Some(Fence {
+                mark,
+                len,
+                container,
+            });
             return;
         }
         if let Some(quoted) = trimmed.strip_prefix('>') {
@@ -122,16 +147,6 @@ impl Parser {
         }
         if self.alert.take().is_some() {
             self.flush();
-        }
-        let indent = raw.len() - raw.trim_start().len();
-        if indent == 0 && after_blank && list_marker(trimmed).is_none() {
-            self.list_indent = 0;
-        }
-        if after_blank && indent >= self.list_indent + 4 {
-            // An indented code block. Its continuation lines are handled by
-            // keeping `after_blank` set until the indent drops.
-            self.after_blank = true;
-            return;
         }
         if trimmed.starts_with('|') || is_heading(trimmed) {
             self.flush();
@@ -143,13 +158,13 @@ impl Parser {
             self.current = None;
             return;
         }
-        if let Some((width, kind)) = list_marker(trimmed) {
+        if let Some((width, kind)) = marker {
             self.flush();
-            self.list_indent = indent + width;
+            self.items.push((indent + width, kind));
             self.push(number, &trimmed[width..], kind);
             return;
         }
-        self.push(number, trimmed, Kind::Prose);
+        self.push(number, trimmed, kind);
     }
 
     fn quote(&mut self, number: usize, text: &str) {
@@ -347,25 +362,42 @@ fn quotation(rest: &str, open: char, out: &mut String) -> usize {
         return 0;
     };
     push_opaque(&body[..end], out);
-    // American style puts the final period inside the quotation marks.
-    out.extend(
-        body[..end]
-            .chars()
-            .last()
-            .filter(|c| matches!(c, '.' | '?' | '!')),
-    );
+    // American style puts the final mark inside the quotation marks. A period
+    // is enough here: it ends the sentence only before an uppercase letter.
+    if body[..end].ends_with(['.', '?', '!']) {
+        out.push('.');
+    }
     open.len_utf8() + end + close.len_utf8()
 }
 
+/// Decodes a character reference. An unknown name becomes a space.
 fn entity(rest: &str, out: &mut String) -> usize {
-    let end = rest[1..].find(|c: char| !c.is_ascii_alphanumeric() && c != '#');
-    match end {
-        Some(end) if end > 0 && rest[1 + end..].starts_with(';') => {
-            out.push(' ');
-            end + 2
-        }
-        _ => 0,
+    let name = &rest[1..];
+    let end = name
+        .find(|c: char| !c.is_ascii_alphanumeric() && c != '#')
+        .unwrap_or(0);
+    if end == 0 || !name[end..].starts_with(';') {
+        return 0;
     }
+    let name = &name[..end];
+    let code = match name.strip_prefix('#') {
+        Some(n) => match n.strip_prefix(['x', 'X']) {
+            Some(hex) => u32::from_str_radix(hex, 16).ok(),
+            None => n.parse().ok(),
+        }
+        .and_then(char::from_u32),
+        None => match name {
+            "apos" => Some('\''),
+            "rsquo" => Some('\u{2019}'),
+            "semi" => Some(';'),
+            "amp" => Some('&'),
+            "mdash" => Some('\u{2014}'),
+            _ => None,
+        },
+    };
+    // A decoded line break would shift every line number after it.
+    out.push(code.filter(|c| !c.is_control()).unwrap_or(' '));
+    end + 2
 }
 
 fn url(rest: &str, out: &mut String) -> usize {
@@ -437,6 +469,43 @@ mod tests {
         assert_eq!(strip_inline("see https://a.b/c."), format!("see {OPAQUE}."));
         assert_eq!(strip_inline("snake_case _word_"), "snake_case word");
         assert_eq!(strip_inline("a&nbsp;b"), "a b");
+    }
+
+    #[test]
+    fn a_step_keeps_its_kind_until_the_item_ends() {
+        let source = "1. Open it.\n\n   Then this.\n   ```sh\n   a; b\n   ```\n   And this.\n\
+                      \n   - A fact.\n\n   Still a step.\n\nA paragraph.\n";
+        let kinds: Vec<_> = blocks(source).iter().map(|b| b.kind).collect();
+        let (step, prose) = (Kind::Step, Kind::Prose);
+        assert_eq!(kinds, [step, step, step, prose, step, prose]);
+    }
+
+    #[test]
+    fn indented_code_needs_no_blank_line_before_it() {
+        assert_eq!(texts("    a; b\n\nKeep.\n"), ["Keep."]);
+        assert_eq!(texts("# H\n    a; b\nKeep.\n"), ["Keep."]);
+        assert_eq!(texts("Keep\n    this.\n"), ["Keep\nthis."]);
+    }
+
+    #[test]
+    fn a_fence_in_indented_code_opens_nothing() {
+        assert_eq!(texts("    ```text\n    x\n\nKeep.\n"), ["Keep."]);
+    }
+
+    #[test]
+    fn a_blank_line_ends_an_alert() {
+        assert_eq!(
+            texts("> [!WARNING]\n> Stop.\n>\n> Go.\n\n> Quoted.\n"),
+            ["Stop.", "Go."]
+        );
+    }
+
+    #[test]
+    fn references_are_decoded() {
+        assert_eq!(
+            strip_inline("Don&apos;t&#59; a&#x2014;b &bogus; &"),
+            "Don't; a\u{2014}b   &"
+        );
     }
 
     #[test]

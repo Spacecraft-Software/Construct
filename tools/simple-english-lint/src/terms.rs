@@ -40,6 +40,7 @@ impl std::error::Error for TermError {}
 /// `avoid` array, or a word that two terms claim.
 pub fn parse(source: &str) -> Result<Vec<Term>, TermError> {
     let mut terms: Vec<(usize, Term)> = Vec::new();
+    let mut keys: Vec<&str> = Vec::new();
     for (index, raw) in source.lines().enumerate() {
         let line = index + 1;
         let fail = |problem: &str| TermError {
@@ -65,6 +66,7 @@ pub fn parse(source: &str) -> Result<Vec<Term>, TermError> {
                     avoid: Vec::new(),
                 },
             ));
+            keys.clear();
             continue;
         }
         let (key, value) = text
@@ -73,7 +75,12 @@ pub fn parse(source: &str) -> Result<Vec<Term>, TermError> {
         let (_, term) = terms
             .last_mut()
             .ok_or_else(|| fail("key outside a [terms] table"))?;
-        match key.trim() {
+        let key = key.trim();
+        if keys.contains(&key) {
+            return Err(fail("this key is already set for the term"));
+        }
+        keys.push(key);
+        match key {
             "part" | "meaning" => {
                 string(value.trim()).ok_or_else(|| fail("expected a quoted string"))?;
             }
@@ -161,6 +168,7 @@ mod tests {
             ("[terms.a]\navoid = []", 2),
             ("[terms.a]\navoids = [\"b\"]", 2),
             ("[terms.a]\npart = \"noun\"", 1),
+            ("[terms.a]\navoid = [\"x\"]\navoid = [\"y\"]", 3),
             ("[terms.a]\navoid = [\"x\"]\n[terms.b]\navoid = [\"X\"]", 3),
             ("[terms.a]\navoid = [\"x\"]\n[terms.a]\navoid = [\"y\"]", 3),
         ] {
