@@ -20,7 +20,7 @@ description: >
   name: only the orchestrator's model family works) and "orchestrator on".
 compatibility: "Needs the user's machine (a shell there, or a remote-control or folder bridge to it) to drive backends. In a hosted sandbox only what is installed there is reachable; in a chat surface with no shell (claude.ai, ChatGPT, Gemini, Grok, Perplexity) it plans only or hands off. Check first per Where this runs."
 metadata:
-  version: "3.0.0"
+  version: "4.0.0"
   short-description: "Plan and review while other models (Codex, Grok, Muse, Qwen, others) write the code"
 ---
 
@@ -235,7 +235,7 @@ gate result or a review that did not happen here. The commit and pull request
 4. **Read the repository's own rules** (`AGENTS.md`, `CLAUDE.md`,
    `CONTRIBUTING.md`) and note its gate commands: build, lint, format, test.
    Those are what every delegated diff must pass.
-5. **Report the plan** as a Standard §17 progress block, one row per
+5. **Report the plan** as a Standard §17 progress block (`spacecraft-tldr-summary`), one row per
    milestone of the plan, naming the backend each task goes to, before
    delegating anything.
 
@@ -441,4 +441,4 @@ maintainer's call unless they have said otherwise.
   it, how many attempts, and the check that proved it. Then the review
   findings and what happened to each, any quota or points readings the tools
   printed, and the PR link.
-- Close with the §17.4 TL;DR.
+- Close with the TL;DR block of `spacecraft-tldr-summary`.

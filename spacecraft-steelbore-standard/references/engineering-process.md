@@ -362,7 +362,7 @@ def main [] {
 | Generated, never hand-maintained | Produced by tooling from the source and the requirement set, on every CI run |
 | Orphans block release | A baselined requirement with no evidence marker, or a marker citing an identifier absent from the requirement set, **fails CI**. These are the two failure modes traceability exists to catch: work specified and never done, and evidence citing a requirement that was withdrawn or mistyped |
 | Shipped as an artifact | The matrix accompanies the release (§25.3), so the verification state at that version is recoverable later without rebuilding |
-| Feeds §17 | The verified fraction of the baselined requirement set is the denominator-backed figure behind the §17.1 progress bars |
+| Feeds §17 | The verified fraction of the baselined requirement set is the denominator-backed figure behind the §17 progress bars |
 
 ### §21.4 — Independence Without a Second Engineer
 
