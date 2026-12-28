@@ -351,7 +351,9 @@ When implementing features or writing code based on a Product Requirements Docum
 
 **Load `spacecraft-tldr-summary` (also called `tldr`) before you report.** It
 holds the rules of this section and is normative for it. Until v2.24 the rules
-were §17.1 to §17.5 here, and that skill keeps those numbers as labels.
+were §17.1 to §17.5 here, and that skill keeps those numbers as labels. It
+ships in the same Construct release as this one. When it is not installed, say
+so, and still follow the three rules below.
 
 - Report progress as its labeled-row block: at the start of a task, at each
   finished milestone, and at the end of the turn.

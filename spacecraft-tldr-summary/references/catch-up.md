@@ -3,8 +3,8 @@
 The user asks what happened. Assume that they remember their last typed message
 and nothing after it. Notifications and subagent reports are not their messages.
 
-A catch-up only reads. Do not edit files, start programs, or post anything to
-get the status.
+A catch-up only reads. Run read-only status commands. Do not edit files, start
+jobs, post anything, or change any state.
 
 ## Gather
 

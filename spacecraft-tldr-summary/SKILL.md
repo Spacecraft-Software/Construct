@@ -21,8 +21,9 @@ metadata:
 
 # Reports, progress, and the closing TL;DR
 
-This skill holds the reporting rules of The Steelbore Standard §17. They are
-mandatory for Spacecraft Software work.
+This skill holds the reporting rules of The Steelbore Standard §17. For
+Spacecraft Software work, the progress block, the closing TL;DR, and the
+tracking-document format are mandatory. The other sections are guidance.
 
 ## Order of the final reply
 
@@ -55,7 +56,7 @@ mandatory for Spacecraft Software work.
 ## Progress block
 
 Use it when the task follows a PRD, a plan, or several steps. Give it at the
-start, at each finished milestone, and in the final reply.
+start, after each logical component or milestone, and in the final reply.
 
 ```
 Project: Operator
@@ -69,7 +70,7 @@ Before you write a block, or a `PRD.md`, `PLAN.md`, or `TODO.md` file, read
 [references/progress-tracking.md](references/progress-tracking.md). It holds the
 row order, the bar geometry, the counting rules, and the file format.
 
-## Closing TL;DR
+## Closing TL;DR (§17.4)
 
 Every turn that hands control back to the user ends with a TL;DR block: work
 finished, work stopped, or a question that blocks progress.
@@ -78,7 +79,7 @@ The block is **exactly two lines**, and the first starts with `TL;DR:`.
 | Outcome | Second line |
 |---------|-------------|
 | Work complete | A plain statement that the work is finished, such as `Job is done.` No question mark. |
-| Input required | A **question mark**. The question is the decision that the user must make: named, answerable in one word or one sentence. "Let me know how you want to proceed?" does not qualify. |
+| Input required | Ends with a **question mark**. The question is the decision that the user must make: named, answerable in one word or one sentence. "Let me know how you want to proceed?" does not qualify. |
 
 A turn that stops without a question mark says that nothing waits for the user.
 
