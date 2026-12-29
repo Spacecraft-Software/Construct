@@ -131,8 +131,8 @@ claim is not a conformance failure, but an inaccurate one is.
 
 ## §20 — Requirements Engineering
 
-Code cannot be verified against an intention that was never written down. §17
-assumes a PRD or plan exists and tracks progress against it, but the standard
+Code cannot be verified against an intention that was never written down. Progress
+reporting assumes a PRD or plan exists and tracks work against it, but the standard
 never said what such a document contains, how a requirement is worded, or how
 one is identified. Scaled by category (§19.3): a Category D skill owes nothing,
 a Category A bootloader owes a specification.
@@ -154,7 +154,7 @@ manual, ship in the packages, and cannot drift from the documentation the user
 reads. Category C MAY keep the list in `AGENTS.md` instead, where the agent
 implementing against it will actually load it.
 
-**Requirements are not the plan.** `TODO`, `PLAN`, and the §17 milestone rows
+**Requirements are not the plan.** `TODO`, `PLAN`, and the milestone rows of a progress report
 sequence the work; the requirement set states the obligation. A requirement is
 not deleted because it slipped a milestone.
 
@@ -195,9 +195,9 @@ it.
 |-----------|---------|
 | Rationale | Why this is required. One sentence. A requirement whose rationale cannot be written is a design decision in disguise, and belongs in the design record |
 | Source | The need it satisfies, an upstream standard, a platform constraint, or a clause of this standard |
-| Priority | `mandatory` / `expected` / `optional`. Drives what MVP means in §17. Only `mandatory` and `expected` count toward the §17 figures; `optional` never does |
+| Priority | `mandatory` / `expected` / `optional`. Drives what MVP means for progress figures. Only `mandatory` and `expected` count toward those figures; `optional` never does |
 | Verification method | One of the four §21.1 methods, chosen **when the requirement is written** — not after the code exists and the cheapest evidence is obvious |
-| Status | `draft` / `baselined` / `implemented` / `verified` / `withdrawn`. **The denominator of the §17 progress figures** |
+| Status | `draft` / `baselined` / `implemented` / `verified` / `withdrawn`. **The denominator of the progress figures** |
 
 ### §20.4 — The Characteristics Gate
 
@@ -362,7 +362,7 @@ def main [] {
 | Generated, never hand-maintained | Produced by tooling from the source and the requirement set, on every CI run |
 | Orphans block release | A baselined requirement with no evidence marker, or a marker citing an identifier absent from the requirement set, **fails CI**. These are the two failure modes traceability exists to catch: work specified and never done, and evidence citing a requirement that was withdrawn or mistyped |
 | Shipped as an artifact | The matrix accompanies the release (§25.3), so the verification state at that version is recoverable later without rebuilding |
-| Feeds §17 | The verified fraction of the baselined requirement set is the denominator-backed figure behind the §17 progress bars |
+| Feeds progress reporting | The verified fraction of the baselined requirement set is the denominator-backed figure behind the progress bars |
 
 ### §21.4 — Independence Without a Second Engineer
 
@@ -450,9 +450,9 @@ Margin is the headroom remaining: `(ceiling - measured) / ceiling`.
 | **Red — below 10%** | **Blocks the release gate for Category A and B.** Clear it by reducing consumption or re-baselining under §22.2 — never by suppressing the measurement |
 | **Exceeded — negative** | A defect, filed as an anomaly (§25.2) at the severity the resource warrants. For a hard platform limit it is always S1 |
 
-**Margins are reported, not just measured.** Where a project reports progress
-under §17, the margin band accompanies it, so erosion is visible in the same
-block as completion:
+**Margins are reported, not just measured.** Where a project has measured budgets and
+reports progress, the margin band accompanies it, so erosion is visible in the
+same block as completion:
 
 ```
 BUDGET: binary 3.4 MiB / 4.0 MiB (15% margin, amber)

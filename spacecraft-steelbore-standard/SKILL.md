@@ -8,7 +8,7 @@ description: >
   Spacecraft Software-umbrella project — even if the user doesn't explicitly mention the Standard.
   If the user mentions "Spacecraft Software", a Spacecraft Software subproject name, or asks you to work on
   anything in the Spacecraft Software ecosystem, consult this skill immediately. It encodes
-  The Steelbore Standard v2.25 (§1.1 American English; §5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 targets, §6.6 local CI; §11 palettes, §11.6 system theme; §18 accessibility; §17 progress; §3.3 security-by-design) so
+  The Steelbore Standard v2.26 (§1.1 American English; §5.7 sole AGENTS.md; §11.3.11 light; §11.1.1 CVD; §3.2.2 test builds; §19-§26 assurance, V&V; §13 design systems; §3.1.1 TypeScript; §6.4 targets, §6.6 local CI; §11 palettes, §11.6 system theme; §18 accessibility; §17 reporting; §3.3 security-by-design) so
   you never need to ask for it or attach it again.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -20,7 +20,7 @@ metadata:
 
 # The Steelbore Standard — Compliance Reference
 
-**Version:** 2.25 | **Date:** 2026-12-28 | **Author:** Mohamed Hammad
+**Version:** 2.26 | **Date:** 2026-12-29 | **Author:** Mohamed Hammad
 **Maintainer:** Mohamed Hammad | **Contact:** [Mohamed.Hammad@SpacecraftSoftware.org](mailto:Mohamed.Hammad@SpacecraftSoftware.org)
 **Copyright:** Copyright (C) 2026 Mohamed Hammad & Spacecraft Software | **License:** GPL-3.0-or-later
 **Website:** [https://Construct.SpacecraftSoftware.org/](https://Construct.SpacecraftSoftware.org/)
@@ -98,7 +98,7 @@ maps each section to its file.
 | §13 | UI/UX Design System | [`references/s13-design-system.md`](references/s13-design-system.md) | **Every graphical application declares exactly one component system**, named in its `README.md` beside the §5.2 posture section, and themes it with the §11 palette. |
 | §14 | Date, Time & Units | [`references/s14-date-time-units.md`](references/s14-date-time-units.md) | Date & Time Format Rules; UTC Z Timezone Policy; Domain Exception: Inherently Local-Time-Bound Projects; Local Time as Optional Companion; Duration Format; Rust Implementation Guidance |
 | §15 | Attribution, Maintainer & Contact | [`references/s15-attribution.md`](references/s15-attribution.md) | Project Pages; Mandatory Attribution in Project Outputs; Third-Party Attribution; Authoring Model Attribution; Agent Work Log (`.agent-log.jsonl`) |
-| §17 | Development Progress Tracking & Reporting | core (below) | When implementing features or writing code based on a Product Requirements Document (PRD) or project plan, coding assistants and developers must continuously track and report progress. |
+| §17 | Development Progress Tracking & Reporting | core (below) | At the end of a turn of work |
 | §18 | Accessibility (Opt-In Mode Layer) | [`references/s18-accessibility.md`](references/s18-accessibility.md) | Spacecraft Software applications must be usable by people who navigate by screen reader, by keyboard alone, or with low vision. Activation; CLI & TUI Requirements; GUI Requirements; Verification & Remediation; Games Carve-Out; Color-Vision Deficiency |
 | §19–§26 | Assurance, Requirements, V&V and Operations | [`references/engineering-process.md`](references/engineering-process.md) (stub: core, below) | **Full text: [`references/engineering-process.md`](references/engineering-process.md).** Load it when doing assurance, requirements, verification, interface-control, baseline, or operations work. |
 | §16 | Compliance Checklist (Audit Gate) | core (below) | Before finalizing **any** Spacecraft Software artifact, mentally verify: |
@@ -347,20 +347,9 @@ The rules that gate everyday work, and hold without loading the reference:
 
 ## §17 — Development Progress Tracking & Reporting
 
-When implementing features or writing code based on a Product Requirements Document (PRD) or project plan, coding assistants and developers must continuously track and report progress. This reporting ensures transparency, early detection of drift, and alignment on the implementation status of key milestones.
-
-**Load `spacecraft-tldr-summary` (also called `tldr`) before you report.** It
-holds the rules of this section and is normative for it. Until v2.24 the rules
-were §17.1 to §17.5 here, and that skill keeps those numbers as labels. It
-ships in the same Construct release as this one. When it is not installed, say
-so, and still follow the three rules below.
-
-- Report progress as its labeled-row block: at the start of a task, at each
-  finished milestone, and at the end of the turn.
-- End every turn that hands control back to the user with its two-line
-  `TL;DR:` block.
-- Write `PRD.md`, `PLAN.md`, and `TODO.md`, where kept, in its
-  tracking-document format.
+It is preferred that a turn of work end with a short checklist of what is done
+and what remains, and a brief summary. When the user or a loaded skill gives a
+more detailed format, follow that one.
 
 ---
 
@@ -425,7 +414,7 @@ Before finalizing **any** Spacecraft Software artifact, mentally verify:
 - [ ] **§14** ISO 8601 dates; 24h time; UTC Z is the default primary timestamp (companion local time with UTC offset permitted, never a replacement) — unless the project filed the §14.2.1 domain exception for inherently local-time-bound data; ISO 8601 durations; metric units
 - [ ] **§15** Attribution present: maintainer name (`Mohamed Hammad`), contact (`Mohamed.Hammad@SpacecraftSoftware.org`), and project URL in `--version` / README / About
 - [ ] **§15.3** Third-party work credited in `CREDITS.md` at project/skill root when triggers apply; deeper `references/ATTRIBUTION.md` present where reference content is adapted from external sources
-- [ ] **§17** Progress blocks, the closing `TL;DR:` block, and `PRD.md` / `PLAN.md` / `TODO.md` follow `spacecraft-tldr-summary`
+- [ ] **§17** (preference) A turn of work ends with a short checklist and a brief summary, or follows the more detailed format that the user or a loaded skill gives
 - [ ] **§18** Accessible mode implemented and off by default; §18.1 toggle honored with correct precedence; status never color-only; no animation or decorative art in accessible mode; TUI ships a linear mode and a non-interactive CLI path; GUI publishes accessible names and roles (AccessKit for Rust); verified with a real screen reader; a project that has cut a release or declared itself usable carries a dated remediation entry in `PROJECTS.md` until it conforms, and a pre-release project owes none (§18.4) — N/A for projects registered as games (§18.5), which are exempt in full
 - [ ] **§19** Assurance category (A/B/C/D) declared in `README.md`, `AGENTS.md`, and `PROJECTS.md`, with any raised subsystem named; every *Recommended* obligation of §19.3 that is not implemented carries a dated tailoring-register entry (§19.5) in `COMPLIANCE.md` for Category A and B, or in `README.md` for C and D; the three gates of §19.4 passed with their evidence; the §19.6 conformance claim in `README.md` names the standard version, the category, and whether the claim is full or tailored
 - [ ] **§20** Requirements written at the level §19.3 requires (Texinfo `Requirements` node for A and B, `AGENTS.md` list for C); each carries a permanent identifier, rationale, source, priority, verification method, and status; §20.2 verbal forms used, with `shall` carrying obligation; the §20.4 characteristics gate run over each requirement and over the set; no unmeasurable adjective, open-ended clause, or escape hatch in requirement text (§20.5) — N/A for Category D
@@ -458,7 +447,6 @@ for a pure Rust library), note it as N/A rather than silently skipping it.
 | Resolving or declaring the system theme (§11.6) | `steelbore-color-palette`                |
 | Implementing or auditing accessibility (§18) | `spacecraft-accessibility-support`          |
 | Authoring `AGENTS.md` (§5.7)              | `spacecraft-agentic-cli`                     |
-| Reporting results or progress, TL;DR, PRD/PLAN/TODO (§17) | `spacecraft-tldr-summary`             |
 | All other Spacecraft Software work    | `spacecraft-steelbore-standard`                 |
 
 ---

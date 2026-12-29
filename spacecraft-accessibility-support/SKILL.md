@@ -20,7 +20,7 @@ license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
 website: https://Construct.SpacecraftSoftware.org/
 metadata:
-  version: "3.0.0"
+  version: "4.0.0"
   short-description: "Standard §18 accessibility for CLIs, TUIs and GUIs: accessible mode, screen readers, contrast"
 ---
 

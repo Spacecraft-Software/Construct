@@ -8,7 +8,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 ## The Steelbore Standard
 
 The progress block, the closing TL;DR, and the tracking-document format were
-§17 of The Steelbore Standard (GPL-3.0-or-later, Mohamed Hammad).
+§17 of The Steelbore Standard v2.24 (GPL-3.0-or-later, Mohamed Hammad).
 
 ## pwguler/skills: `tldr`
 
