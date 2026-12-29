@@ -22,3 +22,6 @@ tools/steelbore-cvd/target/
 
 # Build output of the Simplified English linter
 tools/simple-english-lint/target/
+
+# Local agent instructions for the web skill uploads; not shipped with the catalog
+/construct-web-skill-upload.md
