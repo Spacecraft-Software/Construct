@@ -235,7 +235,7 @@ gate result or a review that did not happen here. The commit and pull request
 4. **Read the repository's own rules** (`AGENTS.md`, `CLAUDE.md`,
    `CONTRIBUTING.md`) and note its gate commands: build, lint, format, test.
    Those are what every delegated diff must pass.
-5. **Report the plan** as a Standard §17 progress block (`spacecraft-tldr-summary`), one row per
+5. **Report the plan** as the progress block of `spacecraft-tldr-summary`, one row per
    milestone of the plan, naming the backend each task goes to, before
    delegating anything.
 
@@ -434,7 +434,7 @@ maintainer's call unless they have said otherwise.
 
 ## 9. Reporting
 
-- At the start, after each accepted milestone, and at the end: the §17
+- At the start, after each accepted milestone, and at the end: the
   progress block for the plan, headed by the switch state once the user has
   used it (`Orchestrator: off` / `on`).
 - At the end, one line per task: what it did, which backend and model wrote

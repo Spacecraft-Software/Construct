@@ -4,7 +4,8 @@ When you implement features or write code from a Product Requirements Document
 (PRD) or a project plan, track and report progress continuously. This shows
 drift early and keeps everyone agreed on the state of each milestone.
 
-These sections were §17.1 to §17.3 and §17.5 of The Steelbore Standard. Each
+These sections were §17.1 to §17.3 and §17.5 of The Steelbore Standard until
+v2.24. They are now rules of this skill, not of the Standard. Each
 heading keeps its number, so an older reference such as "§17.5" still resolves.
 The other section numbers below (§2, §19 to §21) point into the Standard.
 

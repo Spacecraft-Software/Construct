@@ -7,7 +7,7 @@ description: >
   an artifact, or ran a check; when you work from a PRD, PLAN, TODO, or multi-step plan,
   for the progress block with one bar per milestone; when you write or edit PRD.md,
   PLAN.md, or TODO.md; and when the user asks what happened, to catch up, or for status,
-  a summary, or a TL;DR. It holds the reporting rules of The Steelbore Standard §17.
+  a summary, or a TL;DR. It holds the detailed reporting format.
   Also called tldr.
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -21,9 +21,10 @@ metadata:
 
 # Reports, progress, and the closing TL;DR
 
-This skill holds the reporting rules of The Steelbore Standard §17. For
-Spacecraft Software work, the progress block, the closing TL;DR, and the
-tracking-document format are mandatory. The other sections are guidance.
+The Steelbore Standard §17 only prefers that a turn end with a short checklist
+and a brief summary. This skill is a more detailed format. When it is loaded,
+follow its progress block, closing TL;DR, and tracking-document format. The
+other sections are guidance.
 
 ## Order of the final reply
 
@@ -70,7 +71,7 @@ Before you write a block, or a `PRD.md`, `PLAN.md`, or `TODO.md` file, read
 [references/progress-tracking.md](references/progress-tracking.md). It holds the
 row order, the bar geometry, the counting rules, and the file format.
 
-## Closing TL;DR (§17.4)
+## Closing TL;DR
 
 Every turn that hands control back to the user ends with a TL;DR block: work
 finished, work stopped, or a question that blocks progress.

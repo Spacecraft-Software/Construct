@@ -237,7 +237,7 @@ it may not be *silently* unfinished.
 
 ## Reporting
 
-Report audit results with §17 progress format when the audit is part of an
+Report audit results with the progress block of `spacecraft-tldr-summary` when the audit is part of an
 implementation effort:
 
 ```

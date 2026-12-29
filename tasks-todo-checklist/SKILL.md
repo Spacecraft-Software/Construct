@@ -8,8 +8,8 @@ description: >
   evidence is named on the same line; a task that cannot be finished is marked
   blocked with the reason, never dropped or quietly reworded. The work is not
   complete until every item is ticked or blocked with a reason the user can act
-  on. Sits beside the Standard §17 progress block and the closing TL;DR, never
-  replacing either.
+  on. Sits beside the progress block and closing TL;DR of
+  spacecraft-tldr-summary, never replacing either.
 disable-model-invocation: true
 license: GPL-3.0-or-later
 maintainer: Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
@@ -17,7 +17,7 @@ website: https://Construct.SpacecraftSoftware.org/
 metadata:
   spdx: "SPDX-License-Identifier: GPL-3.0-or-later"
   author: "Mohamed Hammad & Spacecraft Software"
-  version: "4.0.0"
+  version: "5.0.0"
   short-description: "One evidence-backed task checklist shown at the top of each response"
 ---
 
@@ -125,20 +125,22 @@ board, not a narrative.
 
 ## §5 — Fitting with progress reporting and the TL;DR
 
-On Spacecraft Software work, Standard §17 also applies. Put the parts in this
-order. No part replaces another part:
+Standard §17 only prefers that a turn end with a short checklist and a brief
+summary. This skill is a more detailed format, so follow it. When
+`spacecraft-tldr-summary` is also loaded, put the parts in this order. No part
+replaces another part:
 
 1. **Checklist.** Put it at the top of the response.
 2. **Prose.** Give the work, the findings, and the detail.
-3. **§17.1 progress block.** Put it after the prose. Its figures must agree with
+3. **Progress block.** Put it after the prose. Its figures must agree with
    the checklist. A track shows 100% only if every task in it is `[x]`.
-4. **§17.4 TL;DR.** Put it in the last two lines of the turn, and start it with
+4. **TL;DR.** Put it in the last two lines of the turn, and start it with
    `TL;DR:`. The checklist decides how it ends:
    - If there is a `[!]` item, the last line is the question that would unblock it.
    - If there is a `[ ]` or `[~]` item, do not say that the job is done.
 
-Outside Spacecraft Software work, keep the checklist. Leave out each reporting
-format that does not apply.
+Without `spacecraft-tldr-summary`, keep the checklist and end with a brief
+summary.
 
 ---
 
@@ -158,7 +160,7 @@ format that does not apply.
 
 | Need                                        | Skill to load                    |
 |---------------------------------------------|----------------------------------|
-| Progress block format and the closing TL;DR | `spacecraft-steelbore-standard`  |
+| Progress block format and the closing TL;DR | `spacecraft-tldr-summary`        |
 
 ---
 
