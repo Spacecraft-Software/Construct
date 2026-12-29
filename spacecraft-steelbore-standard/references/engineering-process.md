@@ -450,9 +450,9 @@ Margin is the headroom remaining: `(ceiling - measured) / ceiling`.
 | **Red — below 10%** | **Blocks the release gate for Category A and B.** Clear it by reducing consumption or re-baselining under §22.2 — never by suppressing the measurement |
 | **Exceeded — negative** | A defect, filed as an anomaly (§25.2) at the severity the resource warrants. For a hard platform limit it is always S1 |
 
-**Margins are reported, not just measured.** Where a project reports progress
-, the margin band accompanies it, so erosion is visible in the same
-block as completion:
+**Margins are reported, not just measured.** Where a project has measured budgets and
+reports progress, the margin band accompanies it, so erosion is visible in the
+same block as completion:
 
 ```
 BUDGET: binary 3.4 MiB / 4.0 MiB (15% margin, amber)
