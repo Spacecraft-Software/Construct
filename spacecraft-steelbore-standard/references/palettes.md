@@ -652,6 +652,13 @@ Since v2.21 every dark palette has its own light palette (§11.3.11), and
 (`default-light-theme`). Either way a platform light preference is answered by
 rendering a **different palette**.
 
+**Where each light palette applies.** A light preference renders the light
+counterpart that `[resolution.pair]` gives the project's palette:
+`steelbore-dawn` for Modern, including where the project declares no palette.
+`steelbore-navywhite` applies in two cases: as the counterpart of Classic, which
+has no light palette of its own, and as `[meta] default-light-theme` where a
+platform has room for only one light theme for the whole family.
+
 **Switching is not mixing.** §11.4 forbids *combining* tokens from two palettes;
 a color-scheme switch combines nothing — the whole token set is replaced at once,
 the new canvas comes with it unaltered, and no frame ever carries a token from
