@@ -89,8 +89,12 @@ AFTER_UPLOAD = {
 
 # Skills deliberately kept off one platform, so the todo never asks for them
 # there. Their bundles are still built and released for every target. Grok
-# caps a user at 50 skills.
+# caps a user at 50 skills; Gemini's upload scan refuses the two named here.
 NOT_ON_PLATFORM = {
+    "gemini": {
+        "ohmygo",
+        "spacecraft-ocamel-guidelines",
+    },
     "grok": {
         "spacecraft-carbon-guidelines",
         "spacecraft-erlang-guidelines",
@@ -300,8 +304,13 @@ def cmd_todo(root, build_json, previous_dir, tag, prev_tag, out_md):
         print("no uploads needed")
         return 0
     against = f"`{prev_tag}`" if prev_tag and have_previous else "no earlier release (every skill listed)"
+    # release.yml carries unticked items over from older issues without this
+    # file, so the body names what it must not carry.
+    not_on = {label: sorted(NOT_ON_PLATFORM[target])
+              for target, label in PLATFORMS if target in NOT_ON_PLATFORM}
     body = (
         f"{MARKER} tag={tag} -->\n"
+        f"<!-- construct-not-on-platform {json.dumps(not_on)} -->\n"
         f"Skill uploads for release `{tag}`, compared with {against}. "
         "Each item is one skill bundle on one platform whose bytes differ from "
         "the earlier release.\n\n"
