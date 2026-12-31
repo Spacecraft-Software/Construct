@@ -498,7 +498,8 @@ jobs:
   # listing, per platform, the skills whose bundles changed. An item is
   # ticked only once that upload is verified. Unticked items of older open
   # upload issues are carried into the new one, which then closes them, so
-  # one open issue always holds everything still owed. Its own job, with
+  # one open issue always holds everything still owed. Items for a skill now
+  # kept off that platform (NOT_ON_PLATFORM) are not carried. Its own job, with
   # only `issues: write`, and like publish it runs no repository code.
   upload-todo:
     name: Open upload todo
@@ -535,6 +536,8 @@ jobs:
           todo, older, out = sys.argv[1:]
           head, _, rest = open(todo).read().partition("\n### ")
           sections, order = {}, []
+          marker = re.search(r"<!-- construct-not-on-platform (\{.*\}) -->", head)
+          not_on = json.loads(marker.group(1)) if marker else {}
           for block in ("### " + rest).split("\n### "):
               label, _, items = block.removeprefix("### ").partition("\n")
               order.append(label)
@@ -546,6 +549,8 @@ jobs:
                       label = line[4:].strip()
                   elif label and line.startswith("- [ ] "):
                       skill = line[6:].split(" ", 1)[0]
+                      if skill in not_on.get(label, []):
+                          continue
                       have = sections.setdefault(label, [])
                       if label not in order:
                           order.append(label)
@@ -560,5 +565,5 @@ jobs:
           url=$(gh issue create --label skill-upload --title "Upload skills: $TAG ($n items)" --body-file body.md)
           echo "opened $url"
           for old in $(jq -r '.[].number' older.json); do
-            gh issue close "$old" --reason "not planned" --comment "Superseded by $url, which carries every unticked item from here."
+            gh issue close "$old" --reason "not planned" --comment "Superseded by $url, which carries every upload still owed from here."
           done

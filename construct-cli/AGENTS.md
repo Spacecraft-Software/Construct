@@ -284,9 +284,11 @@ a GitHub release. Nobody runs it by hand in the normal flow:
   platform. Unticked items of older open upload issues are carried into the
   new one, which closes them, so one open issue holds everything still owed;
   a release whose bundles did not change opens none. Skills kept off one
-  platform are left out of its list (`NOT_ON_PLATFORM` in the script): seven
-  language-guideline skills stay off Grok, which caps a user at 50 skills.
-  Their bundles are still built and released. On claude.ai always
+  platform are left out of its list, including items carried from older issues
+  (`NOT_ON_PLATFORM` in the script): seven language-guideline skills stay off
+  Grok, which caps a user at 50 skills, and `ohmygo` and
+  `spacecraft-ocamel-guidelines` stay off Gemini, whose upload scan refuses
+  them. Their bundles are still built and released. On claude.ai always
   update with **Upload new version**, never delete and re-upload: deleting
   resets its counter to v1 and breaks the `metadata.version` match. On Grok,
   `spacecraft-markdown-document` stays **disabled** (its page → More options
