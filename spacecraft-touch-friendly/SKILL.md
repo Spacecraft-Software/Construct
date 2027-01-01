@@ -65,7 +65,7 @@ catch dead ends, not to redesign the interface.
    buttons for sliders and zoom.
 7. **Act on release and show a response.** Sliding the finger off before
    lifting cancels. Show the press at once. Destructive actions get undo or a
-   confirmation.
+   confirmation, including power off, restart, and log out from a bar or menu.
 8. **Support finger, keyboard, and mouse at the same time.** A 2-in-1 user
    switches between them in the same minute. Do not move things around when the
    input changes. Detect what the device can do (for example

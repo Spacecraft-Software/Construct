@@ -6,6 +6,7 @@ between versions, so confirm them against the installed version.
 ## Contents
 
 - Window controls without title bars
+- Fold and tablet mode
 - On-screen keyboard
 - Login, lock, and disk unlock
 - Web pages
@@ -27,6 +28,18 @@ Have the bar or panel call the compositor's own control interface:
   close the wrong window.
 - Keep the keyboard shortcut (niri's default configuration binds `Mod+Q`).
 - A gesture may close a window as well, but never instead of the button.
+- Keep the bar, or at least one way out, above fullscreen windows (the
+  layer-shell overlay layer). Otherwise fullscreen traps a touch user.
+
+## Fold and tablet mode
+
+- A 2-in-1 may report a tablet-mode switch when folded. niri can run commands
+  on it with `tablet-mode-on` and `tablet-mode-off` under `switch-events`, for
+  example to show a touch bar.
+- Confirm the hardware reports it: run `sudo libinput debug-events`, then fold
+  and unfold. If nothing appears, keep the touch controls always shown.
+- Do not rely on the event at login. It may not fire when the device is
+  already folded.
 
 ## On-screen keyboard
 
@@ -47,6 +60,8 @@ These are where a touch-only user gets locked out, so test them first.
 
 - A greeter or lock screen needs its own on-screen keyboard or must be able to
   start one.
+- An ordinary on-screen keyboard usually cannot draw over a locked session, so
+  pick a lock screen that brings its own.
 - A plain Linux virtual console does not turn touches into input. A text
   greeter there needs a hardware keyboard, a console keyboard such as
   `buffyboard`, or a graphical kiosk mode.
@@ -59,6 +74,7 @@ These are where a touch-only user gets locked out, so test them first.
 - Target small controls with `@media (any-pointer: coarse)` and set
   `min-width` and `min-height` to 48px, or enlarge the hit area with padding.
 - Use `click` or pointer events. Do not put an action behind `mouseover`.
+- A control hidden with `opacity: 0` can still be tapped while invisible.
 - Set `touch-action` on areas that handle their own dragging.
 - Never disable pinch zoom (`user-scalable=no` or `maximum-scale=1`).
 - axe-core's `target-size` rule is off by default and checks only the 24px
