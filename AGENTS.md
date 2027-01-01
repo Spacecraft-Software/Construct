@@ -44,7 +44,7 @@ changes flow skill → published standard, so this `SKILL.md` may lead it.
 <skill-name>/
 ├── SKILL.md           # frontmatter (name, description, license, maintainer, website) + body
 ├── LICENSE            # REQUIRED (Standard §5.6 license carriage). Verbatim license text, byte-identical to the matching `LICENSES/` file, a regular file, no extension (§4.3). Almost always GPL-3.0-or-later; `gnu-coding-standards` carries the GFDL-1.3-or-later text instead. Multi-licensed skills carry `LICENSE.<TAG>` in its place — `microsoft-rust-guidelines` ships `LICENSE.GPL` + `LICENSE.MIT`.
-├── CREDITS.md         # required when the skill builds on third-party work (Standard §15.3); currently microsoft-rust-guidelines, gnu-coding-standards, gnu-free-software, spacecraft-cli-preference, spacecraft-rust-guidelines, spacecraft-ada-guidelines, spacecraft-simplified-english, spacecraft-steelbore-standard, spacecraft-tldr-summary, spacecraft-tui-protocols, ohmyrust, ohmygo
+├── CREDITS.md         # required when the skill builds on third-party work (Standard §15.3); currently microsoft-rust-guidelines, gnu-coding-standards, gnu-free-software, spacecraft-cli-preference, spacecraft-rust-guidelines, spacecraft-ada-guidelines, spacecraft-simplified-english, spacecraft-steelbore-standard, spacecraft-tldr-summary, spacecraft-touch-friendly, spacecraft-tui-protocols, ohmyrust, ohmygo
 ├── references/        # optional; loaded on demand by the agent
 └── assets/            # optional; currently spacecraft-agentic-cli, spacecraft-texinfo-document, steelbore-color-palette, ohmyrust, ohmygo
 ```
@@ -81,6 +81,7 @@ exist. `CREDITS.md` appears only where §15.3 triggers fire (currently
 `spacecraft-cli-preference`, `spacecraft-rust-guidelines`,
 `spacecraft-ada-guidelines`, `spacecraft-simplified-english`,
 `spacecraft-steelbore-standard`, `spacecraft-tldr-summary`,
+`spacecraft-touch-friendly`,
 `spacecraft-tui-protocols`, `ohmyrust`,
 `ohmygo`). `references/`
 and `assets/` are optional. Run `ls <name>/` first whenever you're unsure.
@@ -114,7 +115,8 @@ is mechanical — apply it after **any** edit inside a `<skill-name>/` directory
    `gnu-coding-standards`, `gnu-free-software`, `spacecraft-cli-preference`,
    `spacecraft-rust-guidelines`, `spacecraft-ada-guidelines`,
    `spacecraft-simplified-english`, `spacecraft-steelbore-standard`,
-   `spacecraft-tldr-summary`, `spacecraft-tui-protocols`, `ohmyrust`, `ohmygo`).
+   `spacecraft-tldr-summary`, `spacecraft-touch-friendly`,
+   `spacecraft-tui-protocols`, `ohmyrust`, `ohmygo`).
 
    **Run `ls <name>/` and pass every file you see — do not rebuild from the
    lists above.** They are a map, not ground truth, and an omission here is
